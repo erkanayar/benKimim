@@ -9,6 +9,16 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "Kendini keşfetmenin en eğlenceli yolu.")
         self.assertContains(response, '<html lang="tr">', html=False)
 
+    def test_self_hosted_font_is_preloaded(self):
+        response = self.client.get(reverse("core:home"))
+        self.assertContains(
+            response,
+            '<link rel="preload" href="/static/fonts/nunito-latin-tr.woff2" as="font" '
+            'type="font/woff2" crossorigin>',
+            html=False,
+        )
+        self.assertNotContains(response, "fonts.googleapis.com")
+
     def test_security_headers(self):
         response = self.client.get(reverse("core:home"))
         self.assertEqual(response["X-Frame-Options"], "DENY")

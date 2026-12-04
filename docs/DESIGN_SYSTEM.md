@@ -32,7 +32,7 @@ Mobil öncelikli · eğlenceli ama düzenli · pastel ve canlı, göz yormayan �
 - Koyu tema MVP dışı.
 
 ## 4. Tipografi
-- Font: Türkçe karakterleri (ğ, ş, ı, İ) tam destekleyen, yuvarlak hatlı bir sans-serif (aday: Nunito, Plus Jakarta Sans, Manrope) `[VARSAYIM]`. **Self-host** (`static/fonts/`, WOFF2, `font-display: swap`, yalnızca latin + latin-ext alt kümesi). Google Fonts CDN kullanılmaz (performans + 3. tarafa IP aktarımı).
+- Font: **Nunito** (karar 2026-12-04). Kaynak `google/fonts` → `ofl/nunito/Nunito[wght].ttf`; lisans SIL OFL 1.1 (`static/fonts/OFL-Nunito.txt`). Değişken ağırlık 200–1000, `fontTools.subset` 4.60.1 ile Latin + Latin Extended alt kümesi (tüm Türkçe harfler ve ₺), WOFF2, 54 KB → `static/fonts/nunito-latin-tr.woff2`. `base.html`'de preload edilir; `@font-face` `assets/css/input.css` içinde. **Self-host** (`static/fonts/`, WOFF2, `font-display: swap`, yalnızca latin + latin-ext alt kümesi). Google Fonts CDN kullanılmaz (performans + 3. tarafa IP aktarımı).
 - Ölçek (mobil → masaüstü): `display` 36→56, `h1` 28→40, `h2` 22→28, `h3` 18→20, `body` 16, `small` 14. Satır yüksekliği gövdede 1.6.
 - Başlıklar 700–800 ağırlık, gövde 400–500.
 

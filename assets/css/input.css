@@ -4,6 +4,15 @@
 @source "../../apps";
 @source "../../static/js";
 
+/* Self-hosted Nunito, variable weight 200–1000, Latin + Turkish subset (static/fonts/README.md). */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-tr.woff2") format("woff2");
+}
+
 /* Design tokens: docs/DESIGN_SYSTEM.md §3–5 (contrast values are finalized in Phase 3). */
 @theme {
   --color-brand-50: #faf5ff;
@@ -21,7 +30,6 @@
   --color-surface: #ffffff;
   --color-danger: #e11d48;
 
-  /* Self-hosted font is added in Phase 3; system fonts until then. */
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.5rem;
