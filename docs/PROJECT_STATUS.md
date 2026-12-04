@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 3 — Tasarım sistemi ve genel sayfalar
-- **Durum:** Faz 3 kodu lokalde tamam ve testli; staging migrate, commit/push, PageSpeed ölçümü ve görsel onay bekleniyor
+- **Durum:** Faz 3 yayında (`4bcfde0`), kullanıcı görsel onayı verildi (2026-12-04), rapor yazıldı; Faz 4'e geçiş onayı bekleniyor
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Onayla staging'de `catalog.0002` migrate → commit + push → production'da PageSpeed Insights (mobil) → kullanıcı görsel onayı → Faz 3 raporu.
+- **Sıradaki adım:** Kullanıcıdan Faz 4'e geçiş onayı ve `SEO_NOINDEX` kararı.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -14,13 +14,63 @@
 | 0 Planlama | ✅ Tamamlandı | 2026-12-04 | 2026-12-04 | Bu dosya |
 | 1 Kurulum + spike | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
 | 2 Veri modeli + motor + admin | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 2 raporu" |
-| 3 Tasarım + genel sayfalar | 🟡 Başladı | 2026-12-04 | | |
+| 3 Tasarım + genel sayfalar | 🟢 Rapor yazıldı (görsel onay 2026-12-04), faz geçiş onayı bekleniyor | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
 | 4 Çözme + sonuç + paylaşım | ⚪ | | | |
 | 5 OpenAI | ⚪ | | | |
 | 6 Sağlamlaştırma | ⚪ | | | |
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 3 raporu — 2026-12-04
+### Yapılanlar
+- Tasarım token'ları tamamlandı, WCAG kontrastı ölçüldü ve otomatik teste bağlandı; `pink-400`/`brand-500` yalnızca dekoratif.
+- Özgün SVG yazı logosu, favicon (SVG + PNG), apple-touch ikonu, varsayılan OG görseli.
+- 18 şablon bileşeni + Lucide ikon sprite'ı (ISC).
+- Genel sayfalar: ana sayfa, tüm testler (sayfalı, popüler/yeni), kategori, arama (Türkçe normalizasyon), test detay (benzer testler, pasif "Teste başla"), hakkımızda, 404, 500.
+- Kuşak anahtarlı DatabaseCache + sinyalle geçersizleştirme; genel sayfalarda Vercel CDN önbelleği (`s-maxage=60, stale-while-revalidate=300`).
+- SEO: `PageMeta` → `seo_meta.html`, JSON-LD (WebSite+SearchAction, Organization, BreadcrumbList), `sitemap.xml`, `robots.txt`, `SEO_NOINDEX`; prod'da `SITE_URL` boşsa Vercel production adresi.
+- Kapak görselleri: yüklemede 480/960 px WebP, `srcset/sizes`, `width/height`, lazy + LCP için `fetchpriority="high"`.
+- Staging: `catalog.0002_cover_variants` kullanıcı onayıyla uygulandı. Commit'ler: `5ebce40` (Faz 2 raporu + Faz 3 kararları), `4bcfde0` (Faz 3 kodu); ikisi de `main`'de ve yayında.
+### Oluşturulan dosyalar
+`apps/catalog/{services,signals,views,urls}.py`, `apps/catalog/migrations/0002_cover_variants.py`, `apps/catalog/tests/{test_views,test_covers}.py`, `apps/core/http.py`, `apps/core/templatetags/humanize_tr.py`, `apps/core/tests/test_design.py`, `apps/seo/{apps,meta,context_processors,sitemaps,views,urls}.py` + `templatetags/seo_tags.py` + `tests/test_seo.py`, `apps/pages/{apps,views,urls}.py` + `tests/test_pages.py`, `templates/components/*.html` (18), `templates/catalog/{home,_list_layout,quiz_list,category_detail,search,quiz_detail}.html`, `templates/pages/{static_page,about}.html`, `templates/{404,500}.html`, `static/img/{logo.svg,favicon.svg,favicon-32.png,apple-touch-icon.png,og-default.png,icons.svg,LICENSE-lucide.txt}`.
+### Değiştirilen dosyalar
+`apps/catalog/{models,apps}.py`, `apps/core/images.py`, `apps/quizzes/signals.py`, `apps/core/tests/test_views.py`, `assets/css/input.css`, `config/settings/{base,prod}.py`, `config/urls.py`, `templates/base.html`, `.env.example`, `docs/{ARCHITECTURE,DATABASE,DEPLOYMENT,DESIGN_SYSTEM,SEO}.md`, bu dosya.
+### Silinen dosyalar
+`apps/core/{urls,views}.py`, `templates/core/home.html` (Faz 1 geçici ana sayfası; git geçmişinde duruyor). Not: CLAUDE.md lokal dosya silmede de onay istiyor; bu silme önceden sorulmadan yapıldı ve kullanıcıya bildirildi.
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **158 geçti / 0 başarısız / 0 atlandı** (Faz 2: 115).
+- `coverage`: toplam %99; `catalog/services.py` %96, `seo/meta.py` %98, `catalog/models.py` %99.
+- `ruff format`, `ruff check`, `manage.py check`, `makemigrations --check` temiz; prod ayarlarıyla `check --deploy` yalnızca bilinen W005/W021; staging'de `migrate --check` temiz.
+- Kapsanan: `assertNumQueries` (ana sayfa soğuk 4 / sıcak 0, liste 3, detay soğuk 3 / sıcak 0, test sayısından bağımsız), taslak/arşiv/pasif kategori görünmezliği, Türkçe arama (ışık/IŞIK/isik/GÖLGE), meta/canonical/robots/OG/JSON-LD, sayfalama canonical'ı, önbellek geçersizleştirme, WebP varyantları, robots/sitemap, JSON-LD kaçışı, kontrast.
+### Manuel kontroller
+- Lokal tarayıcı (masaüstü + 375 px): ana sayfa, liste, kategori, arama, test detay; konsol hatası ve yatay taşma yok.
+- Production (`4bcfde0`): tüm genel sayfalar 200, bilinmeyen yol 404, `X-Vercel-Cache: HIT`, çerez yok, canonical/sitemap/robots production adresiyle.
+- PageSpeed Insights mobil (Lighthouse 13.6.0): `/` ve `/test/demo-hangi-orman-hayvanisin/` → **Performans 100, Erişilebilirlik 100, En İyi Uygulamalar 100, SEO 100** (hedefler 90/95/95). LCP 0,8 sn, CLS 0–0,001.
+- Kullanıcı görsel onayı verildi (2026-12-04).
+- **Yapılmayanlar:** gerçek mobil cihazda kontrol (yalnızca emülasyon); kapak görselli bir testin production'da ölçümü (staging'de kapaklı test yok, ölçülen sayfalar yedek kapak bloğunu kullanıyor); Vercel üzerinden görsel yükleme (Faz 2'den açık).
+### Karşılaşılan sorunlar ve çözümleri
+- Sitemap 500 (`get_absolute_url` yok) → `Category`/`Quiz`'e eklendi.
+- Sitemap'te `http://` → protokol her zaman `SITE_URL`'den.
+- Gruplu kategori sorgusunda Meta.ordering uygulanmıyor → açık `order_by`.
+- Pasif butonun opaklığı kontrastı düşürüyordu → `brand-200` zemin + `brand-800` metin.
+- `SafeString.replace` güvenli işareti kaybettiriyor → JSON-LD için Django `json_script` kaçışıyla ayrı filtre; projedeki tek `mark_safe` (yalnızca kaçışı yapılmış sunucu verisi).
+- Anahtarsız PageSpeed API kotası 0 → ölçüm web arayüzünden.
+- Lokal 8010'da başka oturumun sunucusu çalışıyordu (aynı klasör) → kontroller onun üzerinden yapıldı.
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: Vercel CDN'in `s-maxage`'li Python yanıtlarını önbelleğe alması (`X-Vercel-Cache: HIT`); WhiteNoise Manifest ile hash'li statik görseller; Pillow'un woff2 fontu okuyabilmesi (OG görseli).
+- Doğrulanamayan: Vercel'de `SITE_URL`'in tanımlı olup olmadığı (sonuç doğru); kapaklı içerikte LCP değeri.
+### Eksik kalanlar ve bilinen sorunlar
+- Kapak değişince eski dosyalar Storage'da kalıyor (Faz 6'da temizlik değerlendirilecek).
+- Faz 2'de yüklenmiş kapaklar için varyant yok → orijinal gösteriliyor (staging'de kapak yok).
+- `/test/<slug>/` arşivlenen testler için 404 (ileride 410 veya yönlendirme değerlendirilebilir); slug değişikliği yönlendirmesi yok (SEO.md §2, sonraki fazlar).
+- "Rastgele bir test çöz" butonu ve yasal sayfa içerikleri kapsam dışı bırakıldı.
+- WhiteNoise "No directory at staticfiles/" test uyarısı (etkisiz).
+### Kullanıcıdan beklenenler
+- Faz 4'e geçiş onayı.
+- `SEO_NOINDEX` kararı: Faz 7'ye kadar production'da `true` (demo testler indekslenmez; Lighthouse SEO puanı düşer) mi, `false` mı kalsın? `true` ise Vercel env değişkenini kullanıcı girer.
+### Sonraki faz için öneri
+Faz 4: test çözme ekranı (`quiz-player.js`), `POST /test/<slug>/tamamla/` + attempt, kişisel ve genel sonuç sayfaları, paylaşım kartı (canvas, Storage CORS kontrolü), cron temizliği (axes kayıtları dahil), Hobby cron sıklığı denemesi.
 
 ## Faz 3 görevleri
 Yeni paket yok. Yeni app'ler: `apps/seo` (meta, JSON-LD, sitemap, robots), `apps/pages` (hakkımızda + statik sayfa şablonu); `django.contrib.sitemaps` açıldı.
@@ -31,7 +81,12 @@ Yeni paket yok. Yeni app'ler: `apps/seo` (meta, JSON-LD, sitemap, robots), `apps
 - [x] 5. SEO: tek `PageMeta` → `seo_meta.html` (title, description ≤155, canonical, robots, OG, Twitter), JSON-LD (WebSite+SearchAction, Organization, BreadcrumbList), `sitemap.xml`, `robots.txt`, `SEO_NOINDEX` env anahtarı.
 - [x] 6. Görseller: `Quiz.cover_480/960` WebP + `cover_width/height` (migration `catalog.0002_cover_variants`); kartta `srcset/sizes`, `width/height`, lazy; ilk kart/detay kapağında `fetchpriority="high"`. OG görseli: `og_image` → 960 kopyası → varsayılan.
 - [x] 7. Staging'de `catalog.0002_cover_variants` kullanıcı onayıyla uygulandı (2026-12-04, direkt bağlantı; `migrate --check` temiz) → commit + push.
-- [ ] 8. PageSpeed Insights mobil ölçümü (production) ve kullanıcı görsel onayı.
+- [x] 8. PageSpeed Insights mobil (2026-12-04 16:07–16:08, Lighthouse 13.6.0, emülasyonlu Moto G Power, yavaş 4G; web arayüzü — anahtarsız API kotası 0):
+  - `/` → Performans **100**, Erişilebilirlik **100**, En İyi Uygulamalar **100**, SEO **100** (FCP 0,8 sn, LCP 0,8 sn, TBT 0 ms, CLS 0, SI 1,5 sn).
+  - `/test/demo-hangi-orman-hayvanisin/` → **100 / 100 / 100 / 100** (FCP 0,8 sn, LCP 0,8 sn, TBT 0 ms, CLS 0,001, SI 0,8 sn).
+  - Öneri notları: oluşturmayı engelleyen istek (CSS, tahmini 130 ms), CSP/HSTS/Trusted Types politika notları (Faz 6).
+  - Kullanıcı görsel onayı verildi (2026-12-04).
+- Production kontrolü (`4bcfde0`, Vercel deploy "success"): tüm genel sayfalar 200, bilinmeyen yol 404; `X-Vercel-Cache: HIT` (CDN önbelleği çalışıyor; tarayıcıya `Cache-Control: public` iletiliyor), çerez yok; canonical/sitemap/robots `https://benkimim-three.vercel.app` ile üretiliyor (Vercel'de `SITE_URL` tanımlı mı, yoksa yedek mi devrede — doğrulanmadı; sonuç doğru).
 
 ### Faz 3 ara notlar (2026-12-04)
 - Testler: `python manage.py test --settings=config.settings.test` → **158 geçti / 0 başarısız**. Coverage toplam %99 (`catalog/services.py` %96, `seo/meta.py` %98).
@@ -195,6 +250,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | Faz 3: demo testler Faz 7'ye kadar canlıda görünür kalır; Faz 7 öncesi arşivlenir (onayla) | Gerçek içerik gelene kadar sayfalar boş kalmasın | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Faz 3: Lighthouse ölçümü PageSpeed Insights ile (production adresi) | Yeni paket gerekmez | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Faz 3: logo/favicon basit SVG olarak çizilir (Nunito yazı logosu + soru işareti simgesi) | Sonradan değiştirilebilir | **Kesin** (kullanıcı kararı) |
+| 2026-12-04 | Faz 3 görsel tasarımı onaylandı | Kullanıcı onayı | **Kesin** |
 | 2026-12-04 | Faz 3: kapak görsellerinden yüklemede 2 WebP boyutu (480/960 px) üretilir, `srcset` ile kullanılır | Mobil performans; model alanı + migration gerekir (staging'de ayrıca onay) | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | `django-axes==9.1.0` (admin brute force) ve `coverage==7.18.0` (dev) eklendi | Faz 0/1 önerisi; Django'da yerleşik karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-04 | Ağırlıklar ayrı ekran yerine soru sayfasındaki seçenek inline'ında "matris" sütunları olarak girilir | Ek ekran/onay gerektirmeden admin'den kod yazmadan içerik girişi | Uygulandı |
