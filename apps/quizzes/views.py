@@ -34,6 +34,7 @@ def _play_context(quiz, selected=None, error=None):
     }
 
 
+@never_cache  # carries a CSRF cookie/token: never cache on the CDN or in browsers
 @require_GET
 def play_quiz(request, slug):
     quiz = play.published_quiz(slug)
@@ -42,6 +43,7 @@ def play_quiz(request, slug):
     return render(request, "quizzes/play.html", _play_context(quiz))
 
 
+@never_cache
 @require_POST
 def complete_quiz(request, slug):
     quiz = play.published_quiz(slug)

@@ -49,6 +49,8 @@ class PlayPageTests(PlayTestCase):
         self.assertContains(response, canonical)
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
         self.assertContains(response, "js/quiz-player.js")
+        self.assertIn("no-store", response["Cache-Control"])
+        self.assertIn("private", response["Cache-Control"])
 
     def test_draft_quiz_cannot_be_played_or_completed(self):
         Quiz.objects.filter(pk=self.quiz.pk).update(status=Quiz.Status.DRAFT)

@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 4 — Test çözme, sonuç ve paylaşım
-- **Durum:** Faz 4 kodu lokalde tamam ve testli; commit/push, Vercel env değişkenleri, canlı doğrulama ve gerçek cihaz denemesi bekleniyor
+- **Durum:** Faz 4 kodu yayında (`4d43bdc`), canlı salt-okunur kontroller geçti; Vercel env değişkenleri, canlı test çözme + cron denemesi ve gerçek cihaz denemesi bekleniyor. Lokalde commit'lenmemiş küçük düzeltme: çözme/tamamlama yanıtları `never_cache`.
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Onayla commit + push → kullanıcı Vercel'e `CRON_SECRET` ve `CLIENT_KEY_SALT` girer → canlı akış ve cron denemesi → iOS Safari / Android Chrome denemesi. Açık karar: `SEO_NOINDEX`.
+- **Sıradaki adım:** Onayla `never_cache` düzeltmesini commit + push → kullanıcı Vercel'e `CRON_SECRET` ve `CLIENT_KEY_SALT` girer → canlı akış ve cron denemesi → iOS Safari / Android Chrome denemesi. Açık karar: `SEO_NOINDEX`.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -41,6 +41,9 @@ Yeni paket yok, model değişikliği yok (Faz 2'deki `QuizAttempt` kullanıldı)
 - Supabase Storage `Access-Control-Allow-Origin: *` döndürüyor (yalnızca hata yanıtında görüldü; gerçek bir görselle canvas denemesi yapılmadı). CORS başarısız olursa kart görselsiz çizilir.
 - Bilinen: eşleşme yüzdeleri motorun "skor / mümkün en yüksek skor" tanımıyla hesaplanıyor (3 soruda her sonuca 1 puan → %33). `completion_count` `update()` ile arttığı için popüler sıralaması önbellek süresi (5 dk) kadar gecikmeli.
 - Oturum çerezi yalnızca test tamamlanınca oluşur; genel sayfalar çerezsiz kalır.
+- Canlı salt-okunur kontroller (`4d43bdc` deploy'u sonrası, DB'ye yazmadan): detay, çözme ve genel sonuç (`tilki`) sayfaları 200; bilinmeyen sonuç slug'ı ve rastgele sonuç UUID'si 404; `quiz-player.js`/`result.js` 200; cron token'sız ve yanlış token'la 404; CSRF'siz `POST /tamamla/` 403; çözme sayfasında 9 radyo, puan/ağırlık kelimesi yok; detay sayfası `/coz/`'a bağlanıyor; CSP report-only başlığı var.
+- Canlıda bulunan: çözme sayfası CSRF çerezi taşırken `Cache-Control: public, max-age=0, must-revalidate` dönüyordu (Vercel varsayılanı; CDN'de paylaşılabilir). Düzeltme: `play_quiz` ve `complete_quiz` `never_cache` (`no-store, private`), testle; 190 test geçti. Henüz commit'lenmedi.
+- **Yapılmadı:** canlıda gerçek bir test çözümü (staging DB'ye `QuizAttempt` yazar, sayacı artırır) ve gerçek `CRON_SECRET` ile cron çağrısı — onay/kullanıcı gerekiyor.
 
 ## Faz 3 raporu — 2026-12-04
 ### Yapılanlar
