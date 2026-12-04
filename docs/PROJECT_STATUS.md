@@ -27,7 +27,7 @@
 - [x] 2. `config/` + ayarlar `base/dev/test/prod`, env okuma, `apps/core` + `tr_slugify` (testli)
 - [~] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti — **self-host font bekliyor** (font dosyası indirme onayı gerekli)
 - [x] 4. `.gitignore`, `.env.example`, `README.md`
-- [~] 5. Supabase staging projesi `benkimim-staging` (ref `ydpmuzvuqgacwovezqbr`, eu-central-1, Free) açıldı; pooler host `aws-0-eu-central-1.pooler.supabase.com` doğrulandı; lokal `.env` hazır. **Bekleyen:** kullanıcı DB parolasını `.env`'e girer → `migrate` + `createcachetable`
+- [x] 5. Supabase staging projesi `benkimim-staging` (ref `ydpmuzvuqgacwovezqbr`, eu-central-1, Free) açıldı; pooler host `aws-0-eu-central-1.pooler.supabase.com` doğrulandı; lokal `.env` hazır. 6543 (transaction) ve 5432 (session) bağlantıları test edildi. Staging'de `migrate` (18 migration) ve `createcachetable` çalıştırıldı (2026-12-04). anon/authenticated rolleri hiçbir tabloyu okuyamıyor; `public` şemasında USAGE yetkisi PUBLIC üzerinden duruyor (tablo yetkisi olmadığı için erişim yok).
 - [~] 6. Storage: `public-media` bucket'ı oluşturuldu (public, 4 MB, yalnızca JPEG/PNG/WebP). **Bekleyen:** kullanıcı S3 erişim anahtarını üretip `.env`'e girer → deneme yüklemesi
 - [ ] 7. Vercel spike: `vercel.json` (fra1) + `[tool.vercel.scripts] build` (Plan A) eklendi. **Engel:** Vercel MCP bağlantısının "erkan12" ekibine erişim izni yok (403); proje oluşturulamadı
 - [~] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar); sır taraması yapılmadı
@@ -82,7 +82,7 @@
 - [ ] Supabase Storage public URL'leri ve canvas için CORS
 - [ ] Vercel istek gövdesi limiti ve admin yüklemeleri
 - [ ] Vercel Cron Hobby sıklık sınırı ve yetkilendirme başlığı
-- [ ] Supabase Data API kapatma/RLS durumu
+- [x] Supabase Data API: tablolar anon/authenticated'a kapalı (varsayılan yetkiler geri alındı; Security Advisor temiz). RLS açılmadı; ek katman olarak Faz 6'da değerlendirilir.
 
 ## Bilinen sorunlar / riskler
 Bkz. `PROJECT_PLAN.md` §11. Şu an aktif engel yok.
