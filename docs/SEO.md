@@ -38,6 +38,7 @@
 ## 6. Sitemap ve robots
 - `django.contrib.sitemaps`: `StaticSitemap` (ana sayfa, testler, yasal), `CategorySitemap`, `QuizSitemap` (yalnızca `published`, `lastmod=updated_at`). Sonuç sayfaları sitemap'e girmez.
 - `robots.txt` (view): `Disallow: /ara/`, `/sonuc/`, `/api/`, `/internal/`; `Sitemap:` satırı. Admin yolu **yazılmaz** (gizli kalır; zaten noindex + login).
+- Uygulama (Faz 3): `SEO_NOINDEX=true` env değişkeni tüm sayfalara `noindex` ve robots.txt'ye `Disallow: /` verir. Sitemap ve canonical adresler `SITE_URL`'den üretilir (istek başlığından değil). JSON-LD `apps/seo/templatetags/seo_tags.py` → `jsonld` filtresiyle, Django `json_script` kaçışıyla basılır (data bloğu, CSP nonce gerekmez).
 - Staging ortamı: tüm sayfalarda `noindex` + `robots.txt` `Disallow: /` + (mümkünse) Vercel deployment protection.
 
 ## 7. İçerik kalitesi kuralları (her yeni test için)

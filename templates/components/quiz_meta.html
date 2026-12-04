@@ -1,0 +1,5 @@
+{% load i18n humanize_tr %}<ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-ink-600">
+  <li class="inline-flex items-center gap-1.5">{% include "components/icon.html" with name="clock" class="size-4" only %}{% blocktranslate count minutes=quiz.estimated_minutes %}{{ minutes }} dk{% plural %}{{ minutes }} dk{% endblocktranslate %}</li>
+  <li class="inline-flex items-center gap-1.5">{% include "components/icon.html" with name="circle-help" class="size-4" only %}{% blocktranslate count questions=quiz.question_count %}{{ questions }} soru{% plural %}{{ questions }} soru{% endblocktranslate %}</li>
+  {% if quiz.completion_count %}<li class="inline-flex items-center gap-1.5">{% include "components/icon.html" with name="users" class="size-4" only %}{% blocktranslate with count=quiz.completion_count|compact_number %}{{ count }} kez çözüldü{% endblocktranslate %}</li>{% endif %}
+</ul>

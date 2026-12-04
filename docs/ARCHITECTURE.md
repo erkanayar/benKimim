@@ -142,6 +142,7 @@ ScoreResult = { outcome_id, total_points | None, outcome_scores: {outcome_id: in
 
 ## 6. Önbellek stratejisi
 - `DatabaseCache` (tablo `django_cache`), varsayılan TTL 5 dk.
+- Uygulama (Faz 3): katalog blokları `catalog:<kuşak>:<ad>` anahtarlarında (`apps/catalog/services.py`). Category/Quiz kaydı-silinmesi ve soru değişikliği kuşak belirtecini yeniler → tüm katalog blokları birden geçersizleşir. "Bulunamadı" sonuçları önbelleğe yazılmaz. Genel sayfalarda `Cache-Control: public, s-maxage=60, stale-while-revalidate=300` (`apps/core/http.py`); arama sayfasında yok.
 - Önbelleğe alınanlar: ana sayfa blokları (öne çıkan/popüler/yeni/kategoriler) 5 dk; test detay meta verisi; `quiz_payload` (sürüm anahtarlı → yayın/düzenlemede otomatik geçersiz).
 - Admin'de kayıt değişince ilgili anahtarlar `post_save` sinyaliyle silinir.
 - Kişisel sayfalar önbelleğe alınmaz; `Cache-Control: private, no-store`.

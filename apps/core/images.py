@@ -8,6 +8,7 @@ import io
 import uuid
 
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import InMemoryUploadedFile
 from django.core.validators import FileExtensionValidator
 from django.utils.translation import gettext as _
@@ -72,3 +73,30 @@ def reencode_image(file):
     return InMemoryUploadedFile(
         buffer, None, f"{uuid.uuid4().hex}.{extension}", content_type, size, None
     )
+
+
+def webp_variants(file, widths=(480, 960), quality=80):
+    """Return ``{width: ContentFile}`` WebP copies (never upscaled) and the largest size.
+
+    Used for responsive ``srcset`` images; the source is an already validated upload.
+    """
+    file.seek(0)
+    variants = {}
+    largest = (0, 0)
+    with Image.open(file) as source:
+        source = ImageOps.exif_transpose(source)
+        has_alpha = source.mode in ("RGBA", "LA") or "transparency" in source.info
+        source = source.convert("RGBA" if has_alpha else "RGB")
+        for width in sorted(widths):
+            image = source.copy()
+            if image.width > width:
+                height = max(1, round(image.height * width / image.width))
+                image = image.resize((width, height), Image.LANCZOS)
+            buffer = io.BytesIO()
+            image.save(buffer, "WEBP", quality=quality, method=6)
+            variants[width] = ContentFile(
+                buffer.getvalue(), name=f"{uuid.uuid4().hex}-{width}.webp"
+            )
+            largest = image.size
+    file.seek(0)
+    return variants, largest

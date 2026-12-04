@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block navbar %}{% include "components/navbar.html" with active="quizzes" only %}{% endblock %}
+{% block content %}
+<div class="container-page pt-8 md:pt-12">
+  {% block list_header %}{% endblock %}
+  <div class="mt-6">{% include "components/category_chips.html" with categories=categories active_slug=active_slug only %}</div>
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm font-bold text-ink-600">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} test{% plural %}{{ total }} test{% endblocktranslate %}</p>
+    {% include "components/sort_tabs.html" with sort=sort sorts=sorts only %}
+  </div>
+  <div class="mt-6">
+    {% if page_obj.object_list %}
+      {% include "components/quiz_grid.html" with quizzes=page_obj.object_list eager_first=True only %}
+      {% include "components/pagination.html" with page_obj=page_obj only %}
+    {% else %}
+      {% translate "Burada henüz test yok" as title %}{% translate "Yeni testler yolda. Bu arada diğer kategorilere göz atabilirsin." as text %}{% url 'catalog:quiz_list' as href %}{% translate "Tüm testler" as label %}
+      {% include "components/empty_state.html" with title=title text=text cta_href=href cta_label=label only %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

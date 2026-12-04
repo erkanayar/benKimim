@@ -1,0 +1,16 @@
+{% load i18n static %}<footer class="mt-20 border-t border-brand-100 bg-surface">
+  <div class="container-page grid gap-8 py-10 md:grid-cols-[1fr_auto]">
+    <div class="max-w-md">
+      <img src="{% static 'img/logo.svg' %}" alt="benkimim?" width="124" height="25" loading="lazy" class="h-6 w-auto">
+      <p class="mt-3 font-semibold text-brand-800">{% translate "Kendini keşfetmenin en eğlenceli yolu." %}</p>
+      <p class="mt-3 text-sm text-ink-600">{% translate "Testler eğlence ve kendini keşif amaçlıdır; psikolojik tanı veya profesyonel değerlendirme yerine geçmez." %}</p>
+    </div>
+    <nav aria-label="{% translate 'Alt menü' %}">
+      <ul class="flex flex-col gap-1 text-sm font-bold">
+        <li><a href="{% url 'catalog:quiz_list' %}" class="inline-flex min-h-11 items-center text-ink-900 hover:text-brand-700">{% translate "Tüm testler" %}</a></li>
+        <li><a href="{% url 'pages:about' %}" class="inline-flex min-h-11 items-center text-ink-900 hover:text-brand-700">{% translate "Hakkımızda" %}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="container-page pb-8 text-xs text-ink-600">© {% now "Y" %} benkimim? · {% translate "Tamamen ücretsiz." %}</p>
+</footer>

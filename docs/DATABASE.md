@@ -41,6 +41,8 @@ AIQuotaCounter (bağımsız sayaç)   SiteSettings (tekil)   Page (yasal/statik)
 | description | Text | detay sayfası (özgün içerik) |
 | cover_image | ImageField (Supabase Storage) | |
 | cover_alt | Char(150) | zorunlu |
+| cover_480, cover_960 | ImageField, düzenlenemez | Yüklemede Pillow ile üretilen WebP kopyalar (480/960 px genişlik, büyütme yok); `srcset` için (Faz 3) |
+| cover_width, cover_height | PositiveSmallInt, null | 960 kopyasının boyutu (`width/height`, CLS) |
 | status | Char: `draft`/`published`/`archived` | index |
 | published_at | DateTime null | |
 | is_featured | Bool | index |

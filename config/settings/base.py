@@ -20,6 +20,9 @@ ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
 
 SITE_URL = env("SITE_URL", default="http://localhost:8000")
+# Staging / pre-launch: every page gets "noindex" and robots.txt disallows everything.
+SEO_NOINDEX = env.bool("SEO_NOINDEX", default=False)
+
 # Hard-to-guess admin path, e.g. "yonetim-xxxx/". Must end with a slash.
 ADMIN_URL = env("ADMIN_URL", default="yonetim/")
 
@@ -30,10 +33,13 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     "axes",
     "apps.core",
     "apps.catalog",
     "apps.quizzes",
+    "apps.pages",
+    "apps.seo",
 ]
 
 MIDDLEWARE = [
@@ -69,6 +75,7 @@ TEMPLATES = [
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.template.context_processors.csp",
+                "apps.seo.context_processors.site",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
             ],

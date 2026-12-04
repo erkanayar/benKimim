@@ -1,0 +1,5 @@
+{% load i18n %}{% comment %}Params: sort, sorts (services.Sort).{% endcomment %}
+<div class="flex gap-2" role="group" aria-label="{% translate 'Sıralama' %}">
+  <a href="{% querystring siralama=None sayfa=None %}" class="btn min-h-11 px-4 text-sm {% if sort == sorts.POPULAR %}btn-primary{% else %}btn-secondary{% endif %}"{% if sort == sorts.POPULAR %} aria-current="true"{% endif %}>{% translate "Popüler" %}</a>
+  <a href="{% querystring siralama=sorts.NEW sayfa=None %}" class="btn min-h-11 px-4 text-sm {% if sort == sorts.NEW %}btn-primary{% else %}btn-secondary{% endif %}"{% if sort == sorts.NEW %} aria-current="true"{% endif %}>{% translate "Yeni" %}</a>
+</div>

@@ -1,0 +1,8 @@
+{% load i18n %}{% comment %}Params: page_obj. Keeps other query parameters (siralama, q).{% endcomment %}
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="mt-10 flex items-center justify-center gap-3" aria-label="{% translate 'Sayfalar' %}">
+  {% if page_obj.has_previous %}<a href="{% if page_obj.previous_page_number == 1 %}{% querystring sayfa=None %}{% else %}{% querystring sayfa=page_obj.previous_page_number %}{% endif %}" rel="prev" class="btn btn-secondary px-4">{% include "components/icon.html" with name="chevron-left" only %}{% translate "Önceki" %}</a>{% endif %}
+  <span class="text-sm font-bold text-ink-600">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}{{ number }} / {{ total }}{% endblocktranslate %}</span>
+  {% if page_obj.has_next %}<a href="{% querystring sayfa=page_obj.next_page_number %}" rel="next" class="btn btn-secondary px-4">{% translate "Sonraki" %}{% include "components/icon.html" with name="chevron-right" only %}</a>{% endif %}
+</nav>
+{% endif %}

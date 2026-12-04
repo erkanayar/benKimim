@@ -1,0 +1,4 @@
+{% comment %}Params: quizzes, size (sm|lg), eager_first (first cover is the LCP image).{% endcomment %}
+<div class="grid gap-5 sm:grid-cols-2 {% if size == 'lg' %}lg:grid-cols-2{% else %}lg:grid-cols-3{% endif %}">
+  {% for quiz in quizzes %}{% if forloop.first and eager_first %}{% include "components/quiz_card.html" with quiz=quiz size=size eager=True only %}{% else %}{% include "components/quiz_card.html" with quiz=quiz size=size only %}{% endif %}{% endfor %}
+</div>

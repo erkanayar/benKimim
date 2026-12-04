@@ -1,0 +1,17 @@
+{% load i18n %}{% comment %}Params: quiz, size (sm|lg), eager. Whole card is one link (stretched title link).{% endcomment %}
+<article class="card tone-{{ quiz.category.color }} group relative flex h-full flex-col overflow-hidden transition duration-200 ease-out hover:-translate-y-1 hover:shadow-lift">
+  <div class="bg-tone h-1.5" aria-hidden="true"></div>
+  {% include "components/quiz_cover.html" with quiz=quiz eager=eager only %}
+  <div class="flex flex-1 flex-col gap-3 {% if size == 'lg' %}p-6{% else %}p-5{% endif %}">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="bg-tone-soft rounded-full px-2.5 py-0.5 text-xs font-bold text-ink-900">{{ quiz.category.name }}</span>
+      {% if quiz.is_new %}{% translate "Yeni" as new_label %}{% include "components/badge.html" with text=new_label tone="pink" only %}{% endif %}
+      {% if quiz.ai_mode == "enrich" %}{% translate "AI destekli" as ai_label %}{% include "components/badge.html" with text=ai_label icon="sparkles" only %}{% endif %}
+    </div>
+    <h3 class="{% if size == 'lg' %}text-xl md:text-2xl{% else %}text-lg{% endif %}">
+      <a href="{% url 'catalog:quiz_detail' quiz.slug %}" class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{{ quiz.title }}</a>
+    </h3>
+    <p class="line-clamp-2 text-ink-600">{{ quiz.short_description }}</p>
+    {% include "components/quiz_meta.html" with quiz=quiz only %}
+  </div>
+</article>

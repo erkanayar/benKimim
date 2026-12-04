@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block navbar %}{% include "components/navbar.html" with active="home" only %}{% endblock %}
+{% block content %}
+<section class="hero-gradient">
+  <div class="container-page flex flex-col items-center py-12 text-center md:py-20">
+    <h1><img src="{% static 'img/logo.svg' %}" alt="benkimim?" width="341" height="68" fetchpriority="high" class="h-12 w-auto md:h-20"></h1>
+    <p class="mt-4 text-xl font-bold text-brand-800 md:text-2xl">{% translate "Kendini keşfetmenin en eğlenceli yolu." %}</p>
+    <p class="mt-3 max-w-xl text-ink-600">{% translate "Kişiliğinden çalışma tarzına kadar kısa, eğlenceli ve tamamen ücretsiz testler. Kayıt yok, bekleme yok." %}</p>
+    <div class="mt-8 w-full max-w-xl">{% include "components/search_form.html" with size="lg" id="hero-q" only %}</div>
+    <a href="{% url 'catalog:quiz_list' %}" class="btn btn-secondary mt-4">{% translate "Tüm testleri keşfet" %}{% include "components/icon.html" with name="arrow-right" only %}</a>
+  </div>
+</section>
+
+<div class="container-page mt-8 flex flex-col gap-14">
+  {% include "components/category_chips.html" with categories=blocks.categories only %}
+
+  {% if blocks.featured %}<section aria-labelledby="one-cikanlar">
+    {% translate "Öne çıkanlar" as title %}{% include "components/section_header.html" with title=title id="one-cikanlar" only %}
+    {% include "components/quiz_grid.html" with quizzes=blocks.featured size="lg" eager_first=True only %}
+  </section>{% endif %}
+
+  {% if blocks.popular %}<section aria-labelledby="populer">
+    {% translate "Popüler testler" as title %}{% url 'catalog:quiz_list' as link %}{% include "components/section_header.html" with title=title id="populer" link=link only %}
+    {% include "components/quiz_grid.html" with quizzes=blocks.popular only %}
+  </section>
+
+  <section aria-labelledby="yeni">
+    {% translate "Yeni eklenenler" as title %}{% url 'catalog:quiz_list' as list_url %}{% with link=list_url|add:"?siralama=yeni" %}{% include "components/section_header.html" with title=title id="yeni" link=link only %}{% endwith %}
+    {% include "components/quiz_grid.html" with quizzes=blocks.newest only %}
+  </section>
+  {% else %}
+  {% translate "Testler çok yakında burada" as title %}{% translate "İlk testlerimizi hazırlıyoruz. Biraz sonra tekrar uğra!" as text %}
+  {% include "components/empty_state.html" with title=title text=text only %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -10,6 +10,7 @@ from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 
 from apps.catalog.models import Quiz
+from apps.catalog.services import bump_cache_generation
 
 from .models import Option, OptionWeight, Outcome, Question, Trait
 
@@ -24,6 +25,7 @@ def question_changed(sender, instance, **kwargs):
     # On quiz deletion, questions are removed before the quiz row, so this stays safe.
     Quiz(pk=instance.quiz_id).refresh_question_count()
     _bump(instance.quiz_id)
+    bump_cache_generation()  # question_count is shown on public cards
 
 
 @receiver(post_save, sender=Outcome)

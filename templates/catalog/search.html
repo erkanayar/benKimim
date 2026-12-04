@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block navbar %}{% include "components/navbar.html" with active="search" only %}{% endblock %}
+{% block content %}
+<div class="container-page pt-8 md:pt-12">
+  <h1 class="text-[1.75rem] md:text-[2.5rem]">{% if query %}{% blocktranslate %}“{{ query }}” için sonuçlar{% endblocktranslate %}{% else %}{% translate "Test ara" %}{% endif %}</h1>
+  <div class="mt-6 max-w-xl">{% include "components/search_form.html" with value=query only %}</div>
+  <div class="mt-8">
+    {% if page_obj and page_obj.object_list %}
+      <p class="mb-4 text-sm font-bold text-ink-600">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} test bulundu{% plural %}{{ total }} test bulundu{% endblocktranslate %}</p>
+      {% include "components/quiz_grid.html" with quizzes=page_obj.object_list only %}
+      {% include "components/pagination.html" with page_obj=page_obj only %}
+    {% elif query %}
+      {% translate "Sonuç bulunamadı" as title %}{% translate "Başka bir kelime dene ya da kategorilere göz at." as text %}{% url 'catalog:quiz_list' as href %}{% translate "Tüm testler" as label %}
+      {% include "components/empty_state.html" with title=title text=text cta_href=href cta_label=label only %}
+    {% else %}
+      <h2 class="mb-4 text-xl">{% translate "Kategoriler" %}</h2>
+      {% include "components/category_chips.html" with categories=categories id="arama-kategoriler" only %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

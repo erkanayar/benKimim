@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="container-page max-w-2xl py-16">
+  <p class="text-center text-sm font-bold text-brand-700">404</p>
+  <h1 class="sr-only">{% translate "Sayfa bulunamadı" %}</h1>
+  {% translate "Bu sayfayı bulamadık" as title %}{% translate "Aradığın test kaldırılmış ya da adresi değişmiş olabilir." as text %}{% url 'catalog:home' as href %}{% translate "Ana sayfaya dön" as label %}
+  <div class="mt-4">{% include "components/empty_state.html" with title=title text=text cta_href=href cta_label=label only %}</div>
+  <div class="mt-6">{% include "components/search_form.html" with id="q404" only %}</div>
+</div>
+{% endblock %}

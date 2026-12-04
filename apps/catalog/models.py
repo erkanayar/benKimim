@@ -1,12 +1,19 @@
+from datetime import timedelta
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F
+from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from apps.core.images import IMAGE_VALIDATORS
+from apps.core.images import IMAGE_VALIDATORS, webp_variants
 from apps.core.models import TimeStampedModel
 from apps.core.slugs import unique_slug
 from apps.core.text import tr_normalize
+
+# Quizzes published within this window get the "Yeni" badge.
+NEW_QUIZ_WINDOW = timedelta(days=14)
 
 
 class Category(TimeStampedModel):
@@ -40,6 +47,9 @@ class Category(TimeStampedModel):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse("catalog:category", args=[self.slug])
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -89,6 +99,11 @@ class Quiz(TimeStampedModel):
         _("kapak görseli"), upload_to="quizzes/covers/", blank=True, validators=IMAGE_VALIDATORS
     )
     cover_alt = models.CharField(_("kapak alternatif metni"), max_length=150, blank=True)
+    # Responsive WebP copies, generated on upload (see Quiz.save / build_cover_variants).
+    cover_480 = models.ImageField(upload_to="quizzes/covers/", blank=True, editable=False)
+    cover_960 = models.ImageField(upload_to="quizzes/covers/", blank=True, editable=False)
+    cover_width = models.PositiveSmallIntegerField(null=True, blank=True, editable=False)
+    cover_height = models.PositiveSmallIntegerField(null=True, blank=True, editable=False)
     status = models.CharField(
         _("durum"), max_length=12, choices=Status, default=Status.DRAFT, db_index=True
     )
@@ -132,6 +147,9 @@ class Quiz(TimeStampedModel):
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self):
+        return reverse("catalog:quiz_detail", args=[self.slug])
+
     @property
     def is_published(self) -> bool:
         return self.status == self.Status.PUBLISHED
@@ -147,10 +165,47 @@ class Quiz(TimeStampedModel):
         parts = [self.title, self.short_description, self.description]
         return " ".join(tr_normalize(part) for part in parts if part)
 
+    @property
+    def is_new(self) -> bool:
+        return bool(self.published_at) and timezone.now() - self.published_at <= NEW_QUIZ_WINDOW
+
+    @property
+    def cover_srcset(self) -> str:
+        if not (self.cover_480 and self.cover_960):
+            return ""
+        return f"{self.cover_480.url} 480w, {self.cover_960.url} 960w"
+
+    @property
+    def cover_src(self) -> str:
+        if self.cover_480:
+            return self.cover_480.url
+        return self.cover_image.url if self.cover_image else ""
+
+    @property
+    def cover_large_url(self) -> str:
+        """Largest web copy of the cover (share previews)."""
+        if self.cover_960:
+            return self.cover_960.url
+        return self.cover_image.url if self.cover_image else ""
+
+    def build_cover_variants(self) -> None:
+        """(Re)build the 480/960 px WebP copies from ``cover_image``; clear them without one."""
+        if not self.cover_image:
+            self.cover_480 = self.cover_960 = None
+            self.cover_width = self.cover_height = None
+            return
+        variants, (width, height) = webp_variants(self.cover_image)
+        self.cover_480.save(variants[480].name, variants[480], save=False)
+        self.cover_960.save(variants[960].name, variants[960], save=False)
+        self.cover_width, self.cover_height = width, height
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = unique_slug(self, self.title)
         self.search_text = self.build_search_text()
+        new_cover = bool(self.cover_image) and not self.cover_image._committed
+        if new_cover or (not self.cover_image and self.cover_480):
+            self.build_cover_variants()
         update_fields = kwargs.get("update_fields")
         if update_fields is not None and {"title", "short_description", "description"} & set(
             update_fields

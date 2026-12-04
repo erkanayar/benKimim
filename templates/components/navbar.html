@@ -1,0 +1,13 @@
+{% load i18n static %}{% comment %}Params: active (home|quizzes|about|search).{% endcomment %}
+<header class="sticky top-0 z-30 border-b border-brand-100 bg-brand-50/90 backdrop-blur">
+  <nav class="container-page flex h-16 items-center justify-between gap-3" aria-label="{% translate 'Ana menü' %}">
+    <a href="{% url 'catalog:home' %}" class="-m-1 rounded-xl p-1"{% if active == "home" %} aria-current="page"{% endif %}>
+      <img src="{% static 'img/logo.svg' %}" alt="benkimim?" width="124" height="25" class="h-6 w-auto md:h-7">
+    </a>
+    <ul class="flex items-center gap-1 text-sm font-bold">
+      <li><a href="{% url 'catalog:quiz_list' %}" class="btn btn-ghost min-h-11 px-3 {% if active == 'quizzes' %}bg-brand-100{% endif %}"{% if active == "quizzes" %} aria-current="page"{% endif %}>{% translate "Testler" %}</a></li>
+      <li class="hidden sm:block"><a href="{% url 'catalog:quiz_list' %}#kategoriler" class="btn btn-ghost min-h-11 px-3">{% translate "Kategoriler" %}</a></li>
+      <li><a href="{% url 'catalog:search' %}" class="btn btn-ghost size-11 p-0 {% if active == 'search' %}bg-brand-100{% endif %}" aria-label="{% translate 'Ara' %}"{% if active == "search" %} aria-current="page"{% endif %}>{% include "components/icon.html" with name="search" only %}</a></li>
+    </ul>
+  </nav>
+</header>

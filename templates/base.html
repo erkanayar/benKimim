@@ -4,16 +4,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}benkimim? — {% translate "Kendini keşfetmenin en eğlenceli yolu." %}{% endblock %}</title>
-  {% block meta %}{% endblock %}
+  {% include "components/seo_meta.html" with meta=meta|default:default_meta only %}
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'img/favicon-32.png' %}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/nunito-latin-tr.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
-<body class="min-h-screen font-sans">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">{% translate "İçeriğe geç" %}</a>
-  <main id="main">
+<body class="flex min-h-screen flex-col font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">{% translate "İçeriğe geç" %}</a>
+  {% block navbar %}{% include "components/navbar.html" %}{% endblock %}
+  {% if messages %}<div class="container-page mt-4 flex flex-col gap-2">{% for message in messages %}{% include "components/alert.html" with level=message.tags text=message only %}{% endfor %}</div>{% endif %}
+  <main id="main" class="flex-1">
     {% block content %}{% endblock %}
   </main>
+  {% include "components/footer.html" %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

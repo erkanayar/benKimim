@@ -13,17 +13,23 @@
   src: url("../fonts/nunito-latin-tr.woff2") format("woff2");
 }
 
-/* Design tokens: docs/DESIGN_SYSTEM.md §3–5 (contrast values are finalized in Phase 3). */
+/* Design tokens: docs/DESIGN_SYSTEM.md §3–5. Contrast ratios are listed there (§3). */
 @theme {
   --color-brand-50: #faf5ff;
   --color-brand-100: #f5e8ff;
   --color-brand-200: #e9d5ff;
   --color-brand-500: #a855f7;
   --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
   --color-brand-800: #5b21b6;
+  --color-pink-100: #fce7f3;
   --color-pink-400: #f472b6;
+  --color-pink-700: #be185d;
+  --color-sky-100: #e0f2fe;
   --color-sky-300: #7dd3fc;
+  --color-mint-100: #d1fae5;
   --color-mint-300: #6ee7b7;
+  --color-peach-100: #ffedd5;
   --color-peach-300: #fdba74;
   --color-ink-900: #1e1b2e;
   --color-ink-600: #57536b;
@@ -32,14 +38,93 @@
 
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
+  /* Type scale, mobile first (md: breakpoint steps up in templates). */
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.15;
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 1.1;
+
   --radius-card: 1.5rem;
   --shadow-soft: 0 8px 24px rgb(124 58 237 / 0.12);
+  --shadow-lift: 0 14px 32px rgb(124 58 237 / 0.18);
 }
 
 @layer base {
   body {
     @apply bg-brand-50 text-ink-900 antialiased;
     line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight text-ink-900;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-brand-600;
+  }
+}
+
+/* A small set of shared classes; everything else stays as utilities in components. */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-bold transition duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-soft hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply bg-surface text-brand-700 ring-2 ring-brand-200 hover:ring-brand-500;
+  }
+  .btn-ghost {
+    @apply text-brand-700 hover:bg-brand-100;
+  }
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed bg-brand-200 text-brand-800 shadow-none hover:bg-brand-200;
+  }
+  .card {
+    @apply rounded-card bg-surface shadow-soft;
+  }
+  .hero-gradient {
+    background-image: linear-gradient(
+      120deg,
+      var(--color-brand-100),
+      var(--color-pink-100) 55%,
+      var(--color-sky-100)
+    );
+  }
+  /* Category color accents (fixed map, see templates/components/category_chip.html). */
+  .tone-brand {
+    --tone: var(--color-brand-200);
+    --tone-soft: var(--color-brand-100);
+  }
+  .tone-pink {
+    --tone: var(--color-pink-400);
+    --tone-soft: var(--color-pink-100);
+  }
+  .tone-sky {
+    --tone: var(--color-sky-300);
+    --tone-soft: var(--color-sky-100);
+  }
+  .tone-mint {
+    --tone: var(--color-mint-300);
+    --tone-soft: var(--color-mint-100);
+  }
+  .tone-peach {
+    --tone: var(--color-peach-300);
+    --tone-soft: var(--color-peach-100);
+  }
+  .bg-tone {
+    background-color: var(--tone);
+  }
+  .bg-tone-soft {
+    background-color: var(--tone-soft);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
   }
 }
 
@@ -49,5 +134,6 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

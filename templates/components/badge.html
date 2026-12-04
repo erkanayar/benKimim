@@ -1,0 +1,2 @@
+{% comment %}Params: text, tone (brand|pink|mint), icon.{% endcomment %}
+<span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold {% if tone == 'pink' %}bg-pink-100 text-pink-700{% elif tone == 'mint' %}bg-mint-100 text-ink-900{% else %}bg-brand-100 text-brand-800{% endif %}">{% if icon %}{% include "components/icon.html" with name=icon class="size-3.5" only %}{% endif %}{{ text }}</span>

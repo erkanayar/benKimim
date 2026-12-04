@@ -5,6 +5,8 @@ Kullanıcının paylaştığı başlangıç görseli: küçük harfli **"benkimi
 
 **Logo kuralları:** Her zaman küçük harf ve soru işaretiyle "benkimim?". Soru işareti ileride vurgulu renkle (pembe) ayrılabilir. Logo SVG olarak üretilir (fonttan bağımsız).
 
+**Uygulama (Faz 3):** `static/img/logo.svg` — yuvarlak uçlu tek kalınlıkta çizgilerden (stroke 9) çizilmiş özgün yazı logosu, harfler `brand-600`, "?" `pink-400`; font gerekmez. `favicon.svg` (+ `favicon-32.png`, `apple-touch-icon.png` 180 px): `brand-600` yuvarlatılmış kare üzerinde beyaz "?". `og-default.png` (1200×630, ~65 KB): lila→pembe→gök gradyan, logo, slogan. Hepsi aynı geometriden tek seferlik bir betikle üretildi; logo sonradan değiştirilebilir.
+
 ## 2. İlkeler
 Mobil öncelikli · eğlenceli ama düzenli · pastel ve canlı, göz yormayan · bol boşluk · büyük dokunma alanları (≥ 44 px) · tutarlı bileşenler · animasyon ölçülü ve `prefers-reduced-motion`'a saygılı · kurumsal dashboard görünümünden uzak · her ekranda tek ana eylem.
 
@@ -30,6 +32,21 @@ Mobil öncelikli · eğlenceli ama düzenli · pastel ve canlı, göz yormayan �
 - Kontrast: gövde metni ≥ 4.5:1, büyük başlık ≥ 3:1. `brand-600` beyaz üzerinde ve beyaz `brand-600` üzerinde AA geçmeli `[DOĞRULA]`.
 - Gradyanlar yalnızca hero ve sonuç kartında: `brand-100 → pink-100 → sky-100`.
 - Koyu tema MVP dışı.
+
+**Kontrast ölçümü (Faz 3, WCAG 2.x, `apps/core/tests/test_design.py` her test çalıştırmasında doğrular):**
+| Metin / zemin | Oran | Sonuç |
+|---|---|---|
+| `brand-600` / beyaz | 5.70 | AA ✔ (beyaz / `brand-600` de aynı) |
+| `brand-600` / `brand-100` | 4.85 | AA ✔ |
+| `brand-700` (`#6D28D9`) / beyaz, `brand-50`, `brand-100` | ≥ 6 | AA ✔ — link ve ikincil buton metni |
+| `brand-800` / `brand-100` | 7.64 | AA ✔ |
+| `ink-600` / `brand-50` · beyaz · `brand-100` | 6.85 · 7.36 · 6.26 | AA ✔ |
+| `pink-700` (`#BE185D`) / `pink-100` | ≥ 4.5 | AA ✔ — "Yeni" rozeti |
+| `ink-900` / tüm pastel (100 ve 300 tonları) | ≥ 9.9 | AA ✔ |
+| `pink-400` / beyaz | 2.65 | ✘ → **yalnızca dekoratif** (logodaki "?", kategori şeridi); metinde kullanılmaz |
+| `brand-500` / beyaz | 3.96 | ✘ normal metin → yalnızca dekoratif |
+
+Faz 3'te eklenen token'lar: `brand-700`, `pink-100`, `pink-700`, `sky-100`, `mint-100`, `peach-100` (gradyan ve kategori yumuşak zeminleri), `shadow-lift`. Pasif buton: `brand-200` zemin + `brand-800` metin (6.60), opaklık kullanılmaz.
 
 ## 4. Tipografi
 - Font: **Nunito** (karar 2026-12-04). Kaynak `google/fonts` → `ofl/nunito/Nunito[wght].ttf`; lisans SIL OFL 1.1 (`static/fonts/OFL-Nunito.txt`). Değişken ağırlık 200–1000, `fontTools.subset` 4.60.1 ile Latin + Latin Extended alt kümesi (tüm Türkçe harfler ve ₺), WOFF2, 54 KB → `static/fonts/nunito-latin-tr.woff2`. `base.html`'de preload edilir; `@font-face` `assets/css/input.css` içinde. **Self-host** (`static/fonts/`, WOFF2, `font-display: swap`, yalnızca latin + latin-ext alt kümesi). Google Fonts CDN kullanılmaz (performans + 3. tarafa IP aktarımı).
@@ -81,7 +98,9 @@ Mobil öncelikli · eğlenceli ama düzenli · pastel ve canlı, göz yormayan �
 | `pagination.html` | page_obj | |
 | `empty_state.html` | text, cta | |
 | `seo_meta.html` | meta nesnesi | title, description, canonical, OG, Twitter, robots |
-| `icon.html` | name | SVG sprite (`static/img/icons.svg`); ikon kütüphanesi bağımlılığı yok, ihtiyaç kadar ikon (ör. Lucide'den MIT lisanslı SVG'ler kopyalanır, lisans notu eklenir) |
+| `icon.html` | name | SVG sprite (`static/img/icons.svg`); ikon kütüphanesi bağımlılığı yok, ihtiyaç kadar ikon (ör. Lucide'den ISC lisanslı SVG'ler kopyalanır, lisans notu eklenir) |
+
+Faz 3'te eklenen yardımcı bileşenler: `quiz_cover.html` (srcset/lazy/LCP), `quiz_meta.html` (süre · soru · çözülme), `quiz_grid.html`, `category_chips.html`, `sort_tabs.html`. İkonlar Lucide'den (ISC lisansı, `static/img/LICENSE-lucide.txt`).
 
 Kural: Bir HTML parçası ikinci kez yazılacaksa bileşene dönüştürülür.
 

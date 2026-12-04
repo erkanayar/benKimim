@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 3 — Tasarım sistemi ve genel sayfalar
-- **Durum:** Faz 2 kullanıcı onayıyla kapandı (2026-12-04); Faz 3 planlanıyor
+- **Durum:** Faz 3 kodu lokalde tamam ve testli; staging migrate, commit/push, PageSpeed ölçümü ve görsel onay bekleniyor
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Faz 3 uygulaması (kararlar alındı, aşağıdaki karar kaydı).
+- **Sıradaki adım:** Onayla staging'de `catalog.0002` migrate → commit + push → production'da PageSpeed Insights (mobil) → kullanıcı görsel onayı → Faz 3 raporu.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -21,6 +21,26 @@
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 3 görevleri
+Yeni paket yok. Yeni app'ler: `apps/seo` (meta, JSON-LD, sitemap, robots), `apps/pages` (hakkımızda + statik sayfa şablonu); `django.contrib.sitemaps` açıldı.
+- [x] 1. Token'lar (`brand-700`, `pink-100/700`, `sky/mint/peach-100`, `shadow-lift`, `display` ölçeği), kontrast ölçümü ve otomatik testi (`DESIGN_SYSTEM.md` §3). SVG logo, favicon (SVG + 32 px PNG + 180 px apple-touch), varsayılan OG görseli (1200×630).
+- [x] 2. Bileşenler: navbar, footer, quiz_card, quiz_cover, quiz_meta, quiz_grid, category_chip(s), button, badge, section_header, search_form, sort_tabs, pagination (`{% querystring %}`), empty_state, alert, seo_meta, icon + `static/img/icons.svg` (Lucide, ISC).
+- [x] 3. Sayfalar: ana sayfa, `/testler/` (sayfalı, `?siralama=populer|yeni`, `?sayfa=N`), `/kategori/<slug>/`, `/ara/` (Türkçe normalizasyon, tüm kelimeler eşleşmeli, noindex), `/test/<slug>/` (benzer testler; "Teste başla" Faz 4'e kadar pasif), `/hakkimizda/`, 404, 500. Eski geçici Faz 1 ana sayfası (`apps/core/{urls,views}.py`, `templates/core/home.html`) kaldırıldı.
+- [x] 4. Önbellek: kuşak anahtarlı DatabaseCache blokları (ana sayfa, kategori listesi, test detay), sinyalle geçersizleştirme; genel sayfalarda `s-maxage=60, stale-while-revalidate=300`.
+- [x] 5. SEO: tek `PageMeta` → `seo_meta.html` (title, description ≤155, canonical, robots, OG, Twitter), JSON-LD (WebSite+SearchAction, Organization, BreadcrumbList), `sitemap.xml`, `robots.txt`, `SEO_NOINDEX` env anahtarı.
+- [x] 6. Görseller: `Quiz.cover_480/960` WebP + `cover_width/height` (migration `catalog.0002_cover_variants`); kartta `srcset/sizes`, `width/height`, lazy; ilk kart/detay kapağında `fetchpriority="high"`. OG görseli: `og_image` → 960 kopyası → varsayılan.
+- [x] 7. Staging'de `catalog.0002_cover_variants` kullanıcı onayıyla uygulandı (2026-12-04, direkt bağlantı; `migrate --check` temiz) → commit + push.
+- [ ] 8. PageSpeed Insights mobil ölçümü (production) ve kullanıcı görsel onayı.
+
+### Faz 3 ara notlar (2026-12-04)
+- Testler: `python manage.py test --settings=config.settings.test` → **158 geçti / 0 başarısız**. Coverage toplam %99 (`catalog/services.py` %96, `seo/meta.py` %98).
+- `ruff format`, `ruff check`, `manage.py check`, `makemigrations --check` temiz. Lokal SQLite'a `catalog.0002` uygulandı.
+- Tarayıcı (lokal, `localhost:8010`, masaüstü + 375 px mobil): ana sayfa, liste, kategori, arama ("ORMAN" → orman testi), test detay; konsol hatası yok, yatay taşma yok. Not: 8010'daki sunucu başka bir oturumun sunucusuydu (aynı klasör, otomatik yeniden yükleme).
+- `mark_safe` istisnası: yalnızca `seo_tags.jsonld` filtresinde, Django `json_script` kaçışından geçmiş JSON için (Django'da `application/ld+json` varyantı yok). Kullanıcı/AI içeriği bu yoldan geçmez.
+- Bilinen: kapak değişince eski görsel dosyaları Storage'da kalır (Django varsayılanı; temizlik Faz 6'da değerlendirilecek). Faz 2'de yüklenmiş kapaklar için varyant yok → orijinal görsel gösterilir (staging'de kapak yok).
+- Karar bekleyen: yayın (Faz 7) öncesi production'da `SEO_NOINDEX=true` yapılsın mı? (Demo testler indekslenmesin diye; ancak açıkken Lighthouse SEO puanı "indekslenemez" denetiminden düşer.) Vercel'de `SITE_URL` tanımlı değilse canonical `VERCEL_PROJECT_PRODUCTION_URL`'den üretilir.
+- Kapsam dışı bırakılan: "Rastgele bir test çöz" butonu (URL haritasında yok; hero'da "Tüm testleri keşfet" var), yasal sayfa içerikleri (Faz 6).
 
 ## Faz 2 raporu — 2026-12-04
 ### Yapılanlar

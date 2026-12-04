@@ -1,0 +1,9 @@
+{% extends "pages/static_page.html" %}
+{% load i18n %}
+{% block navbar %}{% include "components/navbar.html" with active="about" only %}{% endblock %}
+{% block page_title %}{% translate "Hakkımızda" %}{% endblock %}
+{% block page_body %}
+<p>{% translate "benkimim?, kendini keşfetmeyi eğlenceli hale getirmek için kurulmuş, tamamen ücretsiz bir test platformudur. Kısa testlerle kişiliğin, alışkanlıkların ve tercihlerin hakkında yeni şeyler fark etmeni istiyoruz." %}</p>
+<p>{% translate "Testlerimiz eğlence ve kendini keşif amaçlıdır. Psikolojik tanı koymaz, profesyonel bir değerlendirmenin yerine geçmez." %}</p>
+<p>{% translate "Test çözmek için üye olman gerekmez. Ücret, abonelik ya da reklam yok." %}</p>
+{% endblock %}

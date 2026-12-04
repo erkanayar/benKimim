@@ -33,6 +33,12 @@ CSRF_TRUSTED_ORIGINS = list(
         + [f"https://{host}" for host in VERCEL_HOSTS]
     )
 )
+# Absolute URLs (canonical, OG, sitemap): SITE_URL, else the Vercel production domain.
+_production_host = env("VERCEL_PROJECT_PRODUCTION_URL", default="").strip()
+SITE_URL = env("SITE_URL", default="") or (
+    f"https://{_production_host}" if _production_host else "http://localhost:8000"
+)
+
 if not ALLOWED_HOSTS:
     raise ImproperlyConfigured("Set DJANGO_ALLOWED_HOSTS (or run on Vercel with system env vars).")
 

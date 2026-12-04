@@ -1,0 +1,20 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% translate "Bir hata oluştu" %} – benkimim?</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="flex min-h-screen items-center justify-center px-4 font-sans">
+  {# Rendered without request context: keep it free of context processors and DB access. #}
+  <main class="card max-w-md px-6 py-12 text-center">
+    <img src="{% static 'img/logo.svg' %}" alt="benkimim?" width="170" height="34" class="mx-auto h-8 w-auto">
+    <h1 class="mt-6 text-2xl">{% translate "Bir şeyler ters gitti" %}</h1>
+    <p class="mt-2 text-ink-600">{% translate "Sorunu kaydettik. Birazdan tekrar dener misin?" %}</p>
+    <a href="/" class="btn btn-primary mt-6">{% translate "Ana sayfaya dön" %}</a>
+  </main>
+</body>
+</html>

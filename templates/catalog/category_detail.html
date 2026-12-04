@@ -1,0 +1,15 @@
+{% extends "catalog/_list_layout.html" %}
+{% load i18n %}
+{% block list_header %}
+<nav aria-label="{% translate 'Konum' %}" class="text-sm font-semibold text-ink-600">
+  <ol class="flex flex-wrap items-center gap-1">
+    <li><a href="{% url 'catalog:home' %}" class="hover:text-brand-700">{% translate "Ana sayfa" %}</a></li>
+    <li aria-hidden="true">›</li>
+    <li><a href="{% url 'catalog:quiz_list' %}" class="hover:text-brand-700">{% translate "Testler" %}</a></li>
+  </ol>
+</nav>
+<div class="tone-{{ category.color }} bg-tone-soft mt-4 rounded-card px-6 py-8">
+  <h1 class="text-[1.75rem] md:text-[2.5rem]">{% blocktranslate with name=category.name %}{{ name }} testleri{% endblocktranslate %}</h1>
+  {% if category.description %}<p class="mt-2 max-w-2xl text-ink-900">{{ category.description }}</p>{% endif %}
+</div>
+{% endblock %}

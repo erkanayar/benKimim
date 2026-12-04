@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% comment %}Shared layout for static pages (about now; legal pages in Phase 6).{% endcomment %}
+{% block content %}
+<article class="container-page max-w-3xl pt-8 md:pt-12">
+  <h1 class="text-[1.75rem] md:text-[2.5rem]">{% block page_title %}{% endblock %}</h1>
+  <div class="card mt-6 flex flex-col gap-4 p-6 text-ink-900 md:p-10">{% block page_body %}{% endblock %}</div>
+</article>
+{% endblock %}
