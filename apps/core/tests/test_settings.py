@@ -47,6 +47,50 @@ class ProdSettingsTests(SimpleTestCase):
         )
         self.assertIn("https://ref.supabase.co", prod.SECURE_CSP_REPORT_ONLY["img-src"])
 
+    def test_allowed_hosts_strip_whitespace(self):
+        env = {
+            **PROD_ENV,
+            "DJANGO_ALLOWED_HOSTS": " .vercel.app , benkimim.example ",
+            "DJANGO_CSRF_TRUSTED_ORIGINS": " https://*.vercel.app ",
+        }
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):
+            prod = load_prod_settings()
+        self.assertEqual(prod.ALLOWED_HOSTS, [".vercel.app", "benkimim.example"])
+        self.assertEqual(prod.CSRF_TRUSTED_ORIGINS, ["https://*.vercel.app"])
+
+    def test_vercel_system_hosts_are_allowed(self):
+        env = {
+            k: v
+            for k, v in PROD_ENV.items()
+            if not k.startswith("DJANGO_") or k == "DJANGO_SECRET_KEY"
+        }
+        env.update(
+            {
+                "VERCEL_URL": "benkimim-abc123-erkan12.vercel.app",
+                "VERCEL_BRANCH_URL": "benkimim-git-main-erkan12.vercel.app",
+                "VERCEL_PROJECT_PRODUCTION_URL": "benkimim-three.vercel.app",
+            }
+        )
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):
+            prod = load_prod_settings()
+        self.assertEqual(
+            prod.ALLOWED_HOSTS,
+            [
+                "benkimim-abc123-erkan12.vercel.app",
+                "benkimim-git-main-erkan12.vercel.app",
+                "benkimim-three.vercel.app",
+            ],
+        )
+        self.assertIn("https://benkimim-three.vercel.app", prod.CSRF_TRUSTED_ORIGINS)
+
+    def test_prod_settings_fail_without_any_host(self):
+        env = {k: v for k, v in PROD_ENV.items() if k != "DJANGO_ALLOWED_HOSTS"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):
+            from django.core.exceptions import ImproperlyConfigured
+
+            with self.assertRaises(ImproperlyConfigured):
+                load_prod_settings()
+
     def test_prod_settings_fail_without_secret_key(self):
         env = {k: v for k, v in PROD_ENV.items() if k != "DJANGO_SECRET_KEY"}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):

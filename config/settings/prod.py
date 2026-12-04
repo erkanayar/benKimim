@@ -3,15 +3,38 @@
 Values marked [DOĞRULA] in docs/DEPLOYMENT.md are verified in the Phase 1 deployment spike.
 """
 
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.csp import CSP
 
 from .base import *  # noqa: F403
 from .base import env
 
+
+def _clean(values):
+    """Strip whitespace from env list items and drop empties (django-environ keeps spaces)."""
+    return [value.strip() for value in values if value and value.strip()]
+
+
 DEBUG = False
 SECRET_KEY = env("DJANGO_SECRET_KEY")
-ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
-CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+# Hostnames Vercel assigns to each deployment (system env vars, no scheme).
+# Exposed when "Automatically expose System Environment Variables" is on.
+VERCEL_HOSTS = _clean(
+    env(name, default="")
+    for name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL")
+)
+ALLOWED_HOSTS = list(
+    dict.fromkeys(_clean(env.list("DJANGO_ALLOWED_HOSTS", default=[])) + VERCEL_HOSTS)
+)
+CSRF_TRUSTED_ORIGINS = list(
+    dict.fromkeys(
+        _clean(env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[]))
+        + [f"https://{host}" for host in VERCEL_HOSTS]
+    )
+)
+if not ALLOWED_HOSTS:
+    raise ImproperlyConfigured("Set DJANGO_ALLOWED_HOSTS (or run on Vercel with system env vars).")
 
 # Supabase Supavisor transaction pooler (port 6543): no persistent connections,
 # no server-side cursors, prepared statements disabled.
