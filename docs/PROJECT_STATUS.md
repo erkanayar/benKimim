@@ -29,7 +29,15 @@
 - [x] 4. `.gitignore`, `.env.example`, `README.md`
 - [x] 5. Supabase staging projesi `benkimim-staging` (ref `ydpmuzvuqgacwovezqbr`, eu-central-1, Free) açıldı; pooler host `aws-0-eu-central-1.pooler.supabase.com` doğrulandı; lokal `.env` hazır. 6543 (transaction) ve 5432 (session) bağlantıları test edildi. Staging'de `migrate` (18 migration) ve `createcachetable` çalıştırıldı (2026-12-04). anon/authenticated rolleri hiçbir tabloyu okuyamıyor; `public` şemasında USAGE yetkisi PUBLIC üzerinden duruyor (tablo yetkisi olmadığı için erişim yok).
 - [x] 6. Storage: `public-media` bucket'ı (public, 4 MB, JPEG/PNG/WebP). Django `default_storage` (S3 API, prod ayarları) ile `spike/faz1-test.png` yüklendi; public URL `HTTP 200 image/png` döndü (2026-12-04). Test dosyası kullanıcı onayıyla silindi.
-- [ ] 7. Vercel spike: `vercel.json` (fra1) + `[tool.vercel.scripts] build` (Plan A) eklendi. **Engel:** Vercel MCP bağlantısının "erkan12" ekibine erişim izni yok (403); proje oluşturulamadı
+- [x] 7. Vercel spike (2026-12-04): proje `benkimim` (Hobby), production adresi `https://benkimim-three.vercel.app` (`benkimim.vercel.app` başka bir kullanıcıya ait). Sonuçlar:
+  - Plan A çalışıyor: `[tool.vercel.scripts] build` ile Tailwind derleniyor, ardından Vercel `collectstatic` çalıştırıyor → `/static/css/app.<hash>.css` (Manifest) 200, marka sınıfları içinde.
+  - Function bölgesi `fra1` (`x-vercel-id: fra1::fra1`). Build bölgesi iad1 (Vercel varsayılanı, sorun değil).
+  - Prod ayarları yükleniyor; HTTP → HTTPS 308; HSTS 3600, X-Frame-Options DENY, nosniff, Referrer-Policy, COOP, CSP report-only başlıkları geliyor.
+  - Admin giriş sayfası (env'deki gizli yol) 200.
+  - Düzeltilen sorunlar: (1) Vercel bağımlılıkları `pyproject.toml`'dan okuyor → `[project].dependencies` eklendi, `requirements.txt` ile eşitliği test ediliyor; (2) DisallowedHost 400 → `VERCEL_URL`/`VERCEL_BRANCH_URL`/`VERCEL_PROJECT_PRODUCTION_URL` otomatik izinli, env listeleri boşluktan temizleniyor.
+  - Preview ve `-erkan12.vercel.app` adresleri Vercel Deployment Protection ile korunuyor (girişsiz 302 → SSO). Bilinçli olarak açık bırakıldı.
+  - **Doğrulanmadı:** Vercel'den çalışma zamanında DB sorgusu (henüz DB'ye dokunan sayfa yok; Faz 2/3'te ilk sorgulu sayfada doğrulanacak). Vercel MCP ekip erişimi hâlâ yok (403) → build/runtime loglarına erişilemedi.
+  - İyileştirme notu (Faz 6): `/static/` hash'li dosyalar `Cache-Control: max-age=0` ile geliyor → uzun süreli önbellek başlığı eklenecek.
 - [~] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar); sır taraması yapılmadı
 
 ### Faz 1 ara notlar (2026-12-04)
@@ -75,9 +83,9 @@
 | 2026-12-04 | Varsayılan branch `main` | Plan ile uyum | **Kesin** |
 
 ## Doğrulanacaklar (Faz 1 spike)
-- [ ] Vercel'de Tailwind derleme adımı ile otomatik `collectstatic` sırası
-- [ ] Vercel Python sürüm desteği ve bölge ayarı
-- [ ] psycopg + Supavisor transaction mode: prepared statement ayarı
+- [x] Vercel'de Tailwind derleme adımı ile otomatik `collectstatic` sırası (Plan A çalışıyor)
+- [x] Vercel Python sürüm desteği (3.12–3.14) ve bölge ayarı (`fra1` doğrulandı)
+- [~] psycopg + Supavisor transaction mode: lokalden 6543 bağlantısı `prepare_threshold=None` ile çalıştı; Vercel'den çalışma zamanı sorgusu henüz yok
 - [ ] Supabase Free planda hareketsizlik duraklatması ve yedek kapsamı
 - [x] Supabase Storage public URL: `https://<ref>.supabase.co/storage/v1/object/public/public-media/...` çalışıyor (`custom_domain` ayarı doğru). Canvas için CORS Faz 4'te kontrol edilecek.
 - [ ] Vercel istek gövdesi limiti ve admin yüklemeleri
