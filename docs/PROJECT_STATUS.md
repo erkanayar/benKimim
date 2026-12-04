@@ -43,7 +43,7 @@
 ### Faz 1 ara notlar (2026-12-04)
 - Testler: `python manage.py test --settings=config.settings.test` → 13 geçti, 0 başarısız. `ruff check` temiz, `manage.py check` temiz, `makemigrations --check` değişiklik yok.
 - Lokal `runserver` ile geçici ana sayfa derlenmiş CSS ile açıldı, konsol hatası yok.
-- Lokal `.venv` Python **3.14** ile oluşturulmuştu (PyCharm); plan ve `.python-version` 3.13. Karar bekliyor.
+- Python sürümü: kullanıcı kararıyla 3.14 (`.python-version`, `requires-python`, ruff hedefi güncellendi).
 - Test çalıştırmasında WhiteNoise "No directory at staticfiles/" uyarısı veriyor (lokal `collectstatic` yapılmadığı için, işlevsel etkisi yok).
 - Lokal makinede HTTPS doğrulaması Windows deposundaki ek bir kök sertifikaya bağlı (muhtemelen antivirüs/ağ filtresi). git için repo bazlı `http.sslBackend=schannel` ayarlandı; Python/boto3 lokal testlerinde Windows sertifikaları geçici bir CA dosyasına aktarılıp `AWS_CA_BUNDLE` ile kullanıldı. Vercel'i etkilemez.
 - GitHub'a push edildi (`main`, commit'ler `6ec8ee3`, `b4f08ba`). SSL sorunu repo bazlı `http.sslBackend=schannel` ile çözüldü.
@@ -65,7 +65,7 @@
 ## Karar kaydı
 | Tarih | Karar | Gerekçe | Durum |
 |---|---|---|---|
-| 2026-12-04 | Django 6.1.x + Python 3.13 | En güncel kararlı seri; Python 3.12–3.14 desteği | Kesin |
+| 2026-12-04 | Django 6.1.x + Python 3.14 (ilk öneri 3.13'tü) | Lokal venv 3.14; Django 6.1 ve Vercel 3.14'ü destekliyor | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Tailwind v4, `@tailwindcss/cli` (npm), CDN yok | Resmi önerilen CLI; production'da derlenmiş CSS | Kesin |
 | 2026-12-04 | Supabase transaction pooler (6543), migration'lar session/direkt bağlantıyla | Serverless bağlantı yönetimi | Kesin |
 | 2026-12-04 | Medya için django-storages + Supabase S3 API | Vercel FS geçici; ek SDK gerekmez | Kesin |

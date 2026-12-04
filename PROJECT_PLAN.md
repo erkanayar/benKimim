@@ -124,7 +124,7 @@ Ayrıntılı uyumluluk notları `docs/DEPLOYMENT.md` içindedir. Sürümler Faz 
 
 | Katman | Seçim | Gerekçe |
 |---|---|---|
-| Dil | Python 3.13 `[VARSAYIM]` | Django 6.1 Python 3.12–3.14'ü destekliyor; 3.13 hem Django hem Vercel'de olgun. Vercel'in desteklediği sürüm Faz 1'de teyit edilecek. |
+| Dil | Python 3.14 (karar 2026-12-04) | Django 6.1 Python 3.12–3.14'ü destekliyor; Vercel 3.12–3.14'ü destekliyor (Faz 1'de teyit edildi). Lokal ortam zaten 3.14. |
 | Framework | Django 6.1.x | Ağustos 2026'da yayımlandı, en güncel kararlı seri. Yerleşik CSP desteği (6.0+) ve modern e-posta API'si var. 5.2 LTS'e kıyasla daha uzun yeni özellik ömrü; 6.2 (Nisan 2027, LTS) çıkınca yükseltme planlanır. |
 | Şablon | Django Templates + `{% include %}`/`{% block %}` bileşenleri | Ayrı frontend framework yok; SEO için sunucu tarafı render. |
 | CSS | Tailwind CSS v4 (`@tailwindcss/cli`, npm ile sabit sürüm) | v4 CSS-first yapılandırma (`@theme`), otomatik içerik taraması; tek komutla minify'lı çıktı. Node yalnızca geliştirme/derleme aracı; çalışma zamanında yok. |

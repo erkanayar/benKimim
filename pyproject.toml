@@ -2,7 +2,7 @@
 name = "benkimim"
 version = "0.1.0"
 description = "benkimim? — Kendini keşfetmenin en eğlenceli yolu."
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 # Vercel installs from this list when pyproject.toml exists. Keep it identical to
 # requirements.txt (enforced by apps/core/tests/test_dependencies.py).
 dependencies = [
@@ -24,7 +24,7 @@ build = "npm ci && npm run build:css"
 
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py314"
 extend-exclude = ["node_modules", "staticfiles"]
 
 [tool.ruff.lint]

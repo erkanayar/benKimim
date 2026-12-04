@@ -25,7 +25,7 @@ Sıralama brief'teki örnekten şu nedenlerle farklıdır: (1) Vercel + Supabase
 **Tamamlanma:** Kullanıcı planı inceledi; açık kararlar (PROJECT_PLAN §12) yanıtlandı veya varsayımlar onaylandı.
 
 ## Faz 1 — Temel kurulum + deployment spike
-**Önkoşul (kullanıcı):** Python 3.13, Node.js LTS, Git kurulu; GitHub repo; Supabase staging projesi; Vercel hesabı.
+**Önkoşul (kullanıcı):** Python 3.14, Node.js LTS, Git kurulu; GitHub repo; Supabase staging projesi; Vercel hesabı.
 **Görevler**
 1. Sanal ortam (`.venv`), `requirements.txt` (Django 6.1.x, psycopg[binary], django-environ, django-storages[s3], boto3, Pillow, whitenoise; sürümler sabit), `pyproject.toml`, `ruff`.
 2. Django projesi `config/`, ayarlar `base/dev/test/prod`, env okuma, `apps/core` + `tr_slugify` (testli).

@@ -8,7 +8,7 @@ Teknoloji: Django 6.1, Django Templates, Tailwind CSS v4, Vanilla JS, Supabase (
 Ayrıntılı plan: [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Güncel durum: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Gereksinimler
-- Python 3.13 (Vercel 3.12–3.14 destekler)
+- Python 3.14 (Vercel 3.12–3.14 destekler; `.python-version` ile sabit)
 - Node.js LTS (yalnızca Tailwind derlemesi için)
 - Git
 
