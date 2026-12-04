@@ -18,3 +18,7 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S"]
 "config/settings/test.py" = ["S105"]
+
+# Phase 1 spike (Plan A): compile Tailwind before Vercel runs collectstatic.
+[tool.vercel.scripts]
+build = "npm ci && npm run build:css"
