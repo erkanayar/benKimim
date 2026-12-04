@@ -4,15 +4,15 @@
 
 ## Şu an
 - **Aktif faz:** Faz 1 — Temel kurulum + deployment spike
-- **Durum:** Lokal kurulum devam ediyor
+- **Durum:** Görevler tamamlandı, **Faz 2'ye geçiş için kullanıcı onayı bekleniyor**
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Lokal kurulum tamamlanınca Supabase staging bağlantısı ve Vercel spike (kullanıcı onayıyla).
+- **Sıradaki adım:** Kullanıcı Faz 1 raporunu onaylar → Faz 2 (veri modeli, test motoru, admin).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
 |---|---|---|---|---|
 | 0 Planlama | ✅ Tamamlandı | 2026-12-04 | 2026-12-04 | Bu dosya |
-| 1 Kurulum + spike | 🟡 Devam ediyor | 2026-12-04 | | |
+| 1 Kurulum + spike | 🟡 Onay bekliyor | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
 | 2 Veri modeli + motor + admin | ⚪ | | | |
 | 3 Tasarım + genel sayfalar | ⚪ | | | |
 | 4 Çözme + sonuç + paylaşım | ⚪ | | | |
@@ -25,7 +25,7 @@
 ## Faz 1 görevleri (aktif)
 - [x] 1. `.venv` + sabit sürümlü `requirements.txt` / `requirements-dev.txt` (Django 6.1.4, psycopg 3.3.9, django-environ 0.14.0, django-storages 1.14.6, boto3 1.44.18, Pillow 13.0.0, whitenoise 6.12.0, ruff 0.17.6), `pyproject.toml`, `.python-version`
 - [x] 2. `config/` + ayarlar `base/dev/test/prod`, env okuma, `apps/core` + `tr_slugify` (testli)
-- [~] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti — **self-host font bekliyor** (font dosyası indirme onayı gerekli)
+- [x] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti, self-host Nunito (WOFF2 54 KB, Latin+Türkçe, OFL)
 - [x] 4. `.gitignore`, `.env.example`, `README.md`
 - [x] 5. Supabase staging projesi `benkimim-staging` (ref `ydpmuzvuqgacwovezqbr`, eu-central-1, Free) açıldı; pooler host `aws-0-eu-central-1.pooler.supabase.com` doğrulandı; lokal `.env` hazır. 6543 (transaction) ve 5432 (session) bağlantıları test edildi. Staging'de `migrate` (18 migration) ve `createcachetable` çalıştırıldı (2026-12-04). anon/authenticated rolleri hiçbir tabloyu okuyamıyor; `public` şemasında USAGE yetkisi PUBLIC üzerinden duruyor (tablo yetkisi olmadığı için erişim yok).
 - [x] 6. Storage: `public-media` bucket'ı (public, 4 MB, JPEG/PNG/WebP). Django `default_storage` (S3 API, prod ayarları) ile `spike/faz1-test.png` yüklendi; public URL `HTTP 200 image/png` döndü (2026-12-04). Test dosyası kullanıcı onayıyla silindi.
@@ -50,6 +50,42 @@
 - Supabase: Data API kilidi uygulandı (`public` şemasında anon/authenticated için USAGE ve varsayılan yetkiler geri alındı). Security Advisor: uyarı yok.
 - Free plan limiti: organizasyonda 2 aktif proje var (`kararsizim` + `benkimim-staging`); ayrı production projesi için üçüncü ücretsiz proje açılamaz → yayın öncesi karar gerekli.
 
+## Faz 1 raporu — 2026-12-04
+### Yapılanlar
+- Django 6.1.4 projesi (Python 3.14), ayarlar `base/dev/test/prod`, env okuma, `apps/core` + Türkçe `tr_slugify`/`tr_normalize`.
+- Tailwind v4.3.5 (CLI, CDN yok), tasarım token'ları, `base.html`, geçici ana sayfa, self-host Nunito.
+- Supabase staging (`benkimim-staging`, eu-central-1, Free): bağlantılar, 18 migration + `django_cache`, `public-media` bucket'ı, Data API erişimi kapalı.
+- Vercel (`benkimim`, Hobby, `fra1`): production `https://benkimim-three.vercel.app` çalışıyor.
+- GitHub `erkanayar/benKimim` (`main`), tüm değişiklikler push edildi.
+### Oluşturulan dosyalar
+`manage.py`, `config/{urls,wsgi}.py`, `config/settings/{base,dev,test,prod}.py`, `apps/core/{apps,urls,views,text}.py`, `apps/core/tests/{test_text,test_views,test_settings,test_dependencies}.py`, `templates/{base.html,core/home.html}`, `assets/css/input.css`, `static/fonts/{nunito-latin-tr.woff2,OFL-Nunito.txt}`, `package.json`, `package-lock.json`, `pyproject.toml`, `requirements.txt`, `requirements-dev.txt`, `vercel.json`, `.python-version`, `.gitignore`, `.env.example`, `README.md`, `.claude/launch.json`.
+### Değiştirilen dosyalar
+`PROJECT_PLAN.md` (K1–K12 kararları, R6, Python 3.14), `docs/AI_INTEGRATION.md` (K8 limitleri), `docs/DEPLOYMENT.md` (Free plan/yedek), `docs/DESIGN_SYSTEM.md` (font), `docs/DEVELOPMENT_PHASES.md` (Python 3.14), bu dosya.
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **18 geçti / 0 başarısız / 0 atlandı**.
+- `ruff check .` temiz, `ruff format --check .` temiz, `manage.py check` temiz, `makemigrations --check` değişiklik yok.
+- `manage.py check --deploy --settings=config.settings.prod` → yalnızca W005/W021 (HSTS alt alan/preload; domain kesinleşince karar).
+### Manuel kontroller
+- Yapılanlar: lokal sayfa + font yüklemesi (tarayıcı); staging DB bağlantısı (6543/5432); Storage yükleme + public URL; Vercel production: 200, CSS 200, `fra1`, HTTPS 308, güvenlik başlıkları, admin giriş sayfası 200; collectstatic Manifest ile font URL'si hash'leniyor; production'da font `200 font/woff2` (53.692 bayt, `db30fb0` deploy'u); Linux/3.14 wheel kontrolü; sır taraması.
+- **Yapılmayanlar:** Vercel'den çalışma zamanı DB sorgusu (DB kullanan sayfa yok); Vercel build/runtime logları (MCP 403); istek gövdesi limiti ve cron sıklığı denemesi; gerçek mobil cihaz kontrolü (henüz arayüz yok).
+### Karşılaşılan sorunlar ve çözümleri
+- Lokal HTTPS (git, boto3) sertifika hatası → git: repo bazlı `http.sslBackend=schannel`; Python testleri: Windows kök sertifikalarından geçici CA dosyası. Vercel'i etkilemez.
+- Vercel `No module named 'django'` → bağımlılıklar `pyproject.toml`'a eklendi + eşitlik testi.
+- Vercel 400 DisallowedHost → Vercel sistem URL'leri otomatik izinli, env değerleri boşluktan temizleniyor.
+- `benkimim.vercel.app` başka kullanıcıya ait → production adresi `benkimim-three.vercel.app`.
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: Tailwind → collectstatic sırası (Plan A), Python 3.14 desteği, `fra1`, pooler + `prepare_threshold=None` (lokalden), S3 public URL, Data API kapalı, Supabase duraklatma kuralı, cron yetkilendirme başlığı.
+- Doğrulanamayan: Vercel'den DB sorgusu, 4.5 MB gövde limiti, Hobby cron sıklığı (ilgili fazlarda).
+### Eksik kalanlar ve bilinen sorunlar
+- Hash'li statik dosyalar `Cache-Control: max-age=0` (Faz 6).
+- WhiteNoise testlerde "No directory at staticfiles/" uyarısı (işlevsel etkisi yok).
+- `anon` rolünde `public` şeması USAGE (tablo yetkisi yok); RLS ek katmanı Faz 6.
+- Production için ayrı Supabase projesi açılamıyor (Free 2 proje sınırı).
+### Kullanıcıdan beklenenler
+Faz 1 onayı; isteğe bağlı Vercel MCP ekip erişimi; Faz 5 öncesi OpenAI bütçe limiti.
+### Sonraki faz için öneri
+Faz 2: `catalog` (Category, Quiz) ve `quizzes` modelleri, üç puanlama stratejisi (saf fonksiyon, ≥%90 kapsam), yayın doğrulayıcı, admin (inline'lar, doğrula/yayınla/ön izle), `seed_demo`. Yeni paket önerileri (onay gerekecek): `django-axes` (admin brute force), `coverage` (kapsam ölçümü).
+
 ## Faz 0 görevleri
 - [x] Gereksinim analizi
 - [x] Resmi dokümanlardan uyumluluk kontrolü (Django 6.1, Tailwind v4 CLI, Vercel Django desteği ve limitleri, Supabase pooler ve S3, OpenAI Structured Outputs)
@@ -58,9 +94,10 @@
 - [x] Açık kararların (K1–K12) yanıtlanması
 
 ## Kullanıcıdan beklenenler
-- GitHub repo adresi (remote henüz bağlı değil).
-- Supabase staging bağlantı bilgileri ve S3 anahtarları `.env`'e kullanıcı tarafından girilir.
-- OpenAI panelinde proje bütçesine sert limit (K8).
+- Faz 1 raporunun onayı → Faz 2'ye geçiş.
+- (İsteğe bağlı) Vercel MCP bağlantısına "erkan12" ekibi için erişim izni — build/runtime loglarını okuyabilmek için.
+- Faz 5 öncesi: OpenAI panelinde proje bütçesine sert limit (K8).
+- Yayın öncesi: production veritabanı kararı (Free planda 2 proje sınırı dolu).
 
 ## Karar kaydı
 | Tarih | Karar | Gerekçe | Durum |
@@ -86,10 +123,10 @@
 - [x] Vercel'de Tailwind derleme adımı ile otomatik `collectstatic` sırası (Plan A çalışıyor)
 - [x] Vercel Python sürüm desteği (3.12–3.14) ve bölge ayarı (`fra1` doğrulandı)
 - [~] psycopg + Supavisor transaction mode: lokalden 6543 bağlantısı `prepare_threshold=None` ile çalıştı; Vercel'den çalışma zamanı sorgusu henüz yok
-- [ ] Supabase Free planda hareketsizlik duraklatması ve yedek kapsamı
+- [x] Supabase Free: 7 gün düşük DB aktivitesinde duraklatma (öncesinde uyarı e-postası; 90 gün içinde geri açılabilir); Free planda yedekler indirilemez → `pg_dump` şart (kaynak: supabase.com/docs/guides/platform/free-project-pausing)
 - [x] Supabase Storage public URL: `https://<ref>.supabase.co/storage/v1/object/public/public-media/...` çalışıyor (`custom_domain` ayarı doğru). Canvas için CORS Faz 4'te kontrol edilecek.
-- [ ] Vercel istek gövdesi limiti ve admin yüklemeleri
-- [ ] Vercel Cron Hobby sıklık sınırı ve yetkilendirme başlığı
+- [ ] Vercel istek gövdesi limiti ve admin yüklemeleri → Faz 2'de görsel yüklemeyle gerçek deneme
+- [~] Vercel Cron: yetkilendirme `Authorization: Bearer <CRON_SECRET>` (doğrulandı). Hobby sıklık sınırı dokümanda bulunamadı → Faz 4'te cron eklenirken denenecek
 - [x] Supabase Data API: tablolar anon/authenticated'a kapalı (varsayılan yetkiler geri alındı; Security Advisor temiz). RLS açılmadı; ek katman olarak Faz 6'da değerlendirilir.
 
 ## Bilinen sorunlar / riskler
