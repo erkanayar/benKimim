@@ -28,7 +28,7 @@
 - [~] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti — **self-host font bekliyor** (font dosyası indirme onayı gerekli)
 - [x] 4. `.gitignore`, `.env.example`, `README.md`
 - [x] 5. Supabase staging projesi `benkimim-staging` (ref `ydpmuzvuqgacwovezqbr`, eu-central-1, Free) açıldı; pooler host `aws-0-eu-central-1.pooler.supabase.com` doğrulandı; lokal `.env` hazır. 6543 (transaction) ve 5432 (session) bağlantıları test edildi. Staging'de `migrate` (18 migration) ve `createcachetable` çalıştırıldı (2026-12-04). anon/authenticated rolleri hiçbir tabloyu okuyamıyor; `public` şemasında USAGE yetkisi PUBLIC üzerinden duruyor (tablo yetkisi olmadığı için erişim yok).
-- [~] 6. Storage: `public-media` bucket'ı oluşturuldu (public, 4 MB, yalnızca JPEG/PNG/WebP). **Bekleyen:** kullanıcı S3 erişim anahtarını üretip `.env`'e girer → deneme yüklemesi
+- [x] 6. Storage: `public-media` bucket'ı (public, 4 MB, JPEG/PNG/WebP). Django `default_storage` (S3 API, prod ayarları) ile `spike/faz1-test.png` yüklendi; public URL `HTTP 200 image/png` döndü (2026-12-04). Test dosyası bucket'ta duruyor (silme onayı bekliyor).
 - [ ] 7. Vercel spike: `vercel.json` (fra1) + `[tool.vercel.scripts] build` (Plan A) eklendi. **Engel:** Vercel MCP bağlantısının "erkan12" ekibine erişim izni yok (403); proje oluşturulamadı
 - [~] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar); sır taraması yapılmadı
 
@@ -37,7 +37,7 @@
 - Lokal `runserver` ile geçici ana sayfa derlenmiş CSS ile açıldı, konsol hatası yok.
 - Lokal `.venv` Python **3.14** ile oluşturulmuştu (PyCharm); plan ve `.python-version` 3.13. Karar bekliyor.
 - Test çalıştırmasında WhiteNoise "No directory at staticfiles/" uyarısı veriyor (lokal `collectstatic` yapılmadığı için, işlevsel etkisi yok).
-- `git remote origin` = `https://github.com/erkanayar/benKimim.git` eklendi; `git ls-remote` SSL sertifika hatası verdi (`unable to get local issuer certificate`) — push öncesi çözülmeli.
+- Lokal makinede HTTPS doğrulaması Windows deposundaki ek bir kök sertifikaya bağlı (muhtemelen antivirüs/ağ filtresi). git için repo bazlı `http.sslBackend=schannel` ayarlandı; Python/boto3 lokal testlerinde Windows sertifikaları geçici bir CA dosyasına aktarılıp `AWS_CA_BUNDLE` ile kullanıldı. Vercel'i etkilemez.
 - GitHub'a push edildi (`main`, commit'ler `6ec8ee3`, `b4f08ba`). SSL sorunu repo bazlı `http.sslBackend=schannel` ile çözüldü.
 - Supabase: Data API kilidi uygulandı (`public` şemasında anon/authenticated için USAGE ve varsayılan yetkiler geri alındı). Security Advisor: uyarı yok.
 - Free plan limiti: organizasyonda 2 aktif proje var (`kararsizim` + `benkimim-staging`); ayrı production projesi için üçüncü ücretsiz proje açılamaz → yayın öncesi karar gerekli.
@@ -79,7 +79,7 @@
 - [ ] Vercel Python sürüm desteği ve bölge ayarı
 - [ ] psycopg + Supavisor transaction mode: prepared statement ayarı
 - [ ] Supabase Free planda hareketsizlik duraklatması ve yedek kapsamı
-- [ ] Supabase Storage public URL'leri ve canvas için CORS
+- [x] Supabase Storage public URL: `https://<ref>.supabase.co/storage/v1/object/public/public-media/...` çalışıyor (`custom_domain` ayarı doğru). Canvas için CORS Faz 4'te kontrol edilecek.
 - [ ] Vercel istek gövdesi limiti ve admin yüklemeleri
 - [ ] Vercel Cron Hobby sıklık sınırı ve yetkilendirme başlığı
 - [x] Supabase Data API: tablolar anon/authenticated'a kapalı (varsayılan yetkiler geri alındı; Security Advisor temiz). RLS açılmadı; ek katman olarak Faz 6'da değerlendirilir.
