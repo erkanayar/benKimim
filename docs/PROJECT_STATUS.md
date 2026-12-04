@@ -1,0 +1,86 @@
+# PROJECT_STATUS.md — Durum takibi
+
+> Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
+
+## Şu an
+- **Aktif faz:** Faz 1 — Temel kurulum + deployment spike
+- **Durum:** Lokal kurulum devam ediyor
+- **Son güncelleme:** 2026-12-04
+- **Sıradaki adım:** Lokal kurulum tamamlanınca Supabase staging bağlantısı ve Vercel spike (kullanıcı onayıyla).
+
+## Faz durumu
+| Faz | Durum | Başlangıç | Bitiş | Rapor |
+|---|---|---|---|---|
+| 0 Planlama | ✅ Tamamlandı | 2026-12-04 | 2026-12-04 | Bu dosya |
+| 1 Kurulum + spike | 🟡 Devam ediyor | 2026-12-04 | | |
+| 2 Veri modeli + motor + admin | ⚪ | | | |
+| 3 Tasarım + genel sayfalar | ⚪ | | | |
+| 4 Çözme + sonuç + paylaşım | ⚪ | | | |
+| 5 OpenAI | ⚪ | | | |
+| 6 Sağlamlaştırma | ⚪ | | | |
+| 7 İçerik + yayın | ⚪ | | | |
+| 8 Üyelik | ⚪ | | | |
+| 9 Büyüme | ⚪ | | | |
+
+## Faz 1 görevleri (aktif)
+- [x] 1. `.venv` + sabit sürümlü `requirements.txt` / `requirements-dev.txt` (Django 6.1.4, psycopg 3.3.9, django-environ 0.14.0, django-storages 1.14.6, boto3 1.44.18, Pillow 13.0.0, whitenoise 6.12.0, ruff 0.17.6), `pyproject.toml`, `.python-version`
+- [x] 2. `config/` + ayarlar `base/dev/test/prod`, env okuma, `apps/core` + `tr_slugify` (testli)
+- [~] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti — **self-host font bekliyor** (font dosyası indirme onayı gerekli)
+- [x] 4. `.gitignore`, `.env.example`, `README.md`
+- [ ] 5. Supabase staging bağlantısı + `migrate` + `createcachetable` (onayla; kullanıcı `.env`'e bilgileri girer)
+- [ ] 6. Storage: `public-media` bucket'ına deneme yüklemesi
+- [ ] 7. Vercel Preview deployment spike (onayla)
+- [~] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar); sır taraması yapılmadı
+
+### Faz 1 ara notlar (2026-12-04)
+- Testler: `python manage.py test --settings=config.settings.test` → 13 geçti, 0 başarısız. `ruff check` temiz, `manage.py check` temiz, `makemigrations --check` değişiklik yok.
+- Lokal `runserver` ile geçici ana sayfa derlenmiş CSS ile açıldı, konsol hatası yok.
+- Lokal `.venv` Python **3.14** ile oluşturulmuştu (PyCharm); plan ve `.python-version` 3.13. Karar bekliyor.
+- Test çalıştırmasında WhiteNoise "No directory at staticfiles/" uyarısı veriyor (lokal `collectstatic` yapılmadığı için, işlevsel etkisi yok).
+- `git remote origin` = `https://github.com/erkanayar/benKimim.git` eklendi; `git ls-remote` SSL sertifika hatası verdi (`unable to get local issuer certificate`) — push öncesi çözülmeli.
+- Henüz commit yok.
+
+## Faz 0 görevleri
+- [x] Gereksinim analizi
+- [x] Resmi dokümanlardan uyumluluk kontrolü (Django 6.1, Tailwind v4 CLI, Vercel Django desteği ve limitleri, Supabase pooler ve S3, OpenAI Structured Outputs)
+- [x] Mimari, veritabanı, AI, tasarım, güvenlik, SEO, deployment, test, faz planları
+- [x] Kullanıcı incelemesi ve onayı (2026-12-04)
+- [x] Açık kararların (K1–K12) yanıtlanması
+
+## Kullanıcıdan beklenenler
+- GitHub repo adresi (remote henüz bağlı değil).
+- Supabase staging bağlantı bilgileri ve S3 anahtarları `.env`'e kullanıcı tarafından girilir.
+- OpenAI panelinde proje bütçesine sert limit (K8).
+
+## Karar kaydı
+| Tarih | Karar | Gerekçe | Durum |
+|---|---|---|---|
+| 2026-12-04 | Django 6.1.x + Python 3.13 | En güncel kararlı seri; Python 3.12–3.14 desteği | Kesin |
+| 2026-12-04 | Tailwind v4, `@tailwindcss/cli` (npm), CDN yok | Resmi önerilen CLI; production'da derlenmiş CSS | Kesin |
+| 2026-12-04 | Supabase transaction pooler (6543), migration'lar session/direkt bağlantıyla | Serverless bağlantı yönetimi | Kesin |
+| 2026-12-04 | Medya için django-storages + Supabase S3 API | Vercel FS geçici; ek SDK gerekmez | Kesin |
+| 2026-12-04 | AI sonucu seçmez, kişiselleştirir (`ai_mode=enrich`) | Her zaman geçerli temel sonuç; maliyet ve güvenilirlik | Kesin |
+| 2026-12-04 | Paylaşım genel sonuç tipi URL'si ile; kişisel sonuç gizli | Gizlilik + SEO | Kesin |
+| 2026-12-04 | Üyelik MVP sonrası (Faz 8) | Brief'teki MVP kapsamı | Kesin |
+| 2026-12-04 | **Platform tamamen ücretsiz; ödeme/reklam/premium kapsam dışı ve kodda hazırlığı yok** | Kullanıcı kararı | **Kesin** |
+| 2026-12-04 | AI yorumu isteğe bağlı (buton) + paylaşılan önbellek + küçük model + kısa çıktı | Ücretsiz hizmette OpenAI maliyetini en aza indirmek | Kesin |
+| 2026-12-04 | Redis/Celery yok; DatabaseCache + DB sayaçları + Vercel Cron | Teknoloji yığınını küçük tutmak | Kesin |
+| 2026-12-04 | Faz 0 önerileri (yukarıdaki "Önerildi" satırları ve K3, K4, K6, K10–K12) onaylandı | Kullanıcı onayı | **Kesin** |
+| 2026-12-04 | K5: marka her yerde "benkimim?" | Kullanıcı kararı | **Kesin** |
+| 2026-12-04 | K9: lokal DB SQLite | Kullanıcı kararı | **Kesin** |
+| 2026-12-04 | K1/K2: Vercel Hobby; Supabase staging **ve production** Free (R6 riski kabul) | Kullanıcı kararı: ücretsiz servisler | **Kesin** |
+| 2026-12-04 | K7/K8: toplam OpenAI kredisi 4 USD → en ucuz model, aylık 1 USD, günde 30 üretim, istemci/oturum günde 2 | Kullanıcı kararı | **Kesin** |
+| 2026-12-04 | Varsayılan branch `main` | Plan ile uyum | **Kesin** |
+
+## Doğrulanacaklar (Faz 1 spike)
+- [ ] Vercel'de Tailwind derleme adımı ile otomatik `collectstatic` sırası
+- [ ] Vercel Python sürüm desteği ve bölge ayarı
+- [ ] psycopg + Supavisor transaction mode: prepared statement ayarı
+- [ ] Supabase Free planda hareketsizlik duraklatması ve yedek kapsamı
+- [ ] Supabase Storage public URL'leri ve canvas için CORS
+- [ ] Vercel istek gövdesi limiti ve admin yüklemeleri
+- [ ] Vercel Cron Hobby sıklık sınırı ve yetkilendirme başlığı
+- [ ] Supabase Data API kapatma/RLS durumu
+
+## Bilinen sorunlar / riskler
+Bkz. `PROJECT_PLAN.md` §11. Şu an aktif engel yok.

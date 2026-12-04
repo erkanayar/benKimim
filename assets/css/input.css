@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@source "../../templates";
+@source "../../apps";
+@source "../../static/js";
+
+/* Design tokens: docs/DESIGN_SYSTEM.md §3–5 (contrast values are finalized in Phase 3). */
+@theme {
+  --color-brand-50: #faf5ff;
+  --color-brand-100: #f5e8ff;
+  --color-brand-200: #e9d5ff;
+  --color-brand-500: #a855f7;
+  --color-brand-600: #7c3aed;
+  --color-brand-800: #5b21b6;
+  --color-pink-400: #f472b6;
+  --color-sky-300: #7dd3fc;
+  --color-mint-300: #6ee7b7;
+  --color-peach-300: #fdba74;
+  --color-ink-900: #1e1b2e;
+  --color-ink-600: #57536b;
+  --color-surface: #ffffff;
+  --color-danger: #e11d48;
+
+  /* Self-hosted font is added in Phase 3; system fonts until then. */
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 8px 24px rgb(124 58 237 / 0.12);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-50 text-ink-900 antialiased;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,18 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}benkimim? — {% translate "Kendini keşfetmenin en eğlenceli yolu." %}{% endblock %}</title>
+  {% block meta %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="min-h-screen font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">{% translate "İçeriğe geç" %}</a>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

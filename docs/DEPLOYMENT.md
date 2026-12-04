@@ -1,0 +1,111 @@
+# DEPLOYMENT.md — Ortamlar, Vercel, Supabase, migration
+
+> Bu dokümandaki Vercel/Supabase davranışları 2026-12 tarihli resmi dokümanlara göre yazıldı. `[DOĞRULA]` işaretliler Faz 1 "deployment spike"ında gerçek deneme ile teyit edilir.
+
+## 1. Ortamlar
+| Ortam | Uygulama | Veritabanı | Storage | AI | Amaç |
+|---|---|---|---|---|---|
+| **local** | `runserver` (PyCharm) | SQLite `[VARSAYIM K9]` | Lokal `media/` (FileSystemStorage) | Kapalı veya kendi anahtarın, düşük limit | Geliştirme |
+| **test** | `manage.py test` | SQLite (in-memory) | In-memory storage | Mock | Otomatik testler |
+| **staging** | Vercel Preview (her PR/branch) | Supabase projesi #1 (`benkimim-staging`, Free) | Supabase #1 bucket | Ayrı OpenAI projesi/anahtarı, çok düşük bütçe | Gerçek ortamda deneme; noindex |
+| **production** | Vercel Production (`main`) | Supabase projesi #2 (`benkimim-prod`, Free) | Supabase #2 bucket | Prod anahtarı, bütçe limitli | Canlı |
+
+Staging ve production verileri **asla** paylaşılmaz; aynı veritabanı kullanılmaz.
+
+## 2. Vercel yapılandırması
+- **Algılama:** Vercel `manage.py`'yi bulur, `DJANGO_SETTINGS_MODULE` ve `WSGI_APPLICATION` üzerinden entrypoint'i belirler. Gerekirse `pyproject.toml` → `[tool.vercel] entrypoint = "config.wsgi:application"`.
+- **Function:** Tüm Django tek bir Vercel Function olur (Fluid compute). `vercel.json` → `functions["config/wsgi.py"].maxDuration = 60` (AI zaman aşımı 25 s'nin üzerinde güvenli pay). Hobby'de üst sınır 300 s.
+- **Bölge:** Function bölgesi Supabase'e yakın: `fra1` `[VARSAYIM K3]` (`vercel.json` `regions` veya proje ayarı `[DOĞRULA]`).
+- **Python sürümü:** `pyproject.toml` `requires-python` / `.python-version` ile sabitlenir `[DOĞRULA]` desteklenen sürümler.
+- **Bağımlılıklar:** `requirements.txt` (sabit sürümler). Paket boyutu sınırı 500 MB — rahat.
+- **Statik dosyalar:** `STATIC_ROOT` tanımlıyken Vercel derleme sırasında `collectstatic`'i otomatik çalıştırıp dosyaları CDN'den sunar. `ManifestStaticFilesStorage` veya WhiteNoise `CompressedManifestStaticFilesStorage` destekleniyor.
+- **Tailwind derlemesi (kritik):** CSS'in `collectstatic`'ten **önce** derlenmesi gerekir.
+  - Plan A: Build Command (`vercel.json` `buildCommand` veya `[tool.vercel.scripts] build`) → `npm ci && npm run build:css`. Vercel'in otomatik `collectstatic`'i bundan sonra mı çalışıyor, Node build ortamında hazır mı → **Faz 1'de doğrulanacak** `[DOĞRULA]`.
+  - Plan B (onayla): GitHub Actions'ta derlenip minify'lı `static/css/app.css` commit edilir; Vercel yalnızca Python build yapar. Production'da yine derlenmiş dosya kullanılır, CDN kullanılmaz.
+- **Medya:** `STORAGES["default"]` → `django-storages` S3 backend, Supabase Storage S3 endpoint'i (`https://<ref>.storage.supabase.co/storage/v1/s3`), path-style adresleme, bölge = proje bölgesi. Herkese açık okuma için `AWS_S3_CUSTOM_DOMAIN`/public URL ayarı `[DOĞRULA]` (S3 imzalı URL yerine kalıcı public URL hedeflenir, aksi halde CDN önbelleği bozulur).
+- **İstek gövdesi limiti** (~4.5 MB) → admin yüklemelerinde 4 MB sınırı `[DOĞRULA]`.
+- **Cron:** `vercel.json` `crons` → `/internal/cron/cleanup/` günde 1 kez (03:00 TR). Hobby sıklık kısıtı `[DOĞRULA]`.
+- **Domain:** Vercel'e özel domain eklenir; DNS kullanıcı tarafından; HTTPS sertifikası Vercel'den otomatik.
+- **Plan:** Platform ücretsiz ve reklamsız → Hobby ile başlanır. Hobby kişisel/ticari olmayan kullanım içindir; kullanım limitleri ve ileride olası bir gelir modeli için bkz. PROJECT_PLAN R1/K1.
+
+## 3. Supabase yapılandırması
+- **Bağlantı:** Uygulama (Vercel) → **Shared pooler, transaction mode, port 6543** bağlantı dizesi. Django ayarları: `CONN_MAX_AGE=0`, `CONN_HEALTH_CHECKS=False`, `DISABLE_SERVER_SIDE_CURSORS=True`, `OPTIONS={"sslmode": "require", "prepare_threshold": None}` `[DOĞRULA]` (transaction mode prepared statement desteklemiyor).
+- **Migration bağlantısı:** Session pooler (5432) veya direkt bağlantı (`DATABASE_URL_DIRECT`). Direkt bağlantı IPv6 olabilir; ev ağı IPv4 ise session pooler kullanılır.
+- **Bölge:** `eu-central-1` (Frankfurt) `[VARSAYIM K3]`.
+- **Storage:** Bucket `public-media` (public read). S3 erişim anahtarları Storage ayarlarından üretilir.
+- **Data API:** Kullanılmıyor → `SECURITY_PRIVACY.md` §3.
+- **Yedekleme:** Her iki proje Free planda (K2) → otomatik yedek sınırlı. Düzenli aralıklarla ve her riskli işlemden önce `pg_dump` (kullanıcının makinesinde, şifreli saklama). Hareketsizlikte duraklatma kuralı Faz 1'de doğrulanır `[DOĞRULA]`.
+
+## 4. Environment değişkenleri (`.env.example` içeriği — yalnızca adlar)
+```
+DJANGO_SETTINGS_MODULE=config.settings.prod
+DJANGO_SECRET_KEY=
+DJANGO_ALLOWED_HOSTS=
+DJANGO_CSRF_TRUSTED_ORIGINS=
+SITE_URL=                      # mutlak URL üretimi (OG, sitemap)
+ADMIN_URL=                     # ör. yonetim-xxxx/
+DATABASE_URL=                  # transaction pooler (6543)
+DATABASE_URL_DIRECT=           # migration için (5432) — Vercel'e KONMAZ
+SUPABASE_S3_ENDPOINT=
+SUPABASE_S3_REGION=
+SUPABASE_S3_ACCESS_KEY_ID=
+SUPABASE_S3_SECRET_ACCESS_KEY=
+SUPABASE_STORAGE_BUCKET=public-media
+SUPABASE_PUBLIC_MEDIA_URL=     # public okuma taban URL'si
+OPENAI_API_KEY=
+OPENAI_MODEL=
+AI_ENABLED=true
+AI_TIMEOUT_SECONDS=25
+AI_MONTHLY_BUDGET_USD=
+AI_DAILY_REQUEST_LIMIT=
+AI_CLIENT_DAILY_LIMIT=
+AI_SESSION_DAILY_LIMIT=
+AI_PRICE_INPUT_PER_MTOK=
+AI_PRICE_OUTPUT_PER_MTOK=
+CLIENT_KEY_SALT=               # IP HMAC tuzu
+CRON_SECRET=
+# Faz 8
+EMAIL_HOST= EMAIL_PORT= EMAIL_HOST_USER= EMAIL_HOST_PASSWORD= DEFAULT_FROM_EMAIL=
+```
+Vercel'de değişkenler ortam bazlı (Production / Preview / Development) ayrı girilir. Lokal: `.env` (gitignore'da).
+
+## 5. Migration süreci (kontrollü)
+1. Migration dosyası lokal üretilir, kodla birlikte PR'a girer, testler geçer.
+2. **Build sırasında veya istek sırasında migration çalıştırılmaz.**
+3. Staging: kullanıcı onayıyla, lokal makineden `DATABASE_URL_DIRECT` (staging) ile `python manage.py migrate`. Ardından preview deploy test edilir.
+4. Production: onay → `pg_dump` yedeği → geriye uyumlu migration (önce kolonu ekle, kodu deploy et, sonra eski kolonu kaldır — "genişlet/daralt" deseni) → `migrate` → deploy → smoke test.
+5. Geri dönüş: kod için Vercel "Instant Rollback"; veri için yedekten geri yükleme veya ters migration (her migration için `migrate <app> <önceki>` denenmiş olmalı).
+6. `createcachetable` ve ilk superuser oluşturma da aynı kontrollü yolla, bir kez.
+
+## 6. Deployment akışı
+```
+feature branch → PR → (GitHub) testler + lint → Vercel Preview (staging DB) → manuel kontrol
+→ onay → merge main → Vercel Production → smoke test → PROJECT_STATUS güncelle
+```
+- Claude Code commit/push/deploy işlemlerini yalnızca açık onayla yapar.
+- CI: GitHub Actions ile `ruff`, `manage.py check`, `manage.py test`, `makemigrations --check`, `pip-audit` `[VARSAYIM]` (GitHub Actions yeni bir hosting değil, repo özelliği; onayla eklenir).
+
+## 7. Deployment sonrası smoke test listesi
+- [ ] Ana sayfa, kategori, test detay 200 ve CSS yüklü
+- [ ] Bir test baştan sona çözülüyor, sonuç sayfası açılıyor
+- [ ] AI destekli testte AI paneli doluyor veya düzgün yedek mesaj veriyor
+- [ ] Paylaşım linki açılıyor, OG önizlemesi doğru (paylaşım hata ayıklayıcılarıyla)
+- [ ] Kart indirme çalışıyor (iOS Safari + Android Chrome)
+- [ ] Admin girişi çalışıyor, görsel yükleme Supabase'e gidiyor
+- [ ] `sitemap.xml`, `robots.txt` doğru; staging'de noindex
+- [ ] Güvenlik başlıkları (securityheaders benzeri kontrol), HTTPS yönlendirmesi
+- [ ] 404 ve 500 sayfaları
+- [ ] Vercel log'larında hata yok
+
+## 8. Anahtar sızıntısı / döndürme prosedürü
+1. İlgili sağlayıcıda anahtarı iptal et/yenile (OpenAI, Supabase DB parolası, S3 anahtarı, `SECRET_KEY`).
+2. Vercel env'i güncelle → yeniden deploy.
+3. Git geçmişinde sızıntı varsa: anahtar zaten iptal edildiği için geçmiş temizliği ikincil; yine de karar kullanıcıya.
+4. OpenAI kullanımını ve faturayı kontrol et.
+
+## 9. Kullanıcının yapacağı hesap/erişim adımları (özet; ilgili fazda ayrıntılı rehber verilir)
+1. **GitHub:** Özel repo oluştur (`benkimim`), Dependabot ve secret scanning'i aç.
+2. **Supabase:** İki proje oluştur (staging, prod), bölge Frankfurt, güçlü DB parolası; Connect → Transaction pooler ve Session pooler dizelerini kopyala; Storage → `public-media` bucket'ı (public); Storage ayarlarından S3 erişim anahtarı üret.
+3. **OpenAI:** platform.openai.com → iki proje (staging, prod) → her biri için API anahtarı → proje bazlı bütçe/limit uyarısı ayarla. Anahtarları yalnızca `.env` ve Vercel env'e gir; sohbete yapıştırma.
+4. **Vercel:** GitHub ile giriş → repoyu içe aktar → env değişkenlerini ortam bazlı gir → domain ekle (DNS kayıtlarını domain sağlayıcında gir).
+5. **Google Search Console:** Domain doğrulama, sitemap gönderimi (Faz 7).

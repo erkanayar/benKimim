@@ -1,0 +1,70 @@
+"""Production / staging settings (Vercel + Supabase).
+
+Values marked [DOĞRULA] in docs/DEPLOYMENT.md are verified in the Phase 1 deployment spike.
+"""
+
+from django.utils.csp import CSP
+
+from .base import *  # noqa: F403
+from .base import env
+
+DEBUG = False
+SECRET_KEY = env("DJANGO_SECRET_KEY")
+ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
+CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+# Supabase Supavisor transaction pooler (port 6543): no persistent connections,
+# no server-side cursors, prepared statements disabled.
+DATABASES = {"default": env.db("DATABASE_URL")}
+DATABASES["default"].update(
+    {
+        "CONN_MAX_AGE": 0,
+        "CONN_HEALTH_CHECKS": False,
+        "DISABLE_SERVER_SIDE_CURSORS": True,
+        "OPTIONS": {"sslmode": "require", "prepare_threshold": None},
+    }
+)
+
+# Media on Supabase Storage via its S3-compatible API; public, permanent URLs.
+SUPABASE_PUBLIC_MEDIA_URL = env("SUPABASE_PUBLIC_MEDIA_URL")
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "endpoint_url": env("SUPABASE_S3_ENDPOINT"),
+            "region_name": env("SUPABASE_S3_REGION"),
+            "access_key": env("SUPABASE_S3_ACCESS_KEY_ID"),
+            "secret_key": env("SUPABASE_S3_SECRET_ACCESS_KEY"),
+            "bucket_name": env("SUPABASE_STORAGE_BUCKET", default="public-media"),
+            "addressing_style": "path",
+            "signature_version": "s3v4",
+            "querystring_auth": False,
+            "file_overwrite": False,
+            # e.g. "<ref>.supabase.co/storage/v1/object/public/public-media" (no scheme)
+            "custom_domain": SUPABASE_PUBLIC_MEDIA_URL.removeprefix("https://").rstrip("/"),
+        },
+    },
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
+
+# Security (docs/SECURITY_PRIVACY.md §1).
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = True
+SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+_media_host = "https://" + SUPABASE_PUBLIC_MEDIA_URL.removeprefix("https://").split("/")[0]
+# Report-only first; switched to SECURE_CSP (enforce) in Phase 6.
+SECURE_CSP_REPORT_ONLY = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, CSP.NONCE],
+    "style-src": [CSP.SELF],
+    "img-src": [CSP.SELF, _media_host, "data:", "blob:"],
+    "font-src": [CSP.SELF],
+    "connect-src": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
+    "form-action": [CSP.SELF],
+    "base-uri": [CSP.SELF],
+}

@@ -1,0 +1,8 @@
+# Production dependencies (pinned). Vercel installs from this file.
+Django==6.1.4
+psycopg[binary]==3.3.9
+django-environ==0.14.0
+django-storages[s3]==1.14.6
+boto3==1.44.18
+Pillow==13.0.0
+whitenoise==6.12.0

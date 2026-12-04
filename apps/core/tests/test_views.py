@@ -1,0 +1,16 @@
+from django.test import TestCase
+from django.urls import reverse
+
+
+class HomeViewTests(TestCase):
+    def test_home_renders_brand(self):
+        response = self.client.get(reverse("core:home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Kendini keşfetmenin en eğlenceli yolu.")
+        self.assertContains(response, '<html lang="tr">', html=False)
+
+    def test_security_headers(self):
+        response = self.client.get(reverse("core:home"))
+        self.assertEqual(response["X-Frame-Options"], "DENY")
+        self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(response["Referrer-Policy"], "strict-origin-when-cross-origin")
