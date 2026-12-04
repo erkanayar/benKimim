@@ -27,9 +27,9 @@
 - [x] 2. `config/` + ayarlar `base/dev/test/prod`, env okuma, `apps/core` + `tr_slugify` (testli)
 - [~] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti — **self-host font bekliyor** (font dosyası indirme onayı gerekli)
 - [x] 4. `.gitignore`, `.env.example`, `README.md`
-- [ ] 5. Supabase staging bağlantısı + `migrate` + `createcachetable` (onayla; kullanıcı `.env`'e bilgileri girer)
-- [ ] 6. Storage: `public-media` bucket'ına deneme yüklemesi
-- [ ] 7. Vercel Preview deployment spike (onayla)
+- [~] 5. Supabase staging projesi `benkimim-staging` (ref `ydpmuzvuqgacwovezqbr`, eu-central-1, Free) açıldı; pooler host `aws-0-eu-central-1.pooler.supabase.com` doğrulandı; lokal `.env` hazır. **Bekleyen:** kullanıcı DB parolasını `.env`'e girer → `migrate` + `createcachetable`
+- [~] 6. Storage: `public-media` bucket'ı oluşturuldu (public, 4 MB, yalnızca JPEG/PNG/WebP). **Bekleyen:** kullanıcı S3 erişim anahtarını üretip `.env`'e girer → deneme yüklemesi
+- [ ] 7. Vercel spike: `vercel.json` (fra1) + `[tool.vercel.scripts] build` (Plan A) eklendi. **Engel:** Vercel MCP bağlantısının "erkan12" ekibine erişim izni yok (403); proje oluşturulamadı
 - [~] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar); sır taraması yapılmadı
 
 ### Faz 1 ara notlar (2026-12-04)
@@ -38,7 +38,9 @@
 - Lokal `.venv` Python **3.14** ile oluşturulmuştu (PyCharm); plan ve `.python-version` 3.13. Karar bekliyor.
 - Test çalıştırmasında WhiteNoise "No directory at staticfiles/" uyarısı veriyor (lokal `collectstatic` yapılmadığı için, işlevsel etkisi yok).
 - `git remote origin` = `https://github.com/erkanayar/benKimim.git` eklendi; `git ls-remote` SSL sertifika hatası verdi (`unable to get local issuer certificate`) — push öncesi çözülmeli.
-- Henüz commit yok.
+- GitHub'a push edildi (`main`, commit'ler `6ec8ee3`, `b4f08ba`). SSL sorunu repo bazlı `http.sslBackend=schannel` ile çözüldü.
+- Supabase: Data API kilidi uygulandı (`public` şemasında anon/authenticated için USAGE ve varsayılan yetkiler geri alındı). Security Advisor: uyarı yok.
+- Free plan limiti: organizasyonda 2 aktif proje var (`kararsizim` + `benkimim-staging`); ayrı production projesi için üçüncü ücretsiz proje açılamaz → yayın öncesi karar gerekli.
 
 ## Faz 0 görevleri
 - [x] Gereksinim analizi
