@@ -3,18 +3,18 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 2 — Veri modeli, test motoru, admin
-- **Durum:** Kod tamam; staging migration ve demo veri yapıldı; `1c35348` push edildi ve Vercel deploy'u başarılı. Kalan: admin'de manuel deneme
+- **Aktif faz:** Faz 3 — Tasarım sistemi ve genel sayfalar
+- **Durum:** Faz 2 kullanıcı onayıyla kapandı (2026-12-04); Faz 3 planlanıyor
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Admin'den manuel deneme (canlı admin girişi = çalışma zamanı DB doğrulaması; görsel yükleme dahil) → Faz 2 raporu.
+- **Sıradaki adım:** Faz 3 uygulaması (kararlar alındı, aşağıdaki karar kaydı).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
 |---|---|---|---|---|
 | 0 Planlama | ✅ Tamamlandı | 2026-12-04 | 2026-12-04 | Bu dosya |
 | 1 Kurulum + spike | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
-| 2 Veri modeli + motor + admin | 🟡 Devam ediyor | 2026-12-04 | | |
-| 3 Tasarım + genel sayfalar | ⚪ | | | |
+| 2 Veri modeli + motor + admin | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 2 raporu" |
+| 3 Tasarım + genel sayfalar | 🟡 Başladı | 2026-12-04 | | |
 | 4 Çözme + sonuç + paylaşım | ⚪ | | | |
 | 5 OpenAI | ⚪ | | | |
 | 6 Sağlamlaştırma | ⚪ | | | |
@@ -22,7 +22,45 @@
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
 
-## Faz 2 görevleri (aktif)
+## Faz 2 raporu — 2026-12-04
+### Yapılanlar
+- `catalog` (Category, Quiz) ve `quizzes` (Question, Option, Outcome, Trait, OptionWeight, QuizAttempt) modelleri; kısıtlar, indeksler, `clean()` kuralları, Türkçe benzersiz slug, `search_text`, `question_count` ve `version` sinyalleri.
+- Saf puanlama motoru: `range`, `outcome_match`, `trait_profile` stratejileri, registry, `ScoreResult`, cevap doğrulama.
+- Yayın doğrulayıcı ve yayın servisi (yayınla / arşive al / düzenlemeyle bozulan testi taslağa al).
+- Admin: inline'lar, soru sayfasında ağırlık matrisi, özellik başına hedef profil alanları, doğrula/yayınla/yayından kaldır eylemleri, ön izleme + deneme puanlama sayfası, salt okunur çözüm listesi, güvenli görsel yükleme (tür/boyut/piksel + yeniden kodlama, EXIF silme, rastgele ad).
+- `django-axes` (5 hata → 1 saat kilit, başarılı giriş logu kapalı, Vercel IP başlıkları), `coverage` (dev).
+- `seed_demo` komutu (`DEMO_SEED_ALLOWED` ile korumalı).
+- Staging: `migrate` (axes + catalog + quizzes) ve `seed_demo` kullanıcı onayıyla çalıştırıldı.
+- Commit'ler: `1c35348` (kod), `e8bf781` (durum + lokal port); ikisi de `main`'de.
+### Oluşturulan dosyalar
+`apps/core/{models,forms,images,net,slugs}.py`, `apps/core/tests/{test_images,test_helpers}.py`, `apps/catalog/{apps,models,admin}.py` + `migrations/0001_initial.py`, `apps/quizzes/{apps,models,signals,services,forms,admin,demo}.py`, `apps/quizzes/engine/{__init__,base,strategies,registry}.py`, `apps/quizzes/management/commands/seed_demo.py`, `apps/quizzes/migrations/0001_initial.py`, `apps/quizzes/tests/{factories,test_engine,test_models,test_services,test_admin}.py`, `templates/admin/quizzes/quiz/{change_form,preview}.html`.
+### Değiştirilen dosyalar
+`config/settings/{base,dev,test,prod}.py`, `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `.env.example`, `README.md`, `.claude/launch.json` (port 8010), `apps/core/tests/test_text.py`, `docs/DATABASE.md`, bu dosya.
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **115 geçti / 0 başarısız / 0 atlandı**.
+- `coverage`: motor + yayın servisi **%100**, toplam %99 (tamamlanma kriteri ≥ %90 karşılandı).
+- `ruff check`, `ruff format --check`, `manage.py check`, `makemigrations --check` temiz; staging'de `migrate --check` temiz.
+### Manuel kontroller
+- Yapılanlar: lokal admin'de tarayıcıyla giriş, test listesi, ön izlemede puanlama (beklenen sonuç ve yüzdeler), kapak görseli yükleme (yeniden kodlandı, UUID adı), sahte görselin reddi; staging tablolarının Data API'ye kapalı olduğu (SQL) ve Security Advisor (uyarı yok); staging'deki demo testlerin soru/sonuç/ağırlık sayıları; production ana sayfa ve admin giriş sayfası 200; Vercel'den çalışma zamanı DB yazımı (canlı hatalı giriş axes kaydı olarak DB'ye düştü).
+- **Yapılmayanlar:** canlı admin'e başarılı giriş ve Vercel üzerinden görsel yükleme (istek gövdesi limiti) — kullanıcının parolası gerekiyor, kullanıcı faz geçişini bu kontrol olmadan onayladı. Mobil cihaz kontrolü (genel arayüz yok).
+### Karşılaşılan sorunlar ve çözümleri
+- Migration'lar ilk üretimden sonra yeniden üretildi (kullanılmayan `upload_to` fonksiyonları kaldırıldı); hiçbir uzak DB'ye uygulanmadan önce yapıldı.
+- Lokal 8000 portunda başka bir süreç dinliyordu → dev önizleme portu 8010.
+- Kullanıcı staging'de süper kullanıcıyı zayıf parolayla (doğrulayıcı uyarısı atlanarak) oluşturdu; ardından `changepassword` ile değiştirdi. Yeni parolanın gücü doğrulanamadı.
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: Vercel → Supabase pooler çalışma zamanı erişimi; axes'ın Vercel'de DB'ye yazması; motorun üç stratejide beklenen sonuçları.
+- Doğrulanamayan: Vercel'in `X-Real-IP` başlığını kendisinin yazdığı (axes kaydı silindiği için IP değeri incelenmedi); Vercel 4.5 MB istek gövdesi limitinin admin yüklemesine etkisi.
+### Eksik kalanlar ve bilinen sorunlar
+- Canlıda görsel yükleme denemesi (bkz. yukarı).
+- Demo testler staging DB'de ve dolayısıyla production'da yayında; Faz 3'te genel sayfalar açılmadan önce arşivlenmeli veya silinmeli (onayla).
+- Süresi dolmuş axes kayıtlarının temizliği Faz 4 cron'una eklenecek.
+- WhiteNoise "No directory at staticfiles/" test uyarısı (etkisiz).
+### Kullanıcıdan beklenenler
+Faz 3 planı için kararlar (logo/favicon kaynağı, görsel boyutları, demo verinin canlıdaki durumu, Lighthouse ölçüm aracı); isteğe bağlı canlı görsel yükleme denemesi.
+### Sonraki faz için öneri
+Faz 3: tasarım token'ları + bileşenler, genel sayfalar (ana sayfa, tüm testler, kategori, arama, test detay, hata sayfaları), DatabaseCache ile blok önbelleği, SEO temeli, görsel optimizasyonu.
+
+## Faz 2 görevleri
 Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `coverage==7.18.0` (yalnızca dev).
 - [x] 1. `catalog`: `Category`, `Quiz` (DATABASE.md'deki alanlar + 4 indeks), Türkçe benzersiz slug (`apps/core/slugs.py`), `search_text` kayıtta otomatik.
 - [x] 2. `quizzes`: `Question`, `Option`, `Outcome`, `Trait`, `OptionWeight` (outcome XOR trait `CheckConstraint`, benzersizlik kısıtları), `QuizAttempt` (4 indeks; Faz 4'te doldurulacak). `clean()`: görsel alt metni, puan aralığı, hedef profil 0–100, liste alanları, ağırlığın aynı teste ait olması. Sinyaller: `question_count` ve yayındaki testte `version` artışı.
@@ -108,7 +146,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 - `anon` rolünde `public` şeması USAGE (tablo yetkisi yok); RLS ek katmanı Faz 6.
 - Production için ayrı Supabase projesi açılamıyor (Free 2 proje sınırı).
 ### Kullanıcıdan beklenenler
-- Faz 2: canlı admin'e giriş yapıp bir kapak görseli yüklemeniz (Vercel istek gövdesi limiti kontrolü).
+- (İsteğe bağlı) canlı admin'de kapak görseli yükleme (Vercel istek gövdesi limiti kontrolü).
 - (İsteğe bağlı) Vercel MCP bağlantısına "erkan12" ekibi için erişim izni — build/runtime loglarını okuyabilmek için.
 - Faz 5 öncesi: OpenAI panelinde proje bütçesine sert limit (K8).
 - Yayın öncesi: production veritabanı kararı (Free planda 2 proje sınırı dolu).
@@ -133,6 +171,11 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | K7/K8: toplam OpenAI kredisi 4 USD → en ucuz model, aylık 1 USD, günde 30 üretim, istemci/oturum günde 2 | Kullanıcı kararı | **Kesin** |
 | 2026-12-04 | Varsayılan branch `main` | Plan ile uyum | **Kesin** |
 | 2026-12-04 | Faz 1 onaylandı, Faz 2 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-04 | Faz 2 onaylandı (canlı görsel yükleme denemesi yapılmadan), Faz 3 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-04 | Faz 3: demo testler Faz 7'ye kadar canlıda görünür kalır; Faz 7 öncesi arşivlenir (onayla) | Gerçek içerik gelene kadar sayfalar boş kalmasın | **Kesin** (kullanıcı kararı) |
+| 2026-12-04 | Faz 3: Lighthouse ölçümü PageSpeed Insights ile (production adresi) | Yeni paket gerekmez | **Kesin** (kullanıcı kararı) |
+| 2026-12-04 | Faz 3: logo/favicon basit SVG olarak çizilir (Nunito yazı logosu + soru işareti simgesi) | Sonradan değiştirilebilir | **Kesin** (kullanıcı kararı) |
+| 2026-12-04 | Faz 3: kapak görsellerinden yüklemede 2 WebP boyutu (480/960 px) üretilir, `srcset` ile kullanılır | Mobil performans; model alanı + migration gerekir (staging'de ayrıca onay) | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | `django-axes==9.1.0` (admin brute force) ve `coverage==7.18.0` (dev) eklendi | Faz 0/1 önerisi; Django'da yerleşik karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-04 | Ağırlıklar ayrı ekran yerine soru sayfasındaki seçenek inline'ında "matris" sütunları olarak girilir | Ek ekran/onay gerektirmeden admin'den kod yazmadan içerik girişi | Uygulandı |
 | 2026-12-04 | "Yayından kaldır" = `archived`; yayındaki test düzenlemeyle geçersizleşirse `draft` | Geçmiş sonuçlar korunur; hatalı içerik yayında kalmaz | Uygulandı |
