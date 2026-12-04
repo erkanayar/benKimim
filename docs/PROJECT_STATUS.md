@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 2 — Veri modeli, test motoru, admin
-- **Durum:** Kod ve testler lokal olarak tamam; staging migration yapıldı. Staging'de demo veri ve commit/push **kullanıcı onayı bekliyor**
+- **Durum:** Kod tamam; staging migration ve demo veri yapıldı; `1c35348` push edildi ve Vercel deploy'u başarılı. Kalan: admin'de manuel deneme
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Onaylar → commit/push (staging şeması hazır olduğu için artık güvenli) + staging `seed_demo` → admin'den manuel deneme (görsel yükleme dahil) → Faz 2 raporu.
+- **Sıradaki adım:** Admin'den manuel deneme (canlı admin girişi = çalışma zamanı DB doğrulaması; görsel yükleme dahil) → Faz 2 raporu.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -32,14 +32,19 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 - [x] 6. Admin URL env'den (Faz 1). `django-axes`: 5 hatalı denemede IP+kullanıcı adı 1 saat kilit (429), başarılı giriş logu kapalı (veri minimizasyonu), IP Vercel'de `X-Real-IP`/`X-Forwarded-For`'dan (`apps/core/net.py`).
 - [x] 7. `manage.py seed_demo` (her stratejiden 1 yayında demo test; `DEMO_SEED_ALLOWED` kapalıysa çalışmaz). Lokal SQLite'ta çalıştırıldı: 3 test doğrulandı ve yayınlandı.
 - [x] 8. Staging (`benkimim-staging`): `migrate` kullanıcı onayıyla çalıştırıldı (2026-12-04, direkt bağlantı): axes 0001–0010, `catalog.0001`, `quizzes.0001`; `migrate --check` temiz. Yeni 12 tablo anon/authenticated'a kapalı (SELECT yetkisi yok), Security Advisor uyarısı yok.
-- [ ] 9. Staging'de `seed_demo` (`DEMO_SEED_ALLOWED=true` yalnızca o komut için) — **onay bekliyor**.
-- [ ] 10. Admin'de manuel deneme (tarayıcı): üç stratejide test oluşturma/yayınlama, görsel yükleme; Vercel'de admin görsel yükleme denemesi (Faz 1'den kalan gövde limiti kontrolü; deploy gerektirir).
+- [x] 9. Staging'de `seed_demo` kullanıcı onayıyla çalıştırıldı (2026-12-04; `DEMO_SEED_ALLOWED=true` yalnızca o komut için): `demo` kategorisinde 3 yayında test (range 3 soru/3 sonuç; outcome_match 3 soru/3 sonuç/9 ağırlık; trait_profile 3 soru/4 sonuç/8 ağırlık), hepsi doğrulayıcıdan geçti. Not: production da bu veritabanını kullandığı için demo testler production'da da var (henüz genel sayfa yok).
+- [~] 10. Admin'de manuel deneme:
+  - Lokal (2026-12-04, uygulama içi tarayıcı, `localhost:8010`, yalnızca lokal test yöneticisi): giriş, test listesi (3 demo, sayaçlar doğru), ön izlemede puanlama (2 Tilki + 1 Baykuş cevabı → Tilki 4 / Baykuş 2, %67/%33/%0), kapak görseli yükleme (PNG yeniden kodlandı, rastgele UUID adıyla `quizzes/covers/`'a kaydedildi), sahte görsel (`.png` uzantılı SVG metni) reddedildi. Konsol ve sunucu hatası yok.
+  - Canlı: Vercel'den çalışma zamanında DB yazımı **doğrulandı** — canlı admin'deki bir hatalı giriş denemesi axes tarafından staging DB'ye yazıldı (`axes_reset` 1 kayıt sildi).
+  - **Yapılmadı:** canlı admin'e başarılı giriş ve Vercel üzerinden görsel yükleme (istek gövdesi limiti) — kullanıcının parolasıyla giriş gerekiyor.
 
 ### Faz 2 ara notlar (2026-12-04)
 - Testler: `python manage.py test --settings=config.settings.test` → **115 geçti / 0 başarısız / 0 atlandı**.
 - Kapsam (`coverage`): motor + yayın servisi **%100** (`apps/quizzes/engine/*`, `services.py`); toplam %99 (`config/settings/dev.py` testlerde yüklenmiyor).
 - `ruff check`, `ruff format --check`, `manage.py check`, `makemigrations --check` temiz.
 - Admin sayfaları yalnızca Django test istemcisiyle doğrulandı (render, form gönderimi, eylemler, kilitlenme). **Tarayıcıda manuel kontrol henüz yapılmadı.**
+- Deploy (2026-12-04): `1c35348` Vercel'de başarılı (GitHub commit durumu); production ana sayfa 200, admin giriş sayfası 200 (CSRF formu geliyor). Çalışma zamanı DB erişimi sonradan doğrulandı (madde 10).
+- `.claude/launch.json` dev portu 8000 → 8010 (8000'de başka bir yerel süreç dinliyordu). Lokal test yöneticisi `localadmin` yalnızca `db.sqlite3`'te; bilgileri git'e girmeyen `.env`'de.
 - Bilinen: WhiteNoise "No directory at staticfiles/" uyarısı testlerde sürüyor (Faz 1'den, etkisiz). Görsel yükleme yolları sabit klasörler (`quizzes/covers/` vb.), dosya adları rastgele UUID.
 - Doğrulanmadı: Vercel'in `X-Real-IP` başlığını kendisinin yazdığı (Vercel dokümanına dayanıyor; canlıda axes kaydıyla kontrol edilecek). Süresi dolmuş axes kayıtlarının temizliği Faz 4 cron'una eklenecek (`axes_reset` komutları mevcut).
 
@@ -103,7 +108,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 - `anon` rolünde `public` şeması USAGE (tablo yetkisi yok); RLS ek katmanı Faz 6.
 - Production için ayrı Supabase projesi açılamıyor (Free 2 proje sınırı).
 ### Kullanıcıdan beklenenler
-- Faz 2: staging'de `seed_demo` onayı; commit/push onayı.
+- Faz 2: canlı admin'e giriş yapıp bir kapak görseli yüklemeniz (Vercel istek gövdesi limiti kontrolü).
 - (İsteğe bağlı) Vercel MCP bağlantısına "erkan12" ekibi için erişim izni — build/runtime loglarını okuyabilmek için.
 - Faz 5 öncesi: OpenAI panelinde proje bütçesine sert limit (K8).
 - Yayın öncesi: production veritabanı kararı (Free planda 2 proje sınırı dolu).
@@ -137,7 +142,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 ## Doğrulanacaklar (Faz 1 spike)
 - [x] Vercel'de Tailwind derleme adımı ile otomatik `collectstatic` sırası (Plan A çalışıyor)
 - [x] Vercel Python sürüm desteği (3.12–3.14) ve bölge ayarı (`fra1` doğrulandı)
-- [~] psycopg + Supavisor transaction mode: lokalden 6543 bağlantısı `prepare_threshold=None` ile çalıştı; Vercel'den çalışma zamanı sorgusu henüz yok
+- [x] psycopg + Supavisor transaction mode: lokalden 6543 bağlantısı `prepare_threshold=None` ile çalıştı; Vercel'den çalışma zamanı DB yazımı doğrulandı (2026-12-04, axes kaydı)
 - [x] Supabase Free: 7 gün düşük DB aktivitesinde duraklatma (öncesinde uyarı e-postası; 90 gün içinde geri açılabilir); Free planda yedekler indirilemez → `pg_dump` şart (kaynak: supabase.com/docs/guides/platform/free-project-pausing)
 - [x] Supabase Storage public URL: `https://<ref>.supabase.co/storage/v1/object/public/public-media/...` çalışıyor (`custom_domain` ayarı doğru). Canvas için CORS Faz 4'te kontrol edilecek.
 - [ ] Vercel istek gövdesi limiti ve admin yüklemeleri → Faz 2'de görsel yüklemeyle gerçek deneme
