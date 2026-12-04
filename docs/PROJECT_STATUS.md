@@ -38,12 +38,12 @@
   - Preview ve `-erkan12.vercel.app` adresleri Vercel Deployment Protection ile korunuyor (girişsiz 302 → SSO). Bilinçli olarak açık bırakıldı.
   - **Doğrulanmadı:** Vercel'den çalışma zamanında DB sorgusu (henüz DB'ye dokunan sayfa yok; Faz 2/3'te ilk sorgulu sayfada doğrulanacak). Vercel MCP ekip erişimi hâlâ yok (403) → build/runtime loglarına erişilemedi.
   - İyileştirme notu (Faz 6): `/static/` hash'li dosyalar `Cache-Control: max-age=0` ile geliyor → uzun süreli önbellek başlığı eklenecek.
-- [~] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar); sır taraması yapılmadı
+- [x] 8. Güvenlik temeli: prod ayarlarıyla `check --deploy` yalnızca 2 HSTS uyarısı (W005, W021 — domain kesinleşince karar). Sır taraması (2026-12-04, git geçmişinin tamamı): `.env` hiç commit edilmemiş; anahtar kalıpları (OpenAI, JWT, AWS, GitHub, parolalı DB URL, private key) bulunmadı; `.env`'deki gerçek değerlerin hiçbiri geçmişte yok.
 
 ### Faz 1 ara notlar (2026-12-04)
 - Testler: `python manage.py test --settings=config.settings.test` → 13 geçti, 0 başarısız. `ruff check` temiz, `manage.py check` temiz, `makemigrations --check` değişiklik yok.
 - Lokal `runserver` ile geçici ana sayfa derlenmiş CSS ile açıldı, konsol hatası yok.
-- Python sürümü: kullanıcı kararıyla 3.14 (`.python-version`, `requires-python`, ruff hedefi güncellendi).
+- Python sürümü: kullanıcı kararıyla 3.14 (`.python-version`, `requires-python`, ruff hedefi güncellendi). Vercel deploy'u (`a005d6b`) 3.14 ile Ready; production 200 + CSS 200.
 - Test çalıştırmasında WhiteNoise "No directory at staticfiles/" uyarısı veriyor (lokal `collectstatic` yapılmadığı için, işlevsel etkisi yok).
 - Lokal makinede HTTPS doğrulaması Windows deposundaki ek bir kök sertifikaya bağlı (muhtemelen antivirüs/ağ filtresi). git için repo bazlı `http.sslBackend=schannel` ayarlandı; Python/boto3 lokal testlerinde Windows sertifikaları geçici bir CA dosyasına aktarılıp `AWS_CA_BUNDLE` ile kullanıldı. Vercel'i etkilemez.
 - GitHub'a push edildi (`main`, commit'ler `6ec8ee3`, `b4f08ba`). SSL sorunu repo bazlı `http.sslBackend=schannel` ile çözüldü.
