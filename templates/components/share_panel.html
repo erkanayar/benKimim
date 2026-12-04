@@ -1,0 +1,16 @@
+{% load i18n static %}{% comment %}Params: share_url (absolute), share_text, card (dict for the downloadable card, optional).{% endcomment %}
+<section aria-labelledby="paylas" class="card p-6" data-share data-url="{{ share_url }}" data-text="{{ share_text }}"
+  data-text-copied="{% translate 'Bağlantı kopyalandı!' %}" data-text-copy-failed="{% translate 'Kopyalanamadı; adresi elle kopyalayabilirsin.' %}" data-text-card-failed="{% translate 'Kart oluşturulamadı. Tekrar dener misin?' %}">
+  <h2 id="paylas" class="text-lg">{% translate "Sonucunu paylaş" %}</h2>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class="btn btn-primary hidden" data-share-native>{% translate "Paylaş" %}</button>
+    <a class="btn btn-secondary" href="https://wa.me/?text={{ share_text|add:' '|add:share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="btn btn-secondary" href="https://x.com/intent/post?text={{ share_text|urlencode:'' }}&amp;url={{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer">X</a>
+    <button type="button" class="btn btn-secondary hidden" data-share-copy>{% translate "Bağlantıyı kopyala" %}</button>
+    {% if card %}<button type="button" class="btn btn-secondary hidden" data-share-card
+      data-card-quiz="{{ card.quiz }}" data-card-title="{{ card.title }}" data-card-text="{{ card.text }}" data-card-image="{{ card.image }}"
+      data-card-logo="{% static 'img/logo.svg' %}" data-card-site="{{ card.site }}" data-card-filename="{{ card.filename }}">{% translate "Sonuç kartını indir" %}</button>{% endif %}
+  </div>
+  <p class="mt-3 min-h-6 text-sm font-semibold text-brand-800" aria-live="polite" data-share-status></p>
+  <p class="text-xs text-ink-600">{% translate "Paylaşılan bağlantı yalnızca sonuç tipini gösterir; cevapların paylaşılmaz." %}</p>
+</section>

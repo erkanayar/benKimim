@@ -28,3 +28,6 @@ OPENAI_API_KEY = ""
 
 DEMO_SEED_ALLOWED = True
 AXES_VERBOSE = False
+
+CLIENT_KEY_SALT = "test-salt"
+CRON_SECRET = "test-cron-secret"

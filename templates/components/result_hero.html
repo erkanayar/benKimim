@@ -1,0 +1,7 @@
+{% load i18n %}{% comment %}Params: outcome (dict or Outcome-like: title, short_description, image.url/alt), quiz, kicker.{% endcomment %}
+<section class="hero-gradient overflow-hidden rounded-card px-6 py-8 text-center md:px-12 md:py-12">
+  {% if kicker %}<p class="text-sm font-bold text-brand-800">{{ kicker }}</p>{% endif %}
+  {% if image_url %}<img src="{{ image_url }}" alt="{{ image_alt }}" width="320" height="320" fetchpriority="high" class="mx-auto mt-4 size-40 rounded-full object-cover shadow-soft ring-4 ring-surface md:size-48">{% endif %}
+  <h1 class="mt-4 text-[1.75rem] md:text-[2.5rem]">{{ title }}</h1>
+  <p class="mx-auto mt-3 max-w-xl text-lg text-ink-900">{{ text }}</p>
+</section>

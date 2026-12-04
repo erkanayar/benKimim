@@ -128,6 +128,8 @@ ScoreResult = { outcome_id, total_points | None, outcome_scores: {outcome_id: in
 6. Motor puanlar → `QuizAttempt` (+ cevap ve sonuç anlık görüntüsü) kaydedilir → `quiz.completion_count` atomik artırılır (`F()`), → 303 redirect `/sonuc/<uuid>/`. `localStorage` kaydı temizlenir.
 7. JS kapalıysa: `<noscript>` ile tüm soruların tek formda gösterildiği yedek akış `[VARSAYIM]` (SEO ve erişilebilirlik için ucuz bir güvence).
 
+**Uygulama (Faz 4):** `json_script` yükü yerine sorular sunucuda tek bir `<form>` içinde radyo grupları olarak basılır (`templates/quizzes/play.html`); yalnızca soru/seçenek metni, görseli ve ID'si vardır, puan/ağırlık/sonuç kuralı yoktur. `static/js/quiz-player.js` bu formu tek soruluk akışa çevirir (ilerleme, geri/ileri, dokunma ve 1–9 tuşlarıyla otomatik ilerleme — ok tuşları yalnızca seçimi değiştirir —, Enter, `localStorage` ile devam). JS yoksa aynı form tek sayfada çalışır; ayrı bir `<noscript>` kopyası gerekmez. Gönderim `fetch` + `Accept: application/json` ile `{redirect}` veya `{error, message, question_id}` alır; JS'siz gönderimde 303 veya hatalı soruyu işaretleyen 400 sayfası döner. Mantık `apps/quizzes/play.py`; soru listesi ve motor snapshot'ı `quiz:<id>:v<version>` anahtarıyla 1 saat önbellekte.
+
 ### 5.5 Sonuç sayfası ve sahiplik
 - `QuizAttempt.public_id` (UUID4, tahmin edilemez). Erişim: (a) `request.session["attempts"]` içinde bu ID varsa veya (b) Faz 8'de `attempt.user == request.user`. Aksi halde 404 (IDOR koruması; UUID tek başına yetki değildir).
 - Sonuç bileşenleri teste göre: `Quiz.result_layout` alanı (`card`, `profile`, `match_list` `[VARSAYIM]`) + Outcome'da dolu olan alanlar. Şablon, boş bileşeni hiç render etmez → her test kendi sonuç ekranına sahip olur, yeni şablon yazmak gerekmez.

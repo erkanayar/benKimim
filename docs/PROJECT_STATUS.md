@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 3 — Tasarım sistemi ve genel sayfalar
-- **Durum:** Faz 3 yayında (`4bcfde0`), kullanıcı görsel onayı verildi (2026-12-04), rapor yazıldı; Faz 4'e geçiş onayı bekleniyor
+- **Aktif faz:** Faz 4 — Test çözme, sonuç ve paylaşım
+- **Durum:** Faz 4 kodu lokalde tamam ve testli; commit/push, Vercel env değişkenleri, canlı doğrulama ve gerçek cihaz denemesi bekleniyor
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Kullanıcıdan Faz 4'e geçiş onayı ve `SEO_NOINDEX` kararı.
+- **Sıradaki adım:** Onayla commit + push → kullanıcı Vercel'e `CRON_SECRET` ve `CLIENT_KEY_SALT` girer → canlı akış ve cron denemesi → iOS Safari / Android Chrome denemesi. Açık karar: `SEO_NOINDEX`.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -14,13 +14,33 @@
 | 0 Planlama | ✅ Tamamlandı | 2026-12-04 | 2026-12-04 | Bu dosya |
 | 1 Kurulum + spike | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
 | 2 Veri modeli + motor + admin | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 2 raporu" |
-| 3 Tasarım + genel sayfalar | 🟢 Rapor yazıldı (görsel onay 2026-12-04), faz geçiş onayı bekleniyor | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
-| 4 Çözme + sonuç + paylaşım | ⚪ | | | |
+| 3 Tasarım + genel sayfalar | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
+| 4 Çözme + sonuç + paylaşım | 🟡 Başladı | 2026-12-04 | | |
 | 5 OpenAI | ⚪ | | | |
 | 6 Sağlamlaştırma | ⚪ | | | |
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 4 görevleri
+Yeni paket yok, model değişikliği yok (Faz 2'deki `QuizAttempt` kullanıldı) → staging migrate gerekmedi.
+- [x] 1. `/test/<slug>/coz/`: sunucu tarafında basılan radyo formu + `static/js/quiz-player.js` (ilerleme çubuğu, geri/ileri, cevap değiştirme, 1–9/Enter, dokununca otomatik ilerleme, `localStorage` ile devam ve sürüm kontrolü). JS'siz aynı form tek sayfada çalışır. noindex, canonical → detay. Detaydaki "Teste başla" aktif.
+- [x] 2. `POST /test/<slug>/tamamla/` (`apps/quizzes/play.py`): CSRF, sürüm/eksik/yabancı seçenek doğrulaması (ilgili soruyla), motor, `QuizAttempt` (cevap + sonuç snapshot'ı, `answers_hash`, günlük tuzlu HMAC `client_key`, `expires_at` = +30 gün), `completion_count` için `F()`, oturuma sahiplik, rate limit (dakikada 10 → 429). JSON veya 303.
+- [x] 3. `/sonuc/<uuid>/`: yalnızca sahip oturum (aksi 404), süresi dolan 404, `Cache-Control: no-store, private`, `X-Robots-Tag`, `result_layout`'a göre bileşenler (`result_hero`, `result_traits`, `result_matches`, `result_list`, `disclaimer`), tekrar çöz, benzer testler.
+- [x] 4. `/test/<slug>/sonuc/<outcome-slug>/`: genel sonuç tipi + "Sen de çöz", OG görseli (paylaşım görseli → OG → kapak → varsayılan), noindex, CDN önbelleği.
+- [x] 5. Paylaşım paneli (`share_panel` + `static/js/result.js`): Web Share, bağlantı kopyalama, WhatsApp/X linkleri, canvas ile 1080×1350 PNG kart (indirme veya dosya paylaşımı; görselsiz sonuçta "?" yer tutucu).
+- [x] 6. `/internal/cron/cleanup/` (Bearer `CRON_SECRET`, aksi 404) + `vercel.json` günlük cron (00:00 UTC).
+- [~] 7. Commit + push kullanıcı onayıyla yapıldı (2026-12-04); Vercel'de `CRON_SECRET`, `CLIENT_KEY_SALT` (kullanıcı girer, bekleniyor).
+- [ ] 8. Canlı akış + cron denemesi; iOS Safari ve Android Chrome'da gerçek cihaz denemesi (kullanıcı).
+
+### Faz 4 ara notlar (2026-12-04)
+- Testler: **190 geçti / 0 başarısız** (Faz 3: 158). Coverage toplam %98; `play.py` %98, `quizzes/views.py` %95, `core/clients.py` %86.
+- Kapsanan: uçtan uca akış (JSON ve 303), eksik cevap, başka sorunun/testin seçeneği, başka testin sorusu, bozuk değer, eski sürüm (içerik değişince), CSRF 403, GET 405, rate limit 429, JS'siz hata sayfası (seçimler korunur), IDOR (başka oturum 404), süresi dolan sonuç, snapshot'ın sonraki düzenlemelerden etkilenmemesi, escape, profil düzeni, genel sonuç sayfası, cron (yanlış/eksik token 404, CSRF'siz POST, üye sonuçlarının kalması), istemci anahtarı.
+- `ruff format --check`, `ruff check`, `manage.py check`, `makemigrations --check` temiz.
+- Lokal tarayıcı (masaüstü + 375 px): dokunarak ilerleme, yenilemede devam (2/3'ten), 2 ve 3 tuşlarıyla seçim, Enter ile gönderim → `/sonuc/<uuid>/`, `localStorage` temizlendi; paylaşım butonları görünür; kart 1080×1350 PNG (indirme sayfa içinde yakalanarak kontrol edildi, dosya indirilmedi); genel sonuç sayfası; konsol hatası ve yatay taşma yok.
+- Supabase Storage `Access-Control-Allow-Origin: *` döndürüyor (yalnızca hata yanıtında görüldü; gerçek bir görselle canvas denemesi yapılmadı). CORS başarısız olursa kart görselsiz çizilir.
+- Bilinen: eşleşme yüzdeleri motorun "skor / mümkün en yüksek skor" tanımıyla hesaplanıyor (3 soruda her sonuca 1 puan → %33). `completion_count` `update()` ile arttığı için popüler sıralaması önbellek süresi (5 dk) kadar gecikmeli.
+- Oturum çerezi yalnızca test tamamlanınca oluşur; genel sayfalar çerezsiz kalır.
 
 ## Faz 3 raporu — 2026-12-04
 ### Yapılanlar
@@ -251,6 +271,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | Faz 3: Lighthouse ölçümü PageSpeed Insights ile (production adresi) | Yeni paket gerekmez | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Faz 3: logo/favicon basit SVG olarak çizilir (Nunito yazı logosu + soru işareti simgesi) | Sonradan değiştirilebilir | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Faz 3 görsel tasarımı onaylandı | Kullanıcı onayı | **Kesin** |
+| 2026-12-04 | Faz 3 onaylandı, Faz 4 başladı | Kullanıcı onayı | **Kesin** |
 | 2026-12-04 | Faz 3: kapak görsellerinden yüklemede 2 WebP boyutu (480/960 px) üretilir, `srcset` ile kullanılır | Mobil performans; model alanı + migration gerekir (staging'de ayrıca onay) | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | `django-axes==9.1.0` (admin brute force) ve `coverage==7.18.0` (dev) eklendi | Faz 0/1 önerisi; Django'da yerleşik karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-04 | Ağırlıklar ayrı ekran yerine soru sayfasındaki seçenek inline'ında "matris" sütunları olarak girilir | Ek ekran/onay gerektirmeden admin'den kod yazmadan içerik girişi | Uygulandı |

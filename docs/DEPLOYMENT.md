@@ -25,6 +25,7 @@ Staging ve production verileri **asla** paylaşılmaz; aynı veritabanı kullan�
 - **Medya:** `STORAGES["default"]` → `django-storages` S3 backend, Supabase Storage S3 endpoint'i (`https://<ref>.storage.supabase.co/storage/v1/s3`), path-style adresleme, bölge = proje bölgesi. Herkese açık okuma için `AWS_S3_CUSTOM_DOMAIN`/public URL ayarı `[DOĞRULA]` (S3 imzalı URL yerine kalıcı public URL hedeflenir, aksi halde CDN önbelleği bozulur).
 - **İstek gövdesi limiti** (~4.5 MB) → admin yüklemelerinde 4 MB sınırı `[DOĞRULA]`.
 - **Cron:** `vercel.json` `crons` → `/internal/cron/cleanup/` günde 1 kez (03:00 TR). Hobby sıklık kısıtı `[DOĞRULA]`.
+- Uygulama (Faz 4): `"schedule": "0 0 * * *"` (UTC). Endpoint `CRON_SECRET` boşsa veya `Authorization: Bearer` başlığı tutmazsa 404 döner; süresi dolan misafir sonuçlarını, oturumları ve soğuma süresi geçmiş axes kayıtlarını siler, sayıları JSON olarak döndürür. `CLIENT_KEY_SALT` boşsa `SECRET_KEY` kullanılır (lokal kolaylık); Vercel'de ayrı değer girilmeli.
 - **Domain:** Vercel'e özel domain eklenir; DNS kullanıcı tarafından; HTTPS sertifikası Vercel'den otomatik.
 - **Plan:** Platform ücretsiz ve reklamsız → Hobby ile başlanır. Hobby kişisel/ticari olmayan kullanım içindir; kullanım limitleri ve ileride olası bir gelir modeli için bkz. PROJECT_PLAN R1/K1.
 

@@ -136,6 +136,15 @@ AXES_CLIENT_IP_CALLABLE = "apps.core.net.client_ip"
 # Proxy IP headers are trusted only where the platform sets them (prod.py).
 TRUST_PROXY_IP_HEADERS = False
 
+# Guest results (docs/DATABASE.md §3) and the complete endpoint's rate limit.
+ATTEMPT_RETENTION_DAYS = 30
+COMPLETE_RATE_LIMIT = 10  # submissions per client per minute
+# HMAC salt for pseudonymous client keys (raw IPs are never stored). Falls back to
+# SECRET_KEY when unset so local development works; set it on Vercel.
+CLIENT_KEY_SALT = env("CLIENT_KEY_SALT", default="")
+# Vercel Cron sends "Authorization: Bearer <CRON_SECRET>"; empty disables the endpoint.
+CRON_SECRET = env("CRON_SECRET", default="")
+
 # `manage.py seed_demo` refuses to run unless this is on (dev/test, or set for staging).
 DEMO_SEED_ALLOWED = env.bool("DEMO_SEED_ALLOWED", default=False)
 

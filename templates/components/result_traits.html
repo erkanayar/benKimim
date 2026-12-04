@@ -1,0 +1,10 @@
+{% load i18n %}{% comment %}Params: traits [{name, score}].{% endcomment %}
+{% if traits %}<section aria-labelledby="ozellikler" class="card p-6 md:p-8">
+  <h2 id="ozellikler" class="text-xl md:text-2xl">{% translate "Profilin" %}</h2>
+  <ul class="mt-5 flex flex-col gap-4">
+    {% for trait in traits %}<li>
+      <div class="flex justify-between text-sm font-bold"><span>{{ trait.name }}</span><span class="text-brand-700">%{{ trait.score }}</span></div>
+      <meter class="result-meter mt-1.5" min="0" max="100" value="{{ trait.score }}">%{{ trait.score }}</meter>
+    </li>{% endfor %}
+  </ul>
+</section>{% endif %}

@@ -30,7 +30,7 @@
 | IDOR | Kişisel sonuçlar oturum/kullanıcı sahipliği ile kontrol; UUID tek başına yetki değil; sahip değilse 404. Admin dışında ID tabanlı erişim yok. |
 | Sonuç manipülasyonu | Puanlama sunucuda; istemciye ağırlık gönderilmez; gelen cevaplar soru/seçenek eşleşmesiyle doğrulanır; tek POST'ta tüm cevaplar. |
 | Brute force | `django-axes` (admin ve Faz 8 login): 5 hatalı deneme → 30 dk kilit (IP+kullanıcı adı). |
-| Rate limiting | DB tabanlı sayaçlarla: `tamamla` endpoint'i (istemci başına dakikada 10), AI endpoint'i (kota sistemi), arama (dakikada 30) `[VARSAYIM]`. Ek olarak Vercel Firewall kuralları değerlendirilir (plan kapsamı `[DOĞRULA]`). |
+| Rate limiting | Uygulama (Faz 4): `tamamla` için `apps/core/clients.py` → DatabaseCache'te sabit pencereli sayaç (istemci anahtarı başına dakikada `COMPLETE_RATE_LIMIT`=10, aşımda 429). Plan: DB tabanlı sayaçlarla: `tamamla` endpoint'i (istemci başına dakikada 10), AI endpoint'i (kota sistemi), arama (dakikada 30) `[VARSAYIM]`. Ek olarak Vercel Firewall kuralları değerlendirilir (plan kapsamı `[DOĞRULA]`). |
 | Bot/spam | MVP'de form yok (iletişim sayfası e-posta adresi gösterir `[VARSAYIM]`). Faz 8 kayıt formunda honeypot alanı + rate limit; gerekirse CAPTCHA (onayla, gizlilik etkisiyle birlikte). |
 | Dosya yükleme | Yalnızca staff (admin). Uzantı + içerik doğrulama (Pillow ile açılabilir mi), izinli türler JPEG/PNG/WebP (SVG yüklemesi yasak), ≤ 4 MB, yeniden kodlama (EXIF temizlenir), rastgele dosya adı. |
 | Admin | Tahmin edilemez URL (env), güçlü parola, `django-axes`, minimum staff hesabı, `robots.txt`'de değil (gizli yol ifşa edilmez), 2FA Faz 6'da değerlendirilir. |

@@ -19,7 +19,7 @@
   <main id="main" class="flex-1">
     {% block content %}{% endblock %}
   </main>
-  {% include "components/footer.html" %}
+  {% block footer %}{% include "components/footer.html" %}{% endblock %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

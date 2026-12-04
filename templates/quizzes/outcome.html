@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block navbar %}{% include "components/navbar.html" with active="quizzes" only %}{% endblock %}
+{% block content %}
+<article class="container-page max-w-3xl pt-6 md:pt-10">
+  {% blocktranslate with quiz=quiz.title asvar kicker %}“{{ quiz }}” sonucu{% endblocktranslate %}
+  {% include "components/result_hero.html" with title=outcome.title text=outcome.short_description image_url=image_url image_alt=outcome.image_alt kicker=kicker only %}
+  <div class="card mt-6 flex flex-col items-center gap-3 p-6 text-center md:p-8">
+    <h2 class="text-xl md:text-2xl">{% translate "Sen hangisisin?" %}</h2>
+    <p class="text-ink-600">{% blocktranslate count questions=quiz.question_count %}{{ questions }} soruluk kısa bir test; sonucun hemen ekranda.{% plural %}{{ questions }} soruluk kısa bir test; sonucun hemen ekranda.{% endblocktranslate %}</p>
+    <a href="{% url 'quizzes:play' quiz.slug %}" class="btn btn-primary">{% include "components/icon.html" with name="play" only %}{% translate "Sen de çöz" %}</a>
+  </div>
+  {% if outcome.long_description %}<section aria-labelledby="aciklama" class="card mt-6 p-6 md:p-8">
+    <h2 id="aciklama" class="text-xl md:text-2xl">{% translate "Bu sonuç ne anlatıyor?" %}</h2>
+    <div class="mt-3 flex flex-col gap-3">{{ outcome.long_description|linebreaks }}</div>
+  </section>{% endif %}
+  <div class="mt-6">{% include "components/disclaimer.html" %}</div>
+  {% if similar %}<section aria-labelledby="benzer" class="mt-14">
+    {% translate "Bunları da sevebilirsin" as title %}{% include "components/section_header.html" with title=title id="benzer" only %}
+    {% include "components/quiz_grid.html" with quizzes=similar only %}
+  </section>{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block content %}
+<article class="container-page max-w-3xl pt-6 md:pt-10">
+  {% translate "Senin sonucun" as kicker %}
+  {% include "components/result_hero.html" with title=result.outcome.title text=result.outcome.short_description image_url=result.outcome.image.url image_alt=result.outcome.image.alt kicker=kicker only %}
+
+  <div class="mt-6">
+    {% blocktranslate with outcome=result.outcome.title asvar share_text %}{{ outcome }} çıktım! Sen hangisisin?{% endblocktranslate %}
+    {% include "components/share_panel.html" with share_url=share_url share_text=share_text card=card only %}
+  </div>
+
+  <div class="mt-6 flex flex-col gap-6">
+    {% if result.outcome.long_description %}<section aria-labelledby="aciklama" class="card p-6 md:p-8">
+      <h2 id="aciklama" class="text-xl md:text-2xl">{% translate "Bu sonuç ne anlatıyor?" %}</h2>
+      <div class="mt-3 flex flex-col gap-3">{{ result.outcome.long_description|linebreaks }}</div>
+    </section>{% endif %}
+
+    {% if quiz.result_layout == "profile" %}
+      {% include "components/result_traits.html" with traits=result.traits only %}
+      {% include "components/result_matches.html" with matches=result.matches only %}
+    {% else %}
+      {% include "components/result_matches.html" with matches=result.matches only %}
+      {% include "components/result_traits.html" with traits=result.traits only %}
+    {% endif %}
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {% translate "Güçlü yönlerin" as t1 %}{% include "components/result_list.html" with title=t1 items=result.outcome.strengths id="guclu" tone="mint" only %}
+      {% translate "Geliştirebileceklerin" as t2 %}{% include "components/result_list.html" with title=t2 items=result.outcome.improvements id="gelisim" tone="peach" only %}
+      {% translate "Önerilerimiz" as t3 %}{% include "components/result_list.html" with title=t3 items=result.outcome.suggestions id="oneriler" only %}
+    </div>
+
+    {% include "components/disclaimer.html" %}
+
+    <div class="flex flex-wrap gap-3">
+      <a href="{% url 'quizzes:play' quiz.slug %}" class="btn btn-primary">{% translate "Tekrar çöz" %}</a>
+      <a href="{% url 'catalog:quiz_list' %}" class="btn btn-secondary">{% translate "Başka test çöz" %}</a>
+    </div>
+  </div>
+
+  {% if similar %}<section aria-labelledby="benzer" class="mt-14">
+    {% translate "Bunları da sevebilirsin" as title %}{% include "components/section_header.html" with title=title id="benzer" only %}
+    {% include "components/quiz_grid.html" with quizzes=similar only %}
+  </section>{% endif %}
+</article>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/result.js' %}" defer></script>{% endblock %}
