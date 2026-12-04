@@ -13,6 +13,7 @@ dependencies = [
     "boto3==1.44.18",
     "Pillow==13.0.0",
     "whitenoise==6.12.0",
+    "django-axes==9.1.0",
 ]
 
 [tool.vercel]
@@ -33,3 +34,11 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S"]
 "config/settings/test.py" = ["S105"]
+
+[tool.coverage.run]
+source = ["apps", "config"]
+omit = ["*/migrations/*", "*/tests/*", "config/wsgi.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

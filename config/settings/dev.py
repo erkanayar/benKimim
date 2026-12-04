@@ -32,3 +32,5 @@ SECURE_CSP_REPORT_ONLY = {
     "form-action": [CSP.SELF],
     "base-uri": [CSP.SELF],
 }
+
+DEMO_SEED_ALLOWED = True

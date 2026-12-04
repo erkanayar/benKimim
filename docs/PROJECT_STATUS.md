@@ -3,17 +3,17 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 1 — Temel kurulum + deployment spike
-- **Durum:** Görevler tamamlandı, **Faz 2'ye geçiş için kullanıcı onayı bekleniyor**
+- **Aktif faz:** Faz 2 — Veri modeli, test motoru, admin
+- **Durum:** Kod ve testler lokal olarak tamam; staging migration yapıldı. Staging'de demo veri ve commit/push **kullanıcı onayı bekliyor**
 - **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Kullanıcı Faz 1 raporunu onaylar → Faz 2 (veri modeli, test motoru, admin).
+- **Sıradaki adım:** Onaylar → commit/push (staging şeması hazır olduğu için artık güvenli) + staging `seed_demo` → admin'den manuel deneme (görsel yükleme dahil) → Faz 2 raporu.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
 |---|---|---|---|---|
 | 0 Planlama | ✅ Tamamlandı | 2026-12-04 | 2026-12-04 | Bu dosya |
-| 1 Kurulum + spike | 🟡 Onay bekliyor | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
-| 2 Veri modeli + motor + admin | ⚪ | | | |
+| 1 Kurulum + spike | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
+| 2 Veri modeli + motor + admin | 🟡 Devam ediyor | 2026-12-04 | | |
 | 3 Tasarım + genel sayfalar | ⚪ | | | |
 | 4 Çözme + sonuç + paylaşım | ⚪ | | | |
 | 5 OpenAI | ⚪ | | | |
@@ -22,7 +22,28 @@
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
 
-## Faz 1 görevleri (aktif)
+## Faz 2 görevleri (aktif)
+Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `coverage==7.18.0` (yalnızca dev).
+- [x] 1. `catalog`: `Category`, `Quiz` (DATABASE.md'deki alanlar + 4 indeks), Türkçe benzersiz slug (`apps/core/slugs.py`), `search_text` kayıtta otomatik.
+- [x] 2. `quizzes`: `Question`, `Option`, `Outcome`, `Trait`, `OptionWeight` (outcome XOR trait `CheckConstraint`, benzersizlik kısıtları), `QuizAttempt` (4 indeks; Faz 4'te doldurulacak). `clean()`: görsel alt metni, puan aralığı, hedef profil 0–100, liste alanları, ağırlığın aynı teste ait olması. Sinyaller: `question_count` ve yayındaki testte `version` artışı.
+- [x] 3. `quizzes/engine`: saf motor — `RangeStrategy`, `OutcomeMatchStrategy`, `TraitProfileStrategy`, registry, `ScoreResult`; cevap doğrulama (`InvalidAnswers`).
+- [x] 4. Yayın doğrulayıcı (`services.validate_quiz`; ortak kurallar + stratejiye özel kurallar), `publish_quiz` / `unpublish_quiz` (→ arşiv), düzenleme sonrası geçersizleşen yayındaki test taslağa döner.
+- [x] 5. Admin: Category; Quiz (Soru/Sonuç tipi/Özellik inline'ları, liste filtreleri, çözülme sayısı, "Doğrula / Yayınla / Yayından kaldır" eylemleri, "Ön izle" sayfası: doğrulama raporu + cevap seçip puanlama + yayın butonu); Question (seçenek inline'ı + **ağırlık matrisi**: her sonuç tipi/özellik için bir sütun); Outcome inline'ında özellik başına hedef alanı, listeler satır satır; QuizAttempt salt okunur. Görsel yüklemeleri: tür/boyut/piksel kontrolü + yeniden kodlama.
+- [x] 6. Admin URL env'den (Faz 1). `django-axes`: 5 hatalı denemede IP+kullanıcı adı 1 saat kilit (429), başarılı giriş logu kapalı (veri minimizasyonu), IP Vercel'de `X-Real-IP`/`X-Forwarded-For`'dan (`apps/core/net.py`).
+- [x] 7. `manage.py seed_demo` (her stratejiden 1 yayında demo test; `DEMO_SEED_ALLOWED` kapalıysa çalışmaz). Lokal SQLite'ta çalıştırıldı: 3 test doğrulandı ve yayınlandı.
+- [x] 8. Staging (`benkimim-staging`): `migrate` kullanıcı onayıyla çalıştırıldı (2026-12-04, direkt bağlantı): axes 0001–0010, `catalog.0001`, `quizzes.0001`; `migrate --check` temiz. Yeni 12 tablo anon/authenticated'a kapalı (SELECT yetkisi yok), Security Advisor uyarısı yok.
+- [ ] 9. Staging'de `seed_demo` (`DEMO_SEED_ALLOWED=true` yalnızca o komut için) — **onay bekliyor**.
+- [ ] 10. Admin'de manuel deneme (tarayıcı): üç stratejide test oluşturma/yayınlama, görsel yükleme; Vercel'de admin görsel yükleme denemesi (Faz 1'den kalan gövde limiti kontrolü; deploy gerektirir).
+
+### Faz 2 ara notlar (2026-12-04)
+- Testler: `python manage.py test --settings=config.settings.test` → **115 geçti / 0 başarısız / 0 atlandı**.
+- Kapsam (`coverage`): motor + yayın servisi **%100** (`apps/quizzes/engine/*`, `services.py`); toplam %99 (`config/settings/dev.py` testlerde yüklenmiyor).
+- `ruff check`, `ruff format --check`, `manage.py check`, `makemigrations --check` temiz.
+- Admin sayfaları yalnızca Django test istemcisiyle doğrulandı (render, form gönderimi, eylemler, kilitlenme). **Tarayıcıda manuel kontrol henüz yapılmadı.**
+- Bilinen: WhiteNoise "No directory at staticfiles/" uyarısı testlerde sürüyor (Faz 1'den, etkisiz). Görsel yükleme yolları sabit klasörler (`quizzes/covers/` vb.), dosya adları rastgele UUID.
+- Doğrulanmadı: Vercel'in `X-Real-IP` başlığını kendisinin yazdığı (Vercel dokümanına dayanıyor; canlıda axes kaydıyla kontrol edilecek). Süresi dolmuş axes kayıtlarının temizliği Faz 4 cron'una eklenecek (`axes_reset` komutları mevcut).
+
+## Faz 1 görevleri
 - [x] 1. `.venv` + sabit sürümlü `requirements.txt` / `requirements-dev.txt` (Django 6.1.4, psycopg 3.3.9, django-environ 0.14.0, django-storages 1.14.6, boto3 1.44.18, Pillow 13.0.0, whitenoise 6.12.0, ruff 0.17.6), `pyproject.toml`, `.python-version`
 - [x] 2. `config/` + ayarlar `base/dev/test/prod`, env okuma, `apps/core` + `tr_slugify` (testli)
 - [x] 3. Tailwind v4.3.5 (`package.json`, `assets/css/input.css`, `dev:css`/`build:css`), `base.html` iskeleti, self-host Nunito (WOFF2 54 KB, Latin+Türkçe, OFL)
@@ -82,19 +103,7 @@
 - `anon` rolünde `public` şeması USAGE (tablo yetkisi yok); RLS ek katmanı Faz 6.
 - Production için ayrı Supabase projesi açılamıyor (Free 2 proje sınırı).
 ### Kullanıcıdan beklenenler
-Faz 1 onayı; isteğe bağlı Vercel MCP ekip erişimi; Faz 5 öncesi OpenAI bütçe limiti.
-### Sonraki faz için öneri
-Faz 2: `catalog` (Category, Quiz) ve `quizzes` modelleri, üç puanlama stratejisi (saf fonksiyon, ≥%90 kapsam), yayın doğrulayıcı, admin (inline'lar, doğrula/yayınla/ön izle), `seed_demo`. Yeni paket önerileri (onay gerekecek): `django-axes` (admin brute force), `coverage` (kapsam ölçümü).
-
-## Faz 0 görevleri
-- [x] Gereksinim analizi
-- [x] Resmi dokümanlardan uyumluluk kontrolü (Django 6.1, Tailwind v4 CLI, Vercel Django desteği ve limitleri, Supabase pooler ve S3, OpenAI Structured Outputs)
-- [x] Mimari, veritabanı, AI, tasarım, güvenlik, SEO, deployment, test, faz planları
-- [x] Kullanıcı incelemesi ve onayı (2026-12-04)
-- [x] Açık kararların (K1–K12) yanıtlanması
-
-## Kullanıcıdan beklenenler
-- Faz 1 raporunun onayı → Faz 2'ye geçiş.
+- Faz 2: staging'de `seed_demo` onayı; commit/push onayı.
 - (İsteğe bağlı) Vercel MCP bağlantısına "erkan12" ekibi için erişim izni — build/runtime loglarını okuyabilmek için.
 - Faz 5 öncesi: OpenAI panelinde proje bütçesine sert limit (K8).
 - Yayın öncesi: production veritabanı kararı (Free planda 2 proje sınırı dolu).
@@ -118,6 +127,12 @@ Faz 2: `catalog` (Category, Quiz) ve `quizzes` modelleri, üç puanlama strateji
 | 2026-12-04 | K1/K2: Vercel Hobby; Supabase staging **ve production** Free (R6 riski kabul) | Kullanıcı kararı: ücretsiz servisler | **Kesin** |
 | 2026-12-04 | K7/K8: toplam OpenAI kredisi 4 USD → en ucuz model, aylık 1 USD, günde 30 üretim, istemci/oturum günde 2 | Kullanıcı kararı | **Kesin** |
 | 2026-12-04 | Varsayılan branch `main` | Plan ile uyum | **Kesin** |
+| 2026-12-04 | Faz 1 onaylandı, Faz 2 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-04 | `django-axes==9.1.0` (admin brute force) ve `coverage==7.18.0` (dev) eklendi | Faz 0/1 önerisi; Django'da yerleşik karşılığı yok | **Kesin** (kullanıcı onayı) |
+| 2026-12-04 | Ağırlıklar ayrı ekran yerine soru sayfasındaki seçenek inline'ında "matris" sütunları olarak girilir | Ek ekran/onay gerektirmeden admin'den kod yazmadan içerik girişi | Uygulandı |
+| 2026-12-04 | "Yayından kaldır" = `archived`; yayındaki test düzenlemeyle geçersizleşirse `draft` | Geçmiş sonuçlar korunur; hatalı içerik yayında kalmaz | Uygulandı |
+| 2026-12-04 | `version` artışı sonuç tipi ve özellik değişikliklerini de kapsar | Puanlamayı etkiledikleri için istemci ilerlemesi ve AI önbelleği geçersizleşmeli | Uygulandı |
+| 2026-12-04 | Kapak görseli zorunlu değil (yoksa marka görseli); varsa alt metin zorunlu | Demo/taslak içerik görselsiz oluşturulabilsin | Uygulandı |
 
 ## Doğrulanacaklar (Faz 1 spike)
 - [x] Vercel'de Tailwind derleme adımı ile otomatik `collectstatic` sırası (Plan A çalışıyor)

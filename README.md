@@ -33,9 +33,18 @@ python manage.py runserver
 ```
 Lokal ayarlar `config.settings.dev` (SQLite, lokal `media/`).
 
+Örnek veri (her puanlama stratejisinden bir yayında demo test; yalnızca lokal/staging):
+```powershell
+python manage.py migrate
+python manage.py seed_demo
+```
+Admin'de bir testin "Ön izle / doğrula / yayınla" sayfasından cevap seçip puanlamayı deneyebilirsiniz.
+
 ## Testler ve kalite
 ```powershell
 python manage.py test --settings=config.settings.test
+coverage run manage.py test --settings=config.settings.test
+coverage report
 ruff check .
 ruff format --check .
 ```

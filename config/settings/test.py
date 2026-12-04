@@ -25,3 +25,6 @@ PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
 # Tests never call real external APIs.
 OPENAI_API_KEY = ""
+
+DEMO_SEED_ALLOWED = True
+AXES_VERBOSE = False

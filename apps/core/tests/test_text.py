@@ -1,4 +1,4 @@
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from apps.core.text import tr_lower, tr_normalize, tr_slugify
 
@@ -39,3 +39,16 @@ class TrLowerTests(SimpleTestCase):
     def test_normalize_for_search(self):
         self.assertEqual(tr_normalize("Işık"), tr_normalize("ISIK"))
         self.assertEqual(tr_normalize("Şehir ÇİÇEĞİ"), "sehir cicegi")
+
+
+class UniqueSlugTests(TestCase):
+    def test_empty_source_and_long_titles(self):
+        from apps.catalog.models import Category
+
+        self.assertEqual(Category.objects.create(name="???").slug, "icerik")
+        long_name = "Çok " * 40
+        first = Category.objects.create(name=long_name[:80])
+        second = Category.objects.create(name=long_name[:80])
+        self.assertLessEqual(len(second.slug), 90)
+        self.assertTrue(second.slug.endswith("-2"))
+        self.assertNotEqual(first.slug, second.slug)

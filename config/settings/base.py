@@ -30,7 +30,10 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "axes",
     "apps.core",
+    "apps.catalog",
+    "apps.quizzes",
 ]
 
 MIDDLEWARE = [
@@ -44,6 +47,14 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
+    # Must stay last (django-axes requirement).
+    "axes.middleware.AxesMiddleware",
+]
+
+AUTHENTICATION_BACKENDS = [
+    # Must be first: blocks authentication while a lockout is active.
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -106,6 +117,20 @@ X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+
+# Admin brute-force protection (django-axes). Attempts are stored in the database.
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = 1  # hours
+AXES_LOCKOUT_PARAMETERS = [["ip_address", "username"]]
+AXES_RESET_ON_SUCCESS = True
+# Data minimization: do not keep a log of successful logins (IP + user agent).
+AXES_DISABLE_ACCESS_LOG = True
+AXES_CLIENT_IP_CALLABLE = "apps.core.net.client_ip"
+# Proxy IP headers are trusted only where the platform sets them (prod.py).
+TRUST_PROXY_IP_HEADERS = False
+
+# `manage.py seed_demo` refuses to run unless this is on (dev/test, or set for staging).
+DEMO_SEED_ALLOWED = env.bool("DEMO_SEED_ALLOWED", default=False)
 
 LOGGING = {
     "version": 1,

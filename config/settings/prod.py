@@ -72,6 +72,8 @@ STORAGES = {
 
 # Security (docs/SECURITY_PRIVACY.md §1).
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Vercel sets X-Real-IP / X-Forwarded-For itself (used by django-axes and rate limits).
+TRUST_PROXY_IP_HEADERS = True
 SECURE_SSL_REDIRECT = True
 SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False

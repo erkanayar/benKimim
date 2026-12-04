@@ -51,7 +51,7 @@ AIQuotaCounter (bağımsız sayaç)   SiteSettings (tekil)   Page (yasal/statik)
 | result_layout | Char: `card`/`profile`/`match_list` | |
 | ai_mode | Char: `off`/`enrich` | |
 | content_type_note | Char: `entertainment`/`self_reflection` | sonuç ekranındaki uyarı metnini belirler |
-| version | PositiveInt | soru/seçenek/ağırlık değişince +1 (yayındaki testte) |
+| version | PositiveInt | soru/seçenek/ağırlık/sonuç tipi/özellik değişince +1 (yalnızca yayındaki testte; her değişiklik ayrı artış) |
 | seo_title, seo_description, og_image | | |
 | search_text | Text | başlık+açıklama, Türkçe küçük harfe normalize; arama için |
 
@@ -93,6 +93,10 @@ Kısıtlar: `CheckConstraint` (outcome XOR trait), `unique(option, outcome)`, `u
 İndeksler: `(quiz, created_at)`, `(expires_at)`, `(answers_hash)`, `(user, created_at desc)`.
 
 **Bütünlük ve versiyonlama:** Geçmiş sonuçlar anlık görüntülerle (`answers`, `outcome_snapshot`) korunur; test sonradan düzenlense de geçmiş sonuç sayfası bozulmaz. Tam bir "test sürümleri" tablosu MVP'de yok. Yayındaki bir testte soru/seçenek/ağırlık değişince `version` artar → istemcideki eski ilerleme kaydı geçersiz olur ve AI önbelleği karışmaz. Yayında olan, deneme almış soru/seçenek silinmek yerine yeni sürümle değiştirilir; admin bunu uyarıyla gösterir.
+
+**Yayın kuralları (Faz 2):** `status` yalnızca yayın servisiyle değişir (admin formunda salt okunur). "Yayınla" önce doğrulayıcıyı çalıştırır (`apps/quizzes/services.py`); hata varsa yayınlanmaz. "Yayından kaldır" testi `archived` yapar (silinmez; geçmiş sonuçlar çalışır). Yayındaki bir test admin'de düzenlenip geçersiz hâle gelirse otomatik olarak `draft`'a alınır ve hata mesajı gösterilir.
+
+**Görseller:** Tüm görsel alanları JPEG/PNG/WebP, ≤ 4 MB, en uzun kenar ≤ 4000 px; admin yüklemesinde Pillow ile yeniden kodlanır (EXIF silinir) ve rastgele adla kaydedilir (`apps/core/images.py`).
 
 ### ai.PromptTemplate
 `quiz` OneToOne null (null = varsayılan şablon) · `system_prompt` Text · `user_prompt_template` Text (yer tutucular: `{quiz_title}`, `{outcome_title}`, `{trait_profile}`, `{answers}`) · `version` PositiveInt (her kayıtta +1) · `max_output_tokens` · `is_active`.
