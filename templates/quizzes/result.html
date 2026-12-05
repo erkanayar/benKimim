@@ -11,6 +11,7 @@
   </div>
 
   <div class="mt-6 flex flex-col gap-6">
+    {% if ai %}{% include "components/ai_panel.html" with ai=ai attempt=attempt csrf_token=csrf_token only %}{% endif %}
     {% if result.outcome.long_description %}<section aria-labelledby="aciklama" class="card p-6 md:p-8">
       <h2 id="aciklama" class="text-xl md:text-2xl">{% translate "Bu sonuç ne anlatıyor?" %}</h2>
       <div class="mt-3 flex flex-col gap-3">{{ result.outcome.long_description|linebreaks }}</div>
@@ -44,4 +45,5 @@
   </section>{% endif %}
 </article>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/result.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/result.js' %}" defer></script>{% if ai %}
+<script src="{% static 'js/ai-panel.js' %}" defer></script>{% endif %}{% endblock %}

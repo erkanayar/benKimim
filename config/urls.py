@@ -8,6 +8,7 @@ urlpatterns = [
     path("", include("apps.pages.urls")),
     path("", include("apps.catalog.urls")),
     path("", include("apps.quizzes.urls")),
+    path("", include("apps.ai.urls")),
     path("", include("apps.core.urls")),
 ]
 

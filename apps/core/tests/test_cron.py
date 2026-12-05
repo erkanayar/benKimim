@@ -49,7 +49,17 @@ class CronCleanupTests(TestCase):
     def test_cleanup(self):
         response = self.client.get(self.url, HTTP_AUTHORIZATION="Bearer test-cron-secret")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"attempts": 1, "sessions": 1, "axes_attempts": 1})
+        self.assertEqual(
+            response.json(),
+            {
+                "attempts": 1,
+                "sessions": 1,
+                "axes_attempts": 1,
+                "ai_cache": 0,
+                "ai_usage": 0,
+                "ai_quota": 0,
+            },
+        )
         self.assertQuerySetEqual(QuizAttempt.objects.order_by("pk"), [self.fresh, self.member])
         self.assertIn("no-store", response["Cache-Control"])
 

@@ -100,7 +100,7 @@ Limitler ücret almak için değil, bütçeyi ve hizmetin herkes için sürmesin
 | Üye günlük (Faz 8) | `AI_USER_DAILY_LIMIT=5` | `quota.py` |
 | Acil kapatma | `AI_ENABLED=false` → AI butonu gizlenir, temel sonuç | env |
 
-Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel yorum hakkın doldu; yarın tekrar deneyebilirsin. Sonucunun tam açıklaması yukarıda 💜". Ödeme veya üyelik baskısı yapılmaz.
+Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel yorum hakkın doldu; yarın tekrar deneyebilirsin. Sonucunun tam açıklaması bu sayfada". Ödeme veya üyelik baskısı yapılmaz.
 
 ### 6.4 Maliyet hesabı ve izleme
 
@@ -123,3 +123,17 @@ Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel
 - OpenAI istemcisi her testte `unittest.mock` ile değiştirilir; gerçek ağ çağrısı yasak (test ayarlarında `OPENAI_API_KEY` boş + istemci fabrikası mock).
 - Senaryolar: buton tıklanmadan çağrı yapılmadığı; `AICacheEntry` isabetinde OpenAI istemcisinin hiç çağrılmadığı ve kotanın artmadığı; başarılı yanıt; şemaya uymayan yanıt; refusal; zaman aşımı; 429; kota aşımı (her katman); idempotentlik (aynı attempt iki kez); önbellek isabeti; sahiplik (başkasının UUID'si → 404); `AI_ENABLED=false`; prompt'a kişisel veri sızmadığını doğrulayan test (oluşturulan prompt metninde e-posta/IP/UUID yok).
 - Opsiyonel, manuel: `manage.py ai_smoke_test` komutu (gerçek API, tek istek; yalnızca onayla ve staging'de).
+
+## 9. Uygulama notları (Faz 5, 2026-12-05)
+- Paket: `openai==3.65.0` (+ `pydantic==2.14.4`). Çağrı: `client.responses.parse(model, instructions, input, text_format=AIPersonalization, max_output_tokens, store=False)`; `reasoning={"effort": AI_REASONING_EFFORT}` yalnızca env doluysa (reasoning modelleri için; seçilen modelin desteklediği değer Faz 5 denemesinde belirlenir).
+- **Şema ve uzunluk:** OpenAI'a giden şema yalnızca biçimi sabitler (`extra="forbid"`, kısıtsız alanlar); uzunluklar prompt'ta istenir ve yanıttan sonra `schemas.clean_content` ile esneklik payıyla kontrol edilir (headline ≤ 90, summary 150–800, maddeler ≤ 140, liste sayıları 1–3 / 1–2 / 1–3, teşhis/klinik kelime listesi). Neden: biraz uzun bir yanıtın birkaç karakter için çöpe atılıp yine ödenmesini önlemek; strict şemada uzunluk kısıtı desteği `[DOĞRULANMADI]`.
+- **Yeniden deneme:** SDK `max_retries=0`; servis yalnızca bağlantı hatası ve 5xx'te 1 kez dener. Zaman aşımı (süre iki katına çıkar) ve 429'da deneme yok.
+- **Kota:** yeni üretim, OpenAI çağrısından önce günlük sayaçlara (global, istemci, oturum) yer ayırır; böylece paralel istekler limiti aşamaz. Çağrı başarısız olursa kişinin (istemci + oturum) günlük hakkı iade edilir; global günlük sayı ve maliyet kalır. Önbellek isabetleri hiçbir sayaca yazılmaz. Oturum kapsamı ham session ID değil, SHA-256 özetiyle tutulur.
+- **Kilit:** `AIResult` `select_for_update` + `get_or_create` ile kısa bir transaction'da alınır, OpenAI çağrısı kilit dışında yapılır. 90 sn'den eski `pending` kayıt (çöken istek) yeniden denenebilir; `failed` ve `skipped_quota` da yeniden denenebilir.
+- **Önbellek anahtarı:** sha256(test, test sürümü, şablon id/varsayılan, şablon sürümü, model, `answers_hash`).
+- **Prompt:** kodda yerleşik varsayılan şablon (sürüm 0); admin'de varsayılan veya teste özel şablon oluşturulabilir (yeni şablon yerleşik metinle dolu açılır). Yer tutucular: `{quiz_title}`, `{outcome_title}`, `{outcome_summary}`, `{trait_profile}`, `{answers}`; nitelik erişimi, dönüşüm ve biçim belirteci reddedilir. Cevap metinleri toplam 2000 karakterle sınırlı.
+- **Endpoint:** `POST /api/sonuc/<uuid>/ai/` (yalnızca sahip oturum, `ai_mode=enrich`, AI açık; aksi 404). Dakikada 20 istek (bekleme sorguları dahil) → 429 `busy`. Yanıtlar `no-store`.
+- **Ekran:** `components/ai_panel.html` + `static/js/ai-panel.js`; hazır yorum sunucuda basılır (yenilemede yeni istek yok), yeni yorum `textContent` ile eklenir. Kota dolunca buton gizlenir; hata sonrası tekrar denenebilir.
+- **İzleme:** admin → "AI kullanımları" sayfasının üstünde bugün / bu ay / son 30 gün özeti (API çağrısı, hatalı, hazır yorum, önbellekten + oran, kota dolu, ortalama girdi/çıktı token, tahmini maliyet, yorum başına maliyet).
+- **Temizlik (cron):** `AIResult` attempt ile birlikte (CASCADE, 30 gün); `AICacheEntry` 90 gün kullanılmazsa; `AIUsage` 400 gün; `AIQuotaCounter` 62 gün güncellenmezse.
+- **Model denemesi:** `manage.py ai_compare --quiz <slug> --models a,b --samples 10 --price a=in:out --out dosya.json --confirm` — gerçek istek atar, DB'ye yazmaz; yalnızca onayla.

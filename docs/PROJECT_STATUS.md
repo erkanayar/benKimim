@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 4 — Test çözme, sonuç ve paylaşım
-- **Durum:** Faz 4 tamamlandı, rapor aşağıda; kullanıcı onayı bekleniyor. Lokalde commit'lenmemiş düzeltme: genel sayfalar `HEAD` isteğine 405 dönüyordu → `require_safe`.
+- **Aktif faz:** Faz 5 — OpenAI entegrasyonu
+- **Durum:** Faz 5 kodu lokalde tamam ve testli (230 test); commit edilmedi. Staging migrate (`ai.0001_initial`), OpenAI anahtarı ve model denemesi bekleniyor.
 - **Son güncelleme:** 2026-12-05
-- **Sıradaki adım:** `HEAD` düzeltmesini onayla commit + push → Faz 4 onayı → Faz 5 (OpenAI) planı. Açık karar: `SEO_NOINDEX`.
+- **Sıradaki adım:** Onayla staging migrate → commit + push → kullanıcı OpenAI anahtarını + bütçe limitini girer → onayla model denemesi (`ai_compare`) → model seçimi, Vercel'de AI env değişkenleri → canlı kontrol → Faz 5 raporu. Açık karar: `SEO_NOINDEX`.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -15,12 +15,29 @@
 | 1 Kurulum + spike | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
 | 2 Veri modeli + motor + admin | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 2 raporu" |
 | 3 Tasarım + genel sayfalar | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
-| 4 Çözme + sonuç + paylaşım | 🟢 Bitti, onay bekliyor | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
-| 5 OpenAI | ⚪ | | | |
+| 4 Çözme + sonuç + paylaşım | ✅ Tamamlandı (onay 2026-12-05) | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
+| 5 OpenAI | 🟡 Başladı | 2026-12-05 | | |
 | 6 Sağlamlaştırma | ⚪ | | | |
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 5 görevleri
+Yeni paket (kullanıcı onayıyla): `openai==3.65.0`, `pydantic==2.14.4` (`requirements.txt` + `pyproject.toml`). Migration: `ai.0001_initial` (staging'de onay bekliyor).
+- [x] 1. `apps/ai`: `client` (env'den, `max_retries=0`), `schemas` (Pydantic + iş kuralları), `prompts` (yerleşik varsayılan + admin şablonu, izinli yer tutucular, uzunluk sınırı), `quota` (global gün/ay bütçesi, istemci, oturum; çağrı öncesi yer ayırma, hatada kişisel hakkın iadesi), `service.generate_for_attempt` (kilit, önbellek, kota, çağrı, kullanım kaydı).
+- [x] 2. Modeller: `PromptTemplate`, `AIResult`, `AICacheEntry`, `AIUsage`, `AIQuotaCounter` + admin (şablon doğrulama, tek aktif varsayılan, salt okunur kayıtlar, kullanım/maliyet özeti).
+- [x] 3. `POST /api/sonuc/<uuid>/ai/` + sonuç sayfasında "Sana özel yorumu göster" paneli (iskelet, `aria-live`, hata/kota mesajı, hazır yorum sunucuda).
+- [x] 4. `AI_ENABLED` acil kapatma; cron'a AI temizliği; `ai_compare` komutu (gerçek istek, onaylı).
+- [x] 5. Testler (mock): §8 senaryolarının tamamı + kişisel veri sızıntısı testi + CSRF jetonu.
+- [ ] 6. Staging migrate + commit/push (onay).
+- [ ] 7. Model denemesi (onaylı, ~20 istek) → model kararı, ölçülen token/maliyet.
+- [ ] 8. Vercel AI env değişkenleri (kullanıcı), bir testte `ai_mode=enrich` (onaylı veri değişikliği), canlı kontrol, rapor.
+
+### Faz 5 ara notlar (2026-12-05)
+- Testler: **230 geçti / 0 başarısız** (Faz 4: 191); coverage toplam %98, `apps/ai` tamamı kapsanıyor. `ruff`, `check`, `makemigrations --check` temiz.
+- Lokal tarayıcı (OpenAI yerine lokal sahte sunucu, gerçek anahtar yok): buton → yorum geldi; yorumdaki HTML düz metin gösterildi; yenilemede yorum sunucudan geldi (yeni istek yok); hata → mesaj + tekrar dene; 375 px'te taşma yok. OpenAI'a giden gövde: yalnızca `model, instructions, input, text, max_output_tokens, store` — input'ta test başlığı, sonuç, cevap metinleri.
+- Lokal denemede bulunan iki hata düzeltildi: (1) panel `only` ile dahil edildiği için CSRF jetonu yoktu → JS çalışmıyordu (test eklendi); (2) başarısız çağrı kişinin günlük hakkını tüketiyordu (günde 2 hakla bir hata sonrası "hakkın doldu") → hatada kişisel hak iade ediliyor (test eklendi).
+- Doğrulanmadı: strict şemada uzunluk kısıtı desteği (bu yüzden kısıtlar sonradan kontrol ediliyor); gerçek modelin Türkçe kalitesi ve token sayıları (model denemesinde ölçülecek).
 
 ## Faz 4 raporu — 2026-12-05
 ### Yapılanlar
@@ -324,6 +341,9 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | Faz 3: logo/favicon basit SVG olarak çizilir (Nunito yazı logosu + soru işareti simgesi) | Sonradan değiştirilebilir | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Faz 3 görsel tasarımı onaylandı | Kullanıcı onayı | **Kesin** |
 | 2026-12-04 | Faz 3 onaylandı, Faz 4 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-05 | Faz 4 onaylandı, Faz 5 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-05 | Faz 5: `openai==3.65.0` + `pydantic==2.14.4` eklendi | Resmi SDK, teknoloji sınırlarında; Django'da karşılığı yok | **Kesin** (kullanıcı onayı) |
+| 2026-12-05 | Testleri ve canlı kontrolleri Claude yapar; kullanıcı yalnızca gizli değerleri girer | Kullanıcı talimatı | **Kesin** |
 | 2026-12-04 | Faz 3: kapak görsellerinden yüklemede 2 WebP boyutu (480/960 px) üretilir, `srcset` ile kullanılır | Mobil performans; model alanı + migration gerekir (staging'de ayrıca onay) | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | `django-axes==9.1.0` (admin brute force) ve `coverage==7.18.0` (dev) eklendi | Faz 0/1 önerisi; Django'da yerleşik karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-04 | Ağırlıklar ayrı ekran yerine soru sayfasındaki seçenek inline'ında "matris" sütunları olarak girilir | Ek ekran/onay gerektirmeden admin'den kod yazmadan içerik girişi | Uygulandı |

@@ -1,0 +1,25 @@
+{% load i18n %}{% comment %}Params: ai ({content: dict|None}), attempt. Shown only for AI-enabled quizzes.
+AI text is plain text: auto-escaped here and set with textContent in static/js/ai-panel.js.{% endcomment %}
+<section aria-labelledby="ai-yorum" class="card p-6 md:p-8" data-ai-panel
+  data-url="{% url 'ai:personalize' attempt.public_id %}" data-text-error="{% translate 'Kişisel yorum şu an hazırlanamadı. Sonucunun tam açıklaması bu sayfada.' %}">
+  {% csrf_token %}
+  <h2 id="ai-yorum" class="flex items-center gap-2 text-xl md:text-2xl">{% include "components/icon.html" with name="sparkles" class="size-5 text-brand-600" only %}{% translate "Sana özel yorum" %}</h2>
+  {% if not ai.content %}<div data-ai-intro>
+    <p class="mt-2 text-ink-600">{% translate "Cevaplarına göre sonucunu senin için kısa bir yorumla anlatalım." %}</p>
+    <button type="button" class="btn btn-primary mt-4" data-ai-button>{% include "components/icon.html" with name="sparkles" only %}{% translate "Sana özel yorumu göster" %}</button>
+  </div>
+  <div class="mt-4 hidden animate-pulse flex-col gap-3" data-ai-loading aria-hidden="true">
+    <div class="h-5 w-2/3 rounded-full bg-brand-100"></div><div class="h-4 rounded-full bg-brand-100"></div><div class="h-4 w-5/6 rounded-full bg-brand-100"></div>
+  </div>{% endif %}
+  <p class="mt-3 text-sm font-semibold text-brand-800 empty:hidden" aria-live="polite" data-ai-status></p>
+  <div class="mt-4 flex-col gap-4 {% if ai.content %}flex{% else %}hidden{% endif %}" data-ai-content aria-live="polite">
+    <p class="text-lg font-bold text-brand-800" data-ai-field="headline">{{ ai.content.headline }}</p>
+    <p data-ai-field="summary">{{ ai.content.summary }}</p>
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="tone-mint bg-tone-soft rounded-card p-5"><h3 class="text-base">{% translate "Sende öne çıkanlar" %}</h3><ul class="mt-2 flex list-disc flex-col gap-1 pl-5" data-ai-field="strengths">{% for item in ai.content.strengths %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      <div class="tone-peach bg-tone-soft rounded-card p-5"><h3 class="text-base">{% translate "Üzerinde durabileceklerin" %}</h3><ul class="mt-2 flex list-disc flex-col gap-1 pl-5" data-ai-field="growth_areas">{% for item in ai.content.growth_areas %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      <div class="tone-brand bg-tone-soft rounded-card p-5"><h3 class="text-base">{% translate "Küçük öneriler" %}</h3><ul class="mt-2 flex list-disc flex-col gap-1 pl-5" data-ai-field="tips">{% for item in ai.content.tips %}<li>{{ item }}</li>{% endfor %}</ul></div>
+    </div>
+    <p class="text-xs text-ink-600">{% translate "Bu yorum yapay zekâ ile senin cevaplarına göre hazırlandı; eğlence amaçlıdır." %}</p>
+  </div>
+</section>

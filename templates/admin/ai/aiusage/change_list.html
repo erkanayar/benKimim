@@ -1,0 +1,22 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+{% block result_list %}
+<div class="module">
+  <h2>{% translate "Özet" %} · {% if ai_enabled %}{% translate "AI açık" %}{% else %}{% translate "AI kapalı" %}{% endif %}</h2>
+  <table>
+    <thead><tr>
+      <th>{% translate "Dönem" %}</th><th>{% translate "API çağrısı" %}</th><th>{% translate "Hatalı" %}</th>
+      <th>{% translate "Hazır yorum" %}</th><th>{% translate "Önbellekten" %}</th><th>{% translate "Kota dolu" %}</th>
+      <th>{% translate "Ort. girdi / çıktı token" %}</th><th>{% translate "Tahmini maliyet (USD)" %}</th><th>{% translate "Yorum başına" %}</th>
+    </tr></thead>
+    <tbody>{% for row in ai_stats %}<tr>
+      <td>{{ row.label }}</td><td>{{ row.calls }}</td><td>{{ row.failed }}</td>
+      <td>{{ row.done }}</td><td>{{ row.cached }}{% if row.cache_rate is not None %} (%{{ row.cache_rate }}){% endif %}</td><td>{{ row.quota }}</td>
+      <td>{{ row.avg_in|default_if_none:"–" }} / {{ row.avg_out|default_if_none:"–" }}</td>
+      <td>{{ row.cost|floatformat:4 }}</td><td>{% if row.avg_cost is not None %}{{ row.avg_cost|floatformat:6 }}{% else %}–{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+  <p class="help">{% translate "Maliyet env'deki birim fiyatlarla tahmin edilir; gerçek fatura OpenAI panelindedir." %}</p>
+</div>
+{{ block.super }}
+{% endblock %}

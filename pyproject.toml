@@ -14,6 +14,8 @@ dependencies = [
     "Pillow==13.0.0",
     "whitenoise==6.12.0",
     "django-axes==9.1.0",
+    "openai==3.65.0",
+    "pydantic==2.14.4",
 ]
 
 [tool.vercel]
@@ -34,6 +36,7 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S"]
 "config/settings/test.py" = ["S105"]
+"**/migrations/**" = ["E501"]  # generated help texts
 
 [tool.coverage.run]
 source = ["apps", "config"]

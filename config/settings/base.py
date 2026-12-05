@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "apps.quizzes",
     "apps.pages",
     "apps.seo",
+    "apps.ai",
 ]
 
 MIDDLEWARE = [
@@ -144,6 +145,29 @@ COMPLETE_RATE_LIMIT = 10  # submissions per client per minute
 CLIENT_KEY_SALT = env("CLIENT_KEY_SALT", default="")
 # Vercel Cron sends "Authorization: Bearer <CRON_SECRET>"; empty disables the endpoint.
 CRON_SECRET = env("CRON_SECRET", default="")
+
+# OpenAI personalization (docs/AI_INTEGRATION.md). Off unless enabled, keyed and modeled.
+
+
+def _env_number(name, default, cast=float):
+    """Like env.float/env.int, but an empty value (as in .env.example) means the default."""
+    value = env.str(name, default="").strip()
+    return cast(value) if value else default
+
+
+OPENAI_API_KEY = env("OPENAI_API_KEY", default="")
+OPENAI_MODEL = env("OPENAI_MODEL", default="")
+AI_ENABLED = env.bool("AI_ENABLED", default=False)
+AI_TIMEOUT_SECONDS = _env_number("AI_TIMEOUT_SECONDS", 25)
+AI_REASONING_EFFORT = env("AI_REASONING_EFFORT", default="")  # only for reasoning models
+AI_MONTHLY_BUDGET_USD = _env_number("AI_MONTHLY_BUDGET_USD", 1)
+AI_DAILY_REQUEST_LIMIT = _env_number("AI_DAILY_REQUEST_LIMIT", 30, int)
+AI_CLIENT_DAILY_LIMIT = _env_number("AI_CLIENT_DAILY_LIMIT", 2, int)
+AI_SESSION_DAILY_LIMIT = _env_number("AI_SESSION_DAILY_LIMIT", 2, int)
+AI_PRICE_INPUT_PER_MTOK = _env_number("AI_PRICE_INPUT_PER_MTOK", 0)
+AI_PRICE_OUTPUT_PER_MTOK = _env_number("AI_PRICE_OUTPUT_PER_MTOK", 0)
+AI_CACHE_RETENTION_DAYS = 90
+AI_USAGE_RETENTION_DAYS = 400  # ~13 months of statistics
 
 # `manage.py seed_demo` refuses to run unless this is on (dev/test, or set for staging).
 DEMO_SEED_ALLOWED = env.bool("DEMO_SEED_ALLOWED", default=False)

@@ -101,19 +101,19 @@ Kısıtlar: `CheckConstraint` (outcome XOR trait), `unique(option, outcome)`, `u
 **Görseller:** Tüm görsel alanları JPEG/PNG/WebP, ≤ 4 MB, en uzun kenar ≤ 4000 px; admin yüklemesinde Pillow ile yeniden kodlanır (EXIF silinir) ve rastgele adla kaydedilir (`apps/core/images.py`).
 
 ### ai.PromptTemplate
-`quiz` OneToOne null (null = varsayılan şablon) · `system_prompt` Text · `user_prompt_template` Text (yer tutucular: `{quiz_title}`, `{outcome_title}`, `{trait_profile}`, `{answers}`) · `version` PositiveInt (her kayıtta +1) · `max_output_tokens` · `is_active`.
+`quiz` OneToOne null (null = varsayılan şablon) · `system_prompt` Text · `user_prompt_template` Text (yer tutucular: `{quiz_title}`, `{outcome_title}`, `{outcome_summary}`, `{trait_profile}`, `{answers}`) · `version` PositiveInt (her kayıtta +1) · `max_output_tokens` · `is_active`.
 
 ### ai.AIResult
 `attempt` OneToOne QuizAttempt CASCADE · `status` (`pending`/`done`/`failed`/`skipped_quota`) · `content` JSON (doğrulanmış şema çıktısı) · `prompt_version` · `model` · `source` (`generated`/`cache`) · `error_code` Char null.
 
 ### ai.AICacheEntry (paylaşılan AI yorumu önbelleği)
-`cache_key` Char(64) unique (= sha256(quiz_id, quiz_version, prompt_version, model, answers_hash)) · `content` JSON · `hit_count` PositiveInt · `last_used_at`. Aynı cevap setini veren her kullanıcıya yeni API çağrısı yapmadan aynı yorum verilir. Kişisel veri içermez; test sürümü veya prompt değişince anahtar değiştiği için kendiliğinden geçersizleşir. 90 gün kullanılmayan kayıtlar cron ile silinir `[VARSAYIM]`.
+`cache_key` Char(64) unique (= sha256(quiz_id, quiz_version, şablon id, prompt_version, model, answers_hash)) · `quiz` FK CASCADE · `content` JSON · `hit_count` PositiveInt · `last_used_at`. Aynı cevap setini veren her kullanıcıya yeni API çağrısı yapmadan aynı yorum verilir. Kişisel veri içermez; test sürümü veya prompt değişince anahtar değiştiği için kendiliğinden geçersizleşir. 90 gün kullanılmayan kayıtlar cron ile silinir `[VARSAYIM]`.
 
 ### ai.AIUsage (kullanım ve maliyet kaydı)
 `ai_result` FK null · `quiz` FK · `model` · `input_tokens` · `output_tokens` · `cost_usd` Decimal(10,6) (tahmini, env'deki birim fiyatlardan) · `latency_ms` · `status` · `created_at`. İndeks: `(created_at)`, `(quiz, created_at)`. **Prompt/yanıt metni saklanmaz.**
 
 ### ai.AIQuotaCounter
-`scope` Char(80) (ör. `global:day:2026-12-04`, `client:<hash>:day:2026-12-04`, `global:month:2026-12`) · `count` PositiveInt · `cost_usd` Decimal. `unique(scope)`. Artış `update_or_create` + `F()` ile atomik; eski satırlar cron ile silinir.
+`scope` Char(120) (ör. `global:day:2026-12-04`, `client:<hash>:day:2026-12-04`, `global:month:2026-12`) · `count` PositiveInt · `cost_usd` Decimal · `updated_at`. `unique(scope)`. Artış `get_or_create` + `F()` ile atomik; 62 gün güncellenmeyen satırlar cron ile silinir. Oturum kapsamı session ID'nin SHA-256 özetiyle tutulur.
 
 ### core.SiteSettings (tekil)
 Site adı, slogan, iletişim e-postası, sosyal hesaplar, duyuru şeridi, bakım modu bayrağı.

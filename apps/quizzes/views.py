@@ -10,6 +10,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
+from apps.ai import service as ai
 from apps.catalog import services as catalog
 from apps.core.clients import client_key, hit_rate_limit
 from apps.core.http import public_cache
@@ -116,6 +117,7 @@ def result(request, public_id):
             "card": card,
             "similar": _similar(quiz),
             "meta": meta,
+            "ai": _ai_panel(attempt),
         },
     )
     response["X-Robots-Tag"] = "noindex, nofollow"
@@ -154,6 +156,13 @@ def outcome(request, slug, outcome_slug):
             "meta": meta,
         },
     )
+
+
+def _ai_panel(attempt):
+    """None hides the panel; otherwise a ready comment or the button (§2.2)."""
+    if not ai.eligible(attempt):
+        return None
+    return {"content": ai.done_content(attempt)}
 
 
 def _similar(quiz):
