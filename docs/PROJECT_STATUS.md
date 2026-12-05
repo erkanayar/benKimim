@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 6 — Sağlamlaştırma
-- **Durum:** Faz 5 onaylandı (2026-12-06). AI canlıda açık (`gpt-6-luna`), yalnızca "Çalışma tarzın nasıl? (demo)" testinde. Faz 6 uygulama planı hazırlanıyor.
+- **Aktif faz:** — (Faz 6 bitti; Faz 7 başlangıç onayı bekleniyor)
+- **Durum:** Faz 6 onaylandı (2026-12-06), yayında (`afc65cb`). `SEO_NOINDEX=true` canlıda etkin.
 - **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** Faz 6 planına kullanıcı onayı → uygulama. Açık karar: `SEO_NOINDEX` (Faz 6 SEO adımında sorulacak).
+- **Sıradaki adım:** Faz 7 (İçerik + yayın) için başlama onayı ve plan. Açık öneriler: K13 (admin 2FA), K14 (hukukçu incelemesi), K4 (domain).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -17,10 +17,58 @@
 | 3 Tasarım + genel sayfalar | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
 | 4 Çözme + sonuç + paylaşım | ✅ Tamamlandı (onay 2026-12-05) | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
 | 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
-| 6 Sağlamlaştırma | 🟡 Başladı | 2026-12-06 | | |
+| 6 Sağlamlaştırma | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 6 raporu" |
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 6 raporu — 2026-12-06
+### Yapılanlar
+- **Güvenlik:** CSP tüm ortamlarda zorunlu (`SECURE_CSP` → `config/settings/base.py`; prod `img-src`'ye Storage host'u; `object-src 'none'`). `Permissions-Policy` başlığı (dokümanda vardı, canlıda yoktu): camera/microphone/geolocation/payment/usb/serial/bluetooth/browsing-topics kapalı, Web Share ve pano açık. `check --deploy` temiz (HSTS W005/W021 `*.vercel.app` nedeniyle Faz 7'ye kadar gerekçeli susturuldu). `npm audit` 0 bulgu. Python paketleri OSV veritabanına (pip-audit'in kullandığı veri) karşı tarandı: uygulama paketlerinde bulgu yok; yalnızca lokal sanal ortamdaki `pip 25.1.1` eski (deploy'a girmez). Security Advisor temiz (migrate öncesi ve sonrası). Sır taraması (tüm git geçmişi) temiz. `|safe` yok.
+- **Admin 2FA:** değerlendirildi, eklenmedi; Faz 7 öncesi `django-otp` TOTP önerisi (`SECURITY_PRIVACY.md` §11, `PROJECT_PLAN.md` K13).
+- **Faz 5 ekleri:** `httpx2`, `httpcore2`, `openai` logları WARNING (SDK'nın HTTP istemcisi `httpx2`). OpenAI 401 (süresi dolmuş/iptal anahtar) → durum `auth`, 10 dk boyunca OpenAI çağrılmaz (`auth_paused`, kullanım kaydı yok), kullanıcı temel sonucu görür, admin'de son 24 saatte 401 varsa "anahtar reddedildi" uyarısı.
+- **Yasal:** `pages.LegalPage` (5 sabit sayfa, admin'den düzenlenir, ekleme/silme yok; düz metin → escape edilen bloklar). Taslaklar (`apps/pages/legal_drafts/`) gerçek veri akışına göre: Gizlilik, KVKK Aydınlatma, Kullanım Koşulları, Çerez, İletişim. Veri sorumlusu Erkan Ayar, iletişim support.erasoft@gmail.com (kullanıcı kararı). Footer'da "Yasal" menüsü + İletişim; sitemap'te. Veri envanteri kodla karşılaştırılıp güncellendi; hukukçuya 9 soru (`SECURITY_PRIVACY.md` §9.1).
+- **SEO:** `catalog.QuizSlugHistory` + yalnızca 404'te çalışan middleware → eski `/test/<slug>/...` adresleri 301 (alt yol + sorgu korunur; yalnızca yayındaki testler; canlı sayfalara ek sorgu yok). Yasal sayfalar sitemap'te. `SEO_NOINDEX=true` kararı (Faz 7'ye kadar).
+- **Performans:** Hash'li statik dosyalara `vercel.json` ile `max-age=31536000, immutable` (önce `max-age=0, must-revalidate` idi). Sorgu sayıları ölçüldü (ısınmış önbellekte sayfa başına 0–5, N+1 yok). Varlık boyutları (gzip): CSS 6,5 KB, JS toplam ≈ 6,3 KB, font 53 KB.
+- **Erişilebilirlik:** Liste/kategori/arama sayfalarında H1→H3 atlaması düzeltildi (sayaç satırı H2). Otomatik tarama (lang, tek H1, alt, buton/bağlantı/form etiketleri, başlık sırası, landmark, yinelenen id) 12 sayfada temiz. Klavye ile tüm akış (atlama bağlantısı → seçenekler → İleri → sonuç → paylaşım) görünür odakla çalışıyor; soru değişince odak yeni `fieldset`'e gidiyor, `aria-live` "Soru N / 3" duyuruyor.
+- Migration'lar (kullanıcı onayıyla staging'e uygulandı): `catalog.0003_quiz_slug_history`, `pages.0001_initial`, `pages.0002_seed_legal_pages` (5 satır veri).
+- Commit: `afc65cb`.
+### Oluşturulan dosyalar
+`apps/core/middleware.py`, `apps/catalog/middleware.py`, `apps/catalog/migrations/0003_quiz_slug_history.py`, `apps/catalog/tests/test_slug_redirects.py`, `apps/pages/{models,admin,legal}.py`, `apps/pages/migrations/{__init__,0001_initial,0002_seed_legal_pages}.py`, `apps/pages/legal_drafts/{privacy,kvkk,terms,cookies,contact}.txt`, `apps/pages/tests/test_legal.py`, `templates/pages/legal_page.html`.
+### Değiştirilen dosyalar
+`config/settings/{base,dev,prod}.py`, `vercel.json`, `apps/ai/{client,service}.py`, `apps/ai/templatetags/ai_admin.py`, `templates/admin/ai/key_warning.html`, `apps/ai/tests/test_ai.py`, `apps/catalog/{models,admin}.py`, `apps/catalog/tests/test_views.py`, `apps/core/tests/test_settings.py`, `apps/pages/{urls,views}.py`, `apps/seo/sitemaps.py`, `assets/css/input.css`, `templates/components/footer.html`, `templates/catalog/{_list_layout,search}.html`, `docs/{SECURITY_PRIVACY,SEO,DEPLOYMENT,DATABASE}.md`, `PROJECT_PLAN.md` (K13, K14), bu dosya.
+### Silinen dosyalar
+Yok.
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **253 geçti / 0 başarısız / 0 atlandı** (Faz 5: 232). OpenAI her testte mock'lu.
+- `ruff format --check`, `ruff check`, `manage.py check`, `makemigrations --check` temiz; `check --deploy --settings=config.settings.prod` → "no issues (2 silenced)"; staging `migrate` sonrası plan boş.
+- Yeni testler: CSP/Permissions-Policy başlıkları, log seviyeleri, 401 → duraklatma → tekrar deneme, admin "anahtar reddedildi" uyarısı (24 saat), yasal sayfalar (5 sayfa, başlık, tek H1, son güncelleme, mailto, çerezsiz + public cache, POST 405, HTML escape, 404, footer, sitemap, admin düzenle/ekleme-silme yok), ayrıştırıcı, slug 301 (alt yol + sorgu, zincir, geri dönüş, update_fields, POST, canlı sayfada ek sorgu yok, yayında olmayan test gizli), başlık sırası.
+### Manuel kontroller
+- Lokal (zorunlu CSP): genel sayfalar, test çözme, sonuç, sonuç kartı indirme → ihlal yok; 38 admin sayfası (liste/ekle/değiştir) satır içi script/stil/olay niteliği yok; admin giriş sayfası temiz.
+- **Production (2026-12-06, Claude):** CSP (zorunlu) ve `Permissions-Policy` başlıkları geldi; 5 yasal sayfa 200, footer'da 5 bağlantı; hash'li CSS/font `max-age=31536000, immutable`, hash'siz dosya varsayılanda; test klavyeyle çözüldü → sonuç → "Sana özel yorum" CSP altında çalıştı (yeni üretim: 530/266 token, 0,000186 USD, 3,8 sn), konsol ve CSP ihlali yok. Yeni tablolarda anon/authenticated yetkisi yok, RLS gerekmedi (Data API erişimi yok), Security Advisor temiz.
+- **PageSpeed Insights mobil (Lighthouse 13.6.0, 2026-12-06 00:30–00:31):** `/`, `/testler/`, `/kvkk-aydinlatma-metni/` → hepsi **Performans 100, Erişilebilirlik 100, En İyi Uygulamalar 100, SEO 100**; LCP 0,8 sn, CLS 0, TBT 0 ms. Not: SEO 100, çünkü ölçüm anında noindex etkin değildi; etkinleşince SEO puanı bilerek düşecek.
+- **Yapılmayanlar:** gerçek ekran okuyucu (NVDA/VoiceOver) ile dinleme ve gerçek mobil cihaz (yalnızca erişilebilirlik ağacı ve emülasyon); canlıda slug yönlendirmesi (veri değişikliği gerektirir; testli); canlıda 401 senaryosu (anahtarı bozmak gerekir; testli); canlı loglarda httpx satırlarının kaybolması (Vercel MCP 403, loglar okunamadı; ayar testli).
+### Karşılaşılan sorunlar ve çözümleri
+- OpenAI SDK'nın HTTP istemcisi `httpx` değil `httpx2` adını kullanıyor → logger adları buna göre ayarlandı.
+- `Permissions-Policy` dokümanda vardı, uygulanmamıştı → middleware.
+- Vercel statik dosyaları `max-age=0` ile sunuyordu → `vercel.json` başlık kuralı (yalnızca hash'li adlar).
+- Eski slug yönlendirmesi taslak bir testin yeni slug'ını açığa çıkarabilirdi → yalnızca yayındaki testler.
+- Yasal metindeki e-posta bağlantıları metinden ayırt edilemiyordu → `.text-links` stili.
+- `SEO_NOINDEX=true` ilk deploy'da etkin değildi (sayfalar `index, follow`); kullanıcı Vercel'de değişkeni düzeltip redeploy etti → canlıda robots.txt `Disallow: /` ve tüm sayfalarda `noindex, follow` (düz ve önbellek atlatılmış isteklerle doğrulandı).
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: Django 6 admin'i zorunlu CSP ile çalışıyor (satır içi kod yok); `vercel.json` `headers` regex'i (`:hash([0-9a-f]{12})`) statik dosyalarda çalışıyor; CDN sayfa önbelleği ikinci istekte HIT.
+- Doğrulanamayan: Vercel runtime loglarının yeni seviyeyle sessizleştiği (log erişimi yok); yasal metinlerin hukuki yeterliliği (`[HUKUK]`, §9.1).
+### Eksik kalanlar ve bilinen sorunlar
+- Lighthouse ölçümleri noindex etkinleşmeden önce yapıldı (SEO 100); şimdi ölçülse SEO puanı bilerek düşük çıkar (Faz 7'de noindex kaldırılınca yeniden ölçülecek).
+- Yasal metinler taslak; hukukçu incelemesi önerilir (K14). Metinlerde "taslak" ibaresi yok.
+- Admin 2FA yok (K13 önerisi).
+- Kategori slug'ı değişirse yönlendirme yok; sonuç tipi (outcome) slug'ları için de yok (noindex sayfalar).
+- Lokal sanal ortamdaki `pip` eski (deploy'u etkilemez; istenirse `python -m pip install -U pip`).
+### Kullanıcıdan beklenenler
+- Rapor commit'i için onay; Faz 6 onayı ve Faz 7'ye geçiş onayı.
+- K13 (admin 2FA) ve K14 (hukukçu incelemesi) kararları.
+### Sonraki faz için öneri
+Faz 7 (İçerik + yayın): domain (K4) → `SITE_URL`, HSTS artırımı ve W005/W021 susturmasının kaldırılması, `SEO_NOINDEX=false`; yayından önce admin 2FA ve hukukçu incelemesi; gerçek içerik ve hangi testlerin `enrich` olacağı kararı.
 
 ## Faz 5 raporu — 2026-12-06
 ### Yapılanlar
@@ -399,6 +447,12 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | Faz 3 onaylandı, Faz 4 başladı | Kullanıcı onayı | **Kesin** |
 | 2026-12-05 | Faz 4 onaylandı, Faz 5 başladı | Kullanıcı onayı | **Kesin** |
 | 2026-12-06 | Faz 5 onaylandı, Faz 6 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | Faz 6 planı onaylandı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | Faz 6 onaylandı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | `SEO_NOINDEX=true` production'da Faz 7'ye kadar | Demo içerik + geçici vercel.app adresi indekslenmesin; Lighthouse SEO düşüşü kabul | **Kesin** (kullanıcı) |
+| 2026-12-06 | Yasal metinlerde veri sorumlusu Erkan Ayar (gerçek kişi), iletişim support.erasoft@gmail.com | Kullanıcı kararı | **Kesin** |
+| 2026-12-06 | CSP zorunlu; HSTS W005/W021 Faz 7'ye kadar susturuldu | `*.vercel.app` alt alanları bizim değil | **Kesin** (Faz 6) |
+| 2026-12-06 | Admin 2FA ertelendi (K13 öneri: Faz 7 öncesi django-otp) | Yeni paket onayı gerekir; mevcut önlemler yeterli | Öneri |
 | 2026-12-06 | AI canlıda açıldı: yalnızca "Çalışma tarzın nasıl? (demo)" `ai_mode=enrich` | Kullanıcı onayı; gerçek içerik Faz 7'de | **Kesin** |
 | 2026-12-05 | K7 sonuç: model `gpt-6-luna` (0,10 / 0,50 USD/1M), reasoning `none` | 20 istekli denemede en iyi kalite + en düşük yorum maliyeti; `gpt-5-nano` 2026-12-11'de kapanıyor | **Kesin** (deneme, kullanıcı onaylı) |
 | 2026-12-05 | Faz 5: `openai==3.65.0` + `pydantic==2.14.4` eklendi | Resmi SDK, teknoloji sınırlarında; Django'da karşılığı yok | **Kesin** (kullanıcı onayı) |
