@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 5 — OpenAI entegrasyonu
-- **Durum:** Faz 5 kodu yayında (`7e8abbd`, AI kapalı); model seçildi (`gpt-6-luna`). Anahtar hatırlatması ve deneme notları lokalde, commit edilmedi.
-- **Son güncelleme:** 2026-12-05
-- **Sıradaki adım:** Onayla commit + push → kullanıcı Vercel'e AI env değişkenlerini girer → bir demo testte `ai_mode=enrich` (onaylı staging veri değişikliği) → canlı kontrol → Faz 5 raporu. Açık karar: `SEO_NOINDEX`.
+- **Aktif faz:** Faz 6 — Sağlamlaştırma
+- **Durum:** Faz 5 onaylandı (2026-12-06). AI canlıda açık (`gpt-6-luna`), yalnızca "Çalışma tarzın nasıl? (demo)" testinde. Faz 6 uygulama planı hazırlanıyor.
+- **Son güncelleme:** 2026-12-06
+- **Sıradaki adım:** Faz 6 planına kullanıcı onayı → uygulama. Açık karar: `SEO_NOINDEX` (Faz 6 SEO adımında sorulacak).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -16,11 +16,58 @@
 | 2 Veri modeli + motor + admin | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 2 raporu" |
 | 3 Tasarım + genel sayfalar | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
 | 4 Çözme + sonuç + paylaşım | ✅ Tamamlandı (onay 2026-12-05) | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
-| 5 OpenAI | 🟡 Başladı | 2026-12-05 | | |
-| 6 Sağlamlaştırma | ⚪ | | | |
+| 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
+| 6 Sağlamlaştırma | 🟡 Başladı | 2026-12-06 | | |
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 5 raporu — 2026-12-06
+### Yapılanlar
+- `apps/ai`: OpenAI Responses API + Structured Outputs ile isteğe bağlı "Sana özel yorum"; motorun seçtiği sonucu kişiselleştirir, sonucu değiştirmez.
+- Maliyet önlemleri: yalnızca `ai_mode=enrich` testlerde ve butona basılınca; paylaşılan cevap önbelleği; idempotent endpoint; küçük model (`gpt-6-luna`, reasoning `none`); kısa girdi/çıktı; kota (ayda 1 USD, günde 30, istemci/oturum günde 2; hatada kişisel hak iadesi); `AI_ENABLED` acil kapatma.
+- Admin: prompt şablonu (doğrulama, sürüm), salt okunur AI kayıtları, kullanım/maliyet özeti, OpenAI anahtarı bitiş uyarısı (kullanıcı isteği).
+- Gizlilik: OpenAI'a yalnızca test başlığı, sonuç, özellik puanları ve cevap metinleri; `store=False`; kimlik/IP/oturum gönderilmez (testli).
+- Model denemesi (20 istek, ≈ 0,004 USD) → `gpt-6-luna`. Ölçüm: ort. 530 girdi / 283 çıktı token, yorum başına ≈ 0,0002 USD (hedef: girdi ≤ 600, çıktı ≤ 450 ✓).
+- Yeni paketler (onaylı): `openai==3.65.0`, `pydantic==2.14.4`. Migration: `ai.0001_initial` (staging'e onayla uygulandı).
+- Commit'ler: `7e8abbd` (Faz 5 kodu), `fbbb580` (anahtar hatırlatması + model kararı).
+### Oluşturulan dosyalar
+`apps/ai/{__init__,apps,models,client,schemas,prompts,quota,service,views,urls,admin}.py`, `apps/ai/migrations/0001_initial.py`, `apps/ai/templatetags/ai_admin.py`, `apps/ai/management/commands/ai_compare.py`, `apps/ai/tests/test_ai.py`, `templates/components/ai_panel.html`, `templates/admin/base_site.html`, `templates/admin/ai/{key_warning.html,aiusage/change_list.html}`, `static/js/ai-panel.js`.
+### Değiştirilen dosyalar
+`apps/core/cron.py` (+ testi), `apps/quizzes/views.py`, `templates/quizzes/result.html`, `config/settings/base.py`, `config/urls.py`, `.env.example`, `requirements.txt`, `pyproject.toml` (+ migration'larda E501 muafiyeti), `docs/{AI_INTEGRATION,DATABASE,DEPLOYMENT,SECURITY_PRIVACY}.md`, bu dosya.
+### Silinen dosyalar
+Yok.
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **232 geçti / 0 başarısız / 0 atlandı** (Faz 4: 191). OpenAI her testte mock'lu.
+- Coverage toplam %98; `apps/ai` tamamı kapsanıyor (son ölçüm 230 testte).
+- `ruff format --check`, `ruff check`, `manage.py check`, `makemigrations --check` temiz; staging'de `migrate --check` temiz.
+- Kapsanan (§8): butonsuz çağrı yok, başarı (kullanım/maliyet/kota/önbellek), idempotentlik, önbellek isabeti (OpenAI çağrılmaz, kota artmaz), önbellek anahtarı değişimi, pending (202/eskimiş), refusal, incomplete, şema/iş kuralı, timeout, 429, 400, ağ hatası tekrar denemesi, 5xx sonrası başarı, her kota katmanı, hatada hak iadesi, sahiplik 404, CSRF 403, GET 405, endpoint rate limit, `AI_ENABLED`/anahtar/`ai_mode` kapalı, kişisel veri sızıntısı, escape, şablon doğrulama, admin formu, istatistik sayfası, anahtar bitiş uyarısı, cron, `ai_compare`.
+### Manuel kontroller
+- Lokal (OpenAI yerine lokal sahte sunucu): buton, yorum, HTML'in düz metin gösterimi, yenileme, hata + tekrar deneme, 375 px.
+- **Production (2026-12-06, Claude, 375 px emülasyon):** "Çalışma tarzın nasıl?" çözüldü → "Sana özel yorumu göster" → iskelet → ≈ 3 sn'de yorum ("Özgür ruh: Fikirler gelir, planlar biraz sonra!", özet 410 karakter, 3/1/2 madde); taşma yok; yenilemede yorum sunucudan, buton yok. Aynı cevaplar yeni oturumdan → `source=cache`, OpenAI çağrısı yok. DB: 1 `AIUsage` (534 / 273 token, 0,00019 USD, 3,1 sn, `ok`), 2 `AIResult` (generated + cache), önbellek `hit_count=1`, sayaçlar beklendiği gibi (global gün 1, istemci 1, oturum 1, ay 0,00019 USD).
+- Canlı sonrası: AI endpoint GET 405, CSRF'siz POST 403; yeni `ai_*` tablolarında anon/authenticated yetkisi yok; Security Advisor temiz.
+- **Yapılmayanlar:** canlı admin istatistik sayfası (kullanıcı parolası gerekir; aynı veriler SQL ile doğrulandı, sayfa testli); canlıda kota dolması ve OpenAI hatası (testlerde ve lokalde denendi); gerçek mobil cihaz.
+### Karşılaşılan sorunlar ve çözümleri
+- AI paneli `only` ile dahil edildiği için CSRF jetonu yoktu → buton çalışmıyordu (lokal denemede bulundu; test eklendi).
+- Başarısız çağrı kişinin günlük hakkını tüketiyordu → hatada istemci/oturum hakkı iade ediliyor (test eklendi).
+- Hata mesajı "açıklama yukarıda" diyordu, açıklama panelin altında → "bu sayfada".
+- `.env.example`'daki boş sayısal AI değerleri ayarları kırıyordu → boş değer varsayılan sayılıyor.
+- `gpt-5-nano` 2026-12-11'de kapanıyor → aday listesinden çıkarıldı.
+- Vercel MCP yine 403 → canlı env ve deploy durumu kullanıcıyla doğrulandı.
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: Responses API `parse` + Pydantic şeması `gpt-6-luna` ile çalışıyor; `reasoning.effort=none` kabul ediliyor; token/maliyet hedefleri; Vercel'den OpenAI çağrısı ≈ 3 sn (25 sn zaman aşımının çok altında); önbellek ve kota canlıda.
+- Doğrulanamayan: strict şemada uzunluk kısıtı desteği (kısıtlar sonradan kontrol ediliyor); farklı sonuç tiplerinde ve diğer testlerde kalite (denemedeki 10 örnek tek sonuca düştü); tahmini maliyetin OpenAI faturasıyla uyumu (haftalık kontrol, Faz 7 sonrası).
+### Eksik kalanlar ve bilinen sorunlar
+- AI yalnızca bir demo testte açık; gerçek içerikte hangi testlerin `enrich` olacağı Faz 7 kararı.
+- Admin "örnek cevaplarla dene" eylemi yapılmadı (`ai_compare` komutu var).
+- OpenAI anahtarı 30 gün süreli (bitiş `OPENAI_KEY_EXPIRES_AT=2027-01-04`, admin 7 gün kala uyarır); yenilemede Vercel'de iki değer güncellenmeli.
+- `httpx` istek satırları INFO seviyesinde loglanıyor (yalnızca URL ve durum kodu; gizli bilgi yok). Faz 6'da seviyesi düşürülebilir.
+### Kullanıcıdan beklenenler
+- Rapor commit'i için onay.
+- Faz 5 onayı ve Faz 6'ya geçiş onayı.
+- `SEO_NOINDEX` kararı (Faz 3'ten açık).
+### Sonraki faz için öneri
+Faz 6 (Sağlamlaştırma): CSP report-only → enforce, `check --deploy`, `pip-audit`/`npm audit`, Security Advisor, admin 2FA değerlendirmesi; yasal metin taslakları (Gizlilik, KVKK Aydınlatma, Kullanım Koşulları, Çerez) ve footer linkleri; SEO (slug yönlendirmeleri, staging noindex); performans ve erişilebilirlik denetimi (`DEVELOPMENT_PHASES.md` Faz 6). Ek: log seviyeleri, süresi dolan OpenAI anahtarı senaryosu.
 
 ## Faz 5 görevleri
 Yeni paket (kullanıcı onayıyla): `openai==3.65.0`, `pydantic==2.14.4` (`requirements.txt` + `pyproject.toml`). Migration: `ai.0001_initial` (staging'de onay bekliyor).
@@ -38,7 +85,7 @@ Yeni paket (kullanıcı onayıyla): `openai==3.65.0`, `pydantic==2.14.4` (`requi
   | `gpt-4o-mini` | 10/10 | 532 / 228 | 2,6 sn | 0,000216 USD |
 
   Kalite: `gpt-6-luna` cevaplara somut atıf yapıyor, maddeleri özgün ve yapıcı; `gpt-4o-mini` daha genel ve basmakalıp. **Karar: `gpt-6-luna`, `AI_REASONING_EFFORT=none`.** Hedefle karşılaştırma (§6.2): girdi ≈ 530 (hedef ≤ 600), çıktı ≈ 283 (hedef ≤ 450) ✓. Günlük 30 üretim tavanıyla ayda en fazla ≈ 900 yorum ≈ 0,18 USD (bütçe 1 USD). Not: örneklerin hepsi aynı sonuç tipine düştü (rastgele cevaplar); farklı sonuçlarda kalite canlıda izlenecek.
-- [ ] 8. Vercel AI env değişkenleri (kullanıcı), bir testte `ai_mode=enrich` (onaylı veri değişikliği), canlı kontrol, rapor.
+- [x] 8. Vercel AI env değişkenleri (kullanıcı, Production), "Çalışma tarzın nasıl? (demo)" testinde `ai_mode=enrich` (kullanıcı onayıyla, staging SQL), canlı kontrol, rapor (2026-12-06).
 
 ### Faz 5 ara notlar (2026-12-05)
 - Testler: **230 geçti / 0 başarısız** (Faz 4: 191); coverage toplam %98, `apps/ai` tamamı kapsanıyor. `ruff`, `check`, `makemigrations --check` temiz.
@@ -351,6 +398,8 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | Faz 3 görsel tasarımı onaylandı | Kullanıcı onayı | **Kesin** |
 | 2026-12-04 | Faz 3 onaylandı, Faz 4 başladı | Kullanıcı onayı | **Kesin** |
 | 2026-12-05 | Faz 4 onaylandı, Faz 5 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | Faz 5 onaylandı, Faz 6 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | AI canlıda açıldı: yalnızca "Çalışma tarzın nasıl? (demo)" `ai_mode=enrich` | Kullanıcı onayı; gerçek içerik Faz 7'de | **Kesin** |
 | 2026-12-05 | K7 sonuç: model `gpt-6-luna` (0,10 / 0,50 USD/1M), reasoning `none` | 20 istekli denemede en iyi kalite + en düşük yorum maliyeti; `gpt-5-nano` 2026-12-11'de kapanıyor | **Kesin** (deneme, kullanıcı onaylı) |
 | 2026-12-05 | Faz 5: `openai==3.65.0` + `pydantic==2.14.4` eklendi | Resmi SDK, teknoloji sınırlarında; Django'da karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-05 | Testleri ve canlı kontrolleri Claude yapar; kullanıcı yalnızca gizli değerleri girer | Kullanıcı talimatı | **Kesin** |
