@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from . import prompts
-from .client import ai_available
+from .client import ai_available, key_days_left
 from .models import AICacheEntry, AIQuotaCounter, AIResult, AIUsage, PromptTemplate
 
 
@@ -149,5 +149,10 @@ class AIUsageAdmin(ReadOnlyAdmin):
                     "avg_cost": usage["cost"] / calls if calls else None,
                 }
             )
-        context = {"ai_stats": rows, "ai_enabled": ai_available(), **(extra_context or {})}
+        context = {
+            "ai_stats": rows,
+            "ai_enabled": ai_available(),
+            "key_days_left": key_days_left(),
+            **(extra_context or {}),
+        }
         return super().changelist_view(request, extra_context=context)

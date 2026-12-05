@@ -17,6 +17,7 @@
     </tr>{% endfor %}</tbody>
   </table>
   <p class="help">{% translate "Maliyet env'deki birim fiyatlarla tahmin edilir; gerçek fatura OpenAI panelindedir." %}</p>
+  <p class="help">{% if key_days_left is None %}{% translate "OpenAI anahtarının bitiş tarihi ayarlı değil (OPENAI_KEY_EXPIRES_AT)." %}{% elif key_days_left < 0 %}{% translate "OpenAI anahtarının süresi doldu." %}{% else %}{% blocktranslate count days=key_days_left %}OpenAI anahtarının bitmesine {{ days }} gün var.{% plural %}OpenAI anahtarının bitmesine {{ days }} gün var.{% endblocktranslate %}{% endif %}</p>
 </div>
 {{ block.super }}
 {% endblock %}

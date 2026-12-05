@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 5 — OpenAI entegrasyonu
-- **Durum:** Faz 5 kodu lokalde tamam ve testli (230 test); commit edilmedi. Staging migrate (`ai.0001_initial`), OpenAI anahtarı ve model denemesi bekleniyor.
+- **Durum:** Faz 5 kodu yayında (`7e8abbd`, AI kapalı); model seçildi (`gpt-6-luna`). Anahtar hatırlatması ve deneme notları lokalde, commit edilmedi.
 - **Son güncelleme:** 2026-12-05
-- **Sıradaki adım:** Onayla staging migrate → commit + push → kullanıcı OpenAI anahtarını + bütçe limitini girer → onayla model denemesi (`ai_compare`) → model seçimi, Vercel'de AI env değişkenleri → canlı kontrol → Faz 5 raporu. Açık karar: `SEO_NOINDEX`.
+- **Sıradaki adım:** Onayla commit + push → kullanıcı Vercel'e AI env değişkenlerini girer → bir demo testte `ai_mode=enrich` (onaylı staging veri değişikliği) → canlı kontrol → Faz 5 raporu. Açık karar: `SEO_NOINDEX`.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -29,14 +29,23 @@ Yeni paket (kullanıcı onayıyla): `openai==3.65.0`, `pydantic==2.14.4` (`requi
 - [x] 3. `POST /api/sonuc/<uuid>/ai/` + sonuç sayfasında "Sana özel yorumu göster" paneli (iskelet, `aria-live`, hata/kota mesajı, hazır yorum sunucuda).
 - [x] 4. `AI_ENABLED` acil kapatma; cron'a AI temizliği; `ai_compare` komutu (gerçek istek, onaylı).
 - [x] 5. Testler (mock): §8 senaryolarının tamamı + kişisel veri sızıntısı testi + CSRF jetonu.
-- [ ] 6. Staging migrate + commit/push (onay).
-- [ ] 7. Model denemesi (onaylı, ~20 istek) → model kararı, ölçülen token/maliyet.
+- [x] 6. Staging migrate (`ai.0001_initial`) + commit/push `7e8abbd` (kullanıcı onayıyla, 2026-12-05). Canlı: AI endpoint GET 405 / CSRF'siz POST 403; sayfalar 200; cron yeni AI tablolarıyla 200; canlıda test çözümü → sonuç 200, AI paneli gizli (Vercel'de AI env yok); yeni `ai_*` tablolarında anon/authenticated yetkisi yok, Security Advisor temiz.
+- [x] 7. Model denemesi (kullanıcı onayıyla, 2026-12-05): `ai_compare`, "Çalışma tarzın nasıl?" testinden 10 rastgele cevap seti × 2 model = 20 istek, hepsi başarılı, toplam ≈ 0,0041 USD.
+
+  | Model | Başarılı | Ort. girdi / çıktı token | Ort. süre | Yorum başına |
+  |---|---|---|---|---|
+  | `gpt-6-luna` (effort `none`) | 10/10 | 530 / 283 | 3,0 sn | 0,000195 USD |
+  | `gpt-4o-mini` | 10/10 | 532 / 228 | 2,6 sn | 0,000216 USD |
+
+  Kalite: `gpt-6-luna` cevaplara somut atıf yapıyor, maddeleri özgün ve yapıcı; `gpt-4o-mini` daha genel ve basmakalıp. **Karar: `gpt-6-luna`, `AI_REASONING_EFFORT=none`.** Hedefle karşılaştırma (§6.2): girdi ≈ 530 (hedef ≤ 600), çıktı ≈ 283 (hedef ≤ 450) ✓. Günlük 30 üretim tavanıyla ayda en fazla ≈ 900 yorum ≈ 0,18 USD (bütçe 1 USD). Not: örneklerin hepsi aynı sonuç tipine düştü (rastgele cevaplar); farklı sonuçlarda kalite canlıda izlenecek.
 - [ ] 8. Vercel AI env değişkenleri (kullanıcı), bir testte `ai_mode=enrich` (onaylı veri değişikliği), canlı kontrol, rapor.
 
 ### Faz 5 ara notlar (2026-12-05)
 - Testler: **230 geçti / 0 başarısız** (Faz 4: 191); coverage toplam %98, `apps/ai` tamamı kapsanıyor. `ruff`, `check`, `makemigrations --check` temiz.
 - Lokal tarayıcı (OpenAI yerine lokal sahte sunucu, gerçek anahtar yok): buton → yorum geldi; yorumdaki HTML düz metin gösterildi; yenilemede yorum sunucudan geldi (yeni istek yok); hata → mesaj + tekrar dene; 375 px'te taşma yok. OpenAI'a giden gövde: yalnızca `model, instructions, input, text, max_output_tokens, store` — input'ta test başlığı, sonuç, cevap metinleri.
 - Lokal denemede bulunan iki hata düzeltildi: (1) panel `only` ile dahil edildiği için CSRF jetonu yoktu → JS çalışmıyordu (test eklendi); (2) başarısız çağrı kişinin günlük hakkını tüketiyordu (günde 2 hakla bir hata sonrası "hakkın doldu") → hatada kişisel hak iade ediliyor (test eklendi).
+- OpenAI anahtarı kullanıcı tarafından `.env`'e girildi (2026-12-05; 30 gün süreli, aylık 1 USD sert limit önerildi). Kullanıcı isteğiyle `OPENAI_KEY_EXPIRES_AT` + admin'de bitişe 7 gün kala her sayfada uyarı, AI kullanım sayfasında kalan gün (testli).
+- Model adayları (developers.openai.com fiyat ve deprecation sayfaları, 2026-12-05): `gpt-6-luna` 0,10 / 0,50 USD/1M (girdi/çıktı), `gpt-4o-mini` 0,15 / 0,60, `gpt-5.6-luna` 0,20 / 1,20. `gpt-5-nano` (0,05 / 0,40) 2026-12-11'de, `gpt-5.4-nano` 2027-04-01'de kapanıyor → elendi. `ai_compare`'e model başına `--effort` eklendi.
 - Doğrulanmadı: strict şemada uzunluk kısıtı desteği (bu yüzden kısıtlar sonradan kontrol ediliyor); gerçek modelin Türkçe kalitesi ve token sayıları (model denemesinde ölçülecek).
 
 ## Faz 4 raporu — 2026-12-05
@@ -342,6 +351,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-04 | Faz 3 görsel tasarımı onaylandı | Kullanıcı onayı | **Kesin** |
 | 2026-12-04 | Faz 3 onaylandı, Faz 4 başladı | Kullanıcı onayı | **Kesin** |
 | 2026-12-05 | Faz 4 onaylandı, Faz 5 başladı | Kullanıcı onayı | **Kesin** |
+| 2026-12-05 | K7 sonuç: model `gpt-6-luna` (0,10 / 0,50 USD/1M), reasoning `none` | 20 istekli denemede en iyi kalite + en düşük yorum maliyeti; `gpt-5-nano` 2026-12-11'de kapanıyor | **Kesin** (deneme, kullanıcı onaylı) |
 | 2026-12-05 | Faz 5: `openai==3.65.0` + `pydantic==2.14.4` eklendi | Resmi SDK, teknoloji sınırlarında; Django'da karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-05 | Testleri ve canlı kontrolleri Claude yapar; kullanıcı yalnızca gizli değerleri girer | Kullanıcı talimatı | **Kesin** |
 | 2026-12-04 | Faz 3: kapak görsellerinden yüklemede 2 WebP boyutu (480/960 px) üretilir, `srcset` ile kullanılır | Mobil performans; model alanı + migration gerekir (staging'de ayrıca onay) | **Kesin** (kullanıcı kararı) |

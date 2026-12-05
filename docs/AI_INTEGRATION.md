@@ -136,4 +136,6 @@ Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel
 - **Ekran:** `components/ai_panel.html` + `static/js/ai-panel.js`; hazır yorum sunucuda basılır (yenilemede yeni istek yok), yeni yorum `textContent` ile eklenir. Kota dolunca buton gizlenir; hata sonrası tekrar denenebilir.
 - **İzleme:** admin → "AI kullanımları" sayfasının üstünde bugün / bu ay / son 30 gün özeti (API çağrısı, hatalı, hazır yorum, önbellekten + oran, kota dolu, ortalama girdi/çıktı token, tahmini maliyet, yorum başına maliyet).
 - **Temizlik (cron):** `AIResult` attempt ile birlikte (CASCADE, 30 gün); `AICacheEntry` 90 gün kullanılmazsa; `AIUsage` 400 gün; `AIQuotaCounter` 62 gün güncellenmezse.
-- **Model denemesi:** `manage.py ai_compare --quiz <slug> --models a,b --samples 10 --price a=in:out --out dosya.json --confirm` — gerçek istek atar, DB'ye yazmaz; yalnızca onayla.
+- **Model kararı (2026-12-05):** `OPENAI_MODEL=gpt-6-luna`, `AI_REASONING_EFFORT=none`, fiyat 0,10 / 0,50 USD/1M; ölçülen ort. 530 girdi / 283 çıktı token, yorum başına ≈ 0,0002 USD (ayrıntı: `PROJECT_STATUS.md` Faz 5).
+- **Anahtar süresi:** `OPENAI_KEY_EXPIRES_AT` (YYYY-MM-DD); admin bitişe 7 gün kala her sayfada uyarır.
+- **Model denemesi:** `manage.py ai_compare --quiz <slug> --models a,b --samples 10 --price a=in:out --effort a=none --out dosya.json --confirm` — gerçek istek atar, DB'ye yazmaz; yalnızca onayla.

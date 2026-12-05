@@ -65,7 +65,9 @@ class Call:
     latency_ms: int = 0
 
 
-def call_model(template: prompts.Template, data: dict, model: str) -> Call:
+def call_model(
+    template: prompts.Template, data: dict, model: str, effort: str | None = None
+) -> Call:
     """One Responses API call with Structured Outputs; one retry on network/5xx errors."""
     request = {
         "model": model,
@@ -75,8 +77,9 @@ def call_model(template: prompts.Template, data: dict, model: str) -> Call:
         "max_output_tokens": template.max_output_tokens,
         "store": False,
     }
-    if settings.AI_REASONING_EFFORT:
-        request["reasoning"] = {"effort": settings.AI_REASONING_EFFORT}
+    effort = settings.AI_REASONING_EFFORT if effort is None else effort
+    if effort:
+        request["reasoning"] = {"effort": effort}
 
     started = time.monotonic()
     response, status = None, "error"

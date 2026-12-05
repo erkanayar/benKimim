@@ -158,6 +158,8 @@ def _env_number(name, default, cast=float):
 OPENAI_API_KEY = env("OPENAI_API_KEY", default="")
 OPENAI_MODEL = env("OPENAI_MODEL", default="")
 AI_ENABLED = env.bool("AI_ENABLED", default=False)
+# Expiry date of the OpenAI key (YYYY-MM-DD); admin warns 7 days before. Empty = unknown.
+OPENAI_KEY_EXPIRES_AT = env.str("OPENAI_KEY_EXPIRES_AT", default="").strip() or None
 AI_TIMEOUT_SECONDS = _env_number("AI_TIMEOUT_SECONDS", 25)
 AI_REASONING_EFFORT = env("AI_REASONING_EFFORT", default="")  # only for reasoning models
 AI_MONTHLY_BUDGET_USD = _env_number("AI_MONTHLY_BUDGET_USD", 1)

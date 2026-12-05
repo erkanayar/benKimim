@@ -495,13 +495,49 @@ class CompareCommandTests(TestCase):
                 samples=3,
                 out=path,
                 price=["a=0.1:0.4"],
+                effort=["a=none"],
                 confirm=True,
                 stdout=out,
             )
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh)
         self.assertEqual(fake.responses.parse.call_count, 6)
+        efforts = [c.kwargs.get("reasoning") for c in fake.responses.parse.call_args_list]
+        self.assertEqual(efforts, [{"effort": "none"}] * 3 + [None] * 3)
         self.assertEqual([r["model"] for r in data["report"]], ["a", "b"])
         self.assertEqual(data["report"][0]["cost_per_comment_usd"], "0.000170")
         self.assertEqual(len(data["replies"]), 6)
         self.assertFalse(AIResult.objects.exists() or AIUsage.objects.exists())
+
+
+class KeyExpiryTests(TestCase):
+    def setUp(self):
+        admin = get_user_model().objects.create_superuser("admin", "a@example.com", "pw-12345!")
+        self.client.force_login(admin)
+
+    def expires_in(self, days):
+        return override_settings(
+            OPENAI_KEY_EXPIRES_AT=(timezone.localdate() + timedelta(days=days)).isoformat()
+        )
+
+    def test_banner_on_every_admin_page_from_seven_days(self):
+        index = reverse("admin:index")
+        with self.expires_in(8):
+            self.assertNotContains(self.client.get(index), "OpenAI API anahtarının")
+        with self.expires_in(7):
+            self.assertContains(self.client.get(index), "dolmasına 7 gün kaldı")
+            quizzes = self.client.get(reverse("admin:catalog_quiz_changelist"))
+            self.assertContains(quizzes, "dolmasına 7 gün kaldı")
+        with self.expires_in(0):
+            self.assertContains(self.client.get(index), "bugün doluyor")
+        with self.expires_in(-1):
+            self.assertContains(self.client.get(index), "süresi doldu")
+
+    def test_usage_page_always_shows_days_left(self):
+        url = reverse("admin:ai_aiusage_changelist")
+        with self.expires_in(30):
+            self.assertContains(self.client.get(url), "bitmesine 30 gün var")
+        with override_settings(OPENAI_KEY_EXPIRES_AT=None):
+            self.assertContains(self.client.get(url), "bitiş tarihi ayarlı değil")
+        with override_settings(OPENAI_KEY_EXPIRES_AT="yanlış"):
+            self.assertContains(self.client.get(url), "bitiş tarihi ayarlı değil")

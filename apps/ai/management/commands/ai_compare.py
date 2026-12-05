@@ -2,7 +2,7 @@
 
 REAL OpenAI requests: run only with approval, e.g.
     manage.py ai_compare --quiz <slug> --models a,b --samples 10 \\
-        --price a=0.05:0.40 --price b=0.10:0.80 --out compare.json --confirm
+        --price a=0.05:0.40 --price b=0.10:0.80 --effort a=none --out compare.json --confirm
 Nothing is stored in the database; replies go to the --out file for reading.
 """
 
@@ -25,6 +25,9 @@ class Command(BaseCommand):
         parser.add_argument("--models", required=True, help="comma separated model names")
         parser.add_argument("--samples", type=int, default=10)
         parser.add_argument("--price", action="append", default=[], help="model=in:out USD/1M")
+        parser.add_argument(
+            "--effort", action="append", default=[], help="model=none|low… (reasoning models)"
+        )
         parser.add_argument("--out", required=True, help="JSON file for the replies")
         parser.add_argument("--seed", type=int, default=7)
         parser.add_argument("--confirm", action="store_true", help="really call OpenAI")
@@ -39,6 +42,7 @@ class Command(BaseCommand):
             raise CommandError("Yayında böyle bir test yok.")
         models = [m.strip() for m in opts["models"].split(",") if m.strip()]
         prices = dict(self._price(p) for p in opts["price"])
+        efforts = dict(e.split("=", 1) for e in opts["effort"] if "=" in e)
 
         rng = random.Random(opts["seed"])  # noqa: S311 - reproducible samples, not security
         questions = play.play_questions(quiz)
@@ -53,7 +57,9 @@ class Command(BaseCommand):
         template = prompts.active_template(quiz)
         report, replies = [], []
         for model in models:
-            calls = [call_model(template, data, model) for data in samples]
+            calls = [
+                call_model(template, data, model, effort=efforts.get(model, "")) for data in samples
+            ]
             ok = [c for c in calls if c.content is not None]
             price_in, price_out = prices.get(model, (Decimal(0), Decimal(0)))
             cost = sum(
