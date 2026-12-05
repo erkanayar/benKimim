@@ -1,13 +1,13 @@
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 
 from apps.core.http import public_cache
 from apps.seo.meta import build_meta
 
 
-@require_GET
+@require_safe
 @public_cache
 def about(request):
     meta = build_meta(

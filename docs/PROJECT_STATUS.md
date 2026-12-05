@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 4 — Test çözme, sonuç ve paylaşım
-- **Durum:** Faz 4 kodu yayında (`4d43bdc`), canlı salt-okunur kontroller geçti; Vercel env değişkenleri, canlı test çözme + cron denemesi ve gerçek cihaz denemesi bekleniyor. Lokalde commit'lenmemiş küçük düzeltme: çözme/tamamlama yanıtları `never_cache`.
-- **Son güncelleme:** 2026-12-04
-- **Sıradaki adım:** Onayla `never_cache` düzeltmesini commit + push → kullanıcı Vercel'e `CRON_SECRET` ve `CLIENT_KEY_SALT` girer → canlı akış ve cron denemesi → iOS Safari / Android Chrome denemesi. Açık karar: `SEO_NOINDEX`.
+- **Durum:** Faz 4 tamamlandı, rapor aşağıda; kullanıcı onayı bekleniyor. Lokalde commit'lenmemiş düzeltme: genel sayfalar `HEAD` isteğine 405 dönüyordu → `require_safe`.
+- **Son güncelleme:** 2026-12-05
+- **Sıradaki adım:** `HEAD` düzeltmesini onayla commit + push → Faz 4 onayı → Faz 5 (OpenAI) planı. Açık karar: `SEO_NOINDEX`.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -15,12 +15,61 @@
 | 1 Kurulum + spike | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 1 raporu" |
 | 2 Veri modeli + motor + admin | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 2 raporu" |
 | 3 Tasarım + genel sayfalar | ✅ Tamamlandı (onay 2026-12-04) | 2026-12-04 | 2026-12-04 | Aşağıda "Faz 3 raporu" |
-| 4 Çözme + sonuç + paylaşım | 🟡 Başladı | 2026-12-04 | | |
+| 4 Çözme + sonuç + paylaşım | 🟢 Bitti, onay bekliyor | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
 | 5 OpenAI | ⚪ | | | |
 | 6 Sağlamlaştırma | ⚪ | | | |
 | 7 İçerik + yayın | ⚪ | | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 4 raporu — 2026-12-05
+### Yapılanlar
+- Test çözme ekranı: sunucuda basılan radyo formu + `quiz-player.js` (ilerleme, geri/ileri, 1–9/Enter, dokununca otomatik ilerleme, `localStorage` ile devam ve sürüm kontrolü); JS'siz de çalışır.
+- `POST /test/<slug>/tamamla/`: CSRF, doğrulama (sürüm, eksik, yabancı seçenek), yalnızca backend'de puanlama, `QuizAttempt` snapshot'ları, IP saklamayan günlük tuzlu HMAC `client_key`, 30 gün saklama, `F()` sayaç, oturuma sahiplik, dakikada 10 rate limit.
+- Kişisel sonuç sayfası (`/sonuc/<uuid>/`, yalnızca sahip oturum, `no-store`, noindex), genel sonuç sayfası (`/test/<slug>/sonuc/<sonuc>/`, OG görseli, CDN önbelleği), paylaşım paneli ve canvas ile 1080×1350 PNG sonuç kartı.
+- Günlük cron temizliği (`/internal/cron/cleanup/`, Bearer `CRON_SECRET`): süresi dolan attempt'ler, oturumlar, eski axes kayıtları.
+- Canlıda bulunan iki düzeltme: çözme/tamamlama yanıtları `never_cache` (`5464918`, yayında); genel sayfalarda `HEAD` desteği (`require_GET` → `require_safe`, commit bekliyor).
+- Commit'ler: `4d43bdc` (Faz 4 kodu), `5464918` (önbellek düzeltmesi + canlı notlar). Yeni paket ve migration yok.
+### Oluşturulan dosyalar
+`apps/core/{clients,cron}.py`, `apps/core/tests/test_cron.py`, `apps/quizzes/{play,urls}.py`, `apps/quizzes/tests/test_play.py`, `static/js/{quiz-player,result}.js`, `templates/quizzes/{play,result,outcome}.html`, `templates/components/{disclaimer,result_hero,result_list,result_matches,result_traits,share_panel}.html`.
+### Değiştirilen dosyalar
+`apps/core/{urls,views}.py`, `apps/quizzes/views.py`, `apps/{catalog,pages,seo}/views.py`, `apps/pages/tests/test_pages.py`, `assets/css/input.css`, `config/settings/{base,test}.py`, `config/urls.py`, `templates/base.html`, `templates/catalog/quiz_detail.html`, `static/img/logo.svg`, `vercel.json`, `docs/{ARCHITECTURE,DEPLOYMENT,SECURITY_PRIVACY}.md`, bu dosya.
+### Silinen dosyalar
+Yok.
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **191 geçti / 0 başarısız / 0 atlandı** (Faz 3: 158).
+- Coverage toplam %98 (son ölçüm 190 testte); `play.py` %98, `quizzes/views.py` %95.
+- `ruff format --check`, `ruff check` temiz; `manage.py check`, `makemigrations --check` temiz (Faz 4 ara ölçümü).
+- Kapsam ayrıntısı: "Faz 4 ara notlar".
+### Manuel kontroller
+- Lokal tarayıcı (masaüstü + 375 px): tam akış, devam, klavye, kart (bkz. ara notlar).
+- **Production (2026-12-05, Claude, 375 px mobil emülasyon):**
+  - "Hangi orman hayvanısın?" baştan sona çözüldü: dokununca otomatik ilerleme; yenilemede 2/3'ten devam; "Sonucumu göster" → `/sonuc/<uuid>/` (Tilki); `localStorage` temizlendi; konsol hatası yok.
+  - Sonuç sayfası: `no-store, private`, `X-Robots-Tag: noindex, nofollow`. Aynı adres oturumsuz istekle 404 (IDOR yok).
+  - Paylaşım kartı canlıda üretildi: 1080×1350 PNG, `benkimim-demo-hangi-orman-hayvanisin.png` (indirme sayfa içinde yakalandı, dosya indirilmedi).
+  - Sayaç arttı: detay sayfasında "1 kez çözüldü".
+  - Cron gerçek secret ile (`.env`'den, sohbette gösterilmeden) → 200 `{"attempts": 0, "sessions": 0, "axes_attempts": 0}`; token'sız/yanlış token 404.
+  - Ana sayfa, detay, çözme, sonuç, genel sonuç sayfaları 375 px'te yatay taşmasız.
+  - Canlı veri: staging DB'de 1 `QuizAttempt` (30 gün sonra cron siler) ve `completion_count` +1 — kullanıcının "testleri sen yap" talimatıyla.
+- **Yapılmayanlar:** gerçek iOS Safari / Android Chrome cihazı (yalnızca Chromium mobil emülasyonu; Web Share ve dosya paylaşımı gerçek cihazda denenmedi); görselli bir sonuçla canvas CORS denemesi (demo sonuçlarında görsel yok); rate limit canlıda denenmedi (testlerde kapsandı).
+### Karşılaşılan sorunlar ve çözümleri
+- Çözme sayfası CSRF çerezi taşırken Vercel varsayılanı `Cache-Control: public` dönüyordu → `never_cache`.
+- Genel sayfalar `HEAD` isteğine 405 dönüyordu (`require_GET`; link önizleme ve izleme araçlarını etkiler) → `require_safe` + test.
+- Blob URL kart yakalanmadan iptal ediliyordu (lokal kontrol) → kontrolde `createObjectURL` yakalandı.
+- axes `attempt_time` `auto_now_add` → testte `update()` ile ayarlandı.
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: Vercel'de `CRON_SECRET`/`CLIENT_KEY_SALT` etkin; Vercel'den runtime DB yazımı ve `F()` sayaç; oturum çerezinin yalnızca tamamlamada oluşması; site çerçeve içinde açılamıyor (X-Frame-Options).
+- Doğrulanamayan: Vercel Hobby'de cron'un her gece gerçekten tetiklendiği (ilk tetikleme 2026-12-06 00:00 UTC; Vercel loglarından bakılacak); Supabase Storage'ın gerçek görsel yanıtında CORS başlığı.
+### Eksik kalanlar ve bilinen sorunlar
+- Eşleşme yüzdeleri "skor / mümkün en yüksek skor" (3 soruluk demoda %100 / %0 gibi keskin). İçerik fazında değerlendirilebilir.
+- `completion_count` `update()` ile arttığı için popüler sıralaması önbellek süresi kadar gecikmeli.
+- Genel sonuç sayfası CDN'de `MISS` görüldü (ilk istek); `HIT` ayrıca ölçülmedi.
+### Kullanıcıdan beklenenler
+- `HEAD` düzeltmesi için commit + push onayı.
+- Faz 4 onayı ve Faz 5'e geçiş onayı.
+- `SEO_NOINDEX` kararı (Faz 3'ten açık).
+### Sonraki faz için öneri
+Faz 5 (OpenAI): `ai_mode=enrich` testlerde kullanıcı isteğiyle kısa kişiselleştirme; önbellek önce, küçük model, kısa prompt/çıktı, günlük bütçe ve rate limit, testlerde mock (bkz. `docs/AI_INTEGRATION.md`). Başlamadan önce OpenAI API anahtarını kullanıcı Vercel'e ve `.env`'e girer.
 
 ## Faz 4 görevleri
 Yeni paket yok, model değişikliği yok (Faz 2'deki `QuizAttempt` kullanıldı) → staging migrate gerekmedi.
@@ -30,8 +79,8 @@ Yeni paket yok, model değişikliği yok (Faz 2'deki `QuizAttempt` kullanıldı)
 - [x] 4. `/test/<slug>/sonuc/<outcome-slug>/`: genel sonuç tipi + "Sen de çöz", OG görseli (paylaşım görseli → OG → kapak → varsayılan), noindex, CDN önbelleği.
 - [x] 5. Paylaşım paneli (`share_panel` + `static/js/result.js`): Web Share, bağlantı kopyalama, WhatsApp/X linkleri, canvas ile 1080×1350 PNG kart (indirme veya dosya paylaşımı; görselsiz sonuçta "?" yer tutucu).
 - [x] 6. `/internal/cron/cleanup/` (Bearer `CRON_SECRET`, aksi 404) + `vercel.json` günlük cron (00:00 UTC).
-- [~] 7. Commit + push kullanıcı onayıyla yapıldı (2026-12-04); Vercel'de `CRON_SECRET`, `CLIENT_KEY_SALT` (kullanıcı girer, bekleniyor).
-- [ ] 8. Canlı akış + cron denemesi; iOS Safari ve Android Chrome'da gerçek cihaz denemesi (kullanıcı).
+- [x] 7. Commit + push kullanıcı onayıyla (`4d43bdc`, `5464918`); Vercel'de `CRON_SECRET`, `CLIENT_KEY_SALT` kullanıcı tarafından girildi (2026-12-05).
+- [x] 8. Canlı akış + cron denemesi ve mobil emülasyon (Claude, 2026-12-05). Gerçek cihaz denemesi yapılmadı (bkz. rapor).
 
 ### Faz 4 ara notlar (2026-12-04)
 - Testler: **190 geçti / 0 başarısız** (Faz 3: 158). Coverage toplam %98; `play.py` %98, `quizzes/views.py` %95, `core/clients.py` %86.

@@ -8,7 +8,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from apps.catalog import services as catalog
 from apps.core.clients import client_key, hit_rate_limit
@@ -35,7 +35,7 @@ def _play_context(quiz, selected=None, error=None):
 
 
 @never_cache  # carries a CSRF cookie/token: never cache on the CDN or in browsers
-@require_GET
+@require_safe
 def play_quiz(request, slug):
     quiz = play.published_quiz(slug)
     if quiz is None:
@@ -84,7 +84,7 @@ def _safe_answers(data) -> dict[int, int]:
 
 
 @never_cache
-@require_GET
+@require_safe
 def result(request, public_id):
     attempt = play.owned_attempt(request.session, public_id)
     if attempt is None:
@@ -122,7 +122,7 @@ def result(request, public_id):
     return response
 
 
-@require_GET
+@require_safe
 @public_cache
 def outcome(request, slug, outcome_slug):
     quiz = play.published_quiz(slug)

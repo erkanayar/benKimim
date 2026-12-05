@@ -4,7 +4,7 @@ from django.http import Http404
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 
 from apps.core.http import public_cache
 from apps.seo.meta import breadcrumbs_jsonld, build_meta, site_jsonld
@@ -21,7 +21,7 @@ def _page_path(path: str, page) -> str:
     return f"{path}?sayfa={page.number}" if page.number > 1 else path
 
 
-@require_GET
+@require_safe
 @public_cache
 def home(request):
     blocks = services.home_blocks()
@@ -29,7 +29,7 @@ def home(request):
     return render(request, "catalog/home.html", {"blocks": blocks, "meta": meta})
 
 
-@require_GET
+@require_safe
 @public_cache
 def quiz_list(request):
     sort = services.normalize_sort(request.GET.get("siralama"))
@@ -50,7 +50,7 @@ def quiz_list(request):
     return render(request, "catalog/quiz_list.html", context)
 
 
-@require_GET
+@require_safe
 @public_cache
 def category_detail(request, slug):
     category = services.get_visible_category(slug)
@@ -81,7 +81,7 @@ def category_detail(request, slug):
     return render(request, "catalog/category_detail.html", context)
 
 
-@require_GET
+@require_safe
 def search(request):
     query = request.GET.get("q", "").strip()[: services.SEARCH_MAX_LENGTH]
     page = services.search_page(query, request.GET.get("sayfa")) if query else None
@@ -99,7 +99,7 @@ def search(request):
     return render(request, "catalog/search.html", context)
 
 
-@require_GET
+@require_safe
 @public_cache
 def quiz_detail(request, slug):
     detail = services.quiz_detail(slug)
