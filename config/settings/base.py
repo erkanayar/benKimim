@@ -26,9 +26,13 @@ SEO_NOINDEX = env.bool("SEO_NOINDEX", default=False)
 
 # Hard-to-guess admin path, e.g. "yonetim-xxxx/". Must end with a slash.
 ADMIN_URL = env("ADMIN_URL", default="yonetim/")
+# Admin login needs a TOTP code (K13, docs/SECURITY_PRIVACY.md §11). Forced on in prod.py.
+ADMIN_OTP_REQUIRED = env.bool("ADMIN_OTP_REQUIRED", default=True)
+# Issuer shown in the authenticator app.
+OTP_TOTP_ISSUER = "benkimim?"
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    "apps.core.admin_apps.AdminConfig",  # django.contrib.admin with the 2FA site
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -36,6 +40,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
     "axes",
+    "django_otp",
+    "django_otp.plugins.otp_totp",
+    "django_otp.plugins.otp_static",
     "apps.core",
     "apps.catalog",
     "apps.quizzes",
@@ -52,6 +59,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",

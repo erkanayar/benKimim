@@ -1,0 +1,218 @@
+{
+  "slug": "ne-kadar-nostaljiksin",
+  "category": "eglence",
+  "title": "Ne kadar nostaljiksin?",
+  "short_description": "Eski bir şarkı çalınca o yıllara mı dönersin, yoksa hep yeniyi mi ararsın? 8 soruda nostalji seviyeni öğren.",
+  "description": "Bazılarımız eski bir şarkının ilk notasında yıllar öncesine ışınlanır, çocukluk fotoğraflarına bakarken saatlerin nasıl geçtiğini anlamaz. Bazılarımız ise geçmişi güzel bir anı olarak bırakıp hep yeniyi, sıradakini merak eder. Bu test, anılar, eşyalar ve alışkanlıklarla ilgili küçük durumlara verdiğin cevapları puanlayarak ne kadar nostaljik olduğunu üç seviyeden biriyle gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle. Her cevabın küçük bir puanı vardır; toplam puanın hangi aralığa düşerse o sonucu görürsün. Puanlar yalnızca bu testteki cevaplarına göre hesaplanır.\n\nBu test tamamen eğlence amaçlıdır ve bir iddiası yoktur. Nostaljik olmak geçmişte yaşamak anlamına gelmez; tıpkı yeniliği sevmenin anıları önemsememek anlamına gelmediği gibi. Sonucun, o günkü ruh haline ve son zamanlarda yaşadıklarına göre değişebilir. Sonucunu eski arkadaşlarınla paylaş; belki bir “hatırlıyor musun” sohbeti başlatır.",
+  "strategy": "range",
+  "result_layout": "card",
+  "ai_mode": "off",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Ne kadar nostaljiksin? Eğlenceli nostalji testi",
+  "seo_description": "Eski şarkılar, çocukluk fotoğrafları, saklanan mektuplar… 8 soruluk eğlenceli testle nostalji seviyeni öğren.",
+  "outcomes": [
+    {
+      "key": "bugunun-insani",
+      "title": "Bugünün insanı",
+      "short_description": "Geçmişe pek takılmıyor, gözünü hep sıradakine çeviriyorsun. Yeni şarkılar, yeni yerler, yeni planlar seni heyecanlandırıyor.",
+      "long_description": "Anıların senin için değerli, ama onlara uzun uzun bakmak yerine yeni deneyimler biriktirmeyi tercih ediyorsun. Eski eşyaları saklamak yerine sadeleştirmeyi, eski dizileri tekrar izlemek yerine yenilerini keşfetmeyi seviyorsun. Bu sana hafiflik ve hareket kazandırıyor. Arada bir eski bir albümü açmak ise beklemediğin kadar keyifli olabilir.",
+      "strengths": [
+        "Değişime kolayca uyum sağlarsın.",
+        "Yeni şeyleri ilk deneyenlerdensin.",
+        "Eşyalarını ve dijital hayatını sade tutarsın."
+      ],
+      "improvements": [
+        "Güzel anıları kaydetmeyi unutabilirsin.",
+        "Eski dostluklarla bağın zayıflayabilir."
+      ],
+      "suggestions": [
+        "Bu ayın en güzel anını bir yere not et.",
+        "Uzun süredir konuşmadığın bir arkadaşına yaz."
+      ],
+      "min_score": 0,
+      "max_score": 6
+    },
+    {
+      "key": "tatli-nostaljik",
+      "title": "Tatlı nostaljik",
+      "short_description": "Geçmişi sevgiyle hatırlıyor ama orada kalmıyorsun. Eski bir şarkı seni gülümsetiyor, sonra yoluna devam ediyorsun.",
+      "long_description": "Anılarınla arandaki ilişki tam kıvamında. Bayramlarda eski fotoğraflara bakmayı, arkadaşlarla “hatırlıyor musun” sohbetlerini seviyorsun; ama yeni deneyimlere de kapın her zaman açık. Önemli mesajları ve eşyaları saklıyor, gerisini bırakmayı biliyorsun. Bu denge, hem köklerine bağlı hem de geleceğe meraklı biri olmanı sağlıyor.",
+      "strengths": [
+        "Anılarına değer verirsin.",
+        "Geçmiş ile bugün arasında denge kurarsın.",
+        "Eski ve yeni dostlukları birlikte sürdürürsün."
+      ],
+      "improvements": [
+        "Neyi saklayıp neyi bırakacağına karar vermek seni zorlayabilir.",
+        "Bazı anıları sonra paylaşırım diye erteleyebilirsin."
+      ],
+      "suggestions": [
+        "En sevdiğin beş fotoğraftan küçük bir albüm yap.",
+        "Eski bir şarkı listesini arkadaşlarınla paylaş."
+      ],
+      "min_score": 7,
+      "max_score": 9
+    },
+    {
+      "key": "zaman-yolcusu",
+      "title": "Zaman yolcusu",
+      "short_description": "Eski bir şarkı, bir koku ya da bir fotoğraf seni anında yıllar öncesine götürüyor. Anıların senin hazinen.",
+      "long_description": "Geçmiş senin için canlı bir yer. Eski mesajları silemiyor, oyuncakları saklıyor, sevdiğin filmleri defalarca izliyorsun. Arkadaş buluşmalarında anıları başlatan, kimin neyi unuttuğunu hatırlayan kişi çoğu zaman sensin. Bu bağlılık seni sıcak ve vefalı biri yapıyor. Arada bir yeni anılar biriktirmek için kendine alan açmak, hazinene yeni parçalar ekler.",
+      "strengths": [
+        "Vefalı ve bağlı bir dostsun.",
+        "Ayrıntıları ve anıları iyi hatırlarsın.",
+        "Ortak geçmişi canlı tutarsın."
+      ],
+      "improvements": [
+        "Eşya ve dijital arşivin hızla büyüyebilir.",
+        "Yeni deneyimlere başlamak sana zor gelebilir."
+      ],
+      "suggestions": [
+        "Sakladığın eşyalardan birini anlamıyla birlikte birine hediye et.",
+        "Bu ay yepyeni bir anı biriktirmek için bir plan yap."
+      ],
+      "min_score": 10,
+      "max_score": 16
+    }
+  ],
+  "questions": [
+    {
+      "text": "Radyoda yıllar önce sevdiğin bir şarkı çalmaya başladı.",
+      "options": [
+        [
+          "Sesi açar, o yıllara dönerim",
+          2
+        ],
+        [
+          "Keyifle dinlerim",
+          1
+        ],
+        [
+          "Yeni çıkanları tercih ederim, değiştiririm",
+          0
+        ]
+      ]
+    },
+    {
+      "text": "Çocukluk fotoğraflarına ne sıklıkla bakarsın?",
+      "options": [
+        [
+          "Pek bakmam",
+          0
+        ],
+        [
+          "Sık sık, albümleri karıştırmayı severim",
+          2
+        ],
+        [
+          "Bayramlarda, aile toplanınca",
+          1
+        ]
+      ]
+    },
+    {
+      "text": "Dolabın dibinde eski bir oyuncağını buldun.",
+      "options": [
+        [
+          "Gülümser, fotoğrafını çekerim",
+          1
+        ],
+        [
+          "Birine hediye ederim",
+          0
+        ],
+        [
+          "Saklarım, belki bir rafa koyarım",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "Bir diziyi ya da filmi tekrar tekrar izlemek…",
+      "options": [
+        [
+          "En sevdiğim şey, sahneleri ezbere bilirim",
+          2
+        ],
+        [
+          "Arada bir olur",
+          1
+        ],
+        [
+          "Hep yeni bir şey izlemeyi tercih ederim",
+          0
+        ]
+      ]
+    },
+    {
+      "text": "Arkadaş buluşmalarında “Hatırlıyor musun?” sohbetini kim başlatır?",
+      "options": [
+        [
+          "Pek kurmayız, yeni planları konuşuruz",
+          0
+        ],
+        [
+          "Başkası başlatır, ben keyifle dinlerim",
+          1
+        ],
+        [
+          "Genellikle ben",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "Telefonundaki eski mesajlar ne durumda?",
+      "options": [
+        [
+          "Silemem, hepsi birer anı",
+          2
+        ],
+        [
+          "Düzenli olarak temizlerim",
+          0
+        ],
+        [
+          "Önemli olanları saklarım",
+          1
+        ]
+      ]
+    },
+    {
+      "text": "Çocukken gittiğin bir yere yıllar sonra gittin.",
+      "options": [
+        [
+          "Yeni hâlini merak ederim",
+          0
+        ],
+        [
+          "Duygulanırım, her köşede bir anı var",
+          2
+        ],
+        [
+          "Neler değişmiş diye bakarım",
+          1
+        ]
+      ]
+    },
+    {
+      "text": "Plak, kaset ya da elle yazılmış bir mektup… Bunlardan biri sende hâlâ var mı?",
+      "options": [
+        [
+          "Bir kutuda duruyor",
+          1
+        ],
+        [
+          "Hayır, her şeyim dijital",
+          0
+        ],
+        [
+          "Evet, hatta arada kullanırım",
+          2
+        ]
+      ]
+    }
+  ]
+}

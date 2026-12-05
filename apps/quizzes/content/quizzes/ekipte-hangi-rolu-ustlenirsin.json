@@ -1,0 +1,329 @@
+{
+  "slug": "ekipte-hangi-rolu-ustlenirsin",
+  "category": "kariyer-ve-calisma",
+  "title": "Ekipte hangi rolü üstlenirsin?",
+  "short_description": "Fikir mi üretirsin, işi mi toparlarsın, insanları mı bir araya getirirsin? 8 soruda ekipteki doğal rolünü keşfet.",
+  "description": "Bir ekip ya da arkadaş grubu bir işe giriştiğinde herkes farkında olmadan bir rol üstlenir. Biri ilk fikri ortaya atar, biri takvimi ve görev dağılımını çıkarır, biri herkesin sesinin duyulmasını sağlar, biri de en küçük ayrıntıyı bile gözden kaçırmaz. Bu test, okul, iş ve arkadaş ortamından tanıdık durumlara verdiğin cevaplara göre dört ekip rolünden hangisine en yakın olduğunu gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda en çok sana benzeyen seçeneği işaretle. Sonuçta sana en yakın rolü ve diğer iki role ne kadar yakın olduğunu yüzde olarak görürsün; çünkü çoğu insan birden fazla rolün özelliklerini taşır.\n\nBu test kendini tanıma amaçlıdır; liderlik, yetenek ya da işe uygunluk ölçmez ve kariyer kararları için tek başına kullanılmamalıdır. Ekipteki rolün ortama, konuya ve birlikte çalıştığın insanlara göre değişebilir. Sonucunu ekip arkadaşlarınla paylaşıp karşılaştırmak, birbirinizi daha iyi tamamlamanıza yardımcı olabilir.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "off",
+  "content_type": "self_reflection",
+  "estimated_minutes": 3,
+  "is_featured": false,
+  "seo_title": "Ekipte hangi rolü üstlenirsin? Ekip rolü testi",
+  "seo_description": "Fikir üreten mi, toparlayan mı, köprü kuran mı, detay ustası mı? 8 soruluk ücretsiz testle ekip rolünü bul.",
+  "outcomes": [
+    {
+      "key": "fikir-kivilcimi",
+      "title": "Fikir kıvılcımı",
+      "short_description": "Ekibin ilk kıvılcımı sensin. Yeni fikirler, farklı bakış açıları ve “peki ya şöyle yapsak?” soruları senden çıkıyor.",
+      "long_description": "Bir iş başladığında aklın hemen olasılıklara gidiyor. Alışılmış yolların dışına çıkmayı, farklı fikirleri birleştirmeyi ve ekibe yeni bir yön göstermeyi seviyorsun. Bu enerji, ekibi harekete geçiren şeylerden biri. Fikirlerin hayata geçmesi içinse çoğu zaman bir toparlayıcıya ve bir detay ustasına ihtiyaç duyarsın; onlarla birlikte çalıştığında kıvılcımların gerçek bir ateşe dönüşür.",
+      "strengths": [
+        "Yeni ve farklı fikirler üretirsin.",
+        "Ekibe heyecan ve hareket getirirsin.",
+        "Sorunlara alışılmadık açılardan bakarsın."
+      ],
+      "improvements": [
+        "Fikirleri bitirmeden yenisine geçebilirsin.",
+        "Ayrıntılar sana sıkıcı gelebilir."
+      ],
+      "suggestions": [
+        "En sevdiğin fikri seçip ilk adımını bugün planla.",
+        "Fikirlerini bir detay ustasıyla birlikte olgunlaştır."
+      ]
+    },
+    {
+      "key": "toparlayici",
+      "title": "Toparlayıcı",
+      "short_description": "İşin yürümesini sen sağlıyorsun. Kim neyi ne zaman yapacak, sıradaki adım ne; bunlar senin elinde netleşiyor.",
+      "long_description": "Bir ekipte belirsizlik uzadığında sabrın azalır ve işi toparlamak için öne çıkarsın. Görevleri dağıtmak, takvimi netleştirmek ve kararları uygulamaya dökmek sana doğal geliyor. Ekip arkadaşların, işlerin seninle birlikte yoluna gireceğini bilir. Hızlı ilerleme isteğin bazen farklı fikirlere yeterince alan bırakmamana yol açabilir; kısa bir dinleme molası ekibin sana bağlılığını artırır.",
+      "strengths": [
+        "Belirsizliği somut adımlara dönüştürürsün.",
+        "Sorumluluk almaktan çekinmezsin.",
+        "İşleri zamanında bitirirsin."
+      ],
+      "improvements": [
+        "Kararları hızlandırırken bazı sesleri atlayabilirsin.",
+        "Görevleri devretmek yerine üstlenmeye eğilimlisin."
+      ],
+      "suggestions": [
+        "Karar vermeden önce herkese kısa bir söz hakkı ver.",
+        "Bir görevi bilinçli olarak devret ve takibini de bırak."
+      ]
+    },
+    {
+      "key": "kopru-kurucu",
+      "title": "Köprü kurucu",
+      "short_description": "Ekibin yapıştırıcısı sensin. İnsanları dinliyor, gerginlikleri yumuşatıyor ve herkesin kendini dahil hissetmesini sağlıyorsun.",
+      "long_description": "Bir ekipte işin kadar insanların nasıl hissettiği de senin için önemli. Farklı görüşleri dinlemek, ortak noktayı bulmak ve sessiz kalan birine söz hakkı vermek sana doğal geliyor. Ekip içinde güven ve keyif çoğu zaman senin sayende artar. Herkesi memnun etmeye çalışırken kendi görüşünü geri planda bırakabilirsin; senin sesin de ekibin önemli bir parçası.",
+      "strengths": [
+        "Farklı görüşleri bir araya getirirsin.",
+        "Ekip içinde güven ortamı yaratırsın.",
+        "Gerginlikleri erken fark edersin."
+      ],
+      "improvements": [
+        "Kendi görüşünü söylemeyi erteleyebilirsin.",
+        "Çatışmadan kaçınmak bazı kararları geciktirebilir."
+      ],
+      "suggestions": [
+        "Bir sonraki toplantıda kendi fikrini ilk sen söyle.",
+        "Anlaşmazlıkları ertelemek yerine kısa ve açık bir konuşmayla ele al."
+      ]
+    },
+    {
+      "key": "detay-ustasi",
+      "title": "Detay ustası",
+      "short_description": "Kaliteyi sen koruyorsun. Rakamları, kaynakları ve küçük ayrıntıları kontrol eden, işi sağlam bitiren kişi sensin.",
+      "long_description": "Başkalarının gözünden kaçan küçük hataları fark etmek senin süper gücün. Bir işin sağlam temellere dayanmasını, verilerin doğru ve sonucun özenli olmasını istiyorsun. Ekip arkadaşların teslimden önce son kontrolü sana bırakmaktan rahatlık duyar. Mükemmeli ararken zaman zaman işin tamamlanmasını geciktirebilirsin; her ayrıntının aynı önemde olmadığını hatırlamak işini kolaylaştırır.",
+      "strengths": [
+        "Hataları erkenden yakalarsın.",
+        "Özenli ve güvenilir işler çıkarırsın.",
+        "Kararları verilere dayandırırsın."
+      ],
+      "improvements": [
+        "Mükemmeliyetçilik işleri yavaşlatabilir.",
+        "Büyük resmi ayrıntılar arasında kaybedebilirsin."
+      ],
+      "suggestions": [
+        "Her iş için “yeterince iyi” ölçütünü baştan belirle.",
+        "Kontrol listeni ekiple paylaş; herkes kaliteye katkı versin."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Ekip yeni bir işe başlıyor. İlk olarak ne yaparsın?",
+      "options": [
+        [
+          "Aklıma gelen birkaç fikri hemen ortaya atarım",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "Kim neyi ne zamana yapacak, bir tablo açarım",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "Herkesin ne düşündüğünü sorarım",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "Önceki benzer işlerin kayıtlarını incelerim",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Toplantıda en çok hangi cümleyi kurarsın?",
+      "options": [
+        [
+          "“Peki ya şöyle yapsak?”",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "“Sonraki adımları netleştirelim.”",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "“Bunu bir de diğer açıdan dinleyelim.”",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "“Bu rakamı bir kez daha kontrol edelim.”",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Ekipte bir anlaşmazlık çıktı. Ne yaparsın?",
+      "options": [
+        [
+          "Herkesi memnun edecek yepyeni bir seçenek öneririm",
+          {
+            "fikir-kivilcimi": 2,
+            "kopru-kurucu": 1
+          }
+        ],
+        [
+          "Bir karar verip işi yürütürüz, zaman daralıyor",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "Tarafları ayrı ayrı dinler, ortak noktayı bulurum",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "Verilere bakıp hangi seçeneğin daha sağlam olduğunu gösteririm",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir projede seni en çok ne sıkar?",
+      "options": [
+        [
+          "Her şeyin hep aynı şekilde yapılması",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "Kimsenin sorumluluk almaması",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "Ekipte gerginlik olması",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "Özensiz, aceleye getirilmiş işler",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Arkadaşların seni en çok hangi özelliğinle anlatır?",
+      "options": [
+        [
+          "Hayal gücüm",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "Organizasyon yeteneğim",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "Herkesle iyi geçinmem",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "Titizliğim",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Proje bitti. Hangi geri bildirim seni en mutlu eder?",
+      "options": [
+        [
+          "“Bu fikir olmasa hiçbir şey başlamazdı.”",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "“Sayende her şey zamanında bitti.”",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "“Bu ekipte çalışmak çok keyifliydi.”",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "“Tek bir hata bile yoktu.”",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Arkadaş grubunla bir hafta sonu planı yapılıyor. Senin katkın ne olur?",
+      "options": [
+        [
+          "Daha önce kimsenin denemediği bir etkinlik öneririm",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "Saatleri, ulaşımı ve rezervasyonu ayarlarım",
+          {
+            "toparlayici": 2,
+            "detay-ustasi": 1
+          }
+        ],
+        [
+          "Herkesin gelebileceği bir zamanı bulmaya çalışırım",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "Mekânların yorumlarını ve fiyatlarını karşılaştırırım",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Ekip yeni bir uygulama kullanmaya başlıyor. Sen ne yaparsın?",
+      "options": [
+        [
+          "Bununla neler yapılabilir diye hemen kurcalarım",
+          {
+            "fikir-kivilcimi": 2
+          }
+        ],
+        [
+          "Ekip için kullanım kurallarını belirlerim",
+          {
+            "toparlayici": 2
+          }
+        ],
+        [
+          "Zorlanan arkadaşlara nasıl kullanıldığını gösteririm",
+          {
+            "kopru-kurucu": 2
+          }
+        ],
+        [
+          "Tüm ayarları tek tek incelerim",
+          {
+            "detay-ustasi": 2
+          }
+        ]
+      ]
+    }
+  ]
+}

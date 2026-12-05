@@ -133,7 +133,7 @@ ScoreResult = { outcome_id, total_points | None, outcome_scores: {outcome_id: in
 ### 5.5 Sonuç sayfası ve sahiplik
 - `QuizAttempt.public_id` (UUID4, tahmin edilemez). Erişim: (a) `request.session["attempts"]` içinde bu ID varsa veya (b) Faz 8'de `attempt.user == request.user`. Aksi halde 404 (IDOR koruması; UUID tek başına yetki değildir).
 - Sonuç bileşenleri teste göre: `Quiz.result_layout` alanı (`card`, `profile`, `match_list` `[VARSAYIM]`) + Outcome'da dolu olan alanlar. Şablon, boş bileşeni hiç render etmez → her test kendi sonuç ekranına sahip olur, yeni şablon yazmak gerekmez.
-- Eşleşme yüzdeleri/profil gösterildiğinde sabit not: "Bu sonuç eğlence amaçlıdır; bilimsel bir ölçüm değildir."
+- Sonuç ve sonuç tipi sayfalarında içerik türüne göre not (`components/disclaimer.html`, `kind=quiz.content_type_note`): eğlence → "Bu sonuç eğlence amaçlıdır; bilimsel bir ölçüm veya psikolojik değerlendirme değildir."; kendini keşif → "Kendini tanıma amaçlıdır; bilimsel veya profesyonel bir değerlendirme değildir." (`SECURITY_PRIVACY.md` §8).
 
 ### 5.6 Paylaşım mimarisi
 - **Paylaşılan URL kişisel değildir:** `/test/<slug>/sonuc/<outcome-slug>/` — sonuç tipinin genel açıklaması + "Sen de çöz" CTA'sı. Kişisel AI yorumu, cevaplar, kullanıcı bilgisi içermez.

@@ -1,0 +1,358 @@
+{
+  "slug": "enerjini-nereden-topluyorsun",
+  "category": "kisilik",
+  "title": "Enerjini nereden topluyorsun?",
+  "short_description": "İnsanlarla mı, yalnız kalınca mı şarj oluyorsun? Hareket mi, sakinlik mi istiyorsun? 8 soruda enerji profilini keşfet.",
+  "description": "Bazı insanlar kalabalık bir akşamdan enerjik döner, bazıları ise aynı akşamın ardından bir gün sessizliğe ihtiyaç duyar. Kimi yeni yerler ve sürprizlerle canlanır, kimi tanıdık bir düzende rahatlar. Bu test, gündelik durumlara verdiğin cevaplardan iki eksende bir enerji profili çıkarır: insanlarla vakit geçirmenin seni ne kadar şarj ettiği ve hareket, yenilik ve tempo isteğin.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; ilk aklına gelen, sana en yakın seçeneği işaretlemen yeterli. Sonuçta dört enerji tipinden sana en yakın olanı, iki eksendeki yerini ve diğer tiplere ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir kişilik envanteri ya da psikolojik bir ölçüm değildir; içe dönüklük veya dışa dönüklük gibi kavramları ölçtüğünü iddia etmez. Sonucunu, kendini daha iyi gözlemlemen için eğlenceli bir başlangıç noktası olarak gör. Enerjin günden güne, ortama ve hayatındaki döneme göre değişebilir; farklı bir zamanda testi tekrar çözüp sonuçları karşılaştırmak da keyifli olabilir.",
+  "strategy": "trait_profile",
+  "result_layout": "profile",
+  "ai_mode": "enrich",
+  "content_type": "self_reflection",
+  "estimated_minutes": 3,
+  "is_featured": true,
+  "seo_title": "Enerjini nereden topluyorsun? Enerji profili testi",
+  "seo_description": "İnsanlarla mı yalnız mı şarj oluyorsun? 8 soruluk ücretsiz testle enerji profilini keşfet, sonucunu paylaş.",
+  "traits": [
+    {
+      "key": "insan",
+      "name": "İnsanlarla şarj olma",
+      "description": "Başkalarıyla vakit geçirmenin sana ne kadar enerji verdiği."
+    },
+    {
+      "key": "tempo",
+      "name": "Hareket ve yenilik",
+      "description": "Yeni yerler, sürprizler ve hareketli bir tempo isteğin."
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "sahne-isigi",
+      "title": "Sahne ışığı",
+      "short_description": "İnsanlar ve hareket seni besliyor. Kalabalık, yenilik ve sürpriz olan her yerde enerjin yükseliyor.",
+      "long_description": "Senin için en iyi dinlenme, aslında hiç durmamak gibi görünebilir. Yeni insanlarla tanışmak, hareketli bir akşam ya da son dakika planları seni yormak yerine canlandırıyor. Çevrendekiler enerjini hisseder; ortama hayat katan, insanları bir araya getiren kişi çoğu zaman sensin. Yine de herkes gibi senin de pilin bir noktada biter; bunu fark etmek bazen başkalarından daha uzun sürebilir.",
+      "strengths": [
+        "Yeni ortamlara hızla uyum sağlarsın.",
+        "İnsanları bir araya getirmekte iyisin.",
+        "Sürprizleri ve değişimi fırsat olarak görürsün."
+      ],
+      "improvements": [
+        "Dinlenmeye ihtiyaç duyduğun anları geç fark edebilirsin.",
+        "Sessiz ve rutin dönemler sana gereğinden uzun gelebilir."
+      ],
+      "suggestions": [
+        "Takviminde hiçbir planın olmadığı küçük boşluklar bırak.",
+        "Yoğun bir haftadan sonra enerjini gerçekten neyin yenilediğini not et."
+      ],
+      "target_profile": {
+        "insan": 70,
+        "tempo": 70
+      }
+    },
+    {
+      "key": "sicak-ocak",
+      "title": "Sıcak ocak",
+      "short_description": "Enerjini yakın insanlardan ve tanıdık ortamlardan alıyorsun. Sevdiklerinle sakin bir akşam senin için en iyi şarj istasyonu.",
+      "long_description": "Kalabalık ya da sürekli değişen planlar yerine, güvendiğin insanlarla geçirilen samimi anlar seni dolduruyor. Uzun sohbetler, tanıdık mekânlar ve paylaşılan rutinler sana iyi geliyor. İnsanlar yanında rahat ettikleri için sana kolayca açılır. Yeni ve hareketli durumlar seni bazen yorabilir; bunun bir eksiklik değil, sadece enerjini nasıl kullandığınla ilgili olduğunu hatırla.",
+      "strengths": [
+        "Derin ve kalıcı ilişkiler kurarsın.",
+        "Çevrene güven ve huzur verirsin.",
+        "Rutinleri keyifli hale getirmeyi bilirsin."
+      ],
+      "improvements": [
+        "Yeni deneyimleri gereğinden fazla erteleyebilirsin.",
+        "Plan değişiklikleri seni beklediğinden fazla etkileyebilir."
+      ],
+      "suggestions": [
+        "Ayda bir kez, güvendiğin biriyle birlikte yeni bir şey dene.",
+        "Değişiklik olduğunda kendine uyum için biraz zaman tanı."
+      ],
+      "target_profile": {
+        "insan": 70,
+        "tempo": 25
+      }
+    },
+    {
+      "key": "kesif-gezgini",
+      "title": "Keşif gezgini",
+      "short_description": "Yenilik ve hareket seni canlandırıyor ama bunu çoğu zaman kendi başına yapmayı seviyorsun.",
+      "long_description": "Yeni bir şehir, denenmemiş bir rota ya da tek başına çıkılan bir yürüyüş senin için harika bir şarj yöntemi. Merakın ve hareket isteğin yüksek, ama bu yolculukta kalabalığa ihtiyaç duymuyorsun; kendi temponda keşfetmek sana özgürlük hissi veriyor. Çevrendekiler bağımsızlığına hayran olabilir; bazen de nerede olduğunu merak edebilirler.",
+      "strengths": [
+        "Bağımsız hareket etmekten çekinmezsin.",
+        "Merakın seni yeni deneyimlere taşır.",
+        "Belirsiz durumlarda kendi yolunu bulursun."
+      ],
+      "improvements": [
+        "Keşiflerini paylaşmayı unutabilirsin.",
+        "Uzun süre aynı yerde kalmak seni huzursuz edebilir."
+      ],
+      "suggestions": [
+        "Keşfettiğin bir yeri ya da deneyimi bir arkadaşınla paylaş.",
+        "Rutin işler için kendine küçük yenilikler ekle."
+      ],
+      "target_profile": {
+        "insan": 25,
+        "tempo": 70
+      }
+    },
+    {
+      "key": "sessiz-liman",
+      "title": "Sessiz liman",
+      "short_description": "Sakinlik ve kendine ayırdığın zaman seni yeniden dolduruyor. Gürültüden uzak, tanıdık bir köşe senin için en iyisi.",
+      "long_description": "Kendi başına geçirdiğin sakin anlar senin için bir lüks değil, ihtiyaç. Bir kitap, sessiz bir yürüyüş ya da sevdiğin bir uğraş seni yeniden toparlıyor. Yoğun ve gürültülü ortamlardan sonra dinlenmeye ihtiyaç duyman çok doğal. Bu sakinlik sana derin düşünme ve odaklanma becerisi kazandırıyor; çevrendekiler de senin yanında huzur buluyor.",
+      "strengths": [
+        "Odaklanma ve derin düşünme becerin yüksek.",
+        "Kendi kendine yetebilmeyi bilirsin.",
+        "Çevrene sakinlik ve denge verirsin."
+      ],
+      "improvements": [
+        "Sosyal davetleri gereğinden çok geri çevirebilirsin.",
+        "Yeni durumlara alışmak sana biraz zaman alabilir."
+      ],
+      "suggestions": [
+        "Sosyal planlarından sonra kendine dinlenme zamanı ayır.",
+        "Arada bir, küçük ve sakin bir yenilik dene."
+      ],
+      "target_profile": {
+        "insan": 25,
+        "tempo": 25
+      }
+    }
+  ],
+  "questions": [
+    {
+      "text": "Yorucu bir haftanın ardından cuma akşamı seni en çok ne dinlendirir?",
+      "options": [
+        [
+          "Kalabalık bir buluşma, bol kahkaha",
+          {
+            "insan": 2,
+            "tempo": 2
+          }
+        ],
+        [
+          "Yakın birkaç arkadaşla evde sohbet",
+          {
+            "insan": 2
+          }
+        ],
+        [
+          "Tek başıma yeni bir yere gitmek",
+          {
+            "tempo": 2
+          }
+        ],
+        [
+          "Evde kendi başıma sessiz bir akşam",
+          {
+            "insan": -1,
+            "tempo": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bütün gün kimseyle konuşmadığını düşün. Akşam nasıl hissedersin?",
+      "options": [
+        [
+          "Bunalmış hissederim, hemen birini ararım",
+          {
+            "insan": 2
+          }
+        ],
+        [
+          "Biraz özlerim ama fena değil",
+          {
+            "insan": 1
+          }
+        ],
+        [
+          "Gayet huzurlu",
+          {}
+        ],
+        [
+          "Şarj olmuş, harika",
+          {
+            "insan": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Tatilde hangi plan sana daha çekici gelir?",
+      "options": [
+        [
+          "Her gün başka bir şehir",
+          {
+            "tempo": 2
+          }
+        ],
+        [
+          "Kalabalık bir arkadaş grubuyla tatil",
+          {
+            "insan": 2,
+            "tempo": 1
+          }
+        ],
+        [
+          "Aynı sakin kasabada bir hafta",
+          {
+            "tempo": -1
+          }
+        ],
+        [
+          "Tanıdık bir yerde, sevdiklerimle",
+          {
+            "insan": 1,
+            "tempo": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir haftada kaç sosyal plan seni mutlu eder?",
+      "options": [
+        [
+          "Neredeyse her akşam bir şey",
+          {
+            "insan": 2,
+            "tempo": 1
+          }
+        ],
+        [
+          "İki üç buluşma yeter",
+          {
+            "insan": 1
+          }
+        ],
+        [
+          "Bir tane, o da yakın biriyle",
+          {}
+        ],
+        [
+          "Planlar iptal olunca içten içe sevinirim",
+          {
+            "insan": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Günlük düzenin beklenmedik şekilde bozuldu. Ne hissedersin?",
+      "options": [
+        [
+          "Heyecan! Sürprizleri severim",
+          {
+            "tempo": 2
+          }
+        ],
+        [
+          "Biraz şaşırırım ama uyum sağlarım",
+          {
+            "tempo": 1
+          }
+        ],
+        [
+          "Toparlanmak için biraz zamana ihtiyaç duyarım",
+          {}
+        ],
+        [
+          "Huzursuz olurum, düzenimi severim",
+          {
+            "tempo": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Yeni bir hobi seçecek olsan hangisi olurdu?",
+      "options": [
+        [
+          "Takım sporu ya da dans grubu",
+          {
+            "insan": 2,
+            "tempo": 2
+          }
+        ],
+        [
+          "Koro ya da kitap kulübü",
+          {
+            "insan": 2
+          }
+        ],
+        [
+          "Tek başına doğa yürüyüşü ya da kamp",
+          {
+            "tempo": 2
+          }
+        ],
+        [
+          "Örgü, bahçe işi ya da yapboz",
+          {
+            "tempo": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir kafe seçerken neye bakarsın?",
+      "options": [
+        [
+          "Canlı müzik ve hareketli bir ortam",
+          {
+            "insan": 1,
+            "tempo": 2
+          }
+        ],
+        [
+          "Tanıdık yüzlerin olduğu mahalle kafesi",
+          {
+            "insan": 2,
+            "tempo": -1
+          }
+        ],
+        [
+          "Daha önce gitmediğim yeni bir yer",
+          {
+            "tempo": 1
+          }
+        ],
+        [
+          "Köşede sessiz bir masa",
+          {
+            "insan": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Uzun bir telefon görüşmesinden sonra…",
+      "options": [
+        [
+          "Enerjim yükselir, bir tane daha yapabilirim",
+          {
+            "insan": 2
+          }
+        ],
+        [
+          "Keyifliydi ama artık başka bir şey yapmak isterim",
+          {
+            "tempo": 1
+          }
+        ],
+        [
+          "Biraz sessizlik iyi gelir",
+          {
+            "insan": -1
+          }
+        ],
+        [
+          "Hemen yürüyüşe çıkıp kafamı dağıtırım",
+          {
+            "insan": -1,
+            "tempo": 2
+          }
+        ]
+      ]
+    }
+  ]
+}

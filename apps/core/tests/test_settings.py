@@ -84,6 +84,31 @@ class ProdSettingsTests(SimpleTestCase):
         )
         self.assertIn("https://benkimim-three.vercel.app", prod.CSRF_TRUSTED_ORIGINS)
 
+    def test_hsts_defaults_for_vercel_app(self):
+        with mock.patch.dict(os.environ, PROD_ENV, clear=True), mock.patch("environ.Env.read_env"):
+            prod = load_prod_settings()
+        self.assertEqual(prod.SECURE_HSTS_SECONDS, 3600)
+        self.assertFalse(prod.SECURE_HSTS_INCLUDE_SUBDOMAINS)
+        self.assertFalse(prod.SECURE_HSTS_PRELOAD)
+        self.assertEqual(prod.SILENCED_SYSTEM_CHECKS, ["security.W005", "security.W021"])
+
+    def test_hsts_on_own_domain_removes_silencing(self):
+        env = {
+            **PROD_ENV,
+            "SECURE_HSTS_SECONDS": "31536000",
+            "SECURE_HSTS_INCLUDE_SUBDOMAINS": "true",
+        }
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):
+            prod = load_prod_settings()
+        self.assertEqual(prod.SECURE_HSTS_SECONDS, 31536000)
+        self.assertTrue(prod.SECURE_HSTS_INCLUDE_SUBDOMAINS)
+        self.assertEqual(prod.SILENCED_SYSTEM_CHECKS, ["security.W021"])
+
+        with mock.patch.dict(os.environ, {**env, "SECURE_HSTS_PRELOAD": "true"}, clear=True):
+            with mock.patch("environ.Env.read_env"):
+                prod = load_prod_settings()
+        self.assertEqual(prod.SILENCED_SYSTEM_CHECKS, [])
+
     def test_prod_settings_fail_without_any_host(self):
         env = {k: v for k, v in PROD_ENV.items() if k != "DJANGO_ALLOWED_HOSTS"}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):

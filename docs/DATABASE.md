@@ -124,6 +124,9 @@ Site adı, slogan, iletişim e-postası, sosyal hesaplar, duyuru şeridi, bakım
 ### pages.LegalPage (Faz 6)
 `kind` (unique: privacy, kvkk, terms, cookies, contact), `title`, `description` (meta, ≤ 160), `body` (düz metin; `## ` başlık, `- ` madde; HTML kabul edilmez), `last_updated` (Date, "son güncelleme"), `created_at`, `updated_at`. Beş satır `pages.0002_seed_legal_pages` veri migration'ıyla `apps/pages/legal_drafts/*.txt`'den oluşturulur; admin'de yalnızca düzenleme. (Plandaki genel `pages.Page` yerine; Hakkımızda şablonda kalır.)
 
+### django-otp: otp_totp.TOTPDevice, otp_static.StaticDevice / StaticToken (Faz 7)
+Admin 2FA cihazları (paket tabloları; migration'lar paketle gelir). Yalnızca staff kullanıcılar için; gizli anahtar ve yedek kodlar DB'de düz saklanır (paketin tasarımı) → DB erişimi olan bu anahtarlara erişir; Data API kapalı olduğundan dışarıya açık değil. Kullanıcı silinince cihazları da silinir.
+
 ### Faz 8: accounts.Profile, accounts.Favorite
 - `Profile`: `user` OneToOne, `display_name`, `avatar` (ops.), `marketing_consent` (varsayılan False).
 - `Favorite`: `user` FK, `quiz` FK, `unique(user, quiz)`.

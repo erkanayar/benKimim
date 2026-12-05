@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "kisilik",
+    "name": "Kişilik",
+    "description": "Enerjini nereden topladığını, nelerden keyif aldığını ve dünyaya nasıl baktığını keşfetmek için kısa, eğlenceli testler.",
+    "color": "brand",
+    "icon": "sparkles",
+    "sort_order": 1,
+    "seo_title": "Kişilik testleri | benkimim?",
+    "seo_description": "Kendini daha iyi tanımak için kısa ve eğlenceli kişilik testleri. Ücretsiz, üyeliksiz, birkaç dakikada sonuç."
+  },
+  {
+    "slug": "kariyer-ve-calisma",
+    "name": "Kariyer ve Çalışma",
+    "description": "Nasıl çalıştığını, ekipte hangi rolü üstlendiğini ve seni neyin motive ettiğini fark etmeni sağlayan testler.",
+    "color": "sky",
+    "icon": "layout-grid",
+    "sort_order": 2,
+    "seo_title": "Kariyer ve çalışma tarzı testleri | benkimim?",
+    "seo_description": "Çalışma tarzını ve ekip rolünü keşfet. Kendini tanıma amaçlı, ücretsiz ve kısa testler."
+  },
+  {
+    "slug": "iliskiler-ve-iletisim",
+    "name": "İlişkiler ve İletişim",
+    "description": "İnsanlarla nasıl konuştuğunu, anlaşmazlıklarda nasıl davrandığını ve ilişkilerde neye önem verdiğini keşfet.",
+    "color": "pink",
+    "icon": "users",
+    "sort_order": 3,
+    "seo_title": "İletişim ve ilişki testleri | benkimim?",
+    "seo_description": "İletişim tarzını keşfetmek için kısa ve eğlenceli testler. Ücretsiz, üyelik gerekmez."
+  },
+  {
+    "slug": "yasam-tarzi",
+    "name": "Yaşam Tarzı",
+    "description": "Hafta sonlarından gündelik alışkanlıklara, nasıl yaşamayı sevdiğine dair hafif ve eğlenceli testler.",
+    "color": "mint",
+    "icon": "home",
+    "sort_order": 4,
+    "seo_title": "Yaşam tarzı testleri | benkimim?",
+    "seo_description": "Hafta sonu ruhundan günlük alışkanlıklarına, yaşam tarzını keşfeden eğlenceli testler."
+  },
+  {
+    "slug": "zihin-ve-aliskanliklar",
+    "name": "Zihin ve Alışkanlıklar",
+    "description": "Merakını, düşünme alışkanlıklarını ve yeni şeylere nasıl yaklaştığını keşfetmek için eğlenceli testler.",
+    "color": "peach",
+    "icon": "circle-help",
+    "sort_order": 5,
+    "seo_title": "Zihin ve alışkanlık testleri | benkimim?",
+    "seo_description": "Ne kadar meraklısın, yeni şeylere nasıl yaklaşıyorsun? Kısa ve eğlenceli testlerle keşfet."
+  },
+  {
+    "slug": "eglence",
+    "name": "Eğlence",
+    "description": "Hiçbir iddiası olmayan, sadece keyif için çözülen testler. Sonucu arkadaşlarınla paylaş, karşılaştır, gül.",
+    "color": "brand",
+    "icon": "play",
+    "sort_order": 6,
+    "seo_title": "Eğlenceli testler | benkimim?",
+    "seo_description": "Sadece keyif için: hangi kahve türüsün, ne kadar nostaljiksin? Eğlenceli testler, paylaşmaya hazır sonuçlar."
+  }
+]

@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** — (Faz 6 bitti; Faz 7 başlangıç onayı bekleniyor)
-- **Durum:** Faz 6 onaylandı (2026-12-06), yayında (`afc65cb`). `SEO_NOINDEX=true` canlıda etkin.
+- **Aktif faz:** Faz 7 — İçerik + yayın (başladı 2026-12-06)
+- **Durum:** Plan, açık kararlar ve içerik taslakları onaylandı (2026-12-06). Adım B (kod) devam ediyor.
 - **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** Faz 7 (İçerik + yayın) için başlama onayı ve plan. Açık öneriler: K13 (admin 2FA), K14 (hukukçu incelemesi), K4 (domain).
+- **Sıradaki adım:** İçerik taslaklarının onayı → kod (2FA, `load_content`, domain ayarları) → görseller → production kurulumu → yayın.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -18,9 +18,29 @@
 | 4 Çözme + sonuç + paylaşım | ✅ Tamamlandı (onay 2026-12-05) | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
 | 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
 | 6 Sağlamlaştırma | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 6 raporu" |
-| 7 İçerik + yayın | ⚪ | | | |
+| 7 İçerik + yayın | 🟡 Devam ediyor | 2026-12-06 | | |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 7 görevleri
+Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görseller → D production kurulumu → E domain + yayın → F smoke test + rollback denemesi → G SEO (noindex kaldırma, Search Console) → H izleme planı + rapor.
+- [x] A. 6 kategori, 8 test taslağı (`apps/quizzes/content/`, `docs/content/ICERIK_TASLAKLARI.md`); kullanıcı onayı 2026-12-06.
+- [~] B. `load_content` komutu + testleri ✓; HSTS env ile (`SECURE_HSTS_INCLUDE_SUBDOMAINS`/`SECURE_HSTS_PRELOAD`, kapalıyken W005/W021 otomatik susturulur) ✓; sonuç notu içerik türüne göre (SECURITY_PRIVACY §8 eksiği) ✓. Admin 2FA ✓ (`django-otp==1.7.6`, `segno==1.6.6`; staging migrate ✓). Bekleyen: `SITE_URL` (domain seçimi).
+- [ ] C. Kapak ve sonuç görselleri (Pillow ile özgün), alt metinler; lokal deneme.
+- [ ] D. Supabase `benkimim-prod` (kararsizim duraklatılarak), bucket, Vercel Production env, `pg_dump` + prod migrate (onay), superuser, içerik yükleme (onay).
+- [ ] E. Domain DNS + HTTPS, push (onay).
+- [ ] F. Smoke test (DEPLOYMENT §7), Vercel Instant Rollback denemesi.
+- [ ] G. `SEO_NOINDEX=false`, Search Console + sitemap, Lighthouse.
+- [ ] H. İlk hafta izleme planı, Faz 7 raporu.
+- [ ] Kullanıcıda: domain satın alma, hukukçu incelemesi (K14), 3–5 kişilik mobil kullanıcı testi.
+
+### Faz 7 ara notlar (2026-12-06)
+- **Supabase (doğrulandı, supabase.com/docs/guides/platform/billing-faq):** Free planda 2 *aktif* proje; duraklatılmış projeler kotaya sayılmaz → `kararsizim` duraklatılınca `benkimim-prod` açılabilir. Duraklatılan proje 90 gün içinde geri açılabilir.
+- **Domain (RDAP, 2026-12-06):** `benkimim.com` (2002'den beri kayıtlı) ve `benkimim.app` (2026-05'te kayıtlı) **dolu**; `benkimim.org` dolu. RDAP'ta kaydı görünmeyen (muhtemelen boş, kayıt firmasında doğrulanmalı): `benkimim.net`, `benkimim.co`, `benkimim.io`, `benkimimtest.com`, `benkimim-app.com`. `.com.tr` RDAP ile kontrol edilemedi. Marka tescili kontrol edilmedi.
+- **2FA paketleri (PyPI, 2026-12-06):** `django-otp==1.7.6` (2026-12-04, Django ≥ 4.2); QR için `segno==1.6.6` (bağımlılıksız, `django-otp[segno]`) önerilir (`qrcode` 8.2 Windows'ta `colorama` da çeker). Ekleme öncesi onay.
+- **Adım B (2026-12-06):** `apps/quizzes/content_loader.py` + `manage.py load_content [--dry-run] [--draft]`: kategoriler slug ile oluşturulur/güncellenir; yeni testler oluşturulup yayın doğrulamasından geçirilerek yayınlanır; var olan test slug'ı atlanır (canlı içerik admin'den düzenlenir); tek transaction, hata olursa hiçbir şey yazılmaz. Lokal DB'ye yüklendi, "Enerjini nereden topluyorsun?" tarayıcıda baştan sona çözüldü → Sahne ışığı (profil %84/%89), konsol hatası yok, 375 px'te taşma yok. Bulunan eksik: sonuç notu her testte "eğlence amaçlıdır" diyordu → `content_type_note`'a göre; AI notu da tarafsızlaştırıldı. Testler: **271 geçti / 0 başarısız** (Faz 6: 253). `ruff`, `check`, `makemigrations --check`, `check --deploy` (iki HSTS modu) temiz.
+- **Admin 2FA (2026-12-06, K13):** `apps/core/admin_site.py` (`BenkimimAdminSite`, Türkçe tek adımlı giriş, kod biçimine göre cihaz seçimi), `apps/core/admin_apps.py`, `templates/admin/otp_login.html`; `ADMIN_OTP_REQUIRED` (prod'da sabit `True`). 14 yeni test (kodsuz/yanlış kod/yanlış parola reddedilir, doğru kod girer, yedek kod tek kullanımlık ve TOTP'yi etkilemez, kısıtlama, cihazsız kullanıcı, doğrulanmamış oturum, `addstatictoken`, QR sayfası, prod'da kapatılamaz). Lokal: migrate + test cihazı → tarayıcıda kullanıcı adı + parola + kodla admin'e girildi, QR sayfası CSP altında çalıştı, konsol hatası yok. Testler: **285 geçti / 0 başarısız**; `ruff`, `check`, `makemigrations --check`, `check --deploy` temiz. Staging migrate (kullanıcı onayıyla, 2026-12-06): `otp_static` 0001–0003, `otp_totp` 0001–0003 uygulandı, `migrate --check` temiz; yeni 3 tabloda anon/authenticated yetkisi yok, Security Advisor temiz. Sırada: canlıda superuser için 2FA kurulumu (kullanıcı, yedek kodla).
+- **İçerik taslakları:** 6 kategori + 8 test `apps/quizzes/content/` (JSON) ve okunabilir hâli `docs/content/ICERIK_TASLAKLARI.md`. Hepsi motorun yayın doğrulamasından geçti; tüm cevap kombinasyonlarıyla sonuç dağılımı dengelendi (her sonuç ≥ %19, klasik puanlamada orta sonuç %48); açıklamalar 130–160 kelime; yasaklı ifade taraması temiz.
 
 ## Faz 6 raporu — 2026-12-06
 ### Yapılanlar
@@ -456,6 +476,15 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-06 | AI canlıda açıldı: yalnızca "Çalışma tarzın nasıl? (demo)" `ai_mode=enrich` | Kullanıcı onayı; gerçek içerik Faz 7'de | **Kesin** |
 | 2026-12-05 | K7 sonuç: model `gpt-6-luna` (0,10 / 0,50 USD/1M), reasoning `none` | 20 istekli denemede en iyi kalite + en düşük yorum maliyeti; `gpt-5-nano` 2026-12-11'de kapanıyor | **Kesin** (deneme, kullanıcı onaylı) |
 | 2026-12-05 | Faz 5: `openai==3.65.0` + `pydantic==2.14.4` eklendi | Resmi SDK, teknoloji sınırlarında; Django'da karşılığı yok | **Kesin** (kullanıcı onayı) |
+| 2026-12-06 | Faz 7 başladı; plan onaylandı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | K4: kendi domain satın alınacak (tercihen `.com`); `SITE_URL`, HSTS artırımı, W005/W021 susturmasının kaldırılması, `SEO_NOINDEX=false` buna bağlı | Kalıcı adres, SEO | **Kesin** (kullanıcı; domain adı ve satın alma kullanıcıda) |
+| 2026-12-06 | Production DB: Supabase Free 2 aktif proje sınırı nedeniyle `kararsizim` duraklatılır, ayrı `benkimim-prod` açılır; olmazsa staging DB production olur | Staging/production ayrımı korunur | **Kesin** (kullanıcı) |
+| 2026-12-06 | K13: admin 2FA (`django-otp` TOTP) yayından önce eklenir | Tek admin hesabı riski (R13) | **Kesin** (kullanıcı; paket sürümleri ayrıca onaylanır) |
+| 2026-12-06 | K14: yasal taslaklar ve §9.1 soruları yayından önce hukukçuya sorulur; mümkün olmazsa risk kabulüyle taslaklarla yayın | Yasal risk | **Kesin** (kullanıcı) |
+| 2026-12-06 | Gerçek içerikte 3 "kendini keşif" testi `ai_mode=enrich` (çalışma tarzı, iletişim tarzı, enerji kaynağı) | Aylık 1 USD bütçe ve günlük 30 üretim tavanı yeterli | **Kesin** (kullanıcı) |
+| 2026-12-06 | Demo testler silinmez, arşivlenir (`archived`); yeni prod DB'ye taşınmaz | 2026-12-04 kararı; geçmiş sonuçlar korunur | **Kesin** (kullanıcı) |
+| 2026-12-06 | Faz 7 içerik taslakları (6 kategori, 8 test) onaylandı | Kullanıcı onayı | **Kesin** |
+| 2026-12-06 | K13: `django-otp==1.7.6` + `segno==1.6.6` eklendi; admin girişi 2FA zorunlu (prod'da kapatılamaz) | Tek admin hesabı riski (R13); Django'da yerleşik 2FA yok; `segno` bağımlılıksız | **Kesin** (kullanıcı onayı) |
 | 2026-12-05 | Testleri ve canlı kontrolleri Claude yapar; kullanıcı yalnızca gizli değerleri girer | Kullanıcı talimatı | **Kesin** |
 | 2026-12-04 | Faz 3: kapak görsellerinden yüklemede 2 WebP boyutu (480/960 px) üretilir, `srcset` ile kullanılır | Mobil performans; model alanı + migration gerekir (staging'de ayrıca onay) | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | `django-axes==9.1.0` (admin brute force) ve `coverage==7.18.0` (dev) eklendi | Faz 0/1 önerisi; Django'da yerleşik karşılığı yok | **Kesin** (kullanıcı onayı) |

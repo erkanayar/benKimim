@@ -1,0 +1,218 @@
+{
+  "slug": "ne-kadar-meraklisin",
+  "category": "zihin-ve-aliskanliklar",
+  "title": "Ne kadar meraklısın?",
+  "short_description": "Bilmediğin bir kelimeyi hemen araştırır mısın, yoksa takılmadan geçer misin? 8 soruda merak seviyeni keşfet.",
+  "description": "Kimi insan bir sorunun cevabını öğrenmeden rahat edemez, kimi ise ihtiyaç duyduğu kadarını bilmekle yetinir. Kimi menüde bilmediği yemeği seçer, kimi her zamanki sevdiği tabağı. Bu test, gündelik hayattan küçük durumlara verdiğin cevaplara bakarak merakının ne kadar kolay alevlendiğini puanlar ve seni üç merak seviyesinden birine yerleştirir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda en sık yaptığın şeyi seç. Her cevabın küçük bir puanı vardır; toplam puanın hangi aralığa düşerse o sonucu görürsün. Puanlar yalnızca bu testteki cevaplarına göre hesaplanır, başka hiçbir bilgi kullanılmaz.\n\nBu test eğlence amaçlıdır; zekâ, öğrenme becerisi ya da başarı ölçmez. Düşük bir puan merakının az olduğu anlamına gelmez; belki merakını yalnızca seni gerçekten ilgilendiren birkaç konuya saklıyorsundur. Yüksek bir puan da her şeyi bilmen gerektiği anlamına gelmez. Sonucunu arkadaşlarınla karşılaştırıp kimin en meraklı olduğunu görmek ve birbirinize yeni şeyler önermek için kullanabilirsin.",
+  "strategy": "range",
+  "result_layout": "card",
+  "ai_mode": "off",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Ne kadar meraklısın? Eğlenceli merak testi",
+  "seo_description": "Bilmediğin her şeyi araştırır mısın? 8 soruluk eğlenceli testle merak seviyeni öğren, arkadaşlarınla karşılaştır.",
+  "outcomes": [
+    {
+      "key": "secici-merakli",
+      "title": "Seçici meraklı",
+      "short_description": "Merakını her şeye harcamıyorsun; seni gerçekten ilgilendiren konulara saklıyorsun. O konularda ise kimse senin kadar derine inemez.",
+      "long_description": "Her yeni şeyin peşinden koşmak yerine, ihtiyacın olanla ilgilenmeyi tercih ediyorsun. Bu sana odak ve sakinlik kazandırıyor; dikkatin dağılmıyor. Ama sevdiğin bir konu açıldığında bambaşka birine dönüşebilirsin. Belki yalnızca birkaç alanda derin bilgin var ve bu gayet yeterli. Arada bir, hiç ilgini çekmeyen bir konuya küçük bir şans vermek sana sürpriz keşifler getirebilir.",
+      "strengths": [
+        "Odaklanmayı ve önceliklendirmeyi bilirsin.",
+        "İlgilendiğin konularda derinleşirsin.",
+        "Gereksiz bilgi yüküyle yorulmazsın."
+      ],
+      "improvements": [
+        "Yeni deneyimleri gereğinden sık geri çevirebilirsin.",
+        "Sürpriz fırsatları kaçırabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay hiç bilmediğin bir konuda kısa bir video izle.",
+        "Bir arkadaşından en sevdiği konuyu sana anlatmasını iste."
+      ],
+      "min_score": 0,
+      "max_score": 6
+    },
+    {
+      "key": "dengeli-kasif",
+      "title": "Dengeli kâşif",
+      "short_description": "Merakın canlı ama kontrollü. Yeni şeyleri denemekten keyif alıyor, ne zaman duracağını da biliyorsun.",
+      "long_description": "Bilmediğin bir şeyle karşılaştığında biraz araştırıyor, ama saatlerce kaybolmuyorsun. Menüdeki yeni yemeği bazen deniyor, bazen bildiğini seçiyorsun. Bu denge sana hem yeni şeyler öğrenme hem de günlük hayatını düzenli tutma imkânı veriyor. Merakını biraz daha serbest bıraktığın günlerde ise en beklenmedik ilgi alanlarını keşfedebilirsin.",
+      "strengths": [
+        "Yenilik ile düzeni dengelersin.",
+        "Öğrendiklerini pratiğe dökersin.",
+        "Farklı konularda sohbet edebilirsin."
+      ],
+      "improvements": [
+        "Bazen “sonra bakarım” deyip unutabilirsin.",
+        "Merak ettiğin konuları derinleştirmeyi erteleyebilirsin."
+      ],
+      "suggestions": [
+        "Merak ettiklerini bir notta topla ve haftada birine bak.",
+        "Ayda bir, hiç denemediğin bir etkinliğe katıl."
+      ],
+      "min_score": 7,
+      "max_score": 9
+    },
+    {
+      "key": "bitmeyen-soru-isareti",
+      "title": "Bitmeyen soru işareti",
+      "short_description": "Her cevap sana yeni bir soru getiriyor. Bir bağlantıdan diğerine atlarken saatlerin nasıl geçtiğini anlamıyorsun.",
+      "long_description": "Bir şeyin nasıl çalıştığını, neden öyle olduğunu ve başka türlü olup olamayacağını merak etmeden duramıyorsun. Yeni yemekler, yeni yollar, yeni insanlar; hepsi sana bir keşif fırsatı gibi görünüyor. Bu merak seni ilginç bir sohbet arkadaşı yapıyor. Bazen bir konudan diğerine atlarken asıl yapman gereken işi unutabilirsin; ama dünyayı ilginç bulman harika bir özellik.",
+      "strengths": [
+        "Yeni bilgileri hızla öğrenirsin.",
+        "Sorunlara farklı açılardan bakarsın.",
+        "Sohbetlere ilginç konular getirirsin."
+      ],
+      "improvements": [
+        "Dikkatin kolayca dağılabilir.",
+        "Başladığın konuları yarım bırakabilirsin."
+      ],
+      "suggestions": [
+        "Araştırmalarına küçük bir süre sınırı koy.",
+        "Öğrendiklerinden birini her hafta birine anlat."
+      ],
+      "min_score": 10,
+      "max_score": 16
+    }
+  ],
+  "questions": [
+    {
+      "text": "Anlamını bilmediğin bir kelimeyle karşılaştın. Ne yaparsın?",
+      "options": [
+        [
+          "Hemen bakarım, kökenine de",
+          2
+        ],
+        [
+          "Bağlamdan tahmin ederim, gerekirse bakarım",
+          1
+        ],
+        [
+          "Pek takılmam, okumaya devam ederim",
+          0
+        ]
+      ]
+    },
+    {
+      "text": "Kullandığın bir eşyanın nasıl çalıştığını hiç merak ettin mi?",
+      "options": [
+        [
+          "Çalışıyorsa yeter",
+          0
+        ],
+        [
+          "Ara sıra, bir video izlerim",
+          1
+        ],
+        [
+          "Sık sık, açıp kurcaladığım bile oldu",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "Menüde daha önce hiç denemediğin bir yemek var.",
+      "options": [
+        [
+          "Arkadaşımdan bir lokma isterim",
+          1
+        ],
+        [
+          "Tabii ki onu sipariş ederim",
+          2
+        ],
+        [
+          "Bildiğimi yerim",
+          0
+        ]
+      ]
+    },
+    {
+      "text": "Hiç ilgini çekmeyen bir konuda belgesel başladı.",
+      "options": [
+        [
+          "Kanalı değiştiririm",
+          0
+        ],
+        [
+          "Yine de izlerim, belki ilginçtir",
+          2
+        ],
+        [
+          "İlk beş dakikaya şans veririm",
+          1
+        ]
+      ]
+    },
+    {
+      "text": "İnternette bir şey okurken…",
+      "options": [
+        [
+          "Bağlantıdan bağlantıya saatler geçer",
+          2
+        ],
+        [
+          "Aradığımı bulunca kapatırım",
+          0
+        ],
+        [
+          "Bir iki bağlantıya daha tıklarım",
+          1
+        ]
+      ]
+    },
+    {
+      "text": "Yeni tanıştığın biriyle sohbet ederken…",
+      "options": [
+        [
+          "Ortak bir konu bulana kadar sohbet ederim",
+          1
+        ],
+        [
+          "Daha çok o sorar, ben cevaplarım",
+          0
+        ],
+        [
+          "Hayatına dair bir sürü soru sorarım",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "Bir bulmacada takıldın.",
+      "options": [
+        [
+          "Hemen cevaba bakarım",
+          0
+        ],
+        [
+          "Biraz uğraşır, sonra cevaba bakarım",
+          1
+        ],
+        [
+          "Çözene kadar bırakmam",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "Bir yere ikinci kez gidiyorsun.",
+      "options": [
+        [
+          "Bu sefer farklı bir yoldan giderim",
+          2
+        ],
+        [
+          "Bildiğim yoldan ama etrafa daha dikkatli bakarak",
+          1
+        ],
+        [
+          "Bildiğim en hızlı yoldan",
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "slug": "calisma-tarzin-nasil",
+  "category": "kariyer-ve-calisma",
+  "title": "Çalışma tarzın nasıl?",
+  "short_description": "Ekiple mi, tek başına mı? Planla mı, akışında mı? 8 soruda iş birliği ve planlılık eksenlerinde çalışma tarzını keşfet.",
+  "description": "Herkesin işe yaklaşımı farklıdır. Kimi bir projeye adım adım bir planla başlar, kimi önce denemeye girişip yolu yürürken bulur. Kimi en iyi fikirlerini ekip arkadaşlarıyla konuşurken üretir, kimi sessiz bir köşede tek başına. Bu test, iş ve okul hayatından tanıdık durumlara verdiğin cevaplardan iki eksende bir çalışma profili çıkarır: iş birliği ve planlılık.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; ideal olanı değil, gerçekte yaptığını seçmen sonucu daha anlamlı kılar. Sonuçta dört çalışma tarzından sana en yakın olanı, iki eksendeki yerini ve diğer tarzlara ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test kendini tanıma amaçlıdır; bir yetenek, performans ya da işe uygunluk ölçümü değildir ve kariyer kararları için tek başına kullanılmamalıdır. Çalışma tarzın işin türüne, ekibe ve döneme göre değişebilir. Sonucunu, güçlü yönlerini fark etmek ve ekip arkadaşlarınla nasıl daha iyi çalışabileceğini konuşmak için bir başlangıç olarak kullan.",
+  "strategy": "trait_profile",
+  "result_layout": "profile",
+  "ai_mode": "enrich",
+  "content_type": "self_reflection",
+  "estimated_minutes": 3,
+  "is_featured": true,
+  "seo_title": "Çalışma tarzın nasıl? Ücretsiz çalışma tarzı testi",
+  "seo_description": "Ekiple mi tek başına mı, planla mı akışında mı? 8 soruluk ücretsiz testle çalışma tarzını keşfet.",
+  "traits": [
+    {
+      "key": "isbirligi",
+      "name": "İş birliği",
+      "description": "Başkalarıyla birlikte düşünmekten ve çalışmaktan ne kadar beslendiğin."
+    },
+    {
+      "key": "planlilik",
+      "name": "Planlılık",
+      "description": "İşlerini önceden planlama, düzenleme ve takip etme eğilimin."
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "takim-oyuncusu",
+      "title": "Takım oyuncusu",
+      "short_description": "En iyi işini insanlarla birlikte, akışın içinde çıkarıyorsun. Fikirlerin konuşurken, ekip içinde şekilleniyor.",
+      "long_description": "Senin için iş, aynı zamanda bir ekip deneyimi. Beyin fırtınaları, hızlı sohbetler ve birlikte çözülen sorunlar sana enerji veriyor. Planlar senin için bir rehber; ama gerekirse ekiple birlikte rotayı hemen değiştirebiliyorsun. Çevrendekiler seni ulaşılabilir ve destekleyici biri olarak görür. Bazen ayrıntıları ve takvimi gözden kaçırma riskin olabilir; bu noktada planlı bir ekip arkadaşı en iyi tamamlayıcın olur.",
+      "strengths": [
+        "Ekip içinde iletişimi canlı tutarsın.",
+        "Değişen koşullara hızla uyum sağlarsın.",
+        "Başkalarının fikirlerini geliştirmeyi bilirsin."
+      ],
+      "improvements": [
+        "Ayrıntılar ve tarihler bazen gözden kaçabilir.",
+        "Tek başına odaklanman gereken işleri erteleyebilirsin."
+      ],
+      "suggestions": [
+        "Toplantı sonunda kısa bir yapılacaklar listesi çıkar.",
+        "Gün içinde kendine kısa ve sessiz odak blokları ayır."
+      ],
+      "target_profile": {
+        "isbirligi": 70,
+        "planlilik": 25
+      }
+    },
+    {
+      "key": "stratejist",
+      "title": "Stratejist",
+      "short_description": "Planlı, odaklı ve bağımsız çalışıyorsun. Net bir hedef ve sessiz bir ortam sana en iyi sonucu getiriyor.",
+      "long_description": "Bir işe başlamadan önce resmin tamamını görmek istiyorsun. Adımları, riskleri ve tarihleri netleştirdiğinde rahatlıyor, sonra derin bir odakla ilerliyorsun. Kendi başına çalışmak sana verim ve kontrol hissi veriyor. Çevrendekiler sana güvenilir ve titiz biri olarak bakar. Plan dışı değişiklikler ve uzun toplantılar seni yorabilir; fikirlerini erken paylaşmak ise işini daha da güçlendirebilir.",
+      "strengths": [
+        "Karmaşık işleri adımlara bölmekte iyisin.",
+        "Uzun süre odaklanabilirsin.",
+        "Verdiğin sözü zamanında tutarsın."
+      ],
+      "improvements": [
+        "Plan değişikliklerine uyum sağlamak seni zorlayabilir.",
+        "Fikirlerini ekiple geç paylaşabilirsin."
+      ],
+      "suggestions": [
+        "Planının erken bir taslağını bir ekip arkadaşına göster.",
+        "Takviminde beklenmedik işler için küçük boşluklar bırak."
+      ],
+      "target_profile": {
+        "isbirligi": 25,
+        "planlilik": 70
+      }
+    },
+    {
+      "key": "orkestra-sefi",
+      "title": "Orkestra şefi",
+      "short_description": "Hem plan yapıyor hem ekibi bir araya getiriyorsun. İnsanları ortak bir hedefe doğru düzenli şekilde taşımayı seviyorsun.",
+      "long_description": "Senin için iyi bir iş, iyi bir plan ile iyi bir ekibin buluştuğu yerde ortaya çıkıyor. Kimin neyi ne zaman yapacağını netleştirmeyi, herkesin sesini duymayı ve işi düzenli ilerletmeyi seviyorsun. Çevrendekiler seni doğal bir koordinatör olarak görebilir. Her şeyi bir arada tutmaya çalışırken yükün fazlası sende kalabilir; görev paylaşmak hem sana hem ekibe iyi gelir.",
+      "strengths": [
+        "İnsanları ortak bir hedef etrafında toplarsın.",
+        "Planı ekibe anlaşılır şekilde aktarırsın.",
+        "Hem ilişkileri hem ayrıntıları takip edersin."
+      ],
+      "improvements": [
+        "Her şeyi kendin takip etmeye çalışıp yorulabilirsin.",
+        "Plana uymayan fikirlere karşı fazla temkinli olabilirsin."
+      ],
+      "suggestions": [
+        "Sorumlulukları açıkça paylaştır ve takibini de devret.",
+        "Arada bir, plansız bir fikir toplantısına alan aç."
+      ],
+      "target_profile": {
+        "isbirligi": 65,
+        "planlilik": 65
+      }
+    },
+    {
+      "key": "ozgur-ruh",
+      "title": "Özgür ruh",
+      "short_description": "Kendi temponda, esnek ve doğaçlama çalışmayı seviyorsun. İlham geldiğinde hızla ve yaratıcı biçimde ilerliyorsun.",
+      "long_description": "Katı planlar ve uzun toplantılar yerine, kendi ritminde çalışabildiğin bir alan sana en iyi sonucu getiriyor. Bir fikre kapıldığında hızla denemeye başlıyor, yolu yürürken buluyorsun. Bu esneklik seni beklenmedik durumlarda yaratıcı kılıyor. Çevrendekiler bazen nasıl ilerlediğini merak edebilir; ara sıra kısa bir durum paylaşımı, özgürlüğünden ödün vermeden güven inşa etmeni sağlar.",
+      "strengths": [
+        "Belirsizlik karşısında rahat ve yaratıcısın.",
+        "Yeni fikirleri hızla denersin.",
+        "Kendi kendini motive edebilirsin."
+      ],
+      "improvements": [
+        "Son tarihler sıkışabilir.",
+        "Ekip ne yaptığını her zaman göremeyebilir."
+      ],
+      "suggestions": [
+        "Büyük işler için yalnızca iki üç ara hedef belirle.",
+        "Haftada bir, kısa bir ilerleme notu paylaş."
+      ],
+      "target_profile": {
+        "isbirligi": 20,
+        "planlilik": 20
+      }
+    }
+  ],
+  "questions": [
+    {
+      "text": "Yeni bir projeye nasıl başlarsın?",
+      "options": [
+        [
+          "Ekiple bir fikir toplantısı yaparım",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Adım adım bir plan çıkarırım",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Ekibi toplayıp birlikte bir yol haritası çizeriz",
+          {
+            "isbirligi": 1,
+            "planlilik": 1
+          }
+        ],
+        [
+          "Hemen denemeye başlarım, yol yürürken açılır",
+          {
+            "planlilik": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Toplantılar senin için…",
+      "options": [
+        [
+          "Fikirlerin olgunlaştığı yer",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Gündemi ve süresi belli olduğu sürece faydalı",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Kısa ve odaklı olunca keyifli",
+          {
+            "isbirligi": 1
+          }
+        ],
+        [
+          "Mümkünse bir mesajla hallederim",
+          {
+            "isbirligi": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Teslim tarihi yaklaşırken genelde ne durumdasın?",
+      "options": [
+        [
+          "Günler önce hazırım",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Ekipçe son düzlüğe gireriz, birbirimize destek oluruz",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Planladığım tempodayım, ekibe de durumu bildiririm",
+          {
+            "isbirligi": 1,
+            "planlilik": 1
+          }
+        ],
+        [
+          "En iyi fikirler son dakikada gelir",
+          {
+            "planlilik": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Masan ya da dijital klasörlerin nasıl görünür?",
+      "options": [
+        [
+          "Her şey etiketli ve yerinde",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Kendi düzenim var, ben bulurum",
+          {}
+        ],
+        [
+          "Ortak klasörler düzenli, benimkiler biraz karışık",
+          {
+            "isbirligi": 1
+          }
+        ],
+        [
+          "Kaos, ama yaratıcı bir kaos",
+          {
+            "planlilik": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Zor bir sorunla karşılaştığında ilk ne yaparsın?",
+      "options": [
+        [
+          "Bir arkadaşıma danışırım",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Sorunu parçalara ayırıp bir liste yaparım",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Kısa bir ekip görüşmesi ayarlarım",
+          {
+            "isbirligi": 1,
+            "planlilik": 1
+          }
+        ],
+        [
+          "Kendi başıma kurcalar, bir yolunu bulurum",
+          {
+            "isbirligi": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "En verimli çalıştığın ortam hangisi?",
+      "options": [
+        [
+          "Hareketli bir ortak çalışma alanı",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Sessiz bir oda ve net bir yapılacaklar listesi",
+          {
+            "isbirligi": -1,
+            "planlilik": 2
+          }
+        ],
+        [
+          "Ekiple aynı masada, takvim duvarda",
+          {
+            "isbirligi": 1,
+            "planlilik": 1
+          }
+        ],
+        [
+          "Gün içinde yer değiştirerek, nerede canım isterse",
+          {
+            "planlilik": -1
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir işi başkasına devretmen gerekiyor. Ne yaparsın?",
+      "options": [
+        [
+          "Adım adım yazılı bir devir notu hazırlarım",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Oturup birlikte üzerinden geçeriz",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Not hazırlar, bir de kısa görüşme ayarlarım",
+          {
+            "isbirligi": 1,
+            "planlilik": 1
+          }
+        ],
+        [
+          "Sorusu olursa yazar, hallederiz",
+          {}
+        ]
+      ]
+    },
+    {
+      "text": "Bir iş gününün sonunda seni en çok ne memnun eder?",
+      "options": [
+        [
+          "Listemdeki her şeyin bitmiş olması",
+          {
+            "planlilik": 2
+          }
+        ],
+        [
+          "Ekipçe güzel bir şey başarmış olmak",
+          {
+            "isbirligi": 2
+          }
+        ],
+        [
+          "Hem plana uymuş olmak hem herkesin mutlu olması",
+          {
+            "isbirligi": 1,
+            "planlilik": 1
+          }
+        ],
+        [
+          "Beklemediğim yeni bir fikir bulmuş olmak",
+          {
+            "isbirligi": -1,
+            "planlilik": -1
+          }
+        ]
+      ]
+    }
+  ]
+}

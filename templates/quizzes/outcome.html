@@ -14,7 +14,7 @@
     <h2 id="aciklama" class="text-xl md:text-2xl">{% translate "Bu sonuç ne anlatıyor?" %}</h2>
     <div class="mt-3 flex flex-col gap-3">{{ outcome.long_description|linebreaks }}</div>
   </section>{% endif %}
-  <div class="mt-6">{% include "components/disclaimer.html" %}</div>
+  <div class="mt-6">{% include "components/disclaimer.html" with kind=quiz.content_type_note only %}</div>
   {% if similar %}<section aria-labelledby="benzer" class="mt-14">
     {% translate "Bunları da sevebilirsin" as title %}{% include "components/section_header.html" with title=title id="benzer" only %}
     {% include "components/quiz_grid.html" with quizzes=similar only %}

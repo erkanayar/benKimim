@@ -31,7 +31,7 @@
       {% translate "Önerilerimiz" as t3 %}{% include "components/result_list.html" with title=t3 items=result.outcome.suggestions id="oneriler" only %}
     </div>
 
-    {% include "components/disclaimer.html" %}
+    {% include "components/disclaimer.html" with kind=quiz.content_type_note only %}
 
     <div class="flex flex-wrap gap-3">
       <a href="{% url 'quizzes:play' quiz.slug %}" class="btn btn-primary">{% translate "Tekrar çöz" %}</a>

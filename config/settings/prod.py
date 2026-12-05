@@ -81,11 +81,21 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 TRUST_PROXY_IP_HEADERS = True
 SECURE_SSL_REDIRECT = True
 SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)
-SECURE_HSTS_INCLUDE_SUBDOMAINS = False
-# includeSubDomains / preload only make sense on our own domain (Phase 7). On *.vercel.app
-# we do not control sibling subdomains, so these two checks are silenced until then.
-SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
+# includeSubDomains / preload only make sense on our own domain (Phase 7, docs/DEPLOYMENT.md).
+# Turn them on with env vars once the domain is live; their checks stay silenced while off.
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", default=False)
+SECURE_HSTS_PRELOAD = env.bool("SECURE_HSTS_PRELOAD", default=False)
+SILENCED_SYSTEM_CHECKS = [
+    check
+    for check, enabled in (
+        ("security.W005", SECURE_HSTS_INCLUDE_SUBDOMAINS),
+        ("security.W021", SECURE_HSTS_PRELOAD),
+    )
+    if not enabled
+]
 SESSION_COOKIE_SECURE = True
+# Admin 2FA cannot be switched off by an env var in production.
+ADMIN_OTP_REQUIRED = True
 CSRF_COOKIE_SECURE = True
 
 _media_host = "https://" + SUPABASE_PUBLIC_MEDIA_URL.removeprefix("https://").split("/")[0]

@@ -189,6 +189,17 @@ class ResultTests(PlayTestCase):
         )
         return QuizAttempt.objects.latest("created_at")
 
+    def test_disclaimer_follows_content_type(self):
+        attempt = self.finish()
+        url = reverse("quizzes:result", args=[attempt.public_id])
+        self.assertNotContains(self.client.get(url), "Kendini tanıma amaçlıdır")
+        Quiz.objects.filter(pk=self.quiz.pk).update(
+            content_type_note=Quiz.ContentType.SELF_REFLECTION
+        )
+        response = self.client.get(url)
+        self.assertContains(response, "Kendini tanıma amaçlıdır")
+        self.assertNotContains(response, "eğlence amaçlıdır")
+
     def test_owner_sees_result_with_private_headers(self):
         attempt = self.finish()
         response = self.client.get(reverse("quizzes:result", args=[attempt.public_id]))

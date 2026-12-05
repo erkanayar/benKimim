@@ -214,7 +214,7 @@ Sonuç sayfasında "Sonuçlarını kaydet" → kayıt → e-posta doğrulama →
 | K1 | Vercel planı | **Karar:** Hobby (ücretsiz). Kullanım limitleri aşılırsa yeniden değerlendirilir. |
 | K2 | Supabase planı | **Karar:** Staging ve production Free. Duraklatma/yedek riski kabul edildi (R6). |
 | K3 | Bölge | Supabase: `eu-central-1` (Frankfurt); Vercel function bölgesi: `fra1`. Türkiye'ye yakın, aynı bölgede düşük gecikme. |
-| K4 | Domain | Ör. `benkimim.com` / `.com.tr` / `.app` — müsaitlik ve marka tescili kontrol edilmeli. |
+| K4 | Domain | **Karar (2026-12-06):** Kendi domain satın alınır (tercihen `.com`; ad ve satın alma kullanıcıda). Müsaitlik ve marka tescili kontrol edilmeli. |
 | K5 | Marka adı | **Karar:** Her yerde **benkimim?** kullanılır ("Testora" kullanılmaz). |
 | K6 | E-posta sağlayıcısı (Faz 8) | SMTP destekli, AB veri merkezi sunan bir transactional servis; seçim Faz 8 başında. |
 | K7 | AI modeli | **Karar:** `OPENAI_MODEL` env değişkeni; en ucuz uygun model sınıfı ("nano" öncelikli). Faz 5'te çok sınırlı sayıda istekle kalite/maliyet denemesi. |
@@ -223,8 +223,8 @@ Sonuç sayfasında "Sonuçlarını kaydet" → kayıt → e-posta doğrulama →
 | K10 | Admin URL'si | Tahmin edilmesi zor bir yol (ör. `/yonetim-xxxx/`), env'den okunur. |
 | K11 | Analitik | MVP'de çerez kullanmayan, sunucu taraflı basit sayaçlar (çözülme sayısı vb.). 3. taraf analitik Faz 9'da, onay mekanizmasıyla. |
 | K12 | Yaş politikası | `[HUKUK]` Misafir kullanımda yaş sorulmaz; üyelikte politika hukukçu görüşüyle belirlenir. |
-| K13 | Admin 2FA (öneri, Faz 6) | `django-otp` + TOTP ile admin iki adımlı doğrulama; Faz 7'de gerçek içerik yayına girmeden önce, yeni paket onayıyla. Gerekçe ve seçenekler: `docs/SECURITY_PRIVACY.md` §11. **Karar bekliyor.** |
-| K14 | Hukukçu incelemesi (öneri, Faz 6) | Yasal taslaklar ve `docs/SECURITY_PRIVACY.md` §9.1'deki 9 soru Faz 7 yayınından önce bir hukukçuya sorulmalı. **Karar bekliyor.** |
+| K13 | Admin 2FA (öneri, Faz 6) | `django-otp` + TOTP ile admin iki adımlı doğrulama; Faz 7'de gerçek içerik yayına girmeden önce, yeni paket onayıyla. Gerekçe ve seçenekler: `docs/SECURITY_PRIVACY.md` §11. **Karar (2026-12-06): eklenir**, yayından önce. |
+| K14 | Hukukçu incelemesi (öneri, Faz 6) | Yasal taslaklar ve `docs/SECURITY_PRIVACY.md` §9.1'deki 9 soru Faz 7 yayınından önce bir hukukçuya sorulmalı. **Karar (2026-12-06): sorulur**; mümkün olmazsa risk kabulüyle taslaklarla yayın. |
 
 ### 12.2 Varsayımlar
 - V1 Geliştirme makinesi Windows + PyCharm; Python ve Node.js LTS kurulabilir.

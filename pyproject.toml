@@ -16,6 +16,8 @@ dependencies = [
     "django-axes==9.1.0",
     "openai==3.65.0",
     "pydantic==2.14.4",
+    "django-otp==1.7.6",
+    "segno==1.6.6",
 ]
 
 [tool.vercel]
