@@ -61,7 +61,7 @@ class AdminOTPLoginForm(OTPAdminAuthenticationForm):
 
 
 class BenkimimAdminSite(OTPAdminSite):
-    """``admin.site``; 2FA can be switched off only by settings (tests), never in prod."""
+    """``admin.site``; the 2FA login is used only while ``ADMIN_OTP_REQUIRED`` is on."""
 
     def __init__(self, name="admin"):
         super().__init__(name)

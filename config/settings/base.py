@@ -26,8 +26,9 @@ SEO_NOINDEX = env.bool("SEO_NOINDEX", default=False)
 
 # Hard-to-guess admin path, e.g. "yonetim-xxxx/". Must end with a slash.
 ADMIN_URL = env("ADMIN_URL", default="yonetim/")
-# Admin login needs a TOTP code (K13, docs/SECURITY_PRIVACY.md §11). Forced on in prod.py.
-ADMIN_OTP_REQUIRED = env.bool("ADMIN_OTP_REQUIRED", default=True)
+# Admin 2FA (TOTP, K13, docs/SECURITY_PRIVACY.md §11). Off for now (user decision 2026-12-06);
+# set ADMIN_OTP_REQUIRED=true (Vercel env + redeploy) to require a code at admin login.
+ADMIN_OTP_REQUIRED = env.bool("ADMIN_OTP_REQUIRED", default=False)
 # Issuer shown in the authenticator app.
 OTP_TOTP_ISSUER = "benkimim?"
 

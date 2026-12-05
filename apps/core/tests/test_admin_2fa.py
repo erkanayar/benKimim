@@ -118,14 +118,24 @@ class AdminTwoFactorTests(TestCase):
 
 
 class AdminTwoFactorSwitchTests(TestCase):
-    def test_test_settings_keep_plain_admin_login(self):
+    def test_password_only_login_while_two_factor_is_off(self):
         response = self.client.get(reverse("admin:login"))
         self.assertTemplateUsed(response, "admin/login.html")
         self.assertNotContains(response, 'name="otp_token"')
+        get_user_model().objects.create_superuser("yonetici", "", PASSWORD)
+        response = self.client.post(
+            reverse("admin:login"),
+            {"username": "yonetici", "password": PASSWORD, "next": reverse("admin:index")},
+        )
+        self.assertRedirects(response, reverse("admin:index"))
 
-    def test_prod_cannot_switch_two_factor_off(self):
-        env = {**PROD_ENV, "ADMIN_OTP_REQUIRED": "false"}
+    def test_prod_two_factor_is_off_by_default_and_env_switchable(self):
+        with mock.patch.dict(os.environ, PROD_ENV, clear=True), mock.patch("environ.Env.read_env"):
+            prod = load_prod_settings()
+        self.assertFalse(prod.ADMIN_OTP_REQUIRED)
+        self.assertIn("django_otp.middleware.OTPMiddleware", prod.MIDDLEWARE)
+
+        env = {**PROD_ENV, "ADMIN_OTP_REQUIRED": "true"}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch("environ.Env.read_env"):
             prod = load_prod_settings()
         self.assertTrue(prod.ADMIN_OTP_REQUIRED)
-        self.assertIn("django_otp.middleware.OTPMiddleware", prod.MIDDLEWARE)

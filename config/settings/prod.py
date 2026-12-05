@@ -94,8 +94,6 @@ SILENCED_SYSTEM_CHECKS = [
     if not enabled
 ]
 SESSION_COOKIE_SECURE = True
-# Admin 2FA cannot be switched off by an env var in production.
-ADMIN_OTP_REQUIRED = True
 CSRF_COOKIE_SECURE = True
 
 _media_host = "https://" + SUPABASE_PUBLIC_MEDIA_URL.removeprefix("https://").split("/")[0]

@@ -31,6 +31,3 @@ AXES_VERBOSE = False
 
 CLIENT_KEY_SALT = "test-salt"
 CRON_SECRET = "test-cron-secret"
-
-# Admin tests use force_login; 2FA tests switch this on (apps/core/tests/test_admin_2fa.py).
-ADMIN_OTP_REQUIRED = False
