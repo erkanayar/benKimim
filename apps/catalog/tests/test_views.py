@@ -1,3 +1,4 @@
+import itertools
 import json
 import re
 from datetime import timedelta
@@ -253,3 +254,16 @@ class QuizDetailTests(CatalogTestCase):
         response = self.client.get(self.live.get_absolute_url())
         self.assertContains(response, "&lt;b&gt;kalın&lt;/b&gt;")
         self.assertContains(response, "<p>İkinci paragraf</p>", html=False)
+
+
+class HeadingOrderTests(CatalogTestCase):
+    def test_list_pages_do_not_skip_from_h1_to_h3(self):
+        for url in (
+            reverse("catalog:quiz_list"),
+            reverse("catalog:category", args=[self.category.slug]),
+            reverse("catalog:search") + "?q=gölge",
+        ):
+            with self.subTest(url=url):
+                levels = [int(n) for n in re.findall(r"<h([1-6])", self.client.get(url).text)]
+                self.assertIn(3, levels)
+                self.assertTrue(all(b - a <= 1 for a, b in itertools.pairwise(levels)), levels)

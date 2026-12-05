@@ -9,6 +9,15 @@
       <ul class="flex flex-col gap-1 text-sm font-bold">
         <li><a href="{% url 'catalog:quiz_list' %}" class="inline-flex min-h-11 items-center text-ink-900 hover:text-brand-700">{% translate "Tüm testler" %}</a></li>
         <li><a href="{% url 'pages:about' %}" class="inline-flex min-h-11 items-center text-ink-900 hover:text-brand-700">{% translate "Hakkımızda" %}</a></li>
+        <li><a href="{% url 'pages:contact' %}" class="inline-flex min-h-11 items-center text-ink-900 hover:text-brand-700">{% translate "İletişim" %}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="{% translate 'Yasal' %}" class="md:col-span-2">
+      <ul class="flex flex-wrap gap-x-5 text-sm">
+        <li><a href="{% url 'pages:privacy' %}" class="inline-flex min-h-11 items-center text-ink-600 underline-offset-4 hover:text-brand-700 hover:underline">{% translate "Gizlilik Politikası" %}</a></li>
+        <li><a href="{% url 'pages:kvkk' %}" class="inline-flex min-h-11 items-center text-ink-600 underline-offset-4 hover:text-brand-700 hover:underline">{% translate "KVKK Aydınlatma Metni" %}</a></li>
+        <li><a href="{% url 'pages:terms' %}" class="inline-flex min-h-11 items-center text-ink-600 underline-offset-4 hover:text-brand-700 hover:underline">{% translate "Kullanım Koşulları" %}</a></li>
+        <li><a href="{% url 'pages:cookies' %}" class="inline-flex min-h-11 items-center text-ink-600 underline-offset-4 hover:text-brand-700 hover:underline">{% translate "Çerez Politikası" %}</a></li>
       </ul>
     </nav>
   </div>

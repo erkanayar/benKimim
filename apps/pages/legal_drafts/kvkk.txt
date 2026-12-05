@@ -1,0 +1,37 @@
+Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca, benkimim? sitesini kullananları bilgilendirmek için hazırlanmıştır.
+
+## Veri sorumlusu
+Erkan Ayar (gerçek kişi). İletişim: support.erasoft@gmail.com
+
+## İşlenen kişisel veriler
+- İşlem güvenliği verileri: tarayıcına yerleştirilen oturum kimliği, IP adresinden her gün değişen bir anahtarla üretilen tek yönlü kod (IP adresinin kendisi saklanmaz), barındırma sağlayıcılarının teknik kayıtları.
+- Test verileri: bir testte seçtiğin cevaplar, hesaplanan sonuç ve istersen sana özel hazırlanan yorum.
+Ad, soyad, e-posta, telefon, yaş veya konum gibi kimlik ya da iletişim bilgisi toplanmaz.
+
+## İşleme amaçları
+- Testleri çözmeni sağlamak, sonucunu hesaplamak ve göstermek.
+- İstediğinde sonucuna özel yorum hazırlamak.
+- Kötüye kullanımı önlemek, kullanım sınırlarını uygulamak, bilgi güvenliğini sağlamak.
+
+## Hukuki sebepler ve toplama yöntemi
+Veriler, sitede yaptığın işlemler sırasında otomatik yollarla (tarayıcın ve sunucularımız aracılığıyla) toplanır. Hukuki sebepler: bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (KVKK m.5/2-c) ve temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaatimiz (KVKK m.5/2-f).
+
+## Aktarım
+Veriler, hizmetin sunulması amacıyla barındırma ve altyapı sağlayıcılarımıza aktarılır: Vercel Inc. (sunucu bölgesi Almanya, şirket ABD merkezli), Supabase Inc. (veri merkezi Almanya). "Sana özel yorum" istediğinde testin adı, sonucun, özellik puanların ve cevaplarının metni, kimliğin ve IP adresin olmadan OpenAI'a (ABD) aktarılır. Yurt dışına aktarımlar KVKK m.9 kapsamında değerlendirilir.
+
+## Saklama süreleri
+Test cevapları ve sonuç 30 gün, oturum kaydı en fazla 14 gün saklanır; süre dolunca otomatik silinir. Ayrıntılar Gizlilik Politikası'ndadır.
+
+## Hakların (KVKK m.11)
+- Kişisel verilerinin işlenip işlenmediğini öğrenme,
+- İşlenmişse buna ilişkin bilgi talep etme,
+- İşlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme,
+- Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,
+- Eksik veya yanlış işlenmişse düzeltilmesini isteme,
+- KVKK m.7'deki şartlar çerçevesinde silinmesini veya yok edilmesini isteme,
+- Düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme,
+- Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme,
+- Kanuna aykırı işleme nedeniyle zarara uğraman hâlinde zararın giderilmesini talep etme.
+
+## Başvuru
+Başvurunu, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak yazılı olarak veya support.erasoft@gmail.com adresine e-posta ile iletebilirsin. Kayıtlar kimliğinle eşleşmediği için, ilgili sonuç sayfasının bağlantısını eklemen kaydı bulmamızı sağlar. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.

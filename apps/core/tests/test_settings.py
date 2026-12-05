@@ -45,7 +45,8 @@ class ProdSettingsTests(SimpleTestCase):
         self.assertEqual(
             media["custom_domain"], "ref.supabase.co/storage/v1/object/public/public-media"
         )
-        self.assertIn("https://ref.supabase.co", prod.SECURE_CSP_REPORT_ONLY["img-src"])
+        self.assertIn("https://ref.supabase.co", prod.SECURE_CSP["img-src"])
+        self.assertFalse(hasattr(prod, "SECURE_CSP_REPORT_ONLY"))
 
     def test_allowed_hosts_strip_whitespace(self):
         env = {
@@ -98,3 +99,32 @@ class ProdSettingsTests(SimpleTestCase):
 
             with self.assertRaises(ImproperlyConfigured):
                 load_prod_settings()
+
+
+class LoggingTests(SimpleTestCase):
+    def test_http_client_request_lines_are_not_logged(self):
+        import logging
+
+        for name in ("httpx2", "httpcore2.connection", "openai"):
+            self.assertFalse(logging.getLogger(name).isEnabledFor(logging.INFO), name)
+            self.assertTrue(logging.getLogger(name).isEnabledFor(logging.WARNING), name)
+
+    def test_csp_is_enforced_without_inline_code(self):
+        from django.conf import settings
+        from django.utils.csp import CSP
+
+        self.assertEqual(settings.SECURE_CSP["script-src"], [CSP.SELF, CSP.NONCE])
+        self.assertEqual(settings.SECURE_CSP["style-src"], [CSP.SELF])
+        self.assertEqual(settings.SECURE_CSP["object-src"], [CSP.NONE])
+
+
+class SecurityHeaderTests(SimpleTestCase):
+    def test_permissions_policy_turns_off_unused_features_only(self):
+        res = self.client.get("/robots.txt")
+        policy = res["Permissions-Policy"]
+        for feature in ("camera=()", "microphone=()", "geolocation=()", "payment=()"):
+            self.assertIn(feature, policy)
+        self.assertNotIn("web-share", policy)
+        self.assertNotIn("clipboard-write", policy)
+        self.assertIn("default-src 'self'", res["Content-Security-Policy"])
+        self.assertNotIn("Content-Security-Policy-Report-Only", res.headers)

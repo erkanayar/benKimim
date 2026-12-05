@@ -7,6 +7,7 @@ Secrets are read only from environment variables (or a local, git-ignored .env).
 from pathlib import Path
 
 import environ
+from django.utils.csp import CSP
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -54,6 +55,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
+    "apps.core.middleware.PermissionsPolicyMiddleware",
+    "apps.catalog.middleware.QuizSlugRedirectMiddleware",
     # Must stay last (django-axes requirement).
     "axes.middleware.AxesMiddleware",
 ]
@@ -126,6 +129,33 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 
+PERMISSIONS_POLICY_OFF = [
+    "camera",
+    "microphone",
+    "geolocation",
+    "payment",
+    "usb",
+    "serial",
+    "bluetooth",
+    "browsing-topics",
+]
+
+# Content Security Policy, enforced in every environment (docs/SECURITY_PRIVACY.md §1).
+# No inline scripts or styles: scripts need the per-request nonce, styles come from app.css.
+# prod.py adds the Supabase Storage host to img-src.
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, CSP.NONCE],
+    "style-src": [CSP.SELF],
+    "img-src": [CSP.SELF, "data:", "blob:"],
+    "font-src": [CSP.SELF],
+    "connect-src": [CSP.SELF],
+    "object-src": [CSP.NONE],
+    "frame-ancestors": [CSP.NONE],
+    "form-action": [CSP.SELF],
+    "base-uri": [CSP.SELF],
+}
+
 # Admin brute-force protection (django-axes). Attempts are stored in the database.
 AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = 1  # hours
@@ -181,5 +211,9 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": "INFO"},
     "loggers": {
         "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        # The OpenAI SDK's HTTP client logs every request line at INFO; keep only problems.
+        "httpx2": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "httpcore2": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "openai": {"handlers": ["console"], "level": "WARNING", "propagate": False},
     },
 }

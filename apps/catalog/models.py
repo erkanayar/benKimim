@@ -211,7 +211,22 @@ class Quiz(TimeStampedModel):
             update_fields
         ):
             kwargs["update_fields"] = {*update_fields, "search_text"}
+        slug_may_change = self.pk and (update_fields is None or "slug" in update_fields)
+        old_slug = (
+            type(self).objects.filter(pk=self.pk).values_list("slug", flat=True).first()
+            if slug_may_change
+            else None
+        )
         super().save(*args, **kwargs)
+        if old_slug is not None:
+            self._record_slug_change(old_slug)
+
+    def _record_slug_change(self, old_slug: str) -> None:
+        """Keep old addresses working with a 301 (docs/SEO.md §2)."""
+        # The current slug is live again, so it can no longer be a redirect source.
+        QuizSlugHistory.objects.filter(old_slug=self.slug).delete()
+        if old_slug != self.slug:
+            QuizSlugHistory.objects.update_or_create(old_slug=old_slug, defaults={"quiz": self})
 
     def refresh_question_count(self) -> None:
         count = self.questions.count()
@@ -223,3 +238,21 @@ class Quiz(TimeStampedModel):
         type(self).objects.filter(pk=self.pk, status=self.Status.PUBLISHED).update(
             version=F("version") + 1
         )
+
+
+class QuizSlugHistory(models.Model):
+    """A former quiz slug; /test/<old>/... answers 301 to the current address."""
+
+    quiz = models.ForeignKey(
+        Quiz, on_delete=models.CASCADE, related_name="slug_history", verbose_name=_("test")
+    )
+    old_slug = models.SlugField(_("eski slug"), max_length=140, unique=True)
+    created_at = models.DateTimeField(_("değişme zamanı"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("eski test adresi")
+        verbose_name_plural = _("eski test adresleri")
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.old_slug

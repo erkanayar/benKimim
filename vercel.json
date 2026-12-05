@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
-  "crons": [{ "path": "/internal/cron/cleanup/", "schedule": "0 0 * * *" }]
+  "crons": [{ "path": "/internal/cron/cleanup/", "schedule": "0 0 * * *" }],
+  "headers": [
+    {
+      "source": "/static/:path*.:hash([0-9a-f]{12}).:ext(css|js|woff2|svg|png|webp|ico)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
 }

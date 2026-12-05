@@ -10,21 +10,21 @@
 | `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` | yalnızca gerçek domain(ler) + gerekli Vercel domain'i |
 | `SECURE_PROXY_SSL_HEADER` | `("HTTP_X_FORWARDED_PROTO", "https")` `[DOĞRULA]` Vercel |
 | `SECURE_SSL_REDIRECT` | `True` |
-| `SECURE_HSTS_SECONDS` | önce 3600, domain kesinleşince 31536000 (+ `INCLUDE_SUBDOMAINS`; preload ayrıca karar) |
+| `SECURE_HSTS_SECONDS` | önce 3600, domain kesinleşince 31536000 (+ `INCLUDE_SUBDOMAINS`; preload ayrıca karar). `*.vercel.app` üzerinde alt alanlar bizim değil → `security.W005/W021` Faz 7'ye kadar `SILENCED_SYSTEM_CHECKS` ile susturuldu (Faz 6 kararı). |
 | `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` | `True` |
 | `SESSION_COOKIE_HTTPONLY` | `True`; `SameSite=Lax` |
 | `SECURE_CONTENT_TYPE_NOSNIFF` | `True` |
 | `X_FRAME_OPTIONS` | `DENY` |
 | `SECURE_REFERRER_POLICY` | `strict-origin-when-cross-origin` |
 | `SECURE_CROSS_ORIGIN_OPENER_POLICY` | `same-origin` |
-| CSP | Django 6.x yerleşik `SECURE_CSP`: `default-src 'self'`; `script-src 'self'` + nonce; `img-src 'self' <supabase-storage-host> data: blob:`; `style-src 'self'`; `connect-src 'self'`; `frame-ancestors 'none'`; `form-action 'self'`. Inline script yok (JSON verisi `json_script` ile). Önce `SECURE_CSP_REPORT_ONLY` ile denenir. |
-| `Permissions-Policy` | kamera/mikrofon/konum kapalı (middleware veya `vercel.json` başlığı) |
+| CSP | Django 6.x yerleşik `SECURE_CSP`: `default-src 'self'`; `script-src 'self'` + nonce; `img-src 'self' <supabase-storage-host> data: blob:`; `style-src 'self'`; `connect-src 'self'`; `frame-ancestors 'none'`; `form-action 'self'`. Inline script yok (JSON verisi `json_script` ile). **Faz 6 (2026-12-06): tüm ortamlarda zorunlu** (`config/settings/base.py`, prod `img-src`'ye Storage host'unu ekler; `object-src 'none'` eklendi). Genel sayfalar, test çözme, sonuç, sonuç kartı ve tüm admin sayfaları ihlalsiz tarandı. |
+| `Permissions-Policy` | `apps/core/middleware.py`: camera, microphone, geolocation, payment, usb, serial, bluetooth, browsing-topics kapalı; Web Share ve pano (sonuç sayfası kullanıyor) açık (Faz 6) |
 | `manage.py check --deploy` | her deployment öncesi temiz geçmeli |
 
 ## 2. Uygulama güvenliği (OWASP odaklı)
 | Tehdit | Önlem |
 |---|---|
-| XSS | Otomatik escape; `|safe`/`mark_safe` yasak (yasal sayfa Markdown'ı sabit bir izinli-etiket temizleyicisinden geçer `[VARSAYIM]`); AI çıktısı düz metin; CSP. |
+| XSS | Otomatik escape; `|safe`/`mark_safe` yasak (yasal sayfalar düz metin: `## ` başlık, `- ` madde; `apps/pages/legal.py` bloklara ayırır, şablon escape eder, e-posta/URL'ler `urlize` ile bağlanır — HTML hiç kabul edilmez); AI çıktısı düz metin; CSP. |
 | CSRF | Django CSRF middleware; JS `fetch` çağrıları `X-CSRFToken` başlığıyla. |
 | SQL injection | Yalnızca ORM; ham SQL yok (gerekirse parametreli). |
 | IDOR | Kişisel sonuçlar oturum/kullanıcı sahipliği ile kontrol; UUID tek başına yetki değil; sahip değilse 404. Admin dışında ID tabanlı erişim yok. |
@@ -33,7 +33,7 @@
 | Rate limiting | Uygulama (Faz 4): `tamamla` için `apps/core/clients.py` → DatabaseCache'te sabit pencereli sayaç (istemci anahtarı başına dakikada `COMPLETE_RATE_LIMIT`=10, aşımda 429). Plan: DB tabanlı sayaçlarla: `tamamla` endpoint'i (istemci başına dakikada 10), AI endpoint'i (kota sistemi), arama (dakikada 30) `[VARSAYIM]`. Ek olarak Vercel Firewall kuralları değerlendirilir (plan kapsamı `[DOĞRULA]`). |
 | Bot/spam | MVP'de form yok (iletişim sayfası e-posta adresi gösterir `[VARSAYIM]`). Faz 8 kayıt formunda honeypot alanı + rate limit; gerekirse CAPTCHA (onayla, gizlilik etkisiyle birlikte). |
 | Dosya yükleme | Yalnızca staff (admin). Uzantı + içerik doğrulama (Pillow ile açılabilir mi), izinli türler JPEG/PNG/WebP (SVG yüklemesi yasak), ≤ 4 MB, yeniden kodlama (EXIF temizlenir), rastgele dosya adı. |
-| Admin | Tahmin edilemez URL (env), güçlü parola, `django-axes`, minimum staff hesabı, `robots.txt`'de değil (gizli yol ifşa edilmez), 2FA Faz 6'da değerlendirilir. |
+| Admin | Tahmin edilemez URL (env), güçlü parola, `django-axes`, minimum staff hesabı, `robots.txt`'de değil (gizli yol ifşa edilmez), 2FA: Faz 6 değerlendirmesi aşağıda (§11). |
 | Gizli bilgiler | Yalnızca env; `.env*` `.gitignore`'da; `.env.example` sadece anahtar adları; GitHub secret scanning açık; anahtar sızarsa döndürme prosedürü (`DEPLOYMENT.md`). |
 | Hata yönetimi | Prod'da stack trace gösterilmez; özel 500 sayfası; loglarda kişisel veri yok. |
 | Bağımlılıklar | Sabit sürümler; `pip-audit` ve `npm audit` her fazda; GitHub Dependabot uyarıları açık. |
@@ -54,7 +54,14 @@
 | Test cevapları + sonuç | Misafir | Sonucu göstermek | 30 gün | Kişiyle ilişkilendirilebilir olduğu ölçüde evet |
 | IP'nin HMAC özeti (günlük tuzlu) | Misafir | Kötüye kullanım/kota | 30 gün (attempt ile) | Takma adlı veri |
 | Ham IP | — | Saklanmaz (Vercel/Supabase altyapı logları hariç) | — | — |
+| AI'a giden cevap metinleri | Misafir (butona basınca) | Kişisel yorum | OpenAI'da `store=False`; OpenAI kötüye kullanım denetimi için sınırlı süre tutabilir | Kimlik yok; cevaplar kişiyle ilişkilendirilemez |
+| AI yorumu (`AIResult`) | — | Sonuçta göstermek | Attempt ile (30 gün) | Attempt'e bağlı |
+| AI ortak önbelleği (`AICacheEntry`) | — | Aynı cevaplara tekrar çağrı yapmamak | Son kullanımdan 90 gün | Hayır (kimlik yok) |
 | AI kullanım kaydı | — | Maliyet istatistiği | 13 ay | Hayır (kişisel alan yok) |
+| `localStorage` ilerleme | Misafir | Yarıda kalan testi sürdürmek | Cihazda; test bitince silinir | Sunucuya gitmez |
+| Admin giriş denemeleri (`django-axes`) | Admin | Kaba kuvvet koruması | Kilit süresi (1 saat) sonunda cron ile silinir | Evet (IP, kullanıcı adı) |
+
+Veri envanteri Faz 6'da (2026-12-06) kodla karşılaştırılarak doğrulandı; yasal taslaklar bu tabloya göre yazıldı.
 | Faz 8: kullanıcı adı, e-posta, parola hash'i, favoriler, geçmiş | Üye | Hesap hizmeti | Hesap silinene kadar | Evet |
 
 İlkeler: veri minimizasyonu, amaçla sınırlılık, süreli saklama, varsayılan gizlilik (sonuçlar herkese açık değil), AI'a kişisel veri gönderilmemesi.
@@ -87,7 +94,21 @@
 ## 9. Yasal sayfalar (Faz 6'da taslak)
 Gizlilik Politikası, KVKK Aydınlatma Metni, Kullanım Koşulları (eğlence amaçlılık, sorumluluk sınırı, AI içeriği notu), Çerez Politikası, İletişim / başvuru yolu. Her birinde "son güncelleme" tarihi. Metinler admin'den düzenlenebilir.
 
+**Uygulama (Faz 6):** `apps/pages` → `LegalPage` modeli (5 sabit sayfa; admin'den düzenleme, ekleme/silme yok). İlk metinler `apps/pages/legal_drafts/*.txt`'den `pages.0002` migration'ıyla yüklenir. Adresler: `/gizlilik-politikasi/`, `/kvkk-aydinlatma-metni/`, `/kullanim-kosullari/`, `/cerez-politikasi/`, `/iletisim/`; footer'da ve sitemap'te. Veri sorumlusu: Erkan Ayar (gerçek kişi); iletişim: support.erasoft@gmail.com (kullanıcı kararı 2026-12-06). **Metinler taslaktır; yayından (Faz 7) önce hukukçu incelemesi önerilir.**
+
+### 9.1 Hukukçuya sorulacaklar
+1. Misafir test cevapları + oturum çerezi + günlük HMAC'li IP kodu kişisel veri sayılır mı; seçilen hukuki sebepler (m.5/2-c ve m.5/2-f) yerinde mi?
+2. Yurt dışı aktarım (m.9, 2024 değişikliği): Vercel (ABD şirketi, AB bölgesi), Supabase (AB bölgesi), OpenAI (ABD; kimliksiz cevap metinleri) için hangi mekanizma (standart sözleşme + Kurum'a bildirim, yeterlilik vb.) gerekiyor? Sağlayıcıların DPA'ları yeterli mi?
+3. VERBİS kaydı: gerçek kişi veri sorumlusu, misafir kullanım ve bu veri hacmiyle muafiyet var mı?
+4. Başvuru yolu: Tebliğ'e göre düz e-posta yeterli mi, KEP/posta adresi de yazılmalı mı? Gerçek kişi olarak açık adres paylaşma zorunluluğu var mı?
+5. Yalnızca zorunlu çerezlerle çerez bannerı gerekmediği yorumu doğru mu (KVKK Çerez Rehberi)? Çerez Politikası ayrı sayfa olarak yeterli mi?
+6. GDPR: AB'den kullanıcı için AB temsilcisi (m.27) gerekir mi?
+7. 18 yaş altı kullanıcılar: misafir kullanımda ek önlem gerekiyor mu (Faz 8 üyelik için yaş politikası K12)?
+8. Kullanım Koşulları'ndaki sorumluluk sınırlaması ve "uygulanacak hukuk" maddeleri tüketici mevzuatı (6502) karşısında geçerli mi?
+9. AI ile üretilen yorumlar için ek bilgilendirme/etiket yükümlülüğü var mı?
+
 ## 10. Güvenlik kontrol listesi (her faz sonu)
+Faz 6 (2026-12-06): `check --deploy` temiz (W005/W021 gerekçeli susturuldu); `npm audit` 0 bulgu; Python paketleri OSV veritabanına karşı tarandı (pip-audit'in kullandığı veri) → uygulama paketlerinde bulgu yok, yalnızca lokal `pip` aracı eski; yeni endpoint'ler (yasal sayfalar GET/HEAD) testli; `|safe` yok (tek `mark_safe` JSON-LD'nin escape edilmiş çıktısı); git geçmişinde sır deseni yok; httpx2/httpcore2/openai logları WARNING; Security Advisor temiz.
 - [ ] `manage.py check --deploy` uyarısız (prod ayarlarıyla)
 - [ ] `pip-audit`, `npm audit` kritik bulgu yok
 - [ ] Yeni endpoint'lerde yetki/sahiplik testi var
@@ -95,3 +116,9 @@ Gizlilik Politikası, KVKK Aydınlatma Metni, Kullanım Koşulları (eğlence am
 - [ ] Repoda sır yok (`git grep` ile anahtar deseni taraması)
 - [ ] Loglarda kişisel veri yok
 - [ ] Supabase Security Advisor temiz
+
+## 11. Admin 2FA değerlendirmesi (Faz 6, 2026-12-06)
+- **Mevcut önlemler:** tahmin edilemez admin yolu (env), `django-axes` (5 hata → kilit), güçlü parola, tek staff hesabı, HTTPS + HSTS, admin'de kişisel veri yok denecek kadar az (misafir sonuçları kimliksiz).
+- **Risk:** Parola sızarsa saldırgan içerik/prompt şablonlarını değiştirebilir; AI anahtarı ve DB parolası admin'de değil (env), bu yüzden etki içerikle sınırlı.
+- **Seçenek:** `django-otp` (+ TOTP; QR için `qrcode` paketi) — yeni paket, onay gerekir; Django yerleşik 2FA sunmaz.
+- **Öneri:** Faz 6'da eklenmedi. Faz 7'de gerçek içerik yayına girmeden önce `django-otp` TOTP ile admin 2FA eklenmesi (paket onayı ile); o zamana kadar mevcut önlemler yeterli. Karar `PROJECT_PLAN.md` §12 Açık kararlar'da.

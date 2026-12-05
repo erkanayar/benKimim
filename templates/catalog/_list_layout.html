@@ -6,7 +6,7 @@
   {% block list_header %}{% endblock %}
   <div class="mt-6">{% include "components/category_chips.html" with categories=categories active_slug=active_slug only %}</div>
   <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-    <p class="text-sm font-bold text-ink-600">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} test{% plural %}{{ total }} test{% endblocktranslate %}</p>
+    <h2 class="text-sm font-bold tracking-normal text-ink-600">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} test{% plural %}{{ total }} test{% endblocktranslate %}</h2>
     {% include "components/sort_tabs.html" with sort=sort sorts=sorts only %}
   </div>
   <div class="mt-6">

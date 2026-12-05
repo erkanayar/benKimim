@@ -261,6 +261,27 @@ class FailureTests(AITestCase):
         self.openai.responses.parse.side_effect = status_error(openai.BadRequestError, 400)
         self.assertFailed("http_400")
 
+    def test_expired_key_pauses_calls_and_keeps_the_result(self):
+        self.openai.responses.parse.side_effect = status_error(openai.AuthenticationError, 401)
+        with self.assertLogs("apps.ai.service", "ERROR") as logs:
+            self.assertFailed("auth")
+        self.assertIn("rejected the API key", logs.output[0])
+        # Next person within the pause: no OpenAI call, no usage row, normal result kept.
+        other = Client()
+        attempt = self.complete(client=other, pick=1)
+        body = self.ask(attempt, client=other).json()
+        self.assertEqual((body["status"], body["reason"]), ("unavailable", "error"))
+        attempt.ai_result.refresh_from_db()
+        self.assertEqual(attempt.ai_result.error_code, "auth_paused")
+        self.assertEqual(self.openai.responses.parse.call_count, 1)
+        self.assertEqual(AIUsage.objects.count(), 1)
+        page = other.get(reverse("quizzes:result", args=[attempt.public_id]))
+        self.assertContains(page, attempt.outcome_snapshot["outcome"]["title"])
+        # After the pause OpenAI is tried again.
+        cache.delete(service.AUTH_PAUSE_CACHE_KEY)
+        self.openai.responses.parse.side_effect = None
+        self.assertEqual(self.ask(attempt, client=other).json()["status"], "done")
+
     def test_network_error_is_retried_once(self):
         self.openai.responses.parse.side_effect = openai.APIConnectionError(request=REQUEST)
         self.assertFailed("network", calls=2)
@@ -532,6 +553,16 @@ class KeyExpiryTests(TestCase):
             self.assertContains(self.client.get(index), "bugün doluyor")
         with self.expires_in(-1):
             self.assertContains(self.client.get(index), "süresi doldu")
+
+    def test_banner_when_openai_rejected_the_key_in_last_day(self):
+        index = reverse("admin:index")
+        usage = AIUsage.objects.create(model="m", cost_usd=0, status="auth")
+        with override_settings(OPENAI_KEY_EXPIRES_AT=None):
+            self.assertContains(self.client.get(index), "anahtarını reddetti (401)")
+            AIUsage.objects.filter(pk=usage.pk).update(
+                created_at=timezone.now() - timedelta(hours=25)
+            )
+            self.assertNotContains(self.client.get(index), "reddetti")
 
     def test_usage_page_always_shows_days_left(self):
         url = reverse("admin:ai_aiusage_changelist")

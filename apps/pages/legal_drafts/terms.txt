@@ -1,0 +1,30 @@
+benkimim? sitesini kullanarak aşağıdaki koşulları kabul etmiş olursun. Lütfen dikkatle oku.
+
+## Hizmet
+benkimim?, kendini keşfetmeyi eğlenceli hale getiren, tamamen ücretsiz bir online test platformudur. Testleri çözmek için üye olman gerekmez.
+
+## Sonuçların niteliği
+- Testler eğlence ve kendini keşif amaçlıdır. Bilimsel ölçüm, psikolojik tanı, sağlık, hukuki, mali ya da kariyer danışmanlığı yerine geçmez.
+- Sonuçlara dayanarak önemli kararlar almamanı öneririz. Destek ihtiyacın varsa bir uzmana başvur.
+
+## Yapay zekâ ile hazırlanan yorumlar
+"Sana özel yorum" isteğe bağlıdır ve yapay zekâ (OpenAI) tarafından otomatik hazırlanır. Yorum, testin hesapladığı sonucu değiştirmez. Otomatik üretildiği için hatalı, eksik veya beklenmedik ifadeler içerebilir; yorumu bir uzman görüşü olarak değerlendirme. Yorum hizmeti günlük sınırlara bağlıdır ve her zaman kullanılamayabilir.
+
+## Kullanım kuralları
+- Siteyi hukuka ve bu koşullara uygun kullanırsın.
+- Siteye otomatik araçlarla aşırı yük bindirmek, güvenlik önlemlerini aşmaya çalışmak veya hizmeti bozacak davranışlarda bulunmak yasaktır. Bu durumda erişim sınırlanabilir.
+
+## Fikrî haklar
+Sitedeki testler, metinler, görseller ve tasarım benkimim?'e veya lisans verenlerine aittir. Sonucunu paylaşım bağlantısı ve sonuç kartıyla kişisel olarak paylaşabilirsin; içerikleri izinsiz toplu olarak kopyalamak veya ticari amaçla kullanmak yasaktır.
+
+## Sorumluluğun sınırı
+Hizmet "olduğu gibi" sunulur. Kesintisiz veya hatasız çalışacağını garanti etmeyiz. Yürürlükteki hukukun izin verdiği ölçüde, test sonuçlarına veya yapay zekâ yorumlarına dayanarak alınan kararlardan doğan zararlardan sorumlu değiliz.
+
+## Değişiklikler
+Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi her zaman bu sayfadadır. Güncellemeden sonra siteyi kullanmaya devam etmen, yeni koşulları kabul ettiğin anlamına gelir.
+
+## Uygulanacak hukuk
+Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır.
+
+## İletişim
+Sorular için: support.erasoft@gmail.com

@@ -4,10 +4,9 @@ Values marked [DOĞRULA] in docs/DEPLOYMENT.md are verified in the Phase 1 deplo
 """
 
 from django.core.exceptions import ImproperlyConfigured
-from django.utils.csp import CSP
 
 from .base import *  # noqa: F403
-from .base import env
+from .base import SECURE_CSP, env
 
 
 def _clean(values):
@@ -83,19 +82,12 @@ TRUST_PROXY_IP_HEADERS = True
 SECURE_SSL_REDIRECT = True
 SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+# includeSubDomains / preload only make sense on our own domain (Phase 7). On *.vercel.app
+# we do not control sibling subdomains, so these two checks are silenced until then.
+SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
 _media_host = "https://" + SUPABASE_PUBLIC_MEDIA_URL.removeprefix("https://").split("/")[0]
-# Report-only first; switched to SECURE_CSP (enforce) in Phase 6.
-SECURE_CSP_REPORT_ONLY = {
-    "default-src": [CSP.SELF],
-    "script-src": [CSP.SELF, CSP.NONCE],
-    "style-src": [CSP.SELF],
-    "img-src": [CSP.SELF, _media_host, "data:", "blob:"],
-    "font-src": [CSP.SELF],
-    "connect-src": [CSP.SELF],
-    "frame-ancestors": [CSP.NONE],
-    "form-action": [CSP.SELF],
-    "base-uri": [CSP.SELF],
-}
+# Enforced CSP from base.py, plus the public media host for images.
+SECURE_CSP = {**SECURE_CSP, "img-src": [*SECURE_CSP["img-src"], _media_host]}

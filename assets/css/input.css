@@ -88,6 +88,10 @@
   .card {
     @apply rounded-card bg-surface shadow-soft;
   }
+  /* Links inside plain-text page bodies (legal pages; added by the urlize filter). */
+  .text-links a {
+    @apply font-semibold break-words text-brand-700 underline underline-offset-4 hover:text-brand-800;
+  }
   .hero-gradient {
     background-image: linear-gradient(
       120deg,

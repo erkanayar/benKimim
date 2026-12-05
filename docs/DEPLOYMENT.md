@@ -24,6 +24,7 @@ Staging ve production verileri **asla** paylaşılmaz; aynı veritabanı kullan�
   - Plan B (onayla): GitHub Actions'ta derlenip minify'lı `static/css/app.css` commit edilir; Vercel yalnızca Python build yapar. Production'da yine derlenmiş dosya kullanılır, CDN kullanılmaz.
 - **Medya:** `STORAGES["default"]` → `django-storages` S3 backend, Supabase Storage S3 endpoint'i (`https://<ref>.storage.supabase.co/storage/v1/s3`), path-style adresleme, bölge = proje bölgesi. Herkese açık okuma için `AWS_S3_CUSTOM_DOMAIN`/public URL ayarı `[DOĞRULA]` (S3 imzalı URL yerine kalıcı public URL hedeflenir, aksi halde CDN önbelleği bozulur).
 - **İstek gövdesi limiti** (~4.5 MB) → admin yüklemelerinde 4 MB sınırı `[DOĞRULA]`.
+- **Statik önbellek (Faz 6):** Vercel statik dosyaları varsayılan `max-age=0, must-revalidate` ile sunuyor. `vercel.json` `headers` kuralı yalnızca Manifest hash'li adlara (`/static/<ad>.<12 hex>.<uzantı>`) `public, max-age=31536000, immutable` verir; hash'siz adlar varsayılanda kalır.
 - **Cron:** `vercel.json` `crons` → `/internal/cron/cleanup/` günde 1 kez (03:00 TR). Hobby sıklık kısıtı `[DOĞRULA]`.
 - Uygulama (Faz 4): `"schedule": "0 0 * * *"` (UTC). Endpoint `CRON_SECRET` boşsa veya `Authorization: Bearer` başlığı tutmazsa 404 döner; süresi dolan misafir sonuçlarını, oturumları ve soğuma süresi geçmiş axes kayıtlarını siler, sayıları JSON olarak döndürür. `CLIENT_KEY_SALT` boşsa `SECRET_KEY` kullanılır (lokal kolaylık); Vercel'de ayrı değer girilmeli.
 - **Domain:** Vercel'e özel domain eklenir; DNS kullanıcı tarafından; HTTPS sertifikası Vercel'den otomatik.
@@ -44,7 +45,7 @@ DJANGO_SECRET_KEY=
 DJANGO_ALLOWED_HOSTS=
 DJANGO_CSRF_TRUSTED_ORIGINS=
 SITE_URL=                      # mutlak URL üretimi (OG, sitemap); prod'da boşsa VERCEL_PROJECT_PRODUCTION_URL
-SEO_NOINDEX=false              # staging/yayın öncesi true: her sayfa noindex, robots.txt "Disallow: /"
+SEO_NOINDEX=false              # staging/yayın öncesi true: her sayfa noindex, robots.txt "Disallow: /". Production'da Faz 7'ye kadar true (karar 2026-12-06)
 ADMIN_URL=                     # ör. yonetim-xxxx/
 DATABASE_URL=                  # transaction pooler (6543)
 DATABASE_URL_DIRECT=           # migration için (5432) — Vercel'e KONMAZ

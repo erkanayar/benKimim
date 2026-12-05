@@ -1,0 +1,13 @@
+{% extends "pages/static_page.html" %}
+{% load i18n %}
+{% block page_title %}{{ page.title }}{% endblock %}
+{% block page_body %}
+<div class="text-links flex flex-col gap-4">
+<p class="text-sm text-ink-600">{% blocktranslate with date=page.last_updated|date:"j F Y" %}Son güncelleme: {{ date }}{% endblocktranslate %}</p>
+{% for block in blocks %}
+  {% if block.kind == "heading" %}<h2 class="mt-4 text-xl">{{ block.text }}</h2>
+  {% elif block.kind == "list" %}<ul class="flex list-disc flex-col gap-2 pl-6">{% for item in block.items %}<li>{{ item|urlize }}</li>{% endfor %}</ul>
+  {% else %}<p>{{ block.text|urlize }}</p>{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

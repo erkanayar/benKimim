@@ -8,7 +8,7 @@
 ## 2. URL kuralları
 - Küçük harf, Türkçe karakterler ASCII'ye çevrilmiş (`ı→i, ğ→g, ş→s, ç→c, ö→o, ü→u, İ→i`), tirelerle: `/test/hangi-meslek-sana-uygun/`.
 - Sondaki `/` her zaman var (`APPEND_SLASH`).
-- Slug değişirse eski slug'dan 301 yönlendirme (`QuizSlugHistory` veya Django `redirects` app'i `[VARSAYIM]`).
+- Slug değişirse eski slug'dan 301 yönlendirme. **Uygulama (Faz 6):** `catalog.QuizSlugHistory` (Quiz kaydedilirken slug değiştiyse eski slug yazılır; yeni slug geçmişten silinir) + `apps/catalog/middleware.py` yalnızca 404 yanıtlarında `/test/<eski>/...` → `/test/<yeni>/...` 301 (alt yol ve sorgu korunur, yalnızca yayındaki testler; canlı sayfalara ek sorgu yok). Kategori slug yönlendirmesi yok (gerekirse Faz 9).
 - Parametreli sıralama/filtre sayfaları (`?siralama=`) canonical'ı parametresiz sayfaya verir.
 
 ## 3. Sayfa bazında meta
@@ -40,6 +40,8 @@
 - `robots.txt` (view): `Disallow: /ara/`, `/sonuc/`, `/api/`, `/internal/`; `Sitemap:` satırı. Admin yolu **yazılmaz** (gizli kalır; zaten noindex + login).
 - Uygulama (Faz 3): `SEO_NOINDEX=true` env değişkeni tüm sayfalara `noindex` ve robots.txt'ye `Disallow: /` verir. Sitemap ve canonical adresler `SITE_URL`'den üretilir (istek başlığından değil). JSON-LD `apps/seo/templatetags/seo_tags.py` → `jsonld` filtresiyle, Django `json_script` kaçışıyla basılır (data bloğu, CSP nonce gerekmez).
 - Staging ortamı: tüm sayfalarda `noindex` + `robots.txt` `Disallow: /` + (mümkünse) Vercel deployment protection.
+- **Karar (2026-12-06, kullanıcı):** Production `benkimim-three.vercel.app` Faz 7'ye (kendi domain + gerçek içerik) kadar `SEO_NOINDEX=true`. Lighthouse SEO puanı bu yüzden düşük çıkar (bilinçli sapma). Faz 7'de kaldırılır.
+- Yasal sayfalar `StaticSitemap`'te (Faz 6).
 
 ## 7. İçerik kalitesi kuralları (her yeni test için)
 - Detay açıklaması ≥ 120 kelime, testin neyi ölçtüğü/ölçmediği, kaç soru, nasıl yorumlanmalı.

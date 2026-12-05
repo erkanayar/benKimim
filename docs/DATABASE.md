@@ -59,6 +59,9 @@ AIQuotaCounter (bağımsız sayaç)   SiteSettings (tekil)   Page (yasal/statik)
 
 İndeksler: `(status, published_at desc)`, `(status, completion_count desc)`, `(category, status)`, `(is_featured, status)`.
 
+### catalog.QuizSlugHistory (Faz 6)
+`quiz` (FK, CASCADE), `old_slug` (unique), `created_at`. Quiz kaydedilirken slug değiştiyse eski slug eklenir; yeni slug geçmişte varsa silinir. 404 yanıtlarında 301 yönlendirme için kullanılır (`docs/SEO.md` §2). Migration: `catalog.0003_quiz_slug_history`.
+
 ### quizzes.Question
 `quiz` FK CASCADE · `text` Char(300) · `image` (opsiyonel) · `image_alt` · `order` PositiveSmallInt.
 Kısıt: `unique(quiz, order)`.
@@ -118,8 +121,8 @@ Kısıtlar: `CheckConstraint` (outcome XOR trait), `unique(option, outcome)`, `u
 ### core.SiteSettings (tekil)
 Site adı, slogan, iletişim e-postası, sosyal hesaplar, duyuru şeridi, bakım modu bayrağı.
 
-### pages.Page `[VARSAYIM]`
-`slug`, `title`, `body` (Markdown → güvenli HTML) , `seo_*`, `updated_at` (yasal metinlerde "son güncelleme" tarihi için).
+### pages.LegalPage (Faz 6)
+`kind` (unique: privacy, kvkk, terms, cookies, contact), `title`, `description` (meta, ≤ 160), `body` (düz metin; `## ` başlık, `- ` madde; HTML kabul edilmez), `last_updated` (Date, "son güncelleme"), `created_at`, `updated_at`. Beş satır `pages.0002_seed_legal_pages` veri migration'ıyla `apps/pages/legal_drafts/*.txt`'den oluşturulur; admin'de yalnızca düzenleme. (Plandaki genel `pages.Page` yerine; Hakkımızda şablonda kalır.)
 
 ### Faz 8: accounts.Profile, accounts.Favorite
 - `Profile`: `user` OneToOne, `display_name`, `avatar` (ops.), `marketing_consent` (varsayılan False).

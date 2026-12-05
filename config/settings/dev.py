@@ -1,6 +1,4 @@
-"""Local development settings (SQLite, local media, CSP in report-only mode)."""
-
-from django.utils.csp import CSP
+"""Local development settings (SQLite, local media)."""
 
 from .base import *  # noqa: F403
 from .base import BASE_DIR, env
@@ -19,18 +17,6 @@ DATABASES = {
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
-}
-
-SECURE_CSP_REPORT_ONLY = {
-    "default-src": [CSP.SELF],
-    "script-src": [CSP.SELF, CSP.NONCE],
-    "style-src": [CSP.SELF],
-    "img-src": [CSP.SELF, "data:", "blob:"],
-    "font-src": [CSP.SELF],
-    "connect-src": [CSP.SELF],
-    "frame-ancestors": [CSP.NONE],
-    "form-action": [CSP.SELF],
-    "base-uri": [CSP.SELF],
 }
 
 DEMO_SEED_ALLOWED = True

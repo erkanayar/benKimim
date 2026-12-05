@@ -13,6 +13,7 @@ from datetime import timedelta
 import openai
 import pydantic
 from django.conf import settings
+from django.core.cache import cache
 from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
@@ -20,7 +21,7 @@ from django.utils import timezone
 from apps.catalog.models import Quiz
 
 from . import prompts, quota
-from .client import ai_available, get_client
+from .client import AUTH_PAUSE_CACHE_KEY, AUTH_PAUSE_SECONDS, AUTH_STATUS, ai_available, get_client
 from .models import AICacheEntry, AIResult, AIUsage
 from .schemas import AIPersonalization, ContentError, clean_content
 
@@ -96,6 +97,9 @@ def call_model(
             break
         except openai.APIConnectionError, openai.InternalServerError:
             status = "network"  # retried once
+        except openai.AuthenticationError:  # expired or revoked key
+            status = AUTH_STATUS
+            break
         except openai.APIStatusError as exc:
             status = f"http_{exc.status_code}"
             break
@@ -175,6 +179,9 @@ def generate_for_attempt(attempt, client_key: str, session_key: str | None) -> A
         )
         return _finish(result, AIResult.Status.DONE, content=entry.content, source="cache", **meta)
 
+    if cache.get(AUTH_PAUSE_CACHE_KEY):  # key was just rejected: do not call OpenAI again
+        return _finish(result, AIResult.Status.FAILED, error_code="auth_paused", **meta)
+
     limit = quota.exceeded(client_key, session_key)
     if limit:
         return _finish(result, AIResult.Status.SKIPPED_QUOTA, error_code=limit, **meta)
@@ -195,6 +202,9 @@ def generate_for_attempt(attempt, client_key: str, session_key: str | None) -> A
     )
     quota.add_cost(cost)
 
+    if call.status == AUTH_STATUS:
+        cache.set(AUTH_PAUSE_CACHE_KEY, True, AUTH_PAUSE_SECONDS)
+        logger.error("OpenAI rejected the API key (401); AI calls paused for 10 minutes")
     if call.content is None:
         logger.warning("AI generation failed: %s", call.status)  # code only, no content
         quota.release(client_key, session_key)

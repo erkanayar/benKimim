@@ -1,6 +1,6 @@
 """The only place the OpenAI client is built (key and model come from env)."""
 
-from datetime import date
+from datetime import date, timedelta
 from functools import cache
 
 from django.conf import settings
@@ -8,6 +8,10 @@ from django.utils import timezone
 from openai import OpenAI
 
 KEY_WARNING_DAYS = 7
+# After OpenAI rejects the key (401), skip calls for a while instead of failing every click.
+AUTH_PAUSE_CACHE_KEY = "ai:auth-rejected"
+AUTH_PAUSE_SECONDS = 600
+AUTH_STATUS = "auth"
 
 
 def ai_available() -> bool:
@@ -31,3 +35,11 @@ def key_days_left() -> int | None:
     except ValueError:
         return None
     return (expires - timezone.localdate()).days
+
+
+def key_rejected_recently() -> bool:
+    """True when OpenAI answered 401 (expired or revoked key) in the last 24 hours."""
+    from .models import AIUsage
+
+    since = timezone.now() - timedelta(hours=24)
+    return AIUsage.objects.filter(status=AUTH_STATUS, created_at__gte=since).exists()

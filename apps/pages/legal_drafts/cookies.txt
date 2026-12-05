@@ -1,0 +1,18 @@
+Bu sayfa, benkimim? sitesinin tarayıcında hangi çerezleri ve depolama alanlarını kullandığını anlatır.
+
+## Kısaca
+Yalnızca sitenin çalışması ve güvenliği için zorunlu çerezler kullanırız. Reklam, analitik veya üçüncü taraf takip çerezi kullanmayız. Bu yüzden çerez onay penceresi göstermiyoruz.
+
+## Kullandığımız çerezler
+- csrftoken: Formların başka bir site tarafından senin adına gönderilmesini engeller (güvenlik). Test çözme sayfası açıldığında yerleştirilir, yaklaşık 1 yıl saklanır.
+- sessionid: Bir testi bitirdiğinde yerleştirilir. Sonuç sayfanın yalnızca sana açılmasını ve "Sana özel yorum" için günlük sınırların uygulanmasını sağlar. 14 gün saklanır.
+Bu çerezler yalnızca benkimim? tarafından okunur ve başka bir siteyle paylaşılmaz.
+
+## Tarayıcı depolaması (localStorage)
+Bir testi yarıda bırakırsan, kaldığın soruyu ve verdiğin cevapları tarayıcının yerel depolamasında tutarız; böylece sayfayı yenilediğinde kaldığın yerden devam edebilirsin. Bu bilgi sunucumuza gönderilmez ve test bittiğinde silinir.
+
+## Çerezleri nasıl yönetebilirsin?
+Tarayıcının ayarlarından çerezleri ve site verilerini silebilir ya da engelleyebilirsin. Zorunlu çerezleri engellersen testi bitirdikten sonra sonuç sayfana erişemeyebilirsin.
+
+## Değişiklikler
+İleride zorunlu olmayan bir çerez eklersek, önceden açık onayını isteyeceğiz ve bu sayfayı güncelleyeceğiz.

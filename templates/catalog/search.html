@@ -7,7 +7,7 @@
   <div class="mt-6 max-w-xl">{% include "components/search_form.html" with value=query only %}</div>
   <div class="mt-8">
     {% if page_obj and page_obj.object_list %}
-      <p class="mb-4 text-sm font-bold text-ink-600">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} test bulundu{% plural %}{{ total }} test bulundu{% endblocktranslate %}</p>
+      <h2 class="mb-4 text-sm font-bold tracking-normal text-ink-600">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} test bulundu{% plural %}{{ total }} test bulundu{% endblocktranslate %}</h2>
       {% include "components/quiz_grid.html" with quizzes=page_obj.object_list only %}
       {% include "components/pagination.html" with page_obj=page_obj only %}
     {% elif query %}
