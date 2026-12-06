@@ -24,10 +24,12 @@
       "description": "İşlerini önceden planlama, düzenleme ve takip etme eğilimin."
     }
   ],
+  "cover_alt": "İşaretli maddeleri olan mor bir yapılacaklar panosu ve çevresinde ekip, hedef tahtası, müzik notası ve kâğıt uçak simgeleri",
   "outcomes": [
     {
       "key": "takim-oyuncusu",
       "title": "Takım oyuncusu",
+      "image_alt": "Yan yana duran üç renkli insan figürü ve üstlerinde küçük bir kalp çizimi",
       "short_description": "En iyi işini insanlarla birlikte, akışın içinde çıkarıyorsun. Fikirlerin konuşurken, ekip içinde şekilleniyor.",
       "long_description": "Senin için iş, aynı zamanda bir ekip deneyimi. Beyin fırtınaları, hızlı sohbetler ve birlikte çözülen sorunlar sana enerji veriyor. Planlar senin için bir rehber; ama gerekirse ekiple birlikte rotayı hemen değiştirebiliyorsun. Çevrendekiler seni ulaşılabilir ve destekleyici biri olarak görür. Bazen ayrıntıları ve takvimi gözden kaçırma riskin olabilir; bu noktada planlı bir ekip arkadaşı en iyi tamamlayıcın olur.",
       "strengths": [
@@ -51,6 +53,7 @@
     {
       "key": "stratejist",
       "title": "Stratejist",
+      "image_alt": "Tam ortasına ok saplanmış mor ve pembe bir hedef tahtası çizimi",
       "short_description": "Planlı, odaklı ve bağımsız çalışıyorsun. Net bir hedef ve sessiz bir ortam sana en iyi sonucu getiriyor.",
       "long_description": "Bir işe başlamadan önce resmin tamamını görmek istiyorsun. Adımları, riskleri ve tarihleri netleştirdiğinde rahatlıyor, sonra derin bir odakla ilerliyorsun. Kendi başına çalışmak sana verim ve kontrol hissi veriyor. Çevrendekiler sana güvenilir ve titiz biri olarak bakar. Plan dışı değişiklikler ve uzun toplantılar seni yorabilir; fikirlerini erken paylaşmak ise işini daha da güçlendirebilir.",
       "strengths": [
@@ -74,6 +77,7 @@
     {
       "key": "orkestra-sefi",
       "title": "Orkestra şefi",
+      "image_alt": "Müzik notaları ve ucunda yıldız parlayan bir şef çubuğu çizimi",
       "short_description": "Hem plan yapıyor hem ekibi bir araya getiriyorsun. İnsanları ortak bir hedefe doğru düzenli şekilde taşımayı seviyorsun.",
       "long_description": "Senin için iyi bir iş, iyi bir plan ile iyi bir ekibin buluştuğu yerde ortaya çıkıyor. Kimin neyi ne zaman yapacağını netleştirmeyi, herkesin sesini duymayı ve işi düzenli ilerletmeyi seviyorsun. Çevrendekiler seni doğal bir koordinatör olarak görebilir. Her şeyi bir arada tutmaya çalışırken yükün fazlası sende kalabilir; görev paylaşmak hem sana hem ekibe iyi gelir.",
       "strengths": [
@@ -97,6 +101,7 @@
     {
       "key": "ozgur-ruh",
       "title": "Özgür ruh",
+      "image_alt": "Arkasında noktalı bir iz bırakarak bulutun üstünde süzülen kâğıt uçak çizimi",
       "short_description": "Kendi temponda, esnek ve doğaçlama çalışmayı seviyorsun. İlham geldiğinde hızla ve yaratıcı biçimde ilerliyorsun.",
       "long_description": "Katı planlar ve uzun toplantılar yerine, kendi ritminde çalışabildiğin bir alan sana en iyi sonucu getiriyor. Bir fikre kapıldığında hızla denemeye başlıyor, yolu yürürken buluyorsun. Bu esneklik seni beklenmedik durumlarda yaratıcı kılıyor. Çevrendekiler bazen nasıl ilerlediğini merak edebilir; ara sıra kısa bir durum paylaşımı, özgürlüğünden ödün vermeden güven inşa etmeni sağlar.",
       "strengths": [

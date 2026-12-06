@@ -12,10 +12,12 @@
   "is_featured": false,
   "seo_title": "Ekipte hangi rolü üstlenirsin? Ekip rolü testi",
   "seo_description": "Fikir üreten mi, toparlayan mı, köprü kuran mı, detay ustası mı? 8 soruluk ücretsiz testle ekip rolünü bul.",
+  "cover_alt": "Birbirine geçen mor, pembe, yeşil ve turuncu yapboz parçaları ve çevresinde ampul, kutular, köprü ve büyüteç simgeleri",
   "outcomes": [
     {
       "key": "fikir-kivilcimi",
       "title": "Fikir kıvılcımı",
+      "image_alt": "Etrafına ışık saçan turuncu bir ampul çizimi",
       "short_description": "Ekibin ilk kıvılcımı sensin. Yeni fikirler, farklı bakış açıları ve “peki ya şöyle yapsak?” soruları senden çıkıyor.",
       "long_description": "Bir iş başladığında aklın hemen olasılıklara gidiyor. Alışılmış yolların dışına çıkmayı, farklı fikirleri birleştirmeyi ve ekibe yeni bir yön göstermeyi seviyorsun. Bu enerji, ekibi harekete geçiren şeylerden biri. Fikirlerin hayata geçmesi içinse çoğu zaman bir toparlayıcıya ve bir detay ustasına ihtiyaç duyarsın; onlarla birlikte çalıştığında kıvılcımların gerçek bir ateşe dönüşür.",
       "strengths": [
@@ -35,6 +37,7 @@
     {
       "key": "toparlayici",
       "title": "Toparlayıcı",
+      "image_alt": "Düzenli biçimde üst üste dizilmiş renkli kutular ve yeşil bir onay işareti çizimi",
       "short_description": "İşin yürümesini sen sağlıyorsun. Kim neyi ne zaman yapacak, sıradaki adım ne; bunlar senin elinde netleşiyor.",
       "long_description": "Bir ekipte belirsizlik uzadığında sabrın azalır ve işi toparlamak için öne çıkarsın. Görevleri dağıtmak, takvimi netleştirmek ve kararları uygulamaya dökmek sana doğal geliyor. Ekip arkadaşların, işlerin seninle birlikte yoluna gireceğini bilir. Hızlı ilerleme isteğin bazen farklı fikirlere yeterince alan bırakmamana yol açabilir; kısa bir dinleme molası ekibin sana bağlılığını artırır.",
       "strengths": [
@@ -54,6 +57,7 @@
     {
       "key": "kopru-kurucu",
       "title": "Köprü kurucu",
+      "image_alt": "Su üzerindeki kemerli köprünün iki ucunda duran iki figür ve ortada bir kalp çizimi",
       "short_description": "Ekibin yapıştırıcısı sensin. İnsanları dinliyor, gerginlikleri yumuşatıyor ve herkesin kendini dahil hissetmesini sağlıyorsun.",
       "long_description": "Bir ekipte işin kadar insanların nasıl hissettiği de senin için önemli. Farklı görüşleri dinlemek, ortak noktayı bulmak ve sessiz kalan birine söz hakkı vermek sana doğal geliyor. Ekip içinde güven ve keyif çoğu zaman senin sayende artar. Herkesi memnun etmeye çalışırken kendi görüşünü geri planda bırakabilirsin; senin sesin de ekibin önemli bir parçası.",
       "strengths": [
@@ -73,6 +77,7 @@
     {
       "key": "detay-ustasi",
       "title": "Detay ustası",
+      "image_alt": "Merceğinde küçük bir yıldız görünen mor bir büyüteç çizimi",
       "short_description": "Kaliteyi sen koruyorsun. Rakamları, kaynakları ve küçük ayrıntıları kontrol eden, işi sağlam bitiren kişi sensin.",
       "long_description": "Başkalarının gözünden kaçan küçük hataları fark etmek senin süper gücün. Bir işin sağlam temellere dayanmasını, verilerin doğru ve sonucun özenli olmasını istiyorsun. Ekip arkadaşların teslimden önce son kontrolü sana bırakmaktan rahatlık duyar. Mükemmeli ararken zaman zaman işin tamamlanmasını geciktirebilirsin; her ayrıntının aynı önemde olmadığını hatırlamak işini kolaylaştırır.",
       "strengths": [

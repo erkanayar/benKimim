@@ -12,10 +12,12 @@
   "is_featured": false,
   "seo_title": "Ne kadar meraklısın? Eğlenceli merak testi",
   "seo_description": "Bilmediğin her şeyi araştırır mısın? 8 soruluk eğlenceli testle merak seviyeni öğren, arkadaşlarınla karşılaştır.",
+  "cover_alt": "Mor bir daire içinde büyük beyaz soru işareti ve çevresinde teleskop, harita ve soru işareti simgeleri",
   "outcomes": [
     {
       "key": "secici-merakli",
       "title": "Seçici meraklı",
+      "image_alt": "Tek bir parlak yıldıza çevrilmiş mor bir teleskop çizimi",
       "short_description": "Merakını her şeye harcamıyorsun; seni gerçekten ilgilendiren konulara saklıyorsun. O konularda ise kimse senin kadar derine inemez.",
       "long_description": "Her yeni şeyin peşinden koşmak yerine, ihtiyacın olanla ilgilenmeyi tercih ediyorsun. Bu sana odak ve sakinlik kazandırıyor; dikkatin dağılmıyor. Ama sevdiğin bir konu açıldığında bambaşka birine dönüşebilirsin. Belki yalnızca birkaç alanda derin bilgin var ve bu gayet yeterli. Arada bir, hiç ilgini çekmeyen bir konuya küçük bir şans vermek sana sürpriz keşifler getirebilir.",
       "strengths": [
@@ -37,6 +39,7 @@
     {
       "key": "dengeli-kasif",
       "title": "Dengeli kâşif",
+      "image_alt": "Üzerinde noktalı bir rota ve konum işareti olan katlanmış bir harita çizimi",
       "short_description": "Merakın canlı ama kontrollü. Yeni şeyleri denemekten keyif alıyor, ne zaman duracağını da biliyorsun.",
       "long_description": "Bilmediğin bir şeyle karşılaştığında biraz araştırıyor, ama saatlerce kaybolmuyorsun. Menüdeki yeni yemeği bazen deniyor, bazen bildiğini seçiyorsun. Bu denge sana hem yeni şeyler öğrenme hem de günlük hayatını düzenli tutma imkânı veriyor. Merakını biraz daha serbest bıraktığın günlerde ise en beklenmedik ilgi alanlarını keşfedebilirsin.",
       "strengths": [
@@ -58,6 +61,7 @@
     {
       "key": "bitmeyen-soru-isareti",
       "title": "Bitmeyen soru işareti",
+      "image_alt": "Farklı boy ve renklerde bir sürü soru işareti çizimi",
       "short_description": "Her cevap sana yeni bir soru getiriyor. Bir bağlantıdan diğerine atlarken saatlerin nasıl geçtiğini anlamıyorsun.",
       "long_description": "Bir şeyin nasıl çalıştığını, neden öyle olduğunu ve başka türlü olup olamayacağını merak etmeden duramıyorsun. Yeni yemekler, yeni yollar, yeni insanlar; hepsi sana bir keşif fırsatı gibi görünüyor. Bu merak seni ilginç bir sohbet arkadaşı yapıyor. Bazen bir konudan diğerine atlarken asıl yapman gereken işi unutabilirsin; ama dünyayı ilginç bulman harika bir özellik.",
       "strengths": [

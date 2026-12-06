@@ -1,4 +1,4 @@
-# İçerik taslakları — Faz 7 (onay bekliyor)
+# İçerik taslakları — Faz 7 (onaylandı 2026-12-06)
 
 > Kaynak: `apps/quizzes/content/` (JSON). Bu dosya JSON'dan üretilir; düzeltmeleri bana söyle, ben JSON'a işlerim.
 > Tüm testler puanlama motorunun yayın doğrulamasından geçti (hata/uyarı yok).
@@ -849,3 +849,85 @@ Geçmiş senin için canlı bir yer. Eski mesajları silemiyor, oyuncakları sak
 - Güçlü yönler: Vefalı ve bağlı bir dostsun. · Ayrıntıları ve anıları iyi hatırlarsın. · Ortak geçmişi canlı tutarsın.
 - Geliştirilebilir: Eşya ve dijital arşivin hızla büyüyebilir. · Yeni deneyimlere başlamak sana zor gelebilir.
 - Öneriler: Sakladığın eşyalardan birini anlamıyla birlikte birine hediye et. · Bu ay yepyeni bir anı biriktirmek için bir plan yap.
+
+## Görseller ve alt metinler (adım C, 2026-12-06)
+
+Özgün, yazısız çizimler; Pillow ile marka renklerinde üretildi (`manage.py build_content_images`, kod `apps/quizzes/art/`). Dosyalar `apps/quizzes/content/images/<test>/`: `cover.webp` (1920×1080, kartlarda 480/960 px WebP kopyaları otomatik üretilir) ve her sonuç için `<sonuç>.webp` (640×640, sitede yuvarlak kırpılır). Kapak zemini kategorinin rengindedir. Alt metinler JSON'da `cover_alt` / `image_alt` alanlarında; en fazla 150 karakter.
+
+### Enerjini nereden topluyorsun?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Ortasında şimşek olan mor bir güneş ve çevresinde sahne ışığı, kamp ateşi, pusula ve hilal simgeleri |
+| Sahne ışığı | Sahneye düşen spot ışığının altında parlayan pembe bir yıldız çizimi |
+| Sıcak ocak | Çapraz odunların üzerinde yanan pembe ve turuncu bir kamp ateşi çizimi |
+| Keşif gezgini | İğnesi yön gösteren mor çerçeveli bir pusula çizimi |
+| Sessiz liman | Hilal ayın altında sakin dalgalarda yüzen küçük bir yelkenli çizimi |
+
+### Ekipte hangi rolü üstlenirsin?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Birbirine geçen mor, pembe, yeşil ve turuncu yapboz parçaları ve çevresinde ampul, kutular, köprü ve büyüteç simgeleri |
+| Fikir kıvılcımı | Etrafına ışık saçan turuncu bir ampul çizimi |
+| Toparlayıcı | Düzenli biçimde üst üste dizilmiş renkli kutular ve yeşil bir onay işareti çizimi |
+| Köprü kurucu | Su üzerindeki kemerli köprünün iki ucunda duran iki figür ve ortada bir kalp çizimi |
+| Detay ustası | Merceğinde küçük bir yıldız görünen mor bir büyüteç çizimi |
+
+### Çalışma tarzın nasıl?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | İşaretli maddeleri olan mor bir yapılacaklar panosu ve çevresinde ekip, hedef tahtası, müzik notası ve kâğıt uçak simgeleri |
+| Takım oyuncusu | Yan yana duran üç renkli insan figürü ve üstlerinde küçük bir kalp çizimi |
+| Stratejist | Tam ortasına ok saplanmış mor ve pembe bir hedef tahtası çizimi |
+| Orkestra şefi | Müzik notaları ve ucunda yıldız parlayan bir şef çubuğu çizimi |
+| Özgür ruh | Arkasında noktalı bir iz bırakarak bulutun üstünde süzülen kâğıt uçak çizimi |
+
+### İletişim tarzın ne?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | İçinde üç nokta ve kalp olan iki konuşma balonu ve çevresinde megafon, terazi, kulaklık ve kitap simgeleri |
+| Açık sözlü | Ses dalgaları yayan pembe bir megafon çizimi |
+| Arabulucu | İki kefesi dengede duran, tepesinde kalp olan bir terazi çizimi |
+| İyi dinleyici | Ortasında küçük bir kalp olan pembe bir kulaklık çizimi |
+| Hikâye anlatıcısı | Sayfalarından yıldızlar yükselen açık bir kitap çizimi |
+
+### Hafta sonu ruhun hangisi?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Hafta sonu günleri kalp ve güneşle işaretlenmiş bir takvim ve çevresinde dağ, ev, şehir ve kelebek simgeleri |
+| Doğa kaçkını | Güneşin önünde karlı zirveli mor dağlar ve küçük bir çam ağacı çizimi |
+| Şehir kâşifi | Pencereleri ışıl ışıl renkli binalar ve üstlerinde bir konum işareti çizimi |
+| Ev keyfi uzmanı | Çatısında kalp olan, pencerelerinden sıcak ışık sızan küçük bir ev çizimi |
+| Sosyal kelebek | Pembe ve mor kanatlı, benekli bir kelebek çizimi |
+
+### Ne kadar meraklısın?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Mor bir daire içinde büyük beyaz soru işareti ve çevresinde teleskop, harita ve soru işareti simgeleri |
+| Seçici meraklı | Tek bir parlak yıldıza çevrilmiş mor bir teleskop çizimi |
+| Dengeli kâşif | Üzerinde noktalı bir rota ve konum işareti olan katlanmış bir harita çizimi |
+| Bitmeyen soru işareti | Farklı boy ve renklerde bir sürü soru işareti çizimi |
+
+### Hangi kahve türüsün?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Buharı tüten mor bir cezve ve çevresinde espresso, Türk kahvesi, latte ve soğuk kahve simgeleri |
+| Espresso | Kreması görünen, buharı tüten mor bir espresso fincanı çizimi |
+| Türk kahvesi | Tabağında lokumuyla süslü bir Türk kahvesi fincanı çizimi |
+| Latte | Köpüğünde kalp deseni olan katmanlı bir latte bardağı çizimi |
+| Soğuk demleme | Buz küpleri ve pembe pipetiyle bir bardak soğuk demleme kahve çizimi |
+
+### Ne kadar nostaljiksin?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Mor bir kaset ve çevresinde akıllı telefon, polaroid fotoğraf ve kum saati simgeleri |
+| Bugünün insanı | Ekranında mesaj balonları ve kalp bildirimi olan bir akıllı telefon çizimi |
+| Tatlı nostaljik | Güneşli bir manzaranın polaroid fotoğrafı ve yanında pembe bir kalp çizimi |
+| Zaman yolcusu | Etrafını renkli yaylar saran bir kum saati çizimi |

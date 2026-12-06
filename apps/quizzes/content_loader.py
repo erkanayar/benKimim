@@ -4,20 +4,35 @@ Categories are created or updated by slug. A quiz is created only when its slug 
 new; an existing quiz is never touched here (live quizzes are edited in the admin, so
 past results and admin edits are safe). Everything runs in one transaction: if any
 quiz fails publish validation, nothing is written.
+
+Images live in ``content/images/<quiz slug>/``: ``cover.webp`` and one
+``<outcome key>.webp`` per outcome (made by ``manage.py build_content_images``); their
+alt texts are ``cover_alt`` / ``image_alt`` in the quiz JSON. Every file and alt text
+is checked before anything is written. With ``fill_images`` an existing quiz gets the
+images it is missing; an image already set (e.g. uploaded in the admin) is never
+replaced. Storage uploads are not transactional: a failure after the checks can leave
+unused files in the bucket, but no database rows.
 """
 
 import json
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from django.core.files.base import ContentFile
 from django.db import transaction
+from PIL import Image, UnidentifiedImageError
 
 from apps.catalog.models import Category, Quiz
+from apps.core.images import ALLOWED_FORMATS, MAX_IMAGE_BYTES
 
 from .models import Option, OptionWeight, Outcome, Question, Trait
 from .services import PublishError, publish_quiz, validate_quiz
 
 CONTENT_DIR = Path(__file__).resolve().parent / "content"
+IMAGE_DIR_NAME = "images"
+COVER_NAME = "cover"
+ALT_MAX_LENGTH = 150  # Quiz.cover_alt / Outcome.image_alt
 CATEGORY_FIELDS = (
     "name",
     "description",
@@ -58,6 +73,7 @@ class LoadResult:
     categories_updated: list[str] = field(default_factory=list)
     quizzes_created: list[Quiz] = field(default_factory=list)
     quizzes_skipped: list[str] = field(default_factory=list)
+    images_added: list[str] = field(default_factory=list)
     warnings: dict[str, list[str]] = field(default_factory=dict)
 
 
@@ -73,16 +89,85 @@ def read_content(content_dir: Path = CONTENT_DIR) -> tuple[list[dict], list[dict
     return categories, quizzes
 
 
+@dataclass
+class QuizImages:
+    cover: tuple[Path, str] | None = None
+    outcomes: dict[str, tuple[Path, str]] = field(default_factory=dict)
+
+
+def collect_images(spec: dict, content_dir: Path = CONTENT_DIR) -> QuizImages:
+    """Pair the quiz's image files with their alt texts; raise ContentError on any gap."""
+    slug = spec["slug"]
+    folder = content_dir / IMAGE_DIR_NAME / slug
+    files = {path.stem: path for path in folder.iterdir()} if folder.is_dir() else {}
+    wanted = {COVER_NAME: spec.get("cover_alt", "")}
+    wanted |= {item["key"]: item.get("image_alt", "") for item in spec["outcomes"]}
+    unknown = sorted(set(files) - set(wanted))
+    if unknown:
+        raise ContentError(f"{slug}: image files without a quiz part: {', '.join(unknown)}")
+
+    images = QuizImages()
+    for name, alt in wanted.items():
+        path, alt = files.get(name), alt.strip()
+        if path is None:
+            if alt:
+                raise ContentError(f"{slug}/{name}: alt text given but no image file")
+            continue
+        if not alt:
+            raise ContentError(f"{slug}/{name}: image needs an alt text")
+        if len(alt) > ALT_MAX_LENGTH:
+            raise ContentError(f"{slug}/{name}: alt text is longer than {ALT_MAX_LENGTH}")
+        _check_image_file(path, f"{slug}/{name}")
+        if name == COVER_NAME:
+            images.cover = (path, alt)
+        else:
+            images.outcomes[name] = (path, alt)
+    return images
+
+
+def _check_image_file(path: Path, label: str) -> None:
+    if path.stat().st_size > MAX_IMAGE_BYTES:
+        raise ContentError(f"{label}: image is larger than {MAX_IMAGE_BYTES // 2**20} MB")
+    try:
+        with Image.open(path) as image:
+            fmt = image.format
+            image.verify()
+    except (UnidentifiedImageError, OSError, SyntaxError) as exc:
+        raise ContentError(f"{label}: not a valid image") from exc
+    if fmt not in ALLOWED_FORMATS:
+        raise ContentError(f"{label}: only JPEG, PNG or WebP images are allowed")
+
+
+def _image_upload(path: Path, prefix: str) -> ContentFile:
+    """A fresh, non-guessable storage name (like admin uploads) with a readable prefix."""
+    return ContentFile(path.read_bytes(), name=f"{prefix}-{uuid.uuid4().hex[:12]}{path.suffix}")
+
+
 def load_content(
-    content_dir: Path = CONTENT_DIR, *, publish: bool = True, dry_run: bool = False
+    content_dir: Path = CONTENT_DIR,
+    *,
+    publish: bool = True,
+    dry_run: bool = False,
+    fill_images: bool = False,
 ) -> LoadResult:
     categories, quizzes = read_content(content_dir)
+    images = {spec["slug"]: collect_images(spec, content_dir) for spec in quizzes}
     result = LoadResult()
+    # A dry run checks the image files but uploads nothing (storage is not transactional).
+    upload = not dry_run
     try:
         with transaction.atomic():
             by_slug = _load_categories(categories, result)
             for spec in quizzes:
-                _load_quiz(spec, by_slug, result, publish=publish)
+                _load_quiz(
+                    spec,
+                    by_slug,
+                    images[spec["slug"]],
+                    result,
+                    publish=publish,
+                    upload=upload,
+                    fill_images=fill_images,
+                )
             if dry_run:
                 raise _DryRun
     except _DryRun:
@@ -100,18 +185,38 @@ def _load_categories(specs: list[dict], result: LoadResult) -> dict[str, Categor
     return by_slug
 
 
-def _load_quiz(spec: dict, categories: dict, result: LoadResult, *, publish: bool) -> None:
+def _load_quiz(
+    spec: dict,
+    categories: dict,
+    images: QuizImages,
+    result: LoadResult,
+    *,
+    publish: bool,
+    upload: bool,
+    fill_images: bool,
+) -> None:
     slug = spec["slug"]
-    if Quiz.objects.filter(slug=slug).exists():
+    existing = Quiz.objects.filter(slug=slug).first()
+    if existing is not None:
         result.quizzes_skipped.append(slug)
+        if fill_images:
+            _fill_images(existing, images, result, upload=upload)
         return
     if spec["category"] not in categories:
         raise ContentError(f"{slug}: unknown category {spec['category']!r}")
 
+    cover = {}
+    if images.cover:
+        path, alt = images.cover
+        result.images_added.append(f"{slug}/{COVER_NAME}")
+        cover = {"cover_alt": alt}
+        if upload:
+            cover["cover_image"] = _image_upload(path, slug)
     quiz = Quiz.objects.create(
         slug=slug,
         category=categories[spec["category"]],
         **{field: spec[key] for key, field in QUIZ_FIELDS.items() if key in spec},
+        **cover,
     )
     traits = {
         item["key"]: Trait.objects.create(
@@ -134,6 +239,7 @@ def _load_quiz(spec: dict, categories: dict, result: LoadResult, *, publish: boo
             target_profile=item.get("target_profile", {}),
             **{name: item.get(name, "") for name in OUTCOME_TEXT_FIELDS},
             **{name: item.get(name, []) for name in OUTCOME_LIST_FIELDS},
+            **_outcome_image(slug, item["key"], images, result, upload=upload),
         )
         for order, item in enumerate(spec["outcomes"], start=1)
     }
@@ -153,6 +259,37 @@ def _load_quiz(spec: dict, categories: dict, result: LoadResult, *, publish: boo
     elif not report.is_valid:
         raise ContentError(f"{slug}: {'; '.join(report.errors)}")
     result.quizzes_created.append(quiz)
+
+
+def _outcome_image(slug, key, images: QuizImages, result: LoadResult, *, upload: bool) -> dict:
+    if key not in images.outcomes:
+        return {}
+    path, alt = images.outcomes[key]
+    result.images_added.append(f"{slug}/{key}")
+    values = {"image_alt": alt}
+    if upload:
+        values["image"] = _image_upload(path, f"{slug}-{key}")
+    return values
+
+
+def _fill_images(quiz: Quiz, images: QuizImages, result: LoadResult, *, upload: bool) -> None:
+    """Add the images an existing quiz is missing; never replace one that is set."""
+    if images.cover and not quiz.cover_image:
+        path, alt = images.cover
+        result.images_added.append(f"{quiz.slug}/{COVER_NAME}")
+        if upload:
+            quiz.cover_image = _image_upload(path, quiz.slug)
+            quiz.cover_alt = alt
+            quiz.save()  # also builds the 480/960 px WebP copies
+    for outcome in quiz.outcomes.all():
+        if outcome.slug not in images.outcomes or outcome.image:
+            continue
+        path, alt = images.outcomes[outcome.slug]
+        result.images_added.append(f"{quiz.slug}/{outcome.slug}")
+        if upload:
+            outcome.image = _image_upload(path, f"{quiz.slug}-{outcome.slug}")
+            outcome.image_alt = alt
+            outcome.save()  # a published quiz's version goes up (signals)
 
 
 def _create_option(quiz, question, order, text, payload, outcomes, traits) -> None:

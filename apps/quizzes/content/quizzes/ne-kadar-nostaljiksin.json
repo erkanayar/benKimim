@@ -12,10 +12,12 @@
   "is_featured": false,
   "seo_title": "Ne kadar nostaljiksin? Eğlenceli nostalji testi",
   "seo_description": "Eski şarkılar, çocukluk fotoğrafları, saklanan mektuplar… 8 soruluk eğlenceli testle nostalji seviyeni öğren.",
+  "cover_alt": "Mor bir kaset ve çevresinde akıllı telefon, polaroid fotoğraf ve kum saati simgeleri",
   "outcomes": [
     {
       "key": "bugunun-insani",
       "title": "Bugünün insanı",
+      "image_alt": "Ekranında mesaj balonları ve kalp bildirimi olan bir akıllı telefon çizimi",
       "short_description": "Geçmişe pek takılmıyor, gözünü hep sıradakine çeviriyorsun. Yeni şarkılar, yeni yerler, yeni planlar seni heyecanlandırıyor.",
       "long_description": "Anıların senin için değerli, ama onlara uzun uzun bakmak yerine yeni deneyimler biriktirmeyi tercih ediyorsun. Eski eşyaları saklamak yerine sadeleştirmeyi, eski dizileri tekrar izlemek yerine yenilerini keşfetmeyi seviyorsun. Bu sana hafiflik ve hareket kazandırıyor. Arada bir eski bir albümü açmak ise beklemediğin kadar keyifli olabilir.",
       "strengths": [
@@ -37,6 +39,7 @@
     {
       "key": "tatli-nostaljik",
       "title": "Tatlı nostaljik",
+      "image_alt": "Güneşli bir manzaranın polaroid fotoğrafı ve yanında pembe bir kalp çizimi",
       "short_description": "Geçmişi sevgiyle hatırlıyor ama orada kalmıyorsun. Eski bir şarkı seni gülümsetiyor, sonra yoluna devam ediyorsun.",
       "long_description": "Anılarınla arandaki ilişki tam kıvamında. Bayramlarda eski fotoğraflara bakmayı, arkadaşlarla “hatırlıyor musun” sohbetlerini seviyorsun; ama yeni deneyimlere de kapın her zaman açık. Önemli mesajları ve eşyaları saklıyor, gerisini bırakmayı biliyorsun. Bu denge, hem köklerine bağlı hem de geleceğe meraklı biri olmanı sağlıyor.",
       "strengths": [
@@ -58,6 +61,7 @@
     {
       "key": "zaman-yolcusu",
       "title": "Zaman yolcusu",
+      "image_alt": "Etrafını renkli yaylar saran bir kum saati çizimi",
       "short_description": "Eski bir şarkı, bir koku ya da bir fotoğraf seni anında yıllar öncesine götürüyor. Anıların senin hazinen.",
       "long_description": "Geçmiş senin için canlı bir yer. Eski mesajları silemiyor, oyuncakları saklıyor, sevdiğin filmleri defalarca izliyorsun. Arkadaş buluşmalarında anıları başlatan, kimin neyi unuttuğunu hatırlayan kişi çoğu zaman sensin. Bu bağlılık seni sıcak ve vefalı biri yapıyor. Arada bir yeni anılar biriktirmek için kendine alan açmak, hazinene yeni parçalar ekler.",
       "strengths": [

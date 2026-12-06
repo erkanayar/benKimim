@@ -12,10 +12,12 @@
   "is_featured": true,
   "seo_title": "İletişim tarzın ne? Ücretsiz iletişim tarzı testi",
   "seo_description": "Açık sözlü, arabulucu, iyi dinleyici ya da hikâye anlatıcısı mısın? 8 soruluk ücretsiz testle keşfet.",
+  "cover_alt": "İçinde üç nokta ve kalp olan iki konuşma balonu ve çevresinde megafon, terazi, kulaklık ve kitap simgeleri",
   "outcomes": [
     {
       "key": "acik-sozlu",
       "title": "Açık sözlü",
+      "image_alt": "Ses dalgaları yayan pembe bir megafon çizimi",
       "short_description": "Düşündüğünü net ve dolandırmadan söylüyorsun. Seninle konuşan herkes nerede durduğunu bilir.",
       "long_description": "Senin iletişiminde netlik ve dürüstlük ön planda. Bir sorunu uzatmak yerine doğrudan konuşmayı, belirsizliği hızla gidermeyi tercih ediyorsun. İnsanlar dürüst bir görüş almak istediklerinde sana gelir. Netliğin büyük bir güç; yine de herkes aynı doğrudanlıkla rahat etmeyebilir. Söyleyeceğin şeyin yanına küçük bir sıcaklık eklemek, mesajının daha kolay duyulmasını sağlar.",
       "strengths": [
@@ -35,6 +37,7 @@
     {
       "key": "arabulucu",
       "title": "Arabulucu",
+      "image_alt": "İki kefesi dengede duran, tepesinde kalp olan bir terazi çizimi",
       "short_description": "Farklı görüşler arasında köprü kuruyorsun. Gerginliği yumuşatmak ve herkesin kabul edebileceği orta yolu bulmak senin işin.",
       "long_description": "Bir tartışmada kazanan ya da kaybeden değil, herkesin kendini duyulmuş hissetmesini önemsiyorsun. Farklı bakış açılarını anlamak ve bunları birleştiren bir yol bulmak sana doğal geliyor. Arkadaş grubunda ya da ekipte ortam gerildiğinde gözler genellikle sana döner. Herkesi memnun etmeye çalışırken kendi ihtiyacını geri plana atabilirsin; senin görüşün de masada olmayı hak ediyor.",
       "strengths": [
@@ -54,6 +57,7 @@
     {
       "key": "iyi-dinleyici",
       "title": "İyi dinleyici",
+      "image_alt": "Ortasında küçük bir kalp olan pembe bir kulaklık çizimi",
       "short_description": "İnsanlar seninle konuşunca anlaşıldığını hissediyor. Sözü kesmeden dinliyor, doğru soruları soruyorsun.",
       "long_description": "Senin iletişimindeki en güçlü yan, söylediklerin kadar dinleyişin. Karşındakine alan açıyor, acele etmeden onu anlamaya çalışıyorsun. Bu yüzden insanlar dertlerini paylaşmak için sana gelir. Sessizliğin bir güç; ama bazen düşüncelerini kendine sakladığın için çevrendekiler senin ne hissettiğini bilemeyebilir. Arada bir sen de anlatmaya başladığında ilişkilerin daha da derinleşir.",
       "strengths": [
@@ -73,6 +77,7 @@
     {
       "key": "hikaye-anlaticisi",
       "title": "Hikâye anlatıcısı",
+      "image_alt": "Sayfalarından yıldızlar yükselen açık bir kitap çizimi",
       "short_description": "Her şeyi bir hikâyeyle, bir benzetmeyle ya da bir anıyla anlatıyorsun. Konuştuğunda ortam canlanıyor.",
       "long_description": "Bir fikri anlatmanın en iyi yolu senin için bir hikâye. Anılar, örnekler ve esprilerle konuşmayı canlandırıyor, insanları kolayca etkiliyorsun. Arkadaşların seni moral ve kahkaha kaynağı olarak görür. Anlatma isteğin bazen karşındakinin sözünü almana ya da konunun dağılmasına yol açabilir; hikâyeni kısaltıp sözü paslamak, sohbeti herkes için daha keyifli kılar.",
       "strengths": [

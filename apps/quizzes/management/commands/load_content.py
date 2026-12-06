@@ -5,19 +5,30 @@ from apps.quizzes.content_loader import ContentError, load_content
 
 class Command(BaseCommand):
     help = (
-        "Load the approved launch content (apps/quizzes/content/). New quizzes are created "
-        "and published; existing quiz slugs are skipped. All or nothing."
+        "Load the approved launch content (apps/quizzes/content/) with its images. New "
+        "quizzes are created and published; existing quiz slugs are skipped. All or nothing."
     )
 
     def add_arguments(self, parser):
         parser.add_argument("--draft", action="store_true", help="Create quizzes as drafts.")
         parser.add_argument(
-            "--dry-run", action="store_true", help="Validate everything, then roll back."
+            "--dry-run",
+            action="store_true",
+            help="Validate everything (image files too), upload nothing, then roll back.",
+        )
+        parser.add_argument(
+            "--fill-images",
+            action="store_true",
+            help="Also give existing quizzes the images they are missing (never replaces one).",
         )
 
     def handle(self, *args, **options):
         try:
-            result = load_content(publish=not options["draft"], dry_run=options["dry_run"])
+            result = load_content(
+                publish=not options["draft"],
+                dry_run=options["dry_run"],
+                fill_images=options["fill_images"],
+            )
         except ContentError as exc:
             raise CommandError(f"Nothing was written. {exc}") from exc
 
@@ -32,6 +43,7 @@ class Command(BaseCommand):
             )
         for slug in result.quizzes_skipped:
             self.stdout.write(f"exists, skipped: {slug}")
+        self.stdout.write(f"{prefix}images: {len(result.images_added)} added")
         for slug, warnings in result.warnings.items():
             for warning in warnings:
                 self.stdout.write(self.style.WARNING(f"{slug}: {warning}"))

@@ -24,10 +24,12 @@
       "description": "Yeni yerler, sürprizler ve hareketli bir tempo isteğin."
     }
   ],
+  "cover_alt": "Ortasında şimşek olan mor bir güneş ve çevresinde sahne ışığı, kamp ateşi, pusula ve hilal simgeleri",
   "outcomes": [
     {
       "key": "sahne-isigi",
       "title": "Sahne ışığı",
+      "image_alt": "Sahneye düşen spot ışığının altında parlayan pembe bir yıldız çizimi",
       "short_description": "İnsanlar ve hareket seni besliyor. Kalabalık, yenilik ve sürpriz olan her yerde enerjin yükseliyor.",
       "long_description": "Senin için en iyi dinlenme, aslında hiç durmamak gibi görünebilir. Yeni insanlarla tanışmak, hareketli bir akşam ya da son dakika planları seni yormak yerine canlandırıyor. Çevrendekiler enerjini hisseder; ortama hayat katan, insanları bir araya getiren kişi çoğu zaman sensin. Yine de herkes gibi senin de pilin bir noktada biter; bunu fark etmek bazen başkalarından daha uzun sürebilir.",
       "strengths": [
@@ -51,6 +53,7 @@
     {
       "key": "sicak-ocak",
       "title": "Sıcak ocak",
+      "image_alt": "Çapraz odunların üzerinde yanan pembe ve turuncu bir kamp ateşi çizimi",
       "short_description": "Enerjini yakın insanlardan ve tanıdık ortamlardan alıyorsun. Sevdiklerinle sakin bir akşam senin için en iyi şarj istasyonu.",
       "long_description": "Kalabalık ya da sürekli değişen planlar yerine, güvendiğin insanlarla geçirilen samimi anlar seni dolduruyor. Uzun sohbetler, tanıdık mekânlar ve paylaşılan rutinler sana iyi geliyor. İnsanlar yanında rahat ettikleri için sana kolayca açılır. Yeni ve hareketli durumlar seni bazen yorabilir; bunun bir eksiklik değil, sadece enerjini nasıl kullandığınla ilgili olduğunu hatırla.",
       "strengths": [
@@ -74,6 +77,7 @@
     {
       "key": "kesif-gezgini",
       "title": "Keşif gezgini",
+      "image_alt": "İğnesi yön gösteren mor çerçeveli bir pusula çizimi",
       "short_description": "Yenilik ve hareket seni canlandırıyor ama bunu çoğu zaman kendi başına yapmayı seviyorsun.",
       "long_description": "Yeni bir şehir, denenmemiş bir rota ya da tek başına çıkılan bir yürüyüş senin için harika bir şarj yöntemi. Merakın ve hareket isteğin yüksek, ama bu yolculukta kalabalığa ihtiyaç duymuyorsun; kendi temponda keşfetmek sana özgürlük hissi veriyor. Çevrendekiler bağımsızlığına hayran olabilir; bazen de nerede olduğunu merak edebilirler.",
       "strengths": [
@@ -97,6 +101,7 @@
     {
       "key": "sessiz-liman",
       "title": "Sessiz liman",
+      "image_alt": "Hilal ayın altında sakin dalgalarda yüzen küçük bir yelkenli çizimi",
       "short_description": "Sakinlik ve kendine ayırdığın zaman seni yeniden dolduruyor. Gürültüden uzak, tanıdık bir köşe senin için en iyisi.",
       "long_description": "Kendi başına geçirdiğin sakin anlar senin için bir lüks değil, ihtiyaç. Bir kitap, sessiz bir yürüyüş ya da sevdiğin bir uğraş seni yeniden toparlıyor. Yoğun ve gürültülü ortamlardan sonra dinlenmeye ihtiyaç duyman çok doğal. Bu sakinlik sana derin düşünme ve odaklanma becerisi kazandırıyor; çevrendekiler de senin yanında huzur buluyor.",
       "strengths": [

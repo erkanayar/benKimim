@@ -12,10 +12,12 @@
   "is_featured": true,
   "seo_title": "Hangi kahve türüsün? Eğlenceli kahve testi",
   "seo_description": "Espresso, Türk kahvesi, latte ya da soğuk demleme? 8 soruluk eğlenceli testle hangi kahve türü olduğunu öğren.",
+  "cover_alt": "Buharı tüten mor bir cezve ve çevresinde espresso, Türk kahvesi, latte ve soğuk kahve simgeleri",
   "outcomes": [
     {
       "key": "espresso",
       "title": "Espresso",
+      "image_alt": "Kreması görünen, buharı tüten mor bir espresso fincanı çizimi",
       "short_description": "Kısa, net ve etkili. Hızlı karar veriyor, işini dolandırmadan bitiriyorsun. Az ama öz, senin mottonun ta kendisi.",
       "long_description": "Tıpkı bir espresso gibi yoğun ve doğrudansın. Uzun açıklamalar yerine net cümleleri, belirsiz planlar yerine hızlı kararları seviyorsun. Bir işe girdin mi enerjinle herkesi harekete geçiriyorsun. Arkadaşların, bir şeyin hızla çözülmesi gerektiğinde ilk seni arar. Arada bir yavaşlayıp anın tadını çıkarmak, enerjini daha uzun süre korumana yardım eder.",
       "strengths": [
@@ -35,6 +37,7 @@
     {
       "key": "turk-kahvesi",
       "title": "Türk kahvesi",
+      "image_alt": "Tabağında lokumuyla süslü bir Türk kahvesi fincanı çizimi",
       "short_description": "Sen bir sohbet insanısın. Acele etmiyor, köklerine değer veriyor ve her buluşmayı bir hatıraya dönüştürüyorsun.",
       "long_description": "Senin için önemli olan sadece fincan değil, yanındaki sohbet. Ağır ağır pişen bir kahve gibi, ilişkilerine ve anılarına zaman ayırıyorsun. Gelenekleri, el emeğini ve hikâyesi olan şeyleri seviyorsun. Arkadaşların seninle oturduklarında saatin nasıl geçtiğini anlamaz. Bu sıcaklığın en güzel özelliğin; arada bir hızlanman gerektiğinde de kendine güvenebilirsin.",
       "strengths": [
@@ -54,6 +57,7 @@
     {
       "key": "latte",
       "title": "Latte",
+      "image_alt": "Köpüğünde kalp deseni olan katmanlı bir latte bardağı çizimi",
       "short_description": "Yumuşak, uyumlu ve herkesin sevdiği. Ortama kolayca uyuyor, insanlara kendilerini rahat hissettiriyorsun.",
       "long_description": "Tıpkı köpüklü bir latte gibi yumuşak ve sıcak bir tarzın var. Farklı insanlarla kolayca anlaşıyor, ortamın ritmine uyum sağlıyorsun. Konfor ve keyif senin için önemli; güzel bir battaniye, sevdiğin bir şarkı ve sakin bir öğleden sonra seni mutlu ediyor. Herkesle iyi geçinme becerin büyük bir güç; arada bir kendi tercihini öne çıkarmak da sana çok yakışır.",
       "strengths": [
@@ -73,6 +77,7 @@
     {
       "key": "soguk-demleme",
       "title": "Soğuk demleme",
+      "image_alt": "Buz küpleri ve pembe pipetiyle bir bardak soğuk demleme kahve çizimi",
       "short_description": "Sabırlı, sakin ve özgünsün. Acele etmeden demleniyor, sonra herkesi şaşırtan bir sonuçla ortaya çıkıyorsun.",
       "long_description": "Soğuk demleme gibi, en iyi hâline zamanla ulaşıyorsun. Kalabalığın temposuna değil, kendi ritmine güveniyorsun. Az bilinen şeyleri keşfetmeyi, özgün tercihler yapmayı seviyorsun. Dışarıdan sakin görünsen de kafanda uzun uzun olgunlaşan fikirler var. Bu fikirleri biraz daha erken paylaşmak, çevrendekilerin seni daha iyi tanımasını sağlar.",
       "strengths": [

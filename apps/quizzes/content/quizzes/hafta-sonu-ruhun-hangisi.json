@@ -12,10 +12,12 @@
   "is_featured": false,
   "seo_title": "Hafta sonu ruhun hangisi? Eğlenceli hafta sonu testi",
   "seo_description": "Doğa kaçkını, şehir kâşifi, ev keyfi uzmanı ya da sosyal kelebek misin? 8 soruluk eğlenceli testle öğren.",
+  "cover_alt": "Hafta sonu günleri kalp ve güneşle işaretlenmiş bir takvim ve çevresinde dağ, ev, şehir ve kelebek simgeleri",
   "outcomes": [
     {
       "key": "doga-kackini",
       "title": "Doğa kaçkını",
+      "image_alt": "Güneşin önünde karlı zirveli mor dağlar ve küçük bir çam ağacı çizimi",
       "short_description": "Hafta sonu geldi mi aklın şehrin dışında. Temiz hava, yürüyüş yolları ve gün batımı senin için en iyi dinlenme.",
       "long_description": "Beton ve ekranlardan uzaklaştığında kendine geliyorsun. Bir orman yolu, bir göl kenarı ya da sadece yeşil bir park bile sana iyi geliyor. Hava biraz bozsa da planını değiştirmiyorsun; yağmurda yürümek de bir deneyim. Arkadaşların seni çantası hep hazır, yol tarifi hep cebinde olan kişi olarak tanır. Bir sonraki rota için şimdiden fikrin vardır.",
       "strengths": [
@@ -35,6 +37,7 @@
     {
       "key": "sehir-kasifi",
       "title": "Şehir kâşifi",
+      "image_alt": "Pencereleri ışıl ışıl renkli binalar ve üstlerinde bir konum işareti çizimi",
       "short_description": "Yeni bir semt, gizli bir kafe, ilginç bir sergi… Şehrin her köşesinde keşfedilecek bir şey buluyorsun.",
       "long_description": "Senin için hafta sonu, yaşadığın şehri bir turist gibi gezmek için harika bir fırsat. Daha önce girmediğin bir sokak, yeni açılmış bir mekân ya da küçük bir sergi seni heyecanlandırıyor. Toplu taşıma kartın ve kulaklığın hep yanında. Arkadaşların, “Nereye gitsek?” sorusunun cevabını senden bekler; çünkü sen her hafta yeni bir yer bulursun.",
       "strengths": [
@@ -54,6 +57,7 @@
     {
       "key": "ev-keyfi-uzmani",
       "title": "Ev keyfi uzmanı",
+      "image_alt": "Çatısında kalp olan, pencerelerinden sıcak ışık sızan küçük bir ev çizimi",
       "short_description": "Pijama, battaniye, sevdiğin bir dizi ve yavaş bir kahvaltı. Senin için en iyi hafta sonu, kapıdan çıkmadan geçeni.",
       "long_description": "Hafta boyunca koşturduktan sonra evin senin için gerçek bir sığınak. Yavaş yavaş hazırlanan bir kahvaltı, yarım kalmış bir kitap ya da uzun bir film maratonu seni yeniden dolduruyor. Dinlenmeyi bir sanata dönüştürmüşsün. Arkadaşların bazen seni dışarı çıkarmak için ikna etmeye çalışır; ama senin evinde geçirilen bir akşamın tadını bilenler de az değildir.",
       "strengths": [
@@ -73,6 +77,7 @@
     {
       "key": "sosyal-kelebek",
       "title": "Sosyal kelebek",
+      "image_alt": "Pembe ve mor kanatlı, benekli bir kelebek çizimi",
       "short_description": "Hafta sonu demek, sevdiklerinle vakit demek. Uzun sofralar, kalabalık buluşmalar ve bol sohbet seni mutlu ediyor.",
       "long_description": "Senin için mekân ya da etkinlikten çok, kiminle olduğun önemli. Grup sohbetini başlatan, kahvaltıyı organize eden, herkesi aynı masada toplayan çoğu zaman sensin. Kalabalık fotoğrafların ve uzun süren akşam yemeklerin hafta sonu galerini doldurur. Herkesi bir araya getirme enerjin çevrene neşe katıyor; arada bir kendine de küçük bir sessizlik payı ayırmayı unutma.",
       "strengths": [
