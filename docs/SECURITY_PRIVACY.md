@@ -10,7 +10,7 @@
 | `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` | yalnızca gerçek domain(ler) + gerekli Vercel domain'i |
 | `SECURE_PROXY_SSL_HEADER` | `("HTTP_X_FORWARDED_PROTO", "https")` `[DOĞRULA]` Vercel |
 | `SECURE_SSL_REDIRECT` | `True` |
-| `SECURE_HSTS_SECONDS` | önce 3600, domain kesinleşince 31536000 (+ `INCLUDE_SUBDOMAINS`; preload ayrıca karar). `*.vercel.app` üzerinde alt alanlar bizim değil → `security.W005/W021` Faz 7'ye kadar `SILENCED_SYSTEM_CHECKS` ile susturuldu (Faz 6 kararı). |
+| `SECURE_HSTS_SECONDS` | Production'da 31536000 (2026-12-06; `.app` uzantısı zaten tarayıcıların preload listesinde). `*.vercel.app` üzerinde alt alanlar bizim değil → `INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı; kapalı seçeneğin `security.W005/W021` uyarısı otomatik susturulur. Kendi domain alınırsa yeniden değerlendirilir. |
 | `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` | `True` |
 | `SESSION_COOKIE_HTTPONLY` | `True`; `SameSite=Lax` |
 | `SECURE_CONTENT_TYPE_NOSNIFF` | `True` |

@@ -6,7 +6,7 @@
 - **Aktif faz:** Faz 7 — İçerik + yayın (başladı 2026-12-06)
 - **Durum:** A (içerik) ✓, B (kod) ✓, C (görseller) ✓ — `0ea725f` canlıda. Domain satın alınmayacak: yayın adresi `https://benkimim-three.vercel.app` (K4, 2026-12-06). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** E (HSTS kademeli artırım; demo testler prod'da zaten yok) → F–H. D ✓: canlı site `benkimim-prod`'a bağlı (2026-12-06).
+- **Sıradaki adım:** F (smoke test, Instant Rollback denemesi, paylaşım kartı CORS) → G–H. D ✓ canlı site `benkimim-prod`'a bağlı; E ✓ HSTS 1 yıl (2026-12-06).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -28,7 +28,7 @@ Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görse
 - [~] B. `load_content` komutu + testleri ✓; HSTS env ile (`SECURE_HSTS_INCLUDE_SUBDOMAINS`/`SECURE_HSTS_PRELOAD`, kapalıyken W005/W021 otomatik susturulur) ✓; sonuç notu içerik türüne göre (SECURITY_PRIVACY §8 eksiği) ✓. Admin 2FA kodu ✓ (`django-otp==1.7.6`, `segno==1.6.6`; staging migrate ✓), kullanıcı kararıyla kapalı (`ADMIN_OTP_REQUIRED=false`). Bekleyen: `SITE_URL` (domain seçimi).
 - [x] C. Kapak ve sonuç görselleri (Pillow ile özgün), alt metinler; lokal deneme (2026-12-06, commit bekliyor).
 - [x] D. Supabase `benkimim-prod` (kararsizim duraklatılarak), bucket, Vercel Production env, prod migrate (onay), superuser, içerik yükleme (onay), yedek. Ayrıntı: aşağıda "Adım D".
-- [ ] E. Yayın adresi `benkimim-three.vercel.app` (domain yok, K4 2026-12-06): `SITE_URL` zaten bu adres; `SECURE_HSTS_SECONDS` kademeli artırım (86400 → 31536000; `INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı kalır, `vercel.app` bizim değil); demo testlerin arşivlenmesi (onay).
+- [x] E. Yayın adresi `benkimim-three.vercel.app` (domain yok, K4 2026-12-06): `SITE_URL` zaten bu adres. HSTS: `.app` uzantısının tamamı tarayıcıların preload listesinde (hstspreload.org API, 2026-12-06: `benkimim-three.vercel.app` → `preloaded`, `preloadedDomain: app`) ve Vercel statik yanıtlarda zaten `max-age=63072000; includeSubDomains; preload` gönderiyor → kademeli artırımın koruduğu risk yok; kullanıcı kararıyla doğrudan `SECURE_HSTS_SECONDS=31536000` (Vercel Production, Config). `INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı kalır (`vercel.app` bizim değil). Demo testler prod'da yok → arşivleme gereksiz.
 - [ ] F. Smoke test (DEPLOYMENT §7), Vercel Instant Rollback denemesi.
 - [ ] G. `SEO_NOINDEX=false`, Search Console + sitemap, Lighthouse.
 - [ ] H. İlk hafta izleme planı, Faz 7 raporu.
