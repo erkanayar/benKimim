@@ -116,3 +116,31 @@ lokal: testler (`--settings=config.settings.test`) + lint + lokal önizleme → 
 3. **OpenAI:** platform.openai.com → iki proje (staging, prod) → her biri için API anahtarı → proje bazlı bütçe/limit uyarısı ayarla. Anahtarları yalnızca `.env` ve Vercel env'e gir; sohbete yapıştırma.
 4. **Vercel:** GitHub ile giriş → repoyu içe aktar → env değişkenlerini ortam bazlı gir → domain ekle (DNS kayıtlarını domain sağlayıcında gir).
 5. **Google Search Console:** URL ön eki mülkü (`https://benkimim-three.vercel.app/`; DNS doğrulaması yapılamaz, HTML etiketi/dosyası ile), sitemap gönderimi (Faz 7).
+
+## 10. İlk hafta izleme planı (2026-12-06 → 2026-12-13)
+Amaç: yayının ilk haftasında hataları, AI maliyetini ve ücretsiz plan sınırlarını erken görmek. Her kontrol birkaç dakikalık; bulgu `PROJECT_STATUS.md` → "Açık sorunlar"a yazılır.
+
+**Her gün (≈5 dk)**
+| Ne | Nerede | Eşik / ne yapılır |
+|---|---|---|
+| Hata log'ları | Vercel → benkimim → Logs, filtre `Error` ve durum 5xx | Tekrarlayan 5xx veya `Traceback` → incele; yeni deploy'dan sonra başladıysa Instant Rollback (aşağıda) |
+| Cron temizliği | Vercel → Logs, arama `cron cleanup` (her gün 00:00 UTC = 03:00 TR; ilki 2026-12-07) | Günde bir `cron cleanup: {...}` satırı ve 200. Yoksa / 401-404 ise `CRON_SECRET` env'ini kontrol et |
+| AI kullanımı | Admin → AI kullanım özeti (`AIUsage` kayıtları) | Günlük çağrı `AI_DAILY_REQUEST_LIMIT=30`'a yaklaşıyorsa veya hata oranı > %10 ise incele; aylık tahmin `AI_MONTHLY_BUDGET_USD=1`'i aşıyorsa limiti düşür veya AI'yı kapat (`AI_ENABLED`) |
+
+**Gün 2, 4 ve 7**
+| Ne | Nerede | Eşik |
+|---|---|---|
+| Supabase kullanımı | Supabase → benkimim-prod → Settings → Usage | DB boyutu (bugün ≈15 MB / Free 500 MB), Storage (1 GB), egress (5 GB) — herhangi biri %50'yi geçerse not et |
+| Vercel kullanımı | Vercel → Usage | Hobby sınırlarının %50'si (fonksiyon çağrısı, bant genişliği) |
+| OpenAI faturası | platform.openai.com → Usage (prod projesi) | Admin özetindeki maliyetle uyumlu mu; proje bütçe uyarısı açık mı |
+| Search Console | Sitemaps ve Sayfalar raporu | Sitemap "Başarılı"; dizine eklenemeyen sayfa nedenleri (ilk hafta veri az olabilir) |
+
+**Gün 7 (2026-12-13) — haftalık**
+- Yedek: `run_prod.py dumpdata` (bkz. §5; Windows'ta `PYTHONUTF8=1`) → `Documents\benkimim-backups\` altına tarihli dosya. Supabase Free planında yedek indirilemez (Supabase dokümanı, "Production Checklist"); bu yüzden kendi yedeğimiz tek kopyadır.
+- Gözden geçirme: 7 günün hata sayısı, toplam AI maliyeti, kullanım yüzdeleri `PROJECT_STATUS.md`'ye kısa not; eşik aşılmadıysa izleme haftalık kontrole iner.
+
+**Supabase Free duraklatma riski:** Free projeler 7 gün boyunca düşük veritabanı etkinliği gösterirse duraklatılır; yaklaşık bir hafta önce e-posta uyarısı gelir, 90 gün içinde dashboard'dan "Resume project" ile geri açılır (Supabase dokümanı, "Project Pausing"). Günlük cron sorgusu ve site trafiği etkinlik sayılır, ancak "yeterli" eşiği belirtilmemiştir `[doğrulanmadı]`. Uyarı e-postası gelirse dashboard'u ziyaret etmek veya siteyi kullanmak yeterlidir.
+
+**Geri dönüş ölçütleri:** Yeni bir deploy'dan sonra (a) ana sayfa veya test çözümü 5xx veriyorsa, (b) 5 dk içinde birden fazla farklı ziyaretçide 5xx varsa ya da (c) güvenlik başlıkları kaybolduysa → Vercel → Deployments → önceki sağlam deploy → **Instant Rollback** (2026-12-06'da denendi, ≈10 sn). Veri sorunu varsa en son `dumpdata` yedeği ve §5.5.
+
+**Bilinen sınırlar:** Vercel Hobby'de log saklama süresi kısadır; kontrol günlük yapılmazsa eski hatalar kaybolabilir. Kalıcı log/uyarı servisi (ör. Sentry) yığına eklenmedi; gerekirse onayla ayrı karar.

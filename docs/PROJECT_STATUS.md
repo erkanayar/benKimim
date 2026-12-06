@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 7 — İçerik + yayın (başladı 2026-12-06)
-- **Durum:** A (içerik) ✓, B (kod) ✓, C (görseller) ✓ — `0ea725f` canlıda. Domain satın alınmayacak: yayın adresi `https://benkimim-three.vercel.app` (K4, 2026-12-06). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
+- **Durum:** Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz onayı bekleniyor. Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** H (ilk hafta izleme planı + Faz 7 raporu). Search Console en sona ertelendi (kullanıcı kararı). Tek veritabanı: yalnızca `benkimim-prod`, staging duraklatıldı (2026-12-06). D ✓ canlı site `benkimim-prod`'a bağlı; E ✓ HSTS 1 yıl; F ✓ smoke test + rollback (2026-12-06).
+- **Sıradaki adım:** Kullanıcı onayı (Faz 7 → Faz 8). Bu arada ilk hafta izleme planı (`docs/DEPLOYMENT.md` §10, 2026-12-06 → 2026-12-13) uygulanır. Tek veritabanı: yalnızca `benkimim-prod`, staging duraklatıldı.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -18,20 +18,20 @@
 | 4 Çözme + sonuç + paylaşım | ✅ Tamamlandı (onay 2026-12-05) | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
 | 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
 | 6 Sağlamlaştırma | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 6 raporu" |
-| 7 İçerik + yayın | 🟡 Devam ediyor | 2026-12-06 | | |
+| 7 İçerik + yayın | 🟢 Tamamlandı, onay bekliyor | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 7 raporu" |
 | 8 Üyelik | ⚪ | | | |
 | 9 Büyüme | ⚪ | | | |
 
 ## Faz 7 görevleri
 Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görseller → D production kurulumu → E domain + yayın → F smoke test + rollback denemesi → G SEO (noindex kaldırma, Search Console) → H izleme planı + rapor.
 - [x] A. 6 kategori, 8 test taslağı (`apps/quizzes/content/`, `docs/content/ICERIK_TASLAKLARI.md`); kullanıcı onayı 2026-12-06.
-- [~] B. `load_content` komutu + testleri ✓; HSTS env ile (`SECURE_HSTS_INCLUDE_SUBDOMAINS`/`SECURE_HSTS_PRELOAD`, kapalıyken W005/W021 otomatik susturulur) ✓; sonuç notu içerik türüne göre (SECURITY_PRIVACY §8 eksiği) ✓. Admin 2FA kodu ✓ (`django-otp==1.7.6`, `segno==1.6.6`; staging migrate ✓), kullanıcı kararıyla kapalı (`ADMIN_OTP_REQUIRED=false`). Bekleyen: `SITE_URL` (domain seçimi).
-- [x] C. Kapak ve sonuç görselleri (Pillow ile özgün), alt metinler; lokal deneme (2026-12-06, commit bekliyor).
+- [x] B. `load_content` komutu + testleri ✓; HSTS env ile (`SECURE_HSTS_INCLUDE_SUBDOMAINS`/`SECURE_HSTS_PRELOAD`, kapalıyken W005/W021 otomatik susturulur) ✓; sonuç notu içerik türüne göre (SECURITY_PRIVACY §8 eksiği) ✓. Admin 2FA kodu ✓ (`django-otp==1.7.6`, `segno==1.6.6`; staging migrate ✓), kullanıcı kararıyla kapalı (`ADMIN_OTP_REQUIRED=false`). `SITE_URL` = `https://benkimim-three.vercel.app` (K4 değişikliği, domain yok).
+- [x] C. Kapak ve sonuç görselleri (Pillow ile özgün), alt metinler; lokal deneme (2026-12-06, `0ea725f` canlıda).
 - [x] D. Supabase `benkimim-prod` (kararsizim duraklatılarak), bucket, Vercel Production env, prod migrate (onay), superuser, içerik yükleme (onay), yedek. Ayrıntı: aşağıda "Adım D".
 - [x] E. Yayın adresi `benkimim-three.vercel.app` (domain yok, K4 2026-12-06): `SITE_URL` zaten bu adres. HSTS: `.app` uzantısının tamamı tarayıcıların preload listesinde (hstspreload.org API, 2026-12-06: `benkimim-three.vercel.app` → `preloaded`, `preloadedDomain: app`) ve Vercel statik yanıtlarda zaten `max-age=63072000; includeSubDomains; preload` gönderiyor → kademeli artırımın koruduğu risk yok; kullanıcı kararıyla doğrudan `SECURE_HSTS_SECONDS=31536000` (Vercel Production, Config). `INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı kalır (`vercel.app` bizim değil). Demo testler prod'da yok → arşivleme gereksiz.
 - [x] F. Smoke test (DEPLOYMENT §7), Vercel Instant Rollback denemesi, paylaşım kartı CORS (2026-12-06). Ayrıntı: aşağıda "Adım F". Açık: admin girişi + görsel yükleme (kullanıcı), gerçek iOS Safari/Android Chrome'da kart indirme.
-- [~] G. ✓ `SEO_NOINDEX=false` canlıda (`42b91f3`, 2026-12-06): robots.txt `Disallow: /ara/ /sonuc/ /api/ /internal/` + `Sitemap:`; test/liste/ana sayfa `index, follow`, sonuç ve arama sayfaları `noindex, follow`; sitemap 22 adres. ✓ Search Console HTML etiketi desteği (`GOOGLE_SITE_VERIFICATION`, yalnızca ana sayfa; 2 yeni test, **309 geçti**). ✓ PageSpeed (Lighthouse 13.6, mobil, Moto G Power + yavaş 4G): ana sayfa ve `/test/hangi-kahve-tursun/` Performans/Erişilebilirlik/En İyi Uygulamalar/SEO **100/100/100/100**, LCP 1,5 sn, CLS 0, TBT 0 ms (anahtarsız PSI API'nin günlük kotası dolu → pagespeed.web.dev). **Ertelendi (kullanıcı kararı 2026-12-06, her şey bitince yapılacak):** Search Console mülkü (URL ön eki `https://benkimim-three.vercel.app/`) + HTML etiketi doğrulaması (kod → Vercel `GOOGLE_SITE_VERIFICATION` → deploy → "Doğrula") + sitemap gönderimi. Bekleyen: paylaşım hata ayıklayıcıları (WebP `og:image`).
-- [ ] H. İlk hafta izleme planı, Faz 7 raporu.
+- [x] G. ✓ `SEO_NOINDEX=false` canlıda (`42b91f3`, 2026-12-06): robots.txt `Disallow: /ara/ /sonuc/ /api/ /internal/` + `Sitemap:`; test/liste/ana sayfa `index, follow`, sonuç ve arama sayfaları `noindex, follow`; sitemap 22 adres. ✓ Search Console HTML etiketi desteği (`GOOGLE_SITE_VERIFICATION`, yalnızca ana sayfa; 2 yeni test, **309 geçti**). ✓ PageSpeed (Lighthouse 13.6, mobil, Moto G Power + yavaş 4G): ana sayfa ve `/test/hangi-kahve-tursun/` Performans/Erişilebilirlik/En İyi Uygulamalar/SEO **100/100/100/100**, LCP 1,5 sn, CLS 0, TBT 0 ms (anahtarsız PSI API'nin günlük kotası dolu → pagespeed.web.dev). ✓ Search Console (2026-12-06): URL ön eki mülkü `https://benkimim-three.vercel.app/` (ilk denemede deploy'a özel `benkimim-1iwed5l0q-erkan12.vercel.app` adresiyle eklenmişti, kaldırılıp düzeltildi), HTML etiketi yöntemiyle **doğrulandı** (Vercel `GOOGLE_SITE_VERIFICATION`, Config; `de2fe8f` ile canlıda, yalnızca ana sayfada; değişken silinmemeli). Sitemap gönderimi (`sitemap.xml`) kullanıcıda; durumu ilk hafta izlenecek. Bekleyen: paylaşım hata ayıklayıcıları (WebP `og:image`).
+- [x] H. İlk hafta izleme planı (`docs/DEPLOYMENT.md` §10), Faz 7 raporu (aşağıda). Canlı ön kontroller (2026-12-06): cron ucu yetkisiz GET/POST → 404; prod DB 15 MB, 1 deneme, 1 AI çağrısı (0,000233 USD, en uzun 5,1 sn), 10 önbellek satırı; AI sınırları `AI_MONTHLY_BUDGET_USD=1`, `AI_DAILY_REQUEST_LIMIT=30`; OpenAI anahtarı 2027-01-04'te doluyor (admin 7 gün önce uyarıyor).
 - [ ] Kullanıcıda: hukukçu incelemesi (K14), 3–5 kişilik mobil kullanıcı testi.
 
 ### Faz 7 ara notlar (2026-12-06)
@@ -44,6 +44,54 @@ Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görse
 - **Adım D — production (2026-12-06, migrate ve içerik yükleme kullanıcı onaylı):** `kararsizim` duraklatıldı; `benkimim-prod` (ref `syhhzgniavjcbtnjyabl`, eu-central-1, Free, $0) açıldı. Data API kilidi: `postgres` rolünün tablo/sequence/fonksiyon varsayılan yetkileri anon/authenticated'dan alındı. Bucket `public-media` (public, 4 MB, yalnızca jpeg/png/webp). Migrate session pooler (5432) ile: 41 migration, `migrate --check` temiz, 33 tablo, `createcachetable`, anon/authenticated yetkisi 0, Security Advisor temiz. `load_content`: 6 kategori, 8 test yayında, 38 görsel (bucket'ta 54 nesne: 8 kapak + 16 boyut kopyası + 30 sonuç). Superuser oluşturuldu (parola `validate_password` ile denetlendi). Yedek: `dumpdata` (567 nesne, UTF-8) → kullanıcının `Documents\benkimim-backups\` klasörü. Vercel Production env: `DATABASE_URL` (transaction pooler 6543), S3 anahtarları, `SUPABASE_S3_ENDPOINT`, `SUPABASE_PUBLIC_MEDIA_URL` prod'a çevrildi + redeploy. İlk denemede değerler kaydedilmemişti (site staging'de kaldı), ikincisinde `DATABASE_URL`'ye parolasız 5432 satırı girildi → canlı 500 (`fe_sendauth: no password supplied`, Vercel logları); düzeltildi. **Canlı doğrulama (2026-12-06):** `/testler/` 8 test + 6 kategori, demo test yok (demo slug'ları 404); görseller `syhhzgniavjcbtnjyabl` üzerinden (sonuç görseli 640 px yüklendi); "Çalışma tarzın nasıl?" tarayıcıda baştan sona çözüldü → Stratejist; AI yorumu üretildi; prod DB'de 1 deneme + 1 AI sonucu + 1 kullanım kaydı; ana sayfa, kategori, arama, sitemap, robots ve 5 yasal sayfa 200; sonuç sayfası başka oturumdan 404 (tasarım gereği). **Doğrulanmadı:** admin girişi (parola kullanıcıda) ve S3'e yazma (admin'den görsel yükleme) — kullanıcı admin'e girince denenecek. Not: Storage nesneleri `Cache-Control: no-cache` ile sunuluyor; ileride yüklemede `CacheControl` parametresi eklenebilir. Not: E'deki "demo testlerin arşivlenmesi" prod'da gereksiz (prod'da demo yok); staging'de duruyor.
 - **Adım F — smoke test (2026-12-06, canlı `3f15f14`):** DEPLOYMENT §7'ye göre. ✓ ana sayfa, testler, kategori, test detayı 200 (0,2–0,4 sn), CSS 200 `text/css`; ✓ "Çalışma tarzın nasıl?" baştan sona çözüldü, sonuç sayfası açıldı; ✓ AI paneli doldu; ✓ paylaşım bağlantısı (`/test/<slug>/sonuc/<sonuç>/`) 200, OG başlık/açıklama sonuca özel, `og:image` test kapağı (Supabase, 960 px WebP, 200), canonical test sayfası; ✓ kart indirme: canlıda gerçek düğmeyle PNG üretildi (`benkimim-calisma-tarzin-nasil.png`), Supabase görseli `crossOrigin=anonymous` ile 640×640 yüklendi, canvas kirlenmedi (CORS ✓ — C'deki açık madde kapandı); ✓ `sitemap.xml` 22 adres (sonuç sayfaları yok, SEO.md §6'ya uygun), `robots.txt` `Disallow: /` + sayfalarda `noindex, follow` (`SEO_NOINDEX=true`, G'de kalkacak); ✓ güvenlik başlıkları (CSP, HSTS 31536000, XFO DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP); ✓ `http://` → 308 `https://`; ✓ 404 sayfası (bilinmeyen adres, demo slug'ları, başka oturumun sonucu); ✓ 375 px'te ana sayfa ve sonuç sayfasında yatay taşma yok, kırık görsel yok; ✓ Vercel loglarında yalnızca 17:18–17:27 arasındaki yanlış `DATABASE_URL` hataları (D), sonrasında hata yok. **Instant Rollback:** `3f15f14` → `0b25bcb` geri alındı (canlı HSTS başlığı ~10 sn içinde 3600'e döndü, site 200), ardından `3f15f14` "Promote" ile geri getirildi (~10 sn; rollback kilidi kalktı, otomatik Production ataması açık). Hobby planda yalnızca bir önceki Production deploy'a dönülebiliyor. **Doğrulanmadı:** admin girişi ve S3'e yazma (parola kullanıcıda); 500 sayfası canlıda kasıtlı tetiklenmedi (D'deki gerçek hata sırasında markalı "Bir hata oluştu" sayfası görüldü); kart indirme gerçek iOS Safari/Android Chrome'da (yalnızca masaüstü motoru + mobil görünüm); paylaşım hata ayıklayıcıları (Facebook/X) — `noindex` kalkınca G'de. **Not:** `og:image` WebP; WhatsApp/X/Facebook destekliyor, LinkedIn gibi bazı platformlar WebP önizleme göstermeyebilir (G'de hata ayıklayıcıyla bakılacak). Panelden "Redeploy" 403 veriyor (Rollback/Promote çalışıyor); deploy'lar commit push ile başlatılıyor.
 - **İçerik taslakları:** 6 kategori + 8 test `apps/quizzes/content/` (JSON) ve okunabilir hâli `docs/content/ICERIK_TASLAKLARI.md`. Hepsi motorun yayın doğrulamasından geçti; tüm cevap kombinasyonlarıyla sonuç dağılımı dengelendi (her sonuç ≥ %19, klasik puanlamada orta sonuç %48); açıklamalar 130–160 kelime; yasaklı ifade taraması temiz.
+
+## Faz 7 raporu — 2026-12-06
+### Yapılanlar
+- **İçerik (A, C):** 6 kategori, 8 test (3'ü AI `enrich`: çalışma tarzı, iletişim tarzı, enerji kaynağı); sonuç dağılımı tüm cevap kombinasyonlarıyla dengelendi. 8 kapak + 30 sonuç görseli (Pillow ile özgün, WebP, 672 KB), tümünde alt metin.
+- **Kod (B):** `load_content` (tek transaction, ön denetim, `--dry-run`, `--fill-images`), `build_content_images`; HSTS env ile; içerik türüne göre sonuç notu; admin 2FA (`django-otp`, `segno`; kullanıcı kararıyla kapalı, `ADMIN_OTP_REQUIRED` ile açılır); Search Console HTML etiketi (`GOOGLE_SITE_VERIFICATION`, yalnızca ana sayfa).
+- **Production (D):** Supabase `benkimim-prod` (eu-central-1, Free), Data API kilidi, `public-media` bucket, 41 migration, içerik yükleme, superuser, `dumpdata` yedeği; Vercel Production env'i prod'a çevrildi.
+- **Yayın (E):** Domain alınmadı (K4): `https://benkimim-three.vercel.app`. HSTS doğrudan 1 yıl (`.app` preload listesinde).
+- **Smoke test + rollback (F):** DEPLOYMENT §7 listesi canlıda; Instant Rollback ve Promote denendi (~10 sn).
+- **SEO (G):** `SEO_NOINDEX=false`; sitemap 22 adres; PageSpeed mobil 100/100/100/100; Search Console doğrulandı.
+- **İzleme (H):** İlk hafta izleme planı `docs/DEPLOYMENT.md` §10 (günlük log/cron/AI, gün 2-4-7 kullanım, haftalık yedek, Supabase duraklatma riski, geri dönüş ölçütleri).
+- **Tek veritabanı (kullanıcı kararı):** `benkimim-staging` duraklatıldı (silinmedi; öncesinde `dumpdata`, 95 nesne). Değişiklikler lokalde doğrulanıp onayla prod'a uygulanır.
+- Commit'ler: `ab0e2b3`, `e683789`, `0ea725f`, `d36ec25`, `0b25bcb`, `3f15f14`, `42b91f3`, `de2fe8f` + bu rapor.
+### Oluşturulan dosyalar
+`apps/core/{admin_site,admin_apps}.py`, `apps/core/tests/test_admin_2fa.py`, `apps/quizzes/content_loader.py`, `apps/quizzes/art/{__init__,canvas,motifs}.py`, `apps/quizzes/management/commands/{load_content,build_content_images}.py`, `apps/quizzes/tests/{test_content_loader,test_content_images}.py`, `apps/quizzes/content/` (categories.json, 8 test JSON, 38 WebP), `templates/admin/otp_login.html`, `docs/content/ICERIK_TASLAKLARI.md`.
+### Değiştirilen dosyalar
+`config/settings/{base,prod}.py`, `.env.example`, `pyproject.toml`, `requirements.txt`, `apps/seo/context_processors.py`, `apps/seo/tests/test_seo.py`, `apps/core/tests/test_settings.py`, `apps/quizzes/tests/test_play.py`, `templates/base.html`, `templates/components/{ai_panel,disclaimer}.html`, `templates/quizzes/{outcome,result}.html`, `docs/{ARCHITECTURE,DATABASE,DEPLOYMENT,SECURITY_PRIVACY,SEO}.md`, `PROJECT_PLAN.md`, bu dosya.
+### Silinen dosyalar
+Yok. (Supabase'de hiçbir proje silinmedi; `kararsizim` ve `benkimim-staging` duraklatıldı, sonradan `kararsizim` kullanıcı tarafından yeniden açıldı.)
+### Çalıştırılan testler
+- `python manage.py test --settings=config.settings.test` → **309 geçti / 0 başarısız** (Faz 6: 253). OpenAI her testte mock'lu.
+- `ruff check`, `ruff format --check`, `manage.py check`, `makemigrations --check` temiz; `check --deploy` (iki HSTS modu) temiz; prod `migrate --check` temiz.
+### Manuel kontroller
+- **Yapılanlar (Claude, canlı):** sayfalar/CSS 200; test baştan sona çözüldü; AI paneli doldu; paylaşım linki ve OG etiketleri; kart indirme (CORS ✓, masaüstü motoru + mobil görünüm); sitemap/robots; güvenlik başlıkları; http→https 308; 404; 375 px taşma yok; Vercel logları temiz (D'deki yanlış env dönemi hariç); Instant Rollback + Promote; PageSpeed; cron ucu yetkisiz 404; prod DB/AI istatistikleri; Security Advisor temiz.
+- **YAPILMAYANLAR:** admin girişi ve admin'den görsel yükleme (S3 yazma) — parola kullanıcıda; gerçek iOS Safari/Android Chrome'da kart indirme; 500 sayfası canlıda kasıtlı tetiklenmedi (D'deki gerçek hatada markalı sayfa görüldü); paylaşım hata ayıklayıcıları (Facebook/X/LinkedIn, WebP `og:image`); ilk prod cron çalışması (2026-12-07 00:00 UTC, henüz olmadı); sitemap'in Search Console'a gönderimi (kullanıcıda); gerçek ekran okuyucu.
+### Karşılaşılan sorunlar ve çözümleri
+- Vercel env değerleri ilk denemede kaydedilmemişti → panelde yeniden kaydedildi.
+- `DATABASE_URL`'ye parolasız 5432 satırı girildi → canlı 500 (`fe_sendauth`) → 6543 pooler değeri (parolalı) ile düzeltildi; loglardan teşhis edildi.
+- Panelden "Redeploy" 403 → deploy'lar commit push ile başlatıldı (onaylı).
+- Search Console mülkü ilk önce deploy'a özel adresle eklendi → kaldırılıp `https://benkimim-three.vercel.app/` eklendi.
+- Dev ayarlarıyla test çalıştırmak yanlış hatalar veriyor → testler her zaman `config.settings.test` ile.
+- Supabase Free 2 aktif proje sınırı → staging duraklatıldı, tek veritabanı.
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulanan: duraklatılmış projeler Free kotasına sayılmaz ve 90 gün içinde geri açılır; Free projeler 7 gün düşük etkinlikte duraklatılabilir ve Free planda yedek indirilemez (Supabase dokümanı); `.app` preload listesinde; Supabase görselleri canvas'a CORS ile çekilebiliyor; Hobby'de yalnızca bir önceki Production deploy'a rollback.
+- Doğrulanamayan: Supabase'in "yeterli etkinlik" eşiği; Vercel Cron'un prod'da ilk çalışması; S3 yazma (admin yüklemesi); yasal metinlerin hukuki yeterliliği (K14).
+### Eksik kalanlar ve bilinen sorunlar
+- Staging yok: migration'lar yalnızca lokalde denenebiliyor, prod migrate öncesi `dumpdata` şart.
+- Supabase Free'de otomatik yedek indirilemiyor → haftalık `dumpdata` elle (DEPLOYMENT §10).
+- Kalıcı log/uyarı servisi yok; Vercel Hobby log saklama kısa.
+- Storage nesneleri `Cache-Control: no-cache` ile sunuluyor (ileride yüklemede `CacheControl`).
+- `og:image` WebP: bazı platformlarda önizleme görünmeyebilir.
+- Görseller ve çizim kodu Vercel paketine giriyor (~0,7 MB, çalışma zamanında kullanılmıyor).
+### Kullanıcıdan beklenenler
+- Admin'e giriş + bir görsel yükleme denemesi; sitemap gönderimi (Search Console → Sitemaps → `sitemap.xml`).
+- `.env.prod`'dan `DJANGO_SUPERUSER_PASSWORD` satırını silmek (artık gerekmiyor).
+- Gerçek telefonda kart indirme; 3–5 kişilik mobil kullanıcı testi; hukukçu incelemesi (K14).
+- Bu raporun commit'i için onay; Faz 7 onayı ve Faz 8'e geçiş onayı.
+### Sonraki faz için öneri
+Faz 8'e geçmeden önce bir hafta izleme (DEPLOYMENT §10) ve kullanıcı testi geri bildirimleri. Faz 8 (Üyelik) için önce açık kararlar: e-posta sağlayıcısı (K6, ücretsiz katman), yaş politikası (K12), `django-axes` paket onayı; üyelik kişisel veri getirdiği için yasal metinler güncellenmeli (hukukçu incelemesiyle birlikte). Tek veritabanı nedeniyle Faz 8 migration'ları lokalde dikkatle denenmeli.
 
 ## Faz 6 raporu — 2026-12-06
 ### Yapılanlar
