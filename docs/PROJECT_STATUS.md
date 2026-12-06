@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 7 — İçerik + yayın (başladı 2026-12-06)
-- **Durum:** A (içerik) ✓, B (kod) ✓ — `ab0e2b3` + `e683789` canlıda. C (görseller) ✓ lokalde, commit edilmedi. Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
+- **Durum:** A (içerik) ✓, B (kod) ✓, C (görseller) ✓ — `0ea725f` canlıda. Domain satın alınmayacak: yayın adresi `https://benkimim-three.vercel.app` (K4, 2026-12-06). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** C'nin commit/push onayı → D (Supabase `benkimim-prod`, içerik + görseller `load_content` ile), domain seçimi (kullanıcı), E–H.
+- **Sıradaki adım:** D (Supabase `benkimim-prod`, içerik + görseller `load_content` ile) → E–H.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -28,11 +28,11 @@ Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görse
 - [~] B. `load_content` komutu + testleri ✓; HSTS env ile (`SECURE_HSTS_INCLUDE_SUBDOMAINS`/`SECURE_HSTS_PRELOAD`, kapalıyken W005/W021 otomatik susturulur) ✓; sonuç notu içerik türüne göre (SECURITY_PRIVACY §8 eksiği) ✓. Admin 2FA kodu ✓ (`django-otp==1.7.6`, `segno==1.6.6`; staging migrate ✓), kullanıcı kararıyla kapalı (`ADMIN_OTP_REQUIRED=false`). Bekleyen: `SITE_URL` (domain seçimi).
 - [x] C. Kapak ve sonuç görselleri (Pillow ile özgün), alt metinler; lokal deneme (2026-12-06, commit bekliyor).
 - [ ] D. Supabase `benkimim-prod` (kararsizim duraklatılarak), bucket, Vercel Production env, `pg_dump` + prod migrate (onay), superuser, içerik yükleme (onay).
-- [ ] E. Domain DNS + HTTPS, push (onay).
+- [ ] E. Yayın adresi `benkimim-three.vercel.app` (domain yok, K4 2026-12-06): `SITE_URL` zaten bu adres; `SECURE_HSTS_SECONDS` kademeli artırım (86400 → 31536000; `INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı kalır, `vercel.app` bizim değil); demo testlerin arşivlenmesi (onay).
 - [ ] F. Smoke test (DEPLOYMENT §7), Vercel Instant Rollback denemesi.
 - [ ] G. `SEO_NOINDEX=false`, Search Console + sitemap, Lighthouse.
 - [ ] H. İlk hafta izleme planı, Faz 7 raporu.
-- [ ] Kullanıcıda: domain satın alma, hukukçu incelemesi (K14), 3–5 kişilik mobil kullanıcı testi.
+- [ ] Kullanıcıda: hukukçu incelemesi (K14), 3–5 kişilik mobil kullanıcı testi.
 
 ### Faz 7 ara notlar (2026-12-06)
 - **Supabase (doğrulandı, supabase.com/docs/guides/platform/billing-faq):** Free planda 2 *aktif* proje; duraklatılmış projeler kotaya sayılmaz → `kararsizim` duraklatılınca `benkimim-prod` açılabilir. Duraklatılan proje 90 gün içinde geri açılabilir.
@@ -478,7 +478,8 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-05 | K7 sonuç: model `gpt-6-luna` (0,10 / 0,50 USD/1M), reasoning `none` | 20 istekli denemede en iyi kalite + en düşük yorum maliyeti; `gpt-5-nano` 2026-12-11'de kapanıyor | **Kesin** (deneme, kullanıcı onaylı) |
 | 2026-12-05 | Faz 5: `openai==3.65.0` + `pydantic==2.14.4` eklendi | Resmi SDK, teknoloji sınırlarında; Django'da karşılığı yok | **Kesin** (kullanıcı onayı) |
 | 2026-12-06 | Faz 7 başladı; plan onaylandı | Kullanıcı onayı | **Kesin** |
-| 2026-12-06 | K4: kendi domain satın alınacak (tercihen `.com`); `SITE_URL`, HSTS artırımı, W005/W021 susturmasının kaldırılması, `SEO_NOINDEX=false` buna bağlı | Kalıcı adres, SEO | **Kesin** (kullanıcı; domain adı ve satın alma kullanıcıda) |
+| 2026-12-06 | K4: kendi domain satın alınacak (tercihen `.com`); `SITE_URL`, HSTS artırımı, W005/W021 susturmasının kaldırılması, `SEO_NOINDEX=false` buna bağlı | Kalıcı adres, SEO | ~~Kesin~~ → aşağıdaki kararla değişti |
+| 2026-12-06 | K4 değişti: domain satın alınmaz; yayın Vercel'in ücretsiz adresi `https://benkimim-three.vercel.app` ile. HSTS yalnızca bu host için (`INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı, W005/W021 susturması kalır); Search Console URL ön eki mülkü ile (DNS doğrulaması yok). Sonradan domain alınırsa Vercel'de eklenip eski adres yönlendirilir | Kullanıcı kararı: ücretsiz servisler, ek maliyet yok | **Kesin** (kullanıcı) |
 | 2026-12-06 | Production DB: Supabase Free 2 aktif proje sınırı nedeniyle `kararsizim` duraklatılır, ayrı `benkimim-prod` açılır; olmazsa staging DB production olur | Staging/production ayrımı korunur | **Kesin** (kullanıcı) |
 | 2026-12-06 | K13: admin 2FA (`django-otp` TOTP) yayından önce eklenir | Tek admin hesabı riski (R13) | **Kesin** (kullanıcı; paket sürümleri ayrıca onaylanır) |
 | 2026-12-06 | K14: yasal taslaklar ve §9.1 soruları yayından önce hukukçuya sorulur; mümkün olmazsa risk kabulüyle taslaklarla yayın | Yasal risk | **Kesin** (kullanıcı) |

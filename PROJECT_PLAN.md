@@ -214,7 +214,7 @@ Sonuç sayfasında "Sonuçlarını kaydet" → kayıt → e-posta doğrulama →
 | K1 | Vercel planı | **Karar:** Hobby (ücretsiz). Kullanım limitleri aşılırsa yeniden değerlendirilir. |
 | K2 | Supabase planı | **Karar:** Staging ve production Free. Duraklatma/yedek riski kabul edildi (R6). |
 | K3 | Bölge | Supabase: `eu-central-1` (Frankfurt); Vercel function bölgesi: `fra1`. Türkiye'ye yakın, aynı bölgede düşük gecikme. |
-| K4 | Domain | **Karar (2026-12-06):** Kendi domain satın alınır (tercihen `.com`; ad ve satın alma kullanıcıda). Müsaitlik ve marka tescili kontrol edilmeli. |
+| K4 | Domain | **Karar (2026-12-06, güncellendi):** Domain satın alınmaz; yayın Vercel'in ücretsiz adresiyle: `https://benkimim-three.vercel.app` (`benkimim.vercel.app` başkasına ait). Sonradan domain alınırsa Vercel'e eklenir, bu adres yönlendirilir. |
 | K5 | Marka adı | **Karar:** Her yerde **benkimim?** kullanılır ("Testora" kullanılmaz). |
 | K6 | E-posta sağlayıcısı (Faz 8) | SMTP destekli, AB veri merkezi sunan bir transactional servis; seçim Faz 8 başında. |
 | K7 | AI modeli | **Karar:** `OPENAI_MODEL` env değişkeni; en ucuz uygun model sınıfı ("nano" öncelikli). Faz 5'te çok sınırlı sayıda istekle kalite/maliyet denemesi. |
