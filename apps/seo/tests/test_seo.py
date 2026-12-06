@@ -40,6 +40,18 @@ class RobotsAndSitemapTests(TestCase):
         response = self.client.get(reverse("catalog:home"))
         self.assertContains(response, '<meta name="robots" content="noindex, follow">')
 
+    def test_no_site_verification_tag_by_default(self):
+        response = self.client.get(reverse("catalog:home"))
+        self.assertNotContains(response, "google-site-verification")
+
+    @override_settings(GOOGLE_SITE_VERIFICATION='abc123"<x>')
+    def test_site_verification_tag_on_home_page_only(self):
+        home = self.client.get(reverse("catalog:home"))
+        self.assertContains(
+            home, '<meta name="google-site-verification" content="abc123&quot;&lt;x&gt;">'
+        )
+        self.assertNotContains(self.client.get(reverse("pages:about")), "google-site-verification")
+
     def test_sitemap_lists_only_public_urls(self):
         body = self.client.get(reverse("seo:sitemap")).content.decode()
         self.assertIn("<loc>https://benkimim.example/</loc>", body)

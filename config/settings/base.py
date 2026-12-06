@@ -23,6 +23,8 @@ CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
 SITE_URL = env("SITE_URL", default="http://localhost:8000")
 # Staging / pre-launch: every page gets "noindex" and robots.txt disallows everything.
 SEO_NOINDEX = env.bool("SEO_NOINDEX", default=False)
+# Google Search Console "HTML tag" verification code (the content value only); empty = no tag.
+GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION", default="")
 
 # Hard-to-guess admin path, e.g. "yonetim-xxxx/". Must end with a slash.
 ADMIN_URL = env("ADMIN_URL", default="yonetim/")

@@ -42,6 +42,7 @@
 - Staging ortamı: tüm sayfalarda `noindex` + `robots.txt` `Disallow: /` + (mümkünse) Vercel deployment protection.
 - **Karar (2026-12-06, kullanıcı):** Production `benkimim-three.vercel.app` Faz 7'ye (kendi domain + gerçek içerik) kadar `SEO_NOINDEX=true`. Lighthouse SEO puanı bu yüzden düşük çıkar (bilinçli sapma). Faz 7'de kaldırılır.
 - Yasal sayfalar `StaticSitemap`'te (Faz 6).
+- Search Console (Faz 7): domain olmadığı için (DNS yok) URL-prefix mülkü + "HTML etiketi" doğrulaması. `GOOGLE_SITE_VERIFICATION` env değişkenine yalnızca etiketin `content` değeri girilir; doluysa yalnızca ana sayfada `<meta name="google-site-verification">` basılır (otomatik escape). Doğrulama sonrası etiket kaldırılmamalı (Google periyodik kontrol eder).
 
 ## 7. İçerik kalitesi kuralları (her yeni test için)
 - Detay açıklaması ≥ 120 kelime, testin neyi ölçtüğü/ölçmediği, kaç soru, nasıl yorumlanmalı.
