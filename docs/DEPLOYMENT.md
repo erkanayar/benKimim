@@ -7,10 +7,10 @@
 |---|---|---|---|---|---|
 | **local** | `runserver` (PyCharm) | SQLite `[VARSAYIM K9]` | Lokal `media/` (FileSystemStorage) | Kapalı veya kendi anahtarın, düşük limit | Geliştirme |
 | **test** | `manage.py test` | SQLite (in-memory) | In-memory storage | Mock | Otomatik testler |
-| **staging** | Vercel Preview (her PR/branch) | Supabase projesi #1 (`benkimim-staging`, Free) | Supabase #1 bucket | Ayrı OpenAI projesi/anahtarı, çok düşük bütçe | Gerçek ortamda deneme; noindex |
-| **production** | Vercel Production (`main`) | Supabase projesi #2 (`benkimim-prod`, Free) | Supabase #2 bucket | Prod anahtarı, bütçe limitli | Canlı |
+| ~~**staging**~~ | ~~Vercel Preview~~ | `benkimim-staging` **duraklatıldı** (2026-12-06, kullanıcı kararı) | — | — | Kullanılmıyor (aşağıya bakın) |
+| **production** | Vercel Production (`main`) | Supabase `benkimim-prod` (Free) | `public-media` bucket | Prod anahtarı, bütçe limitli | Canlı |
 
-Staging ve production verileri **asla** paylaşılmaz; aynı veritabanı kullanılmaz.
+**Tek veritabanı (2026-12-06, kullanıcı kararı):** Supabase Free planda 2 aktif proje sınırı var ve biri kullanıcının başka projesine (`kararsizim`) ayrıldı; bu proje için yalnızca `benkimim-prod` aktif. `benkimim-staging` silinmedi, duraklatıldı (90 gün içinde geri açılabilir; veri yedeği `Documents\benkimim-backups\benkimim-staging-20261206-before-pause.json`). Sonuçları: Vercel Preview deploy'larının Preview env'i duraklatılmış staging'i gösterir → preview'lar DB'ye bağlanamaz, preview kontrolü yapılmaz. Değişiklikler lokalde (`config.settings.test` ile tüm testler + lokal önizleme) doğrulanır, sonra production'a çıkar. Production migration'ı her seferinde: kullanıcı onayı → `dumpdata` yedeği → `migrate` (session pooler) → push → smoke test; yalnızca geriye uyumlu ("genişlet/daralt") migration. Prod veritabanı asla test/deneme verisiyle doldurulmaz.
 
 ## 2. Vercel yapılandırması
 - **Algılama:** Vercel `manage.py`'yi bulur, `DJANGO_SETTINGS_MODULE` ve `WSGI_APPLICATION` üzerinden entrypoint'i belirler. Gerekirse `pyproject.toml` → `[tool.vercel] entrypoint = "config.wsgi:application"`.
@@ -79,14 +79,14 @@ Vercel'de değişkenler ortam bazlı (Production / Preview / Development) ayrı 
 ## 5. Migration süreci (kontrollü)
 1. Migration dosyası lokal üretilir, kodla birlikte PR'a girer, testler geçer.
 2. **Build sırasında veya istek sırasında migration çalıştırılmaz.**
-3. Staging: kullanıcı onayıyla, lokal makineden `DATABASE_URL_DIRECT` (staging) ile `python manage.py migrate`. Ardından preview deploy test edilir.
+3. ~~Staging: kullanıcı onayıyla, lokal makineden `DATABASE_URL_DIRECT` (staging) ile `python manage.py migrate`. Ardından preview deploy test edilir.~~ Staging duraklatıldı (2026-12-06); migration'lar lokalde denenir, sonra 4. adım.
 4. Production: onay → `pg_dump` yedeği → geriye uyumlu migration (önce kolonu ekle, kodu deploy et, sonra eski kolonu kaldır — "genişlet/daralt" deseni) → `migrate` → deploy → smoke test.
 5. Geri dönüş: kod için Vercel "Instant Rollback"; veri için yedekten geri yükleme veya ters migration (her migration için `migrate <app> <önceki>` denenmiş olmalı).
 6. `createcachetable` ve ilk superuser oluşturma da aynı kontrollü yolla, bir kez.
 
 ## 6. Deployment akışı
 ```
-feature branch → PR → (GitHub) testler + lint → Vercel Preview (staging DB) → manuel kontrol
+lokal: testler (`--settings=config.settings.test`) + lint + lokal önizleme → (staging duraklatıldı, Preview kullanılmıyor)
 → onay → merge main → Vercel Production → smoke test → PROJECT_STATUS güncelle
 ```
 - Claude Code commit/push/deploy işlemlerini yalnızca açık onayla yapar.

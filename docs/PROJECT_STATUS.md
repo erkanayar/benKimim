@@ -6,7 +6,7 @@
 - **Aktif faz:** Faz 7 — İçerik + yayın (başladı 2026-12-06)
 - **Durum:** A (içerik) ✓, B (kod) ✓, C (görseller) ✓ — `0ea725f` canlıda. Domain satın alınmayacak: yayın adresi `https://benkimim-three.vercel.app` (K4, 2026-12-06). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** G (`SEO_NOINDEX=false`, Search Console, sitemap, Lighthouse) → H. D ✓ canlı site `benkimim-prod`'a bağlı; E ✓ HSTS 1 yıl; F ✓ smoke test + rollback (2026-12-06).
+- **Sıradaki adım:** H (ilk hafta izleme planı + Faz 7 raporu). Search Console en sona ertelendi (kullanıcı kararı). Tek veritabanı: yalnızca `benkimim-prod`, staging duraklatıldı (2026-12-06). D ✓ canlı site `benkimim-prod`'a bağlı; E ✓ HSTS 1 yıl; F ✓ smoke test + rollback (2026-12-06).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -30,7 +30,7 @@ Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görse
 - [x] D. Supabase `benkimim-prod` (kararsizim duraklatılarak), bucket, Vercel Production env, prod migrate (onay), superuser, içerik yükleme (onay), yedek. Ayrıntı: aşağıda "Adım D".
 - [x] E. Yayın adresi `benkimim-three.vercel.app` (domain yok, K4 2026-12-06): `SITE_URL` zaten bu adres. HSTS: `.app` uzantısının tamamı tarayıcıların preload listesinde (hstspreload.org API, 2026-12-06: `benkimim-three.vercel.app` → `preloaded`, `preloadedDomain: app`) ve Vercel statik yanıtlarda zaten `max-age=63072000; includeSubDomains; preload` gönderiyor → kademeli artırımın koruduğu risk yok; kullanıcı kararıyla doğrudan `SECURE_HSTS_SECONDS=31536000` (Vercel Production, Config). `INCLUDE_SUBDOMAINS`/`PRELOAD` kapalı kalır (`vercel.app` bizim değil). Demo testler prod'da yok → arşivleme gereksiz.
 - [x] F. Smoke test (DEPLOYMENT §7), Vercel Instant Rollback denemesi, paylaşım kartı CORS (2026-12-06). Ayrıntı: aşağıda "Adım F". Açık: admin girişi + görsel yükleme (kullanıcı), gerçek iOS Safari/Android Chrome'da kart indirme.
-- [ ] G. `SEO_NOINDEX=false`, Search Console + sitemap, Lighthouse.
+- [~] G. ✓ `SEO_NOINDEX=false` canlıda (`42b91f3`, 2026-12-06): robots.txt `Disallow: /ara/ /sonuc/ /api/ /internal/` + `Sitemap:`; test/liste/ana sayfa `index, follow`, sonuç ve arama sayfaları `noindex, follow`; sitemap 22 adres. ✓ Search Console HTML etiketi desteği (`GOOGLE_SITE_VERIFICATION`, yalnızca ana sayfa; 2 yeni test, **309 geçti**). ✓ PageSpeed (Lighthouse 13.6, mobil, Moto G Power + yavaş 4G): ana sayfa ve `/test/hangi-kahve-tursun/` Performans/Erişilebilirlik/En İyi Uygulamalar/SEO **100/100/100/100**, LCP 1,5 sn, CLS 0, TBT 0 ms (anahtarsız PSI API'nin günlük kotası dolu → pagespeed.web.dev). **Ertelendi (kullanıcı kararı 2026-12-06, her şey bitince yapılacak):** Search Console mülkü (URL ön eki `https://benkimim-three.vercel.app/`) + HTML etiketi doğrulaması (kod → Vercel `GOOGLE_SITE_VERIFICATION` → deploy → "Doğrula") + sitemap gönderimi. Bekleyen: paylaşım hata ayıklayıcıları (WebP `og:image`).
 - [ ] H. İlk hafta izleme planı, Faz 7 raporu.
 - [ ] Kullanıcıda: hukukçu incelemesi (K14), 3–5 kişilik mobil kullanıcı testi.
 
@@ -445,6 +445,8 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 ## Karar kaydı
 | Tarih | Karar | Gerekçe | Durum |
 |---|---|---|---|
+| 2026-12-06 | Bu proje tek veritabanı kullanır: yalnızca `benkimim-prod`; `benkimim-staging` duraklatıldı (silinmedi, yedeği alındı). Preview/staging ortamı yok; değişiklikler lokalde doğrulanır, prod migrate onay + yedekle | Supabase Free 2 aktif proje sınırı; ikinci aktif proje kullanıcının `kararsizim` projesine ayrıldı (kullanıcı kararı) | **Kesin** |
+| 2026-12-06 | HSTS doğrudan 1 yıl (kademeli artırım yok) | `.app` tarayıcıların preload listesinde; kademenin koruduğu risk yok (kullanıcı kararı) | **Kesin** |
 | 2026-12-04 | Django 6.1.x + Python 3.14 (ilk öneri 3.13'tü) | Lokal venv 3.14; Django 6.1 ve Vercel 3.14'ü destekliyor | **Kesin** (kullanıcı kararı) |
 | 2026-12-04 | Tailwind v4, `@tailwindcss/cli` (npm), CDN yok | Resmi önerilen CLI; production'da derlenmiş CSS | Kesin |
 | 2026-12-04 | Supabase transaction pooler (6543), migration'lar session/direkt bağlantıyla | Serverless bağlantı yönetimi | Kesin |
