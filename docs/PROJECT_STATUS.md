@@ -40,7 +40,7 @@
 - [x] “Bu sonuç sana uydu mu?” geri bildirimi (2026-12-08, commit `ffd1457`): sonuç sayfasında iki düğme (Evet, uydu / Pek uymadı). Cevap sonuçta saklanır (`QuizAttempt.fit`), değiştirilebilir; her sonuç tipinde anonim toplamlar (`Outcome.fit_yes/fit_no`) sonuç silinse de kalır. Yalnızca sonucun sahibi cevaplar (oturum veya üye), CSRF, dakikada 20 cevap sınırı; JS olmadan da çalışır (form → 303 → `#geri-bildirim`). Admin: test listesinde "uydu mu?" sütunu (ör. "%75 uydu (4 cevap)"), sonuç tiplerinde ayrıntı.
   - Kod: `apps/quizzes/feedback.py`, `quizzes.0004`, `components/result_feedback.html`, `result.js`'e gönderme. Gizlilik politikasına madde + `pages.0008` (önceki taslağı taşıyan sayfayı değiştirir, tarihi 8 Aralık yapar).
   - Testler **394 geçti / 0 başarısız** (18 yeni); `ruff`, `makemigrations --check` temiz. Yerel tarayıcı (geçici SQLite): kaydetme, cevap değiştirme, sayfa yenilenince seçili durum, mobilde taşma yok, konsol hatası yok; sabit menü başlığı örtmesin diye `scroll-mt-24`.
-  - Prod: yedek `prod-2026-12-08-before-feedback.json` (1305 nesne; eski kodla alındı) → `pages.0008` + `quizzes.0004` → push → canlıda “Evet, uydu” seçildi, DB'de `fit=True`, İlkbahar 1/0; gizlilik sayfası "Son güncelleme: 8 Aralık 2026". Canlı denemeden 1 misafir sonucu kaldı (30 günde silinir; sayaçtaki 1 "uydu" kalır).
+  - Prod: yedek `prod-2026-12-08-before-feedback.json` (1305 nesne; eski kodla alındı) → `pages.0008` + `quizzes.0004` → push → canlıda “Evet, uydu” seçildi, DB'de `fit=True`, İlkbahar 1/0; gizlilik sayfası "Son güncelleme: 8 Aralık 2026". Deneme cevabı sonra geri alındı (sayaçlar 0); 1 misafir sonucu kaldı (30 günde silinir).
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
