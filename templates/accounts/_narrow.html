@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% comment %}Narrow card layout for sign-up, log-in and other short account forms.{% endcomment %}
+{% block content %}
+<div class="container-page max-w-md pt-8 pb-16 md:pt-12">
+  <h1 class="text-[1.75rem] md:text-[2.25rem]">{% block page_title %}{% endblock %}</h1>
+  {% block intro %}{% endblock %}
+  <div class="card mt-6 flex flex-col gap-5 p-6 md:p-8">{% block card %}{% endblock %}</div>
+  {% block after %}{% endblock %}
+</div>
+{% endblock %}

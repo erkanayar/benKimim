@@ -1,0 +1,11 @@
+{% load i18n %}{% autoescape off %}{% translate "Merhaba," %}
+
+{% translate "Bu e-posta adresiyle benkimim?'e yeniden üye olunmak istendi, ancak bu adresle zaten bir hesap var. Giriş yapabilir ya da parolanı unuttuysan sıfırlayabilirsin:" %}
+
+{{ login_url }}
+
+{% translate "Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; hesabında bir değişiklik yapılmadı." %}
+
+benkimim?
+{{ site_url }}
+{% endautoescape %}

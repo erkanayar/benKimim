@@ -245,9 +245,9 @@ class QuizAttempt(TimeStampedModel):
         related_name="attempts",
         verbose_name=_("sonuç tipi"),
     )
-    user = models.ForeignKey(
+    user = models.ForeignKey(  # a member's results go with their account
         settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
+        on_delete=models.CASCADE,
         null=True,
         blank=True,
         related_name="quiz_attempts",

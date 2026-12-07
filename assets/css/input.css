@@ -85,6 +85,12 @@
   .btn[aria-disabled="true"] {
     @apply cursor-not-allowed bg-brand-200 text-brand-800 shadow-none hover:bg-brand-200;
   }
+  .form-input {
+    @apply min-h-12 w-full rounded-2xl border-0 bg-surface px-4 text-ink-900 ring-2 ring-brand-200 placeholder:text-ink-600 focus:ring-brand-600 focus:outline-none aria-invalid:ring-pink-600;
+  }
+  .form-check {
+    @apply mt-0.5 size-5 shrink-0 accent-brand-600;
+  }
   .card {
     @apply rounded-card bg-surface shadow-soft;
   }

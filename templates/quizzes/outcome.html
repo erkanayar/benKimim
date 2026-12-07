@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block navbar %}{% include "components/navbar.html" with active="quizzes" only %}{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with active="quizzes" accounts_enabled=accounts_enabled only %}{% endblock %}
 {% block content %}
 <article class="container-page max-w-3xl pt-6 md:pt-10">
   {% blocktranslate with quiz=quiz.title asvar kicker %}“{{ quiz }}” sonucu{% endblocktranslate %}

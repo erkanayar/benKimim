@@ -1,0 +1,7 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Hesabın silindi" %}{% endblock %}
+{% block card %}
+<p>{% translate "Hesabın ve ona bağlı tüm verilerin silindi. Testleri üye olmadan çözmeye her zaman devam edebilirsin." %}</p>
+<a href="{% url 'catalog:home' %}" class="btn btn-primary w-full">{% translate "Ana sayfaya dön" %}</a>
+{% endblock %}

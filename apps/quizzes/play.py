@@ -158,8 +158,13 @@ def _answer_snapshot(quiz: Quiz, answers: dict[int, int]) -> list[dict]:
     return rows
 
 
-def complete_quiz(quiz: Quiz, version, answers: dict[int, int], client_key: str) -> QuizAttempt:
-    """Validate, score and store an attempt; bump the quiz's completion counter."""
+def complete_quiz(
+    quiz: Quiz, version, answers: dict[int, int], client_key: str, user=None
+) -> QuizAttempt:
+    """Validate, score and store an attempt; bump the quiz's completion counter.
+
+    A member's attempt is theirs and does not expire; a guest's lasts ATTEMPT_RETENTION_DAYS.
+    """
     check_answers(quiz, version, answers)
     try:
         result = engine.score(_snapshot(quiz), answers)
@@ -175,7 +180,10 @@ def complete_quiz(quiz: Quiz, version, answers: dict[int, int], client_key: str)
             outcome_snapshot=_result_snapshot(quiz, result),
             answers_hash=answers_hash(quiz, answers),
             client_key=client_key,
-            expires_at=timezone.now() + timedelta(days=settings.ATTEMPT_RETENTION_DAYS),
+            user=user,
+            expires_at=None
+            if user
+            else timezone.now() + timedelta(days=settings.ATTEMPT_RETENTION_DAYS),
         )
         Quiz.objects.filter(pk=quiz.pk).update(completion_count=F("completion_count") + 1)
     return attempt
@@ -188,12 +196,15 @@ def remember_attempt(session, attempt: QuizAttempt) -> None:
     session[SESSION_KEY] = owned[-SESSION_MAX_ATTEMPTS:]
 
 
-def owned_attempt(session, public_id) -> QuizAttempt | None:
+def owned_attempt(session, public_id, user=None) -> QuizAttempt | None:
+    """The attempt if this browser session made it or the signed-in member owns it."""
+    attempts = QuizAttempt.objects.filter(public_id=public_id)
     if str(public_id) not in session.get(SESSION_KEY, []):
-        return None
+        if user is None or not user.is_authenticated:
+            return None
+        attempts = attempts.filter(user=user)
     return (
-        QuizAttempt.objects.filter(public_id=public_id)
-        .exclude(expires_at__lt=timezone.now())
+        attempts.exclude(expires_at__lt=timezone.now())
         .select_related("quiz", "quiz__category")
         .first()
     )

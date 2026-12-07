@@ -24,7 +24,7 @@ class LegalPageTests(TestCase):
                 res = self.client.get(url)
                 self.assertContains(res, f"<title>{page.title} – benkimim?</title>", html=False)
                 self.assertContains(res, "<h1", count=1)
-                self.assertContains(res, "Son güncelleme: 6 Aralık 2026")
+                self.assertContains(res, "Son güncelleme: 7 Aralık 2026")
                 if kind != "cookies":  # every other page names the contact address
                     self.assertContains(res, 'href="mailto:support.erasoft@gmail.com"')
                 self.assertIn("public", res["Cache-Control"])
@@ -38,6 +38,26 @@ class LegalPageTests(TestCase):
         cookies = LegalPage.objects.get(kind="cookies").body
         self.assertIn("csrftoken", cookies)
         self.assertIn("sessionid", cookies)
+
+    def test_drafts_cover_membership(self):
+        # Must match apps/accounts: retention, deletion, e-mail processor, age statement.
+        pages = {page.kind: page.body for page in LegalPage.objects.all()}
+        for fact in ("7 gün", "Brevo", "13 yaşından büyü", "Hesabım", "Pazarlama e-postası"):
+            self.assertIn(fact, pages["privacy"])
+        for fact in ("Brevo", "kullanıcı adı", "hesap silinene kadar"):
+            self.assertIn(fact, pages["kvkk"])
+        self.assertIn("## Üyelik", pages["terms"])
+        self.assertIn("giriş yaptığında", pages["cookies"])
+
+    def test_membership_migration_keeps_pages_edited_in_admin(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("apps.pages.migrations.0003_membership_legal_texts")
+        LegalPage.objects.filter(kind="terms").update(body="Admin'de düzenlendi.")
+        migration.update(apps, None)
+        self.assertEqual(LegalPage.objects.get(kind="terms").body, "Admin'de düzenlendi.")
 
     def test_body_is_escaped_never_trusted_as_html(self):
         LegalPage.objects.filter(kind="terms").update(

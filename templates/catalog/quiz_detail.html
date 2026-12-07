@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block navbar %}{% include "components/navbar.html" with active="quizzes" only %}{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with active="quizzes" accounts_enabled=accounts_enabled only %}{% endblock %}
 {% block content %}
 <article class="container-page pt-6 pb-24 md:pt-10 md:pb-0">
   <nav aria-label="{% translate 'Konum' %}" class="text-sm font-semibold text-ink-600">
@@ -23,6 +23,7 @@
       <h1 class="mt-3 text-[1.75rem] md:text-[2.5rem]">{{ quiz.title }}</h1>
       <p class="mt-3 text-lg text-ink-600">{{ quiz.short_description }}</p>
       <div class="mt-4">{% include "components/quiz_meta.html" with quiz=quiz only %}</div>
+      {% if accounts_enabled %}<a href="{% url 'accounts:favorite' quiz.slug %}" class="btn btn-ghost mt-3 -ml-3 px-3">{% include "components/icon.html" with name="heart" only %}{% translate "Favorilere ekle" %}</a>{% endif %}
       <div class="fixed inset-x-0 bottom-0 z-20 border-t border-brand-100 bg-surface/95 p-3 backdrop-blur md:static md:mt-6 md:border-0 md:bg-transparent md:p-0">
         <a href="{% url 'quizzes:play' quiz.slug %}" class="btn btn-primary w-full md:w-auto">{% include "components/icon.html" with name="play" only %}{% translate "Teste başla" %}</a>
       </div>

@@ -1,0 +1,11 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.get_username %}Merhaba {{ name }},
+
+benkimim? hesabının e-posta adresini bu adresle değiştirmek için aşağıdaki bağlantıya tıkla (önce giriş yapmış olman gerekir):{% endblocktranslate %}
+
+{{ confirm_url }}
+
+{% translate "Bağlantı 3 gün geçerli. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin." %}
+
+benkimim?
+{{ site_url }}
+{% endautoescape %}

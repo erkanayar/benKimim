@@ -7,6 +7,7 @@ from django.conf import settings
 from django.contrib.sessions.models import Session
 from django.utils import timezone
 
+from apps.accounts.services import delete_unverified
 from apps.ai.models import AICacheEntry, AIQuotaCounter, AIUsage
 from apps.quizzes.models import QuizAttempt
 
@@ -28,11 +29,13 @@ def cleanup() -> dict[str, int]:
     ).delete()
     # Day counters are useless after the day; month counters are kept for ~2 months.
     ai_quota, _ = AIQuotaCounter.objects.filter(updated_at__lt=now - timedelta(days=62)).delete()
+    unverified = delete_unverified(now)
     return {
-        "attempts": attempts,  # AI comments go with their attempt (CASCADE)
+        "attempts": attempts,  # guests only (members' have no expiry); AI comments go too
         "sessions": sessions,
         "axes_attempts": lockouts,
         "ai_cache": ai_cache,
         "ai_usage": ai_usage,
         "ai_quota": ai_quota,
+        "unverified_users": unverified,
     }

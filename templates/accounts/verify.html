@@ -1,0 +1,7 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Hesabını doğrula" %}{% endblock %}
+{% block card %}
+<p>{% translate "Son bir adım: aşağıdaki düğmeye basınca hesabın açılır ve giriş yapmış olursun." %}</p>
+<form method="post">{% csrf_token %}<button type="submit" class="btn btn-primary w-full">{% translate "Hesabımı doğrula" %}</button></form>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Biraz bekle" %}{% endblock %}
+{% block card %}
+<p>{% translate "Çok fazla hatalı giriş denemesi yapıldı. Güvenliğin için bu hesaba girişi bir saatliğine durdurduk." %}</p>
+<a href="{% url 'accounts:password_reset' %}" class="btn btn-secondary w-full">{% translate "Parolamı unuttum" %}</a>
+{% endblock %}

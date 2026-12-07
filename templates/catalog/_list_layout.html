@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block navbar %}{% include "components/navbar.html" with active="quizzes" only %}{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with active="quizzes" accounts_enabled=accounts_enabled only %}{% endblock %}
 {% block content %}
 <div class="container-page pt-8 md:pt-12">
   {% block list_header %}{% endblock %}

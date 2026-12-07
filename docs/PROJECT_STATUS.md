@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 7 — İçerik + yayın (başladı 2026-12-06)
-- **Durum:** Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz onayı bekleniyor. Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
-- **Son güncelleme:** 2026-12-06
-- **Sıradaki adım:** Kullanıcı onayı (Faz 7 → Faz 8). Bu arada ilk hafta izleme planı (`docs/DEPLOYMENT.md` §10, 2026-12-06 → 2026-12-13) uygulanır. Tek veritabanı: yalnızca `benkimim-prod`, staging duraklatıldı.
+- **Aktif faz:** Faz 8 — Üyelik (başladı 2026-12-07)
+- **Durum:** Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
+- **Son güncelleme:** 2026-12-07
+- **Sıradaki adım:** Faz 8 açık kararları (K6 e-posta sağlayıcısı, K12 yaş politikası, kapsam). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -18,9 +18,27 @@
 | 4 Çözme + sonuç + paylaşım | ✅ Tamamlandı (onay 2026-12-05) | 2026-12-04 | 2026-12-05 | Aşağıda "Faz 4 raporu" |
 | 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
 | 6 Sağlamlaştırma | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 6 raporu" |
-| 7 İçerik + yayın | 🟢 Tamamlandı, onay bekliyor | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 7 raporu" |
-| 8 Üyelik | ⚪ | | | |
+| 7 İçerik + yayın | ✅ Tamamlandı (onay 2026-12-07) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 7 raporu" |
+| 8 Üyelik | 🟡 Devam ediyor | 2026-12-07 | | |
 | 9 Büyüme | ⚪ | | | |
+
+## Faz 8 görevleri
+Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
+- [ ] A. Brevo hesabı + gönderici doğrulama + SMTP anahtarı (kullanıcı); `.env` / Vercel env adları (`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL`).
+- [x] B. `accounts` app: kayıt (kullanıcı adı, e-posta, parola, 13+ beyanı, yasal metin onayı, honeypot + rate limit), e-posta doğrulama, giriş/çıkış (`django-axes`), parola sıfırlama (Django yerleşik view'ları).
+- [x] C. Profil, geçmiş sonuçlar (`QuizAttempt.user`), favoriler, misafir sonuçlarını sahiplenme, üye AI limiti (`AI_USER_DAILY_LIMIT`).
+- [x] D. Hesap + veri silme (self-servis), veri saklama ve cron'a etkisi.
+- **B–D notları (2026-12-07, lokal, commit edilmedi):**
+  - Kod: `apps/accounts/` (models, forms, services, views, urls, admin, tokens), 2 migration (`accounts.0001`, `accounts.0002` LOWER(email) unique index), `quizzes.0002` (`QuizAttempt.user` → CASCADE). Şablonlar `templates/accounts/` + 5 düz metin e-posta, `components/form_field.html`.
+  - Akış: kayıt → doğrulanmamış (inactive) hesap + doğrulama bağlantısı (3 gün, tek kullanımlık; GET yalnızca düğme gösterir, POST açar — e-posta tarayıcıları bağlantıya tıklasa da hesap açılmaz) → doğrulayınca otomatik giriş. Aynı e-postayla tekrar kayıtta yeni hesap açılmaz, sahibine bilgi e-postası gider; ekran aynı (hesap varlığı sızmaz). Honeypot + saatte 5 kayıt/yeniden gönderme/sıfırlama/e-posta değişikliği (istemci başına). Giriş kullanıcı adı veya e-postayla; doğrulanmamış hesaba ayrı mesaj + yeniden gönder bağlantısı (`AllowAllUsersModelBackend`, axes kilidine sayılmaz); 5 hatalı denemede 1 saat kilit (Türkçe sayfa).
+  - Misafir sonuçları giriş/doğrulamada hesaba geçer ve süresiz olur; üyenin sonucu başka cihazdan açılabilir, başkasınınki 404. Geçmiş (sayfalı, tek tek silme), favoriler (test sayfası CDN önbellekli olduğu için yalnızca `/hesap/favori/<slug>/` sayfasına bağlantı verir; menüdeki "Hesabım" bağlantısı herkese aynı), görünen ad, e-posta değişikliği (yeni adrese imzalı bağlantı), parola değişikliği/sıfırlama (Django yerleşik), hesap silme (parola + onay; staff hariç). Üye AI limiti `AI_USER_DAILY_LIMIT=5` (misafir istemci/oturum limitlerinin yerine). Cron 7 günde doğrulanmayan kayıtları siler (`unverified_users`).
+  - `ACCOUNTS_ENABLED`: `EMAIL_HOST` yoksa üyelik sayfaları "yakında" (503) gösterir, menüde bağlantı çıkmaz → kod Brevo ayarlanmadan da canlıya çıkabilir.
+  - Testler: 43 yeni (`apps/accounts/tests/`) + cron testi genişletildi → **352 geçti / 0 başarısız**; `ruff check`, `ruff format --check`, `check`, `makemigrations --check` temiz; `accounts.0002` geri alınıp yeniden uygulandı (lokal SQLite).
+  - Lokal tarayıcı (8010, konsol e-posta): misafir test çöz → sonuç sayfasında "üye ol/giriş yap" kutusu → kayıt → konsoldaki bağlantı → doğrula → "1 sonuç hesabına eklendi"; favori ekleme; 375 px'te taşma yok; konsol hatası yok; giriş yapmışken genel test sayfası `public, s-maxage=60` ve kişisel veri içermiyor; hesap silme → kullanıcı ve sonuçları DB'den silindi.
+  - Bulunan ve düzeltilen hata: doğrulanmamış hesap temizliği profili olmayan kullanıcıları (ör. `createsuperuser`) da silebiliyordu → `profile__isnull=False` + test.
+  - **Doğrulanmadı:** gerçek SMTP (Brevo) ile gönderim ve spam durumu; Postgres'te `accounts.0002` (yalnızca SQLite'ta denendi); e-posta şablonlarında `autoescape off` (düz metin e-posta, HTML değil).
+- [x] E. Yasal metin güncellemeleri (2026-12-07, lokal, commit edilmedi): Gizlilik (üyelik verileri, hesap e-postaları/pazarlama yok, giriş denemesi kaydı, saklama: hesap silinene kadar / doğrulanmayan 7 gün / denemeler 1 saat, Brevo alt işleyen, 13+ beyanı, self-servis silme), KVKK (veri kategorileri, amaç, Brevo aktarımı, saklama, başvuru), Kullanım Koşulları (yeni "Üyelik" bölümü), Çerez (csrftoken/sessionid girişte, `messages` çerezi), İletişim (self-servis silme). `pages.0003`: sayfa yalnızca 2026-12-06 taslağıyla birebir aynıysa (SHA-256) güncellenir, admin'de düzenlenmiş sayfaya dokunmaz; prod'daki 5 sayfa taslakla aynı (md5 karşılaştırması, 2026-12-07). Son güncelleme tarihi 7 Aralık 2026. Testler: **354 geçti**. **Hukukçu incelemesi (K14) hâlâ öneriliyor**; Brevo'nun tüzel kişi adı (Sendinblue SAS) ve saklama süresi `[DOĞRULA]`.
+- [ ] F. Lokal doğrulama → onayla prod migrate (`dumpdata` yedeği) → canlı smoke test → Faz 8 raporu.
 
 ## Faz 7 görevleri
 Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görseller → D production kurulumu → E domain + yayın → F smoke test + rollback denemesi → G SEO (noindex kaldırma, Search Console) → H izleme planı + rapor.
@@ -493,6 +511,9 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 ## Karar kaydı
 | Tarih | Karar | Gerekçe | Durum |
 |---|---|---|---|
+| 2026-12-07 | K6: e-posta sağlayıcısı **Brevo** (ücretsiz plan, 300 e-posta/gün, SMTP); Django'nun yerleşik SMTP backend'i, yeni paket yok | AB (Fransa) şirketi, ücretsiz, kredi kartı yok; ücretsiz planda e-postalarda "Sent with Brevo" rozeti | **Kesin** |
+| 2026-12-07 | K12 (geçici): üyelikte "13 yaşından büyüğüm" beyan kutusu, doğum tarihi istenmez; misafir kullanımda yaş sorulmaz | Veri minimizasyonu; hukukçu görüşüyle güncellenecek | **Geçici** |
+| 2026-12-07 | Faz 7 onaylandı; ilk hafta izleme beklenmeden Faz 8'e geçildi (izleme arka planda sürer). Faz 8 tam kapsam | Trafik düşük, bir hafta beklemek yeni bilgi getirmez (kullanıcı kararı) | **Kesin** |
 | 2026-12-06 | Bu proje tek veritabanı kullanır: yalnızca `benkimim-prod`; `benkimim-staging` duraklatıldı (silinmedi, yedeği alındı). Preview/staging ortamı yok; değişiklikler lokalde doğrulanır, prod migrate onay + yedekle | Supabase Free 2 aktif proje sınırı; ikinci aktif proje kullanıcının `kararsizim` projesine ayrıldı (kullanıcı kararı) | **Kesin** |
 | 2026-12-06 | HSTS doğrudan 1 yıl (kademeli artırım yok) | `.app` tarayıcıların preload listesinde; kademenin koruduğu risk yok (kullanıcı kararı) | **Kesin** |
 | 2026-12-04 | Django 6.1.x + Python 3.14 (ilk öneri 3.13'tü) | Lokal venv 3.14; Django 6.1 ve Vercel 3.14'ü destekliyor | **Kesin** (kullanıcı kararı) |

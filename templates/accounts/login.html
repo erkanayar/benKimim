@@ -1,0 +1,16 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Giriş yap" %}{% endblock %}
+{% block card %}
+<form method="post" class="flex flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" with form=form only %}
+  {% for error in form.non_field_errors.as_data %}{% if error.code == "inactive" %}<a href="{% url 'accounts:resend' %}" class="btn btn-secondary w-full">{% translate "Doğrulama bağlantısını yeniden gönder" %}</a>{% endif %}{% endfor %}
+  {% include "components/form_field.html" with field=form.username only %}
+  {% include "components/form_field.html" with field=form.password only %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn btn-primary w-full">{% translate "Giriş yap" %}</button>
+  <p class="text-links text-center text-sm"><a href="{% url 'accounts:password_reset' %}">{% translate "Parolamı unuttum" %}</a></p>
+</form>
+{% endblock %}
+{% block after %}<p class="text-links mt-6 text-center text-ink-600">{% translate "Hesabın yok mu?" %} <a href="{% url 'accounts:signup' %}">{% translate "Üye ol" %}</a></p>{% endblock %}

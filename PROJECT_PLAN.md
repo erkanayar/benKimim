@@ -216,13 +216,13 @@ Sonuç sayfasında "Sonuçlarını kaydet" → kayıt → e-posta doğrulama →
 | K3 | Bölge | Supabase: `eu-central-1` (Frankfurt); Vercel function bölgesi: `fra1`. Türkiye'ye yakın, aynı bölgede düşük gecikme. |
 | K4 | Domain | **Karar (2026-12-06, güncellendi):** Domain satın alınmaz; yayın Vercel'in ücretsiz adresiyle: `https://benkimim-three.vercel.app` (`benkimim.vercel.app` başkasına ait). Sonradan domain alınırsa Vercel'e eklenir, bu adres yönlendirilir. |
 | K5 | Marka adı | **Karar:** Her yerde **benkimim?** kullanılır ("Testora" kullanılmaz). |
-| K6 | E-posta sağlayıcısı (Faz 8) | SMTP destekli, AB veri merkezi sunan bir transactional servis; seçim Faz 8 başında. |
+| K6 | E-posta sağlayıcısı (Faz 8) | **Karar (2026-12-07): Brevo** ücretsiz plan (300 e-posta/gün, SMTP), Django yerleşik SMTP backend'i; yeni paket yok. Ücretsiz planda e-postalarda Brevo rozeti var. |
 | K7 | AI modeli | **Karar:** `OPENAI_MODEL` env değişkeni; en ucuz uygun model sınıfı ("nano" öncelikli). Faz 5'te çok sınırlı sayıda istekle kalite/maliyet denemesi. |
 | K8 | AI bütçesi | **Karar:** Toplam OpenAI kredisi 4 USD → modeli minimumda kullan. Aylık tavan 1 USD, günlük 30 yeni AI üretimi, istemci (IP-hash) günde 2, oturum günde 2. Önbellekten gelen yorumlar limite sayılmaz. OpenAI panelinde proje bütçesine sert limit kullanıcı tarafından konur. Faz 5 ölçümlerine göre güncellenir. |
 | K9 | Yerel geliştirme veritabanı | **Karar:** SQLite; Postgres'e özgü davranışlar Supabase staging üzerinde doğrulanır. |
 | K10 | Admin URL'si | Tahmin edilmesi zor bir yol (ör. `/yonetim-xxxx/`), env'den okunur. |
 | K11 | Analitik | MVP'de çerez kullanmayan, sunucu taraflı basit sayaçlar (çözülme sayısı vb.). 3. taraf analitik Faz 9'da, onay mekanizmasıyla. |
-| K12 | Yaş politikası | `[HUKUK]` Misafir kullanımda yaş sorulmaz; üyelikte politika hukukçu görüşüyle belirlenir. |
+| K12 | Yaş politikası | `[HUKUK]` Misafir kullanımda yaş sorulmaz. **Geçici karar (2026-12-07):** üyelikte "13 yaşından büyüğüm" beyan kutusu, doğum tarihi istenmez; hukukçu görüşüyle güncellenir. |
 | K13 | Admin 2FA (öneri, Faz 6) | `django-otp` + TOTP ile admin iki adımlı doğrulama; Faz 7'de gerçek içerik yayına girmeden önce, yeni paket onayıyla. Gerekçe ve seçenekler: `docs/SECURITY_PRIVACY.md` §11. **Karar (2026-12-06): kod eklendi (`django-otp`), ancak kullanıcı kararıyla şimdilik kapalı** (`ADMIN_OTP_REQUIRED=false`); yalnızca parola + `django-axes`. Gerektiğinde env ile açılır. |
 | K14 | Hukukçu incelemesi (öneri, Faz 6) | Yasal taslaklar ve `docs/SECURITY_PRIVACY.md` §9.1'deki 9 soru Faz 7 yayınından önce bir hukukçuya sorulmalı. **Karar (2026-12-06): sorulur**; mümkün olmazsa risk kabulüyle taslaklarla yayın. |
 

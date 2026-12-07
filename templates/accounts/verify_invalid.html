@@ -1,0 +1,8 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Bağlantı geçersiz" %}{% endblock %}
+{% block card %}
+<p>{% translate "Bu doğrulama bağlantısı geçersiz, süresi dolmuş ya da daha önce kullanılmış. Hesabın zaten doğrulandıysa giriş yapabilirsin." %}</p>
+<a href="{% url 'accounts:login' %}" class="btn btn-primary w-full">{% translate "Giriş yap" %}</a>
+<a href="{% url 'accounts:resend' %}" class="btn btn-secondary w-full">{% translate "Yeni bağlantı iste" %}</a>
+{% endblock %}

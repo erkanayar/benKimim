@@ -31,3 +31,6 @@ AXES_VERBOSE = False
 
 CLIENT_KEY_SALT = "test-salt"
 CRON_SECRET = "test-cron-secret"
+
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+ACCOUNTS_ENABLED = True

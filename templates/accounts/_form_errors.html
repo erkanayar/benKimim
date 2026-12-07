@@ -1,0 +1,2 @@
+{% comment %}Params: form. Errors that belong to no single field.{% endcomment %}
+{% for error in form.non_field_errors %}{% include "components/alert.html" with level="error" text=error only %}{% endfor %}

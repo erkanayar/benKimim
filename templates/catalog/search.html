@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block navbar %}{% include "components/navbar.html" with active="search" only %}{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with active="search" accounts_enabled=accounts_enabled only %}{% endblock %}
 {% block content %}
 <div class="container-page pt-8 md:pt-12">
   <h1 class="text-[1.75rem] md:text-[2.5rem]">{% if query %}{% blocktranslate %}“{{ query }}” için sonuçlar{% endblocktranslate %}{% else %}{% translate "Test ara" %}{% endif %}</h1>

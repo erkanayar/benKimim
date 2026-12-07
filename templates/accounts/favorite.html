@@ -1,0 +1,17 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Favoriler" %}{% endblock %}
+{% block card %}
+<p class="text-lg font-bold">{{ quiz.title }}</p>
+<p class="text-ink-600">{% if is_favorite %}{% translate "Bu test favorilerinde." %}{% else %}{% translate "Bu test henüz favorilerinde değil." %}{% endif %}</p>
+<form method="post" class="flex flex-col gap-3">
+  {% csrf_token %}
+  {% if is_favorite %}
+  <input type="hidden" name="action" value="remove"><button type="submit" class="btn btn-secondary w-full">{% translate "Favorilerden çıkar" %}</button>
+  {% else %}
+  <input type="hidden" name="action" value="add"><button type="submit" class="btn btn-primary w-full">{% include "components/icon.html" with name="heart" only %}{% translate "Favorilere ekle" %}</button>
+  {% endif %}
+</form>
+<a href="{% url 'catalog:quiz_detail' quiz.slug %}" class="btn btn-ghost w-full">{% translate "Teste dön" %}</a>
+{% endblock %}
+{% block after %}<p class="text-links mt-6 text-center"><a href="{% url 'accounts:favorites' %}">{% translate "Tüm favorilerim" %}</a></p>{% endblock %}

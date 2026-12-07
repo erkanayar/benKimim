@@ -67,12 +67,14 @@ AI_MONTHLY_BUDGET_USD=
 AI_DAILY_REQUEST_LIMIT=
 AI_CLIENT_DAILY_LIMIT=
 AI_SESSION_DAILY_LIMIT=
+AI_USER_DAILY_LIMIT=           # üye günlük AI limiti (Faz 8, varsayılan 5)
 AI_PRICE_INPUT_PER_MTOK=
 AI_PRICE_OUTPUT_PER_MTOK=
 CLIENT_KEY_SALT=               # IP HMAC tuzu
 CRON_SECRET=
-# Faz 8
-EMAIL_HOST= EMAIL_PORT= EMAIL_HOST_USER= EMAIL_HOST_PASSWORD= DEFAULT_FROM_EMAIL=
+# Faz 8 (K6: Brevo SMTP; EMAIL_HOST=smtp-relay.brevo.com, EMAIL_PORT=587)
+EMAIL_HOST= EMAIL_PORT= EMAIL_HOST_USER= EMAIL_HOST_PASSWORD (Secret)= DEFAULT_FROM_EMAIL=
+ACCOUNTS_ENABLED=              # boş: EMAIL_HOST varsa açık; yasal metinler güncellenmeden false tutulabilir
 ```
 Vercel'de değişkenler ortam bazlı (Production / Preview / Development) ayrı girilir. Lokal: `.env` (gitignore'da).
 

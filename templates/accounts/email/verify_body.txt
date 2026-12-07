@@ -1,0 +1,11 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.get_username %}Merhaba {{ name }},
+
+benkimim? hesabını açmak için aşağıdaki bağlantıya tıkla:{% endblocktranslate %}
+
+{{ verify_url }}
+
+{% translate "Bağlantı 3 gün geçerli. Bu hesabı sen açmadıysan bu e-postayı yok sayabilirsin; doğrulanmayan hesaplar 7 gün içinde silinir." %}
+
+benkimim?
+{{ site_url }}
+{% endautoescape %}

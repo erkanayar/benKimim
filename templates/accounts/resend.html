@@ -1,0 +1,11 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Doğrulama bağlantısı" %}{% endblock %}
+{% block card %}
+<form method="post" class="flex flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" with form=form only %}
+  {% include "components/form_field.html" with field=form.email only %}
+  <button type="submit" class="btn btn-primary w-full">{% translate "Yeniden gönder" %}</button>
+</form>
+{% endblock %}

@@ -20,6 +20,7 @@ def robots_txt(request):
             "Disallow: /sonuc/",
             "Disallow: /api/",
             "Disallow: /internal/",
+            "Disallow: /hesap/",
             "",
             f"Sitemap: {absolute_url(reverse('seo:sitemap'))}",
         ]

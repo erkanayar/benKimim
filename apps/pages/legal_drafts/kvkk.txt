@@ -6,21 +6,23 @@ Erkan Ayar (gerçek kişi). İletişim: support.erasoft@gmail.com
 ## İşlenen kişisel veriler
 - İşlem güvenliği verileri: tarayıcına yerleştirilen oturum kimliği, IP adresinden her gün değişen bir anahtarla üretilen tek yönlü kod (IP adresinin kendisi saklanmaz), barındırma sağlayıcılarının teknik kayıtları.
 - Test verileri: bir testte seçtiğin cevaplar, hesaplanan sonuç ve istersen sana özel hazırlanan yorum.
-Ad, soyad, e-posta, telefon, yaş veya konum gibi kimlik ya da iletişim bilgisi toplanmaz.
+- Üye olursan kimlik ve iletişim verileri: kullanıcı adı, e-posta adresi, isteğe bağlı görünen ad; müşteri işlem verileri: kaydedilen sonuçlar, favori testler, "13 yaşından büyüğüm" beyanının ve koşulların kabul zamanı, e-posta doğrulama zamanı; işlem güvenliği verileri: şifrelenmiş parola (geri döndürülemez), hatalı giriş denemelerinde kullanıcı adı ve IP adresi.
+Üye olmadan kullanımda ad, soyad, e-posta, telefon, yaş veya konum gibi kimlik ya da iletişim bilgisi toplanmaz. Üyelikte de doğum tarihi, telefon veya konum istenmez.
 
 ## İşleme amaçları
 - Testleri çözmeni sağlamak, sonucunu hesaplamak ve göstermek.
 - İstediğinde sonucuna özel yorum hazırlamak.
+- Üyelik hesabını açmak ve yönetmek, sonuçlarını ve favorilerini saklamak, hesapla ilgili e-postaları (doğrulama, parola sıfırlama, e-posta değişikliği) göndermek.
 - Kötüye kullanımı önlemek, kullanım sınırlarını uygulamak, bilgi güvenliğini sağlamak.
 
 ## Hukuki sebepler ve toplama yöntemi
 Veriler, sitede yaptığın işlemler sırasında otomatik yollarla (tarayıcın ve sunucularımız aracılığıyla) toplanır. Hukuki sebepler: bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (KVKK m.5/2-c) ve temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaatimiz (KVKK m.5/2-f).
 
 ## Aktarım
-Veriler, hizmetin sunulması amacıyla barındırma ve altyapı sağlayıcılarımıza aktarılır: Vercel Inc. (sunucu bölgesi Almanya, şirket ABD merkezli), Supabase Inc. (veri merkezi Almanya). "Sana özel yorum" istediğinde testin adı, sonucun, özellik puanların ve cevaplarının metni, kimliğin ve IP adresin olmadan OpenAI'a (ABD) aktarılır. Yurt dışına aktarımlar KVKK m.9 kapsamında değerlendirilir.
+Veriler, hizmetin sunulması amacıyla barındırma ve altyapı sağlayıcılarımıza aktarılır: Vercel Inc. (sunucu bölgesi Almanya, şirket ABD merkezli), Supabase Inc. (veri merkezi Almanya). "Sana özel yorum" istediğinde testin adı, sonucun, özellik puanların ve cevaplarının metni, kimliğin ve IP adresin olmadan OpenAI'a (ABD) aktarılır. Üyeysen hesap e-postalarının gönderimi için e-posta adresin ve e-postanın içeriği Brevo'ya (Sendinblue SAS, Fransa) aktarılır. Yurt dışına aktarımlar KVKK m.9 kapsamında değerlendirilir.
 
 ## Saklama süreleri
-Test cevapları ve sonuç 30 gün, oturum kaydı en fazla 14 gün saklanır; süre dolunca otomatik silinir. Ayrıntılar Gizlilik Politikası'ndadır.
+Üye olmadan çözülen testlerin cevapları ve sonucu 30 gün, oturum kaydı en fazla 14 gün saklanır; süre dolunca otomatik silinir. Üyelik verileri hesap silinene kadar saklanır; hesabını "Hesabım" sayfasından istediğin an silebilirsin. E-postası doğrulanmayan kayıtlar 7 gün sonra silinir. Ayrıntılar Gizlilik Politikası'ndadır.
 
 ## Hakların (KVKK m.11)
 - Kişisel verilerinin işlenip işlenmediğini öğrenme,
@@ -34,4 +36,4 @@ Test cevapları ve sonuç 30 gün, oturum kaydı en fazla 14 gün saklanır; sü
 - Kanuna aykırı işleme nedeniyle zarara uğraman hâlinde zararın giderilmesini talep etme.
 
 ## Başvuru
-Başvurunu, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak yazılı olarak veya support.erasoft@gmail.com adresine e-posta ile iletebilirsin. Kayıtlar kimliğinle eşleşmediği için, ilgili sonuç sayfasının bağlantısını eklemen kaydı bulmamızı sağlar. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+Başvurunu, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak yazılı olarak veya support.erasoft@gmail.com adresine e-posta ile iletebilirsin. Üyeysen başvurunu hesabına kayıtlı e-posta adresinden göndermen kimliğini doğrulamamızı kolaylaştırır. Üye değilsen kayıtlar kimliğinle eşleşmediği için, ilgili sonuç sayfasının bağlantısını eklemen kaydı bulmamızı sağlar. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.

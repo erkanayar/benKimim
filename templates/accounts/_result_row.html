@@ -1,0 +1,10 @@
+{% load i18n %}{% comment %}Params: attempt, can_delete. One saved result.{% endcomment %}
+<li class="flex flex-wrap items-center justify-between gap-3 py-4">
+  <div class="min-w-0">
+    <a href="{% url 'quizzes:result' attempt.public_id %}" class="font-bold text-brand-700 underline underline-offset-4">{{ attempt.outcome_snapshot.outcome.title }}</a>
+    <p class="text-sm text-ink-600">{{ attempt.quiz.title }} · <time datetime="{{ attempt.created_at|date:'c' }}">{{ attempt.created_at|date:"j F Y" }}</time></p>
+  </div>
+  {% if can_delete %}
+  <form method="post" action="{% url 'accounts:delete_result' attempt.public_id %}">{% csrf_token %}<button type="submit" class="btn btn-ghost min-h-11 px-4 text-sm">{% translate "Sil" %}<span class="sr-only">: {{ attempt.quiz.title }}</span></button></form>
+  {% endif %}
+</li>

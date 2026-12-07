@@ -128,9 +128,10 @@ Site adı, slogan, iletişim e-postası, sosyal hesaplar, duyuru şeridi, bakım
 Admin 2FA cihazları (paket tabloları; migration'lar paketle gelir). Yalnızca staff kullanıcılar için; gizli anahtar ve yedek kodlar DB'de düz saklanır (paketin tasarımı) → DB erişimi olan bu anahtarlara erişir; Data API kapalı olduğundan dışarıya açık değil. Kullanıcı silinince cihazları da silinir.
 
 ### Faz 8: accounts.Profile, accounts.Favorite
-- `Profile`: `user` OneToOne, `display_name`, `avatar` (ops.), `marketing_consent` (varsayılan False).
-- `Favorite`: `user` FK, `quiz` FK, `unique(user, quiz)`.
-- `User.email` için büyük/küçük harf duyarsız unique kısıt (`Lower("email")`).
+- `Profile` (kayıtta oluşur; `createsuperuser` ile açılanlarda yok): `user` OneToOne CASCADE, `display_name` (≤ 40, ops.), `age_confirmed_at` ("13 yaşından büyüğüm" beyanı, K12 geçici; doğum tarihi tutulmaz), `terms_accepted_at`, `email_verified_at` (null = doğrulanmamış). Plandaki `avatar` ve `marketing_consent` eklenmedi (kullanılmayacak veri; pazarlama e-postası yok).
+- `Favorite`: `user` FK CASCADE, `quiz` FK CASCADE, `created_at`, `unique(user, quiz)`.
+- `auth_user` için `LOWER(email)` üzerinde kısmi unique index (`email <> ''`), `accounts.0002` RunSQL ile (User modeli Django'nun; SQLite + Postgres).
+- `QuizAttempt.user`: `SET_NULL` → **`CASCADE`** (`quizzes.0002`; DB'de değişiklik yok, Django tarafında): üye silinince sonuçları ve AI yorumları da silinir. Üye sonuçlarında `expires_at = NULL` (süresiz); misafir sonucu girişte/doğrulamada üyeye geçince de `NULL` olur.
 
 ## 3. Veri saklama ve silme
 | Veri | Saklama | Mekanizma |
@@ -140,7 +141,8 @@ Admin 2FA cihazları (paket tabloları; migration'lar paketle gelir). Yalnızca 
 | AIUsage | 13 ay (istatistik), kişisel veri içermez | cron |
 | AIQuotaCounter | 2 ay | cron |
 | AICacheEntry | Son kullanımdan 90 gün | cron |
-| Üye verileri | Hesap silinene kadar | Faz 8 hesap silme → User CASCADE; attempt'ler silinir |
+| Üye verileri | Hesap silinene kadar | Self-servis hesap silme (`/hesap/sil/`, parola ile) → attempt'ler + AI yorumları + favoriler + profil + User; tek sonuç da silinebilir |
+| Doğrulanmamış kayıt | 7 gün | Günlük cron (`UNVERIFIED_ACCOUNT_DAYS`; yalnızca profili olan, staff olmayan, hiç giriş yapmamış hesaplar) |
 | Cache tablosu | TTL | Django |
 
 ## 4. Bağlantı ve performans notları

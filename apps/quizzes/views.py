@@ -57,7 +57,9 @@ def complete_quiz(request, slug):
                 "rate_limited", _("Çok hızlı gidiyorsun. Bir dakika sonra tekrar dene.")
             )
         answers = play.parse_answers(request.POST)
-        attempt = play.complete_quiz(quiz, request.POST.get("version"), answers, key)
+        attempt = play.complete_quiz(
+            quiz, request.POST.get("version"), answers, key, user=_member(request)
+        )
     except play.SubmissionError as exc:
         status = 429 if exc.code == "rate_limited" else 400
         if _wants_json(request):
@@ -77,6 +79,10 @@ def complete_quiz(request, slug):
     return response
 
 
+def _member(request):
+    return request.user if request.user.is_authenticated else None
+
+
 def _safe_answers(data) -> dict[int, int]:
     try:
         return play.parse_answers(data)
@@ -87,7 +93,7 @@ def _safe_answers(data) -> dict[int, int]:
 @never_cache
 @require_safe
 def result(request, public_id):
-    attempt = play.owned_attempt(request.session, public_id)
+    attempt = play.owned_attempt(request.session, public_id, request.user)
     if attempt is None:
         raise Http404
     quiz = attempt.quiz

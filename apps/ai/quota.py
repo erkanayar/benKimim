@@ -20,20 +20,32 @@ def _session_tag(session_key: str | None) -> str:
     return hashlib.sha256((session_key or "none").encode()).hexdigest()[:32]
 
 
-def scopes(client_key: str, session_key: str | None) -> dict[str, str]:
+def scopes(client_key: str, session_key: str | None, user_id: int | None = None) -> dict[str, str]:
     today = timezone.localdate()
     day = today.isoformat()
-    return {
+    names = {
         "global_day": f"global:day:{day}",
         "global_month": f"global:month:{today:%Y-%m}",
-        "client_day": f"client:{client_key}:day:{day}",
-        "session_day": f"session:{_session_tag(session_key)}:day:{day}",
     }
+    # Members have one personal daily limit; guests are limited per client and session.
+    if user_id is not None:
+        names["user_day"] = f"user:{user_id}:day:{day}"
+    else:
+        names["client_day"] = f"client:{client_key}:day:{day}"
+        names["session_day"] = f"session:{_session_tag(session_key)}:day:{day}"
+    return names
 
 
-def exceeded(client_key: str, session_key: str | None) -> str | None:
+PERSONAL_LIMITS = {
+    "user_day": "AI_USER_DAILY_LIMIT",
+    "client_day": "AI_CLIENT_DAILY_LIMIT",
+    "session_day": "AI_SESSION_DAILY_LIMIT",
+}
+
+
+def exceeded(client_key: str, session_key: str | None, user_id: int | None = None) -> str | None:
     """Name of the first limit that is used up, or None."""
-    names = scopes(client_key, session_key)
+    names = scopes(client_key, session_key, user_id)
     rows = {row.scope: row for row in AIQuotaCounter.objects.filter(scope__in=names.values())}
 
     def count(name):
@@ -43,11 +55,10 @@ def exceeded(client_key: str, session_key: str | None) -> str | None:
     month = rows.get(names["global_month"])
     if month and month.cost_usd >= Decimal(str(settings.AI_MONTHLY_BUDGET_USD)):
         return "global_month"
-    limits = {
-        "global_day": settings.AI_DAILY_REQUEST_LIMIT,
-        "client_day": settings.AI_CLIENT_DAILY_LIMIT,
-        "session_day": settings.AI_SESSION_DAILY_LIMIT,
-    }
+    limits = {"global_day": settings.AI_DAILY_REQUEST_LIMIT}
+    for name, setting in PERSONAL_LIMITS.items():
+        if name in names:
+            limits[name] = getattr(settings, setting)
     for name, limit in limits.items():
         if count(name) >= limit:
             return name
@@ -61,21 +72,19 @@ def _bump(scope: str, count: int = 0, cost: Decimal = Decimal(0)) -> None:
     )
 
 
-def reserve(client_key: str, session_key: str | None) -> None:
-    names = scopes(client_key, session_key)
-    for name in ("global_day", "global_month", "client_day", "session_day"):
-        _bump(names[name], count=1)
+def reserve(client_key: str, session_key: str | None, user_id: int | None = None) -> None:
+    for scope in scopes(client_key, session_key, user_id).values():
+        _bump(scope, count=1)
 
 
-def release(client_key: str, session_key: str | None) -> None:
+def release(client_key: str, session_key: str | None, user_id: int | None = None) -> None:
     """Give back the person's daily slot after a failed call (not their fault).
 
     The global day count and the cost stay, so an outage cannot burn the budget unseen.
     """
-    names = scopes(client_key, session_key)
-    AIQuotaCounter.objects.filter(
-        scope__in=[names["client_day"], names["session_day"]], count__gt=0
-    ).update(count=F("count") - 1)
+    names = scopes(client_key, session_key, user_id)
+    personal = [scope for name, scope in names.items() if name in PERSONAL_LIMITS]
+    AIQuotaCounter.objects.filter(scope__in=personal, count__gt=0).update(count=F("count") - 1)
 
 
 def add_cost(cost: Decimal) -> None:

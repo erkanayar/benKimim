@@ -1,0 +1,14 @@
+{% comment %}Params: field (bound form field). Label, input, help text and errors with ARIA links.{% endcomment %}
+{% if field.widget_type == "checkbox" %}
+<div class="flex flex-col gap-1">
+  <label for="{{ field.id_for_label }}" class="flex items-start gap-3 font-semibold text-ink-900">{{ field }}<span>{{ field.label }}</span></label>
+  {% if field.errors %}<p id="{{ field.auto_id }}_error" class="text-sm font-semibold text-pink-700">{{ field.errors|join:" " }}</p>{% endif %}
+</div>
+{% else %}
+<div class="flex flex-col gap-1.5">
+  <label for="{{ field.id_for_label }}" class="font-bold text-ink-900">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<p id="{{ field.auto_id }}_helptext" class="text-sm text-ink-600">{{ field.help_text }}</p>{% endif %}
+  {% if field.errors %}<p id="{{ field.auto_id }}_error" class="text-sm font-semibold text-pink-700">{{ field.errors|join:" " }}</p>{% endif %}
+</div>
+{% endif %}

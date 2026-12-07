@@ -10,6 +10,16 @@
     {% include "components/share_panel.html" with share_url=share_url share_text=share_text card=card only %}
   </div>
 
+  {% if accounts_enabled and not user.is_authenticated %}
+  <aside class="card mt-6 flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between" aria-label="{% translate 'Sonucunu sakla' %}">
+    <p class="text-ink-900">{% translate "Sonucun 30 gün sonra silinir. Üye olursan ya da giriş yaparsan hesabında saklanır." %}</p>
+    <div class="flex shrink-0 gap-2">
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary px-5">{% translate "Üye ol" %}</a>
+      <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn btn-secondary px-5">{% translate "Giriş yap" %}</a>
+    </div>
+  </aside>
+  {% endif %}
+
   <div class="mt-6 flex flex-col gap-6">
     {% if ai %}{% include "components/ai_panel.html" with ai=ai attempt=attempt csrf_token=csrf_token only %}{% endif %}
     {% if result.outcome.long_description %}<section aria-labelledby="aciklama" class="card p-6 md:p-8">

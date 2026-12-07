@@ -7,6 +7,13 @@ benkimim?, kendini keşfetmeyi eğlenceli hale getiren, tamamen ücretsiz bir on
 - Testler eğlence ve kendini keşif amaçlıdır. Bilimsel ölçüm, psikolojik tanı, sağlık, hukuki, mali ya da kariyer danışmanlığı yerine geçmez.
 - Sonuçlara dayanarak önemli kararlar almamanı öneririz. Destek ihtiyacın varsa bir uzmana başvur.
 
+## Üyelik
+- Üyelik isteğe bağlı ve ücretsizdir. Üye olmak için 13 yaşından büyük olman gerekir.
+- Kayıtta doğru bir e-posta adresi vermeli ve adresini doğrulamalısın. E-postası 7 gün içinde doğrulanmayan kayıtlar silinir.
+- Hesabının ve parolanın güvenliğinden sen sorumlusun; parolanı kimseyle paylaşma.
+- Başkasının adını taşıyan, yanıltıcı veya rahatsız edici kullanıcı adları kullanılamaz.
+- Hesabını "Hesabım" sayfasından istediğin an silebilirsin. Bu koşullara aykırı kullanımda hesap askıya alınabilir veya silinebilir.
+
 ## Yapay zekâ ile hazırlanan yorumlar
 "Sana özel yorum" isteğe bağlıdır ve yapay zekâ (OpenAI) tarafından otomatik hazırlanır. Yorum, testin hesapladığı sonucu değiştirmez. Otomatik üretildiği için hatalı, eksik veya beklenmedik ifadeler içerebilir; yorumu bir uzman görüşü olarak değerlendirme. Yorum hizmeti günlük sınırlara bağlıdır ve her zaman kullanılamayabilir.
 

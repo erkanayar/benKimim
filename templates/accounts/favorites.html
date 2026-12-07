@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="container-page pt-8 pb-16 md:pt-12">
+  <p class="text-links text-sm"><a href="{% url 'accounts:dashboard' %}">{% translate "Hesabım" %}</a></p>
+  <h1 class="mt-2 text-[1.75rem] md:text-[2.5rem]">{% translate "Favorilerim" %}</h1>
+  {% if page_obj.object_list %}
+  <div class="mt-6">{% include "components/quiz_grid.html" with quizzes=page_obj.object_list only %}</div>
+  {% include "components/pagination.html" with page_obj=page_obj only %}
+  {% else %}
+  <div class="mt-6">{% translate "Henüz favorin yok" as empty_title %}{% translate "Bir testin sayfasında “Favorilere ekle”ye bastığında burada görünür." as empty_text %}{% translate "Testlere göz at" as cta %}{% url 'catalog:quiz_list' as list_url %}{% include "components/empty_state.html" with title=empty_title text=empty_text cta_href=list_url cta_label=cta only %}</div>
+  {% endif %}
+</div>
+{% endblock %}

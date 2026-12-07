@@ -8,6 +8,7 @@ from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
+from apps.accounts.models import Profile
 from apps.core.clients import client_key
 from apps.quizzes.models import QuizAttempt
 from apps.quizzes.tests.factories import make_match_quiz
@@ -34,6 +35,19 @@ class CronCleanupTests(TestCase):
         )
         # attempt_time is auto_now_add; move it past the 1 hour cool-off.
         AccessAttempt.objects.filter(pk=lockout.pk).update(attempt_time=now - timedelta(hours=2))
+        # Sign-ups: only a never-verified, non-staff member older than 7 days goes.
+        users = get_user_model().objects
+        old = now - timedelta(days=8)
+        for name, staff, recent, profile in (
+            ("eski", False, False, True),
+            ("yeni", False, True, True),
+            ("personel", True, False, True),
+            ("profilsiz", False, False, False),
+        ):
+            user = users.create_user(name, password="x-Strong-Pass-1", is_active=False)
+            users.filter(pk=user.pk).update(is_staff=staff, date_joined=now if recent else old)
+            if profile:
+                Profile.objects.create(user=user, age_confirmed_at=now, terms_accepted_at=now)
 
     def test_requires_bearer_secret(self):
         self.assertEqual(self.client.get(self.url).status_code, 404)
@@ -58,7 +72,13 @@ class CronCleanupTests(TestCase):
                 "ai_cache": 0,
                 "ai_usage": 0,
                 "ai_quota": 0,
+                "unverified_users": 1,
             },
+        )
+        self.assertQuerySetEqual(
+            get_user_model().objects.filter(is_active=False).order_by("username"),
+            ["personel", "profilsiz", "yeni"],
+            transform=str,
         )
         self.assertQuerySetEqual(QuizAttempt.objects.order_by("pk"), [self.fresh, self.member])
         self.assertIn("no-store", response["Cache-Control"])

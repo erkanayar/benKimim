@@ -162,7 +162,9 @@ def _finish(result: AIResult, status: str, **fields) -> AIResult:
     return result
 
 
-def generate_for_attempt(attempt, client_key: str, session_key: str | None) -> AIResult:
+def generate_for_attempt(
+    attempt, client_key: str, session_key: str | None, user_id: int | None = None
+) -> AIResult:
     result, mine = _claim(attempt)
     if not mine:
         return result
@@ -182,10 +184,10 @@ def generate_for_attempt(attempt, client_key: str, session_key: str | None) -> A
     if cache.get(AUTH_PAUSE_CACHE_KEY):  # key was just rejected: do not call OpenAI again
         return _finish(result, AIResult.Status.FAILED, error_code="auth_paused", **meta)
 
-    limit = quota.exceeded(client_key, session_key)
+    limit = quota.exceeded(client_key, session_key, user_id)
     if limit:
         return _finish(result, AIResult.Status.SKIPPED_QUOTA, error_code=limit, **meta)
-    quota.reserve(client_key, session_key)
+    quota.reserve(client_key, session_key, user_id)
 
     data = prompts.prompt_data(attempt.quiz.title, attempt.outcome_snapshot, attempt.answers)
     call = call_model(template, data, model)
@@ -207,7 +209,7 @@ def generate_for_attempt(attempt, client_key: str, session_key: str | None) -> A
         logger.error("OpenAI rejected the API key (401); AI calls paused for 10 minutes")
     if call.content is None:
         logger.warning("AI generation failed: %s", call.status)  # code only, no content
-        quota.release(client_key, session_key)
+        quota.release(client_key, session_key, user_id)
         return _finish(result, AIResult.Status.FAILED, error_code=call.status[:32], **meta)
 
     AICacheEntry.objects.get_or_create(

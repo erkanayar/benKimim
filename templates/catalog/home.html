@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n static %}
-{% block navbar %}{% include "components/navbar.html" with active="home" only %}{% endblock %}
+{% block navbar %}{% include "components/navbar.html" with active="home" accounts_enabled=accounts_enabled only %}{% endblock %}
 {% block content %}
 <section class="hero-gradient">
   <div class="container-page flex flex-col items-center py-12 text-center md:py-20">

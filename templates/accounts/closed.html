@@ -1,0 +1,7 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Üyelik yakında" %}{% endblock %}
+{% block card %}
+<p>{% translate "Üyelik şu an kapalı. Testleri üye olmadan çözmeye devam edebilirsin." %}</p>
+<a href="{% url 'catalog:quiz_list' %}" class="btn btn-primary w-full">{% translate "Testlere göz at" %}</a>
+{% endblock %}

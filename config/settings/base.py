@@ -12,6 +12,14 @@ from django.utils.csp import CSP
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 env = environ.Env()
+
+
+def _env_number(name, default, cast=float):
+    """Like env.float/env.int, but an empty value (as in .env.example) means the default."""
+    value = env.str(name, default="").strip()
+    return cast(value) if value else default
+
+
 # Local development convenience only; on Vercel the real environment is used.
 environ.Env.read_env(BASE_DIR / ".env", overwrite=False)
 
@@ -52,6 +60,7 @@ INSTALLED_APPS = [
     "apps.pages",
     "apps.seo",
     "apps.ai",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -75,8 +84,36 @@ MIDDLEWARE = [
 AUTHENTICATION_BACKENDS = [
     # Must be first: blocks authentication while a lockout is active.
     "axes.backends.AxesStandaloneBackend",
-    "django.contrib.auth.backends.ModelBackend",
+    # Lets the login form tell an unverified (inactive) member to confirm their e-mail
+    # instead of a generic "wrong password" (which would also count towards a lockout).
+    "django.contrib.auth.backends.AllowAllUsersModelBackend",
 ]
+
+# Membership (Phase 8, apps/accounts).
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "accounts:dashboard"
+LOGOUT_REDIRECT_URL = "catalog:home"
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # verification and reset links: 3 days
+# Never-verified sign-ups are removed by the daily cron after this many days.
+UNVERIFIED_ACCOUNT_DAYS = 7
+SIGNUP_RATE_LIMIT = 5  # per client per hour (also e-mail resend / password reset)
+
+# E-mail (K6: Brevo SMTP relay). Without EMAIL_HOST nothing is sent and membership
+# pages are closed (ACCOUNTS_ENABLED), so the site can deploy before e-mail is set up.
+EMAIL_HOST = env("EMAIL_HOST", default="")
+EMAIL_PORT = _env_number("EMAIL_PORT", 587, int)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="benkimim? <noreply@localhost>")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+EMAIL_BACKEND = (
+    "django.core.mail.backends.smtp.EmailBackend"
+    if EMAIL_HOST
+    else "django.core.mail.backends.dummy.EmailBackend"
+)
+ACCOUNTS_ENABLED = env.bool("ACCOUNTS_ENABLED", default=bool(EMAIL_HOST))
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
@@ -91,6 +128,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.template.context_processors.csp",
                 "apps.seo.context_processors.site",
+                "apps.core.context_processors.features",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
             ],
@@ -175,6 +213,7 @@ AXES_RESET_ON_SUCCESS = True
 # Data minimization: do not keep a log of successful logins (IP + user agent).
 AXES_DISABLE_ACCESS_LOG = True
 AXES_CLIENT_IP_CALLABLE = "apps.core.net.client_ip"
+AXES_LOCKOUT_TEMPLATE = "accounts/lockout.html"
 # Proxy IP headers are trusted only where the platform sets them (prod.py).
 TRUST_PROXY_IP_HEADERS = False
 
@@ -188,14 +227,6 @@ CLIENT_KEY_SALT = env("CLIENT_KEY_SALT", default="")
 CRON_SECRET = env("CRON_SECRET", default="")
 
 # OpenAI personalization (docs/AI_INTEGRATION.md). Off unless enabled, keyed and modeled.
-
-
-def _env_number(name, default, cast=float):
-    """Like env.float/env.int, but an empty value (as in .env.example) means the default."""
-    value = env.str(name, default="").strip()
-    return cast(value) if value else default
-
-
 OPENAI_API_KEY = env("OPENAI_API_KEY", default="")
 OPENAI_MODEL = env("OPENAI_MODEL", default="")
 AI_ENABLED = env.bool("AI_ENABLED", default=False)
@@ -207,6 +238,8 @@ AI_MONTHLY_BUDGET_USD = _env_number("AI_MONTHLY_BUDGET_USD", 1)
 AI_DAILY_REQUEST_LIMIT = _env_number("AI_DAILY_REQUEST_LIMIT", 30, int)
 AI_CLIENT_DAILY_LIMIT = _env_number("AI_CLIENT_DAILY_LIMIT", 2, int)
 AI_SESSION_DAILY_LIMIT = _env_number("AI_SESSION_DAILY_LIMIT", 2, int)
+# Members get one daily limit of their own instead of the client/session limits above.
+AI_USER_DAILY_LIMIT = _env_number("AI_USER_DAILY_LIMIT", 5, int)
 AI_PRICE_INPUT_PER_MTOK = _env_number("AI_PRICE_INPUT_PER_MTOK", 0)
 AI_PRICE_OUTPUT_PER_MTOK = _env_number("AI_PRICE_OUTPUT_PER_MTOK", 0)
 AI_CACHE_RETENTION_DAYS = 90

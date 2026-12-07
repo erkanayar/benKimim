@@ -1,0 +1,18 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Hesabını sil" %}{% endblock %}
+{% block card %}
+{% if user.is_staff %}
+<p>{% translate "Yönetici hesapları buradan silinemez. Yönetim panelinden başka bir yöneticiyle silinmelidir." %}</p>
+{% else %}
+<p>{% translate "Hesabın, kayıtlı tüm sonuçların, kişisel yorumların ve favorilerin hemen ve kalıcı olarak silinir. Bu işlem geri alınamaz." %}</p>
+<form method="post" class="flex flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" with form=form only %}
+  {% include "components/form_field.html" with field=form.password only %}
+  {% include "components/form_field.html" with field=form.confirm only %}
+  <button type="submit" class="btn w-full bg-pink-700 text-white hover:opacity-90">{% translate "Hesabımı kalıcı olarak sil" %}</button>
+</form>
+{% endif %}
+{% endblock %}
+{% block after %}<p class="text-links mt-6 text-center"><a href="{% url 'accounts:dashboard' %}">{% translate "Vazgeç, hesabıma dön" %}</a></p>{% endblock %}
