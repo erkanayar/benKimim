@@ -261,3 +261,51 @@
     });
   }
 })();
+
+/* “Bu sonuç sana uydu mu?”: sends the answer in place; without JS the form posts normally. */
+(function () {
+  "use strict";
+
+  var panel = document.querySelector("[data-feedback]");
+  if (!panel) return;
+
+  var form = panel.querySelector("[data-feedback-form]");
+  var status = panel.querySelector("[data-feedback-status]");
+  var buttons = form.querySelectorAll("button[name=fit]");
+  var token = form.querySelector("input[name=csrfmiddlewaretoken]").value;
+
+  function mark(value) {
+    buttons.forEach(function (button) {
+      var on = button.value === value;
+      button.classList.toggle("btn-primary", on);
+      button.classList.toggle("btn-secondary", !on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    var button = event.submitter;
+    if (!button || button.name !== "fit") return; // let the browser post it
+    event.preventDefault();
+    var body = new FormData();
+    body.append("fit", button.value);
+    form.setAttribute("aria-busy", "true");
+    fetch(form.action, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "X-CSRFToken": token, Accept: "application/json" },
+      body: body,
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error(String(response.status));
+        mark(button.value);
+        status.textContent = panel.dataset.textThanks;
+      })
+      .catch(function () {
+        status.textContent = panel.dataset.textError;
+      })
+      .then(function () {
+        form.removeAttribute("aria-busy");
+      });
+  });
+})();

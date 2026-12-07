@@ -16,7 +16,7 @@ from apps.core.clients import client_key, hit_rate_limit
 from apps.core.http import public_cache
 from apps.seo.meta import absolute_url, build_meta
 
-from . import compare, play
+from . import compare, feedback, play
 
 
 def _wants_json(request) -> bool:
@@ -142,6 +142,29 @@ def result(request, public_id):
         },
     )
     response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
+@never_cache
+@require_POST
+def result_feedback(request, public_id):
+    """“Bu sonuç sana uydu mu?”: only the result's owner can answer (and change it)."""
+    attempt = play.owned_attempt(request.session, public_id, request.user)
+    if attempt is None:
+        raise Http404
+    fits = feedback.parse(request.POST.get("fit"))
+    if fits is None:
+        error, status = "invalid", 400
+    elif hit_rate_limit("feedback", client_key(request), settings.FEEDBACK_RATE_LIMIT):
+        error, status = "rate_limited", 429
+    else:
+        feedback.record(attempt, fits)
+        error, status = None, 200
+    if _wants_json(request):
+        return JsonResponse({"fit": fits} if error is None else {"error": error}, status=status)
+    url = reverse("quizzes:result", args=[attempt.public_id]) + "#geri-bildirim"
+    response = HttpResponseRedirect(url)
+    response.status_code = 303
     return response
 
 

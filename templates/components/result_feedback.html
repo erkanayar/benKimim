@@ -1,0 +1,12 @@
+{% load i18n %}{% comment %}Params: attempt, csrf_token. “Bu sonuç sana uydu mu?” — works without JS (form POST → 303 back here); static/js/result.js sends it in place.{% endcomment %}
+<section aria-labelledby="geri-bildirim" id="geri-bildirim" class="card scroll-mt-24 p-6" data-feedback
+  data-text-thanks="{% translate 'Teşekkürler! Cevabını istediğin zaman değiştirebilirsin.' %}" data-text-error="{% translate 'Cevabın kaydedilemedi. Biraz sonra tekrar dene.' %}">
+  <h2 class="text-lg">{% translate "Bu sonuç sana uydu mu?" %}</h2>
+  <p class="mt-1 text-sm text-ink-600">{% translate "Cevabın testleri iyileştirmemize yardım eder. Sonuçların yalnızca toplam sayılarına bakarız." %}</p>
+  <form method="post" action="{% url 'quizzes:feedback' attempt.public_id %}" class="mt-4 flex flex-wrap gap-2" data-feedback-form>
+    {% csrf_token %}
+    <button type="submit" name="fit" value="1" class="btn {% if attempt.fit is True %}btn-primary{% else %}btn-secondary{% endif %}" aria-pressed="{% if attempt.fit is True %}true{% else %}false{% endif %}">{% translate "Evet, uydu" %}</button>
+    <button type="submit" name="fit" value="0" class="btn {% if attempt.fit is False %}btn-primary{% else %}btn-secondary{% endif %}" aria-pressed="{% if attempt.fit is False %}true{% else %}false{% endif %}">{% translate "Pek uymadı" %}</button>
+  </form>
+  <p class="mt-3 min-h-6 text-sm font-semibold text-brand-800" aria-live="polite" data-feedback-status>{% if attempt.fit is not None %}{% translate "Teşekkürler! Cevabını istediğin zaman değiştirebilirsin." %}{% endif %}</p>
+</section>

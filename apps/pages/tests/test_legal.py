@@ -24,7 +24,8 @@ class LegalPageTests(TestCase):
                 res = self.client.get(url)
                 self.assertContains(res, f"<title>{page.title} – benkimim?</title>", html=False)
                 self.assertContains(res, "<h1", count=1)
-                self.assertContains(res, "Son güncelleme: 7 Aralık 2026")
+                day = "8" if kind == "privacy" else "7"
+                self.assertContains(res, f"Son güncelleme: {day} Aralık 2026")
                 if kind != "cookies":  # every other page names the contact address
                     self.assertContains(res, 'href="mailto:support.erasoft@gmail.com"')
                 self.assertIn("public", res["Cache-Control"])
@@ -92,10 +93,25 @@ class LegalPageTests(TestCase):
     def test_privacy_explains_friend_comparison(self):
         self.assertIn(self.COMPARE, LegalPage.objects.get(kind="privacy").body)
 
-    def _privacy_without_comparison(self):
+    FEEDBACK = '- "Bu sonuç sana uydu mu?" cevabın: Sonuç sayfasında bu soruyu cevaplarsan'
+
+    def test_privacy_explains_result_feedback(self):
+        self.assertIn(self.FEEDBACK, LegalPage.objects.get(kind="privacy").body)
+
+    def _privacy_without(self, *prefixes):
         privacy = LegalPage.objects.get(kind="privacy").body
-        line = next(line for line in privacy.splitlines() if line.startswith(self.COMPARE))
-        return privacy.replace(f"{line}\n", "")
+        for prefix in prefixes:
+            line = next(line for line in privacy.splitlines() if line.startswith(prefix))
+            privacy = privacy.replace(f"{line}\n", "")
+        return privacy
+
+    def _privacy_without_comparison(self):
+        return self._privacy_without(self.FEEDBACK, self.COMPARE)
+
+    def test_feedback_migration_replaces_only_the_previous_draft(self):
+        old = self._privacy_without(self.FEEDBACK)
+        self._run("0008_result_feedback_notice", "privacy", old, "kvkk")
+        self.assertEqual(str(LegalPage.objects.get(kind="privacy").last_updated), "2026-12-08")
 
     def test_comparison_migration_replaces_only_the_previous_draft(self):
         old = self._privacy_without_comparison()

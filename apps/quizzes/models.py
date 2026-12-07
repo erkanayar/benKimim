@@ -109,6 +109,10 @@ class Outcome(TimeStampedModel):
     tie_break_order = models.PositiveSmallIntegerField(
         _("eşitlik sırası"), default=0, help_text=_("Eşitlikte küçük sayı kazanır.")
     )
+    # "Bu sonuç sana uydu mu?" totals (Faz 9). Anonymous counts that outlive the attempts;
+    # changed only with UPDATE ... F() so they never bump the quiz version (signals).
+    fit_yes = models.PositiveIntegerField(_("“uydu” sayısı"), default=0, editable=False)
+    fit_no = models.PositiveIntegerField(_("“uymadı” sayısı"), default=0, editable=False)
 
     class Meta:
         ordering = ["quiz", "tie_break_order", "id"]
@@ -272,6 +276,7 @@ class QuizAttempt(TimeStampedModel):
         related_name="comparisons",
         verbose_name=_("karşılaştırılan sonuç"),
     )
+    fit = models.BooleanField(_("sonuç uydu mu"), null=True, blank=True)
 
     class Meta:
         verbose_name = _("test çözümü")

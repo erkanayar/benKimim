@@ -1,6 +1,6 @@
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count
+from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.urls import path
@@ -10,7 +10,7 @@ from django.utils.translation import gettext_lazy, ngettext
 from apps.catalog.models import Quiz
 from apps.core.forms import SafeImageModelForm
 
-from . import engine
+from . import engine, feedback
 from .forms import (
     TARGET_PREFIX,
     WEIGHT_PREFIX,
@@ -66,6 +66,7 @@ class OutcomeInline(admin.StackedInline):
     model = Outcome
     form = OutcomeAdminForm
     extra = 0
+    readonly_fields = ["feedback_summary"]
 
     outcome_fields = [
         "title",
@@ -78,7 +79,12 @@ class OutcomeInline(admin.StackedInline):
         "improvements",
         "suggestions",
         "tie_break_order",
+        "feedback_summary",
     ]
+
+    @admin.display(description=gettext_lazy("“Bu sonuç sana uydu mu?”"))
+    def feedback_summary(self, obj):
+        return feedback.summary(obj.fit_yes, obj.fit_no)
 
     def _traits(self, quiz):
         if quiz is None or quiz.scoring_strategy != TRAIT_PROFILE:
@@ -117,6 +123,7 @@ class QuizAdmin(admin.ModelAdmin):
         "question_count",
         "completion_count",
         "version",
+        "fit_rate",
         "is_featured",
         "published_at",
     ]
@@ -152,6 +159,17 @@ class QuizAdmin(admin.ModelAdmin):
             {"fields": ["seo_title", "seo_description"], "classes": ["collapse"]},
         ),
     ]
+
+    def get_queryset(self, request):
+        return (
+            super()
+            .get_queryset(request)
+            .annotate(fit_yes_total=Sum("outcomes__fit_yes"), fit_no_total=Sum("outcomes__fit_no"))
+        )
+
+    @admin.display(description=gettext_lazy("uydu mu?"))
+    def fit_rate(self, obj):
+        return feedback.summary(obj.fit_yes_total, obj.fit_no_total)
 
     def get_inlines(self, request, obj):
         if obj is None:
@@ -386,8 +404,16 @@ class QuestionAdmin(admin.ModelAdmin):
 
 @admin.register(QuizAttempt)
 class QuizAttemptAdmin(admin.ModelAdmin):
-    list_display = ["public_id", "quiz", "outcome", "quiz_version", "created_at", "expires_at"]
-    list_filter = ["quiz"]
+    list_display = [
+        "public_id",
+        "quiz",
+        "outcome",
+        "fit",
+        "quiz_version",
+        "created_at",
+        "expires_at",
+    ]
+    list_filter = ["quiz", "fit"]
     list_select_related = ["quiz", "outcome"]
     date_hierarchy = "created_at"
     # client_key and answers_hash are technical/abuse-detection data: not shown.
@@ -398,6 +424,7 @@ class QuizAttemptAdmin(admin.ModelAdmin):
         "outcome",
         "score_data",
         "compared_with",
+        "fit",
         "created_at",
         "expires_at",
     ]

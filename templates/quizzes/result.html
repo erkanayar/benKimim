@@ -45,6 +45,8 @@
       {% translate "Önerilerimiz" as t3 %}{% include "components/result_list.html" with title=t3 items=result.outcome.suggestions id="oneriler" only %}
     </div>
 
+    {% include "components/result_feedback.html" with attempt=attempt csrf_token=csrf_token only %}
+
     {% include "components/disclaimer.html" with kind=quiz.content_type_note only %}
 
     <div class="flex flex-wrap gap-3">

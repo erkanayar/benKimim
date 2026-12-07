@@ -221,6 +221,7 @@ TRUST_PROXY_IP_HEADERS = False
 # Guest results (docs/DATABASE.md §3) and the complete endpoint's rate limit.
 ATTEMPT_RETENTION_DAYS = 30
 COMPLETE_RATE_LIMIT = 10  # submissions per client per minute
+FEEDBACK_RATE_LIMIT = 20  # “uydu mu?” answers per client per minute
 # HMAC salt for pseudonymous client keys (raw IPs are never stored). Falls back to
 # SECRET_KEY when unset so local development works; set it on Vercel.
 CLIENT_KEY_SALT = env("CLIENT_KEY_SALT", default="")
