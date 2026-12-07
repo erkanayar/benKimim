@@ -138,6 +138,10 @@ Admin 2FA cihazları (paket tabloları; migration'lar paketle gelir). Yalnızca 
 - `QuizAttempt.compared_with` FK self `SET_NULL` null (`related_name="comparisons"`): davetle çözülen sonucun bağlı olduğu sonuç. Sonuçlardan biri silinince (süre dolumu, hesap silme, tek sonuç silme) bağ kendiliğinden kalkar; süresi dolmuş ama henüz silinmemiş sonuçlar gösterilmez.
 - Karşı tarafa yalnızca sonuç tipi (başlık, görsel) ve backend'de `score_data`'dan hesaplanan benzerlik yüzdesi gösterilir; cevaplar ve puanlar gösterilmez (`apps/quizzes/compare.py`).
 
+### Faz 9: "Bu sonuç sana uydu mu?" (`quizzes.0004`)
+- `QuizAttempt.fit` Boolean null: sonucun sahibinin cevabı (boş = cevaplanmadı). Sahibi değiştirebilir; sonuçla birlikte silinir.
+- `Outcome.fit_yes`, `Outcome.fit_no` PositiveInteger (admin'de düzenlenemez): anonim toplamlar. Yalnızca `UPDATE ... F()` ile değişir (sinyal çalışmaz, test sürümü artmaz); cevap değişince eski taraf bir azalır (0'ın altına inmez). Sonuçlar silinse de kalır. Admin: test listesinde "uydu mu?" sütunu, sonuç tiplerinde ayrıntı (`apps/quizzes/feedback.py`).
+
 ## 3. Veri saklama ve silme
 | Veri | Saklama | Mekanizma |
 |---|---|---|
@@ -147,6 +151,7 @@ Admin 2FA cihazları (paket tabloları; migration'lar paketle gelir). Yalnızca 
 | AIQuotaCounter | 2 ay | cron |
 | AICacheEntry | Son kullanımdan 90 gün | cron |
 | Üye verileri | Hesap silinene kadar | Self-servis hesap silme (`/hesap/sil/`, parola ile) → attempt'ler + AI yorumları + favoriler + profil + User; tek sonuç da silinebilir |
+| Sonuç tipi “uydu / uymadı” toplamları | Süresiz, kişisel veri içermez | Yalnızca sayaç |
 | Doğrulanmamış kayıt | 7 gün | Günlük cron (`UNVERIFIED_ACCOUNT_DAYS`; yalnızca profili olan, staff olmayan, hiç giriş yapmamış hesaplar) |
 | Cache tablosu | TTL | Django |
 

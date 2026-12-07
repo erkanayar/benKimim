@@ -5,9 +5,9 @@
 ## Şu an
 - **Aktif faz:** Faz 9 — Büyüme (başladı 2026-12-07; öneri havuzu, her iş ayrı onay)
 - **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
-- **Son güncelleme:** 2026-12-07
+- **Son güncelleme:** 2026-12-08
 - **Üyelik:** açık ve isteğe bağlı (Gmail SMTP); hukuki durum `docs/SECURITY_PRIVACY.md` §9.2 (açık risk: yurt dışı aktarım, K14).
-- **Sıradaki adım:** Canlıda 16 test ve arkadaşla karşılaştırma var. Faz 9 havuzunda sıradaki aday: kullanıcı geri bildirimi (sonuç sayfasında “Bu sonuç sana uydu mu?”). Sağlayıcı DPA'ları koşullara dahil ve otomatik geçerli; imzalanacak bir şey yok (`docs/SECURITY_PRIVACY.md` §9.2). KVKK'da kalan iş (standart sözleşme, K14) site tamamlanana kadar ertelendi (kullanıcı kararı 2026-12-07); yasal sayfalar yayında kalır. İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
+- **Sıradaki adım:** Canlıda 16 test, arkadaşla karşılaştırma ve “Bu sonuç sana uydu mu?” geri bildirimi var. Faz 9 havuzunda sıradaki adaylar: popüler AI yorumlarını önceden üretme, site içi arama (Postgres full-text), yeni testler. Sağlayıcı DPA'ları koşullara dahil ve otomatik geçerli; imzalanacak bir şey yok (`docs/SECURITY_PRIVACY.md` §9.2). KVKK'da kalan iş (standart sözleşme, K14) site tamamlanana kadar ertelendi (kullanıcı kararı 2026-12-07); yasal sayfalar yayında kalır. İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -37,6 +37,10 @@
   - Kod: `apps/quizzes/compare.py`, `quizzes.0003` (`compare_code`, `compared_with` SET_NULL), şablonlar `components/compare_panel.html`, `components/compare_result.html`, `quizzes/compare_invite.html`, `result.js`'e davet paylaşımı. Gizlilik politikasına madde + `pages.0007` (yalnızca önceki taslağı birebir taşıyan sayfayı değiştirir).
   - Testler **376 geçti / 0 başarısız** (18 yeni); `ruff`, `makemigrations --check` temiz. Yerel tarayıcı (geçici SQLite): iki ayrı oturumla uçtan uca, mobilde taşma yok, konsol hatası yok.
   - Prod: yedek `prod-2026-12-07-before-compare.json` (1298 nesne; yeni sütunlar olmadığı için eski kodla alındı) → `pages.0007` + `quizzes.0003` uygulandı → push → canlıda sahip (tarayıcı) ve arkadaş (ayrı oturum, curl) ile denendi: arkadaş "Sen Su / Arkadaşın Ateş %0", sahip "1. arkadaş: Su"; geçersiz davet 404; gizlilik metni canlıda. Canlı denemeden 2 misafir sonucu kaldı (30 günde silinir).
+- [x] “Bu sonuç sana uydu mu?” geri bildirimi (2026-12-08, commit `ffd1457`): sonuç sayfasında iki düğme (Evet, uydu / Pek uymadı). Cevap sonuçta saklanır (`QuizAttempt.fit`), değiştirilebilir; her sonuç tipinde anonim toplamlar (`Outcome.fit_yes/fit_no`) sonuç silinse de kalır. Yalnızca sonucun sahibi cevaplar (oturum veya üye), CSRF, dakikada 20 cevap sınırı; JS olmadan da çalışır (form → 303 → `#geri-bildirim`). Admin: test listesinde "uydu mu?" sütunu (ör. "%75 uydu (4 cevap)"), sonuç tiplerinde ayrıntı.
+  - Kod: `apps/quizzes/feedback.py`, `quizzes.0004`, `components/result_feedback.html`, `result.js`'e gönderme. Gizlilik politikasına madde + `pages.0008` (önceki taslağı taşıyan sayfayı değiştirir, tarihi 8 Aralık yapar).
+  - Testler **394 geçti / 0 başarısız** (18 yeni); `ruff`, `makemigrations --check` temiz. Yerel tarayıcı (geçici SQLite): kaydetme, cevap değiştirme, sayfa yenilenince seçili durum, mobilde taşma yok, konsol hatası yok; sabit menü başlığı örtmesin diye `scroll-mt-24`.
+  - Prod: yedek `prod-2026-12-08-before-feedback.json` (1305 nesne; eski kodla alındı) → `pages.0008` + `quizzes.0004` → push → canlıda “Evet, uydu” seçildi, DB'de `fit=True`, İlkbahar 1/0; gizlilik sayfası "Son güncelleme: 8 Aralık 2026". Canlı denemeden 1 misafir sonucu kaldı (30 günde silinir; sayaçtaki 1 "uydu" kalır).
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
