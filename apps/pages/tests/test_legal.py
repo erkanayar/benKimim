@@ -59,6 +59,26 @@ class LegalPageTests(TestCase):
         migration.update(apps, None)
         self.assertEqual(LegalPage.objects.get(kind="terms").body, "Admin'de düzenlendi.")
 
+    def test_closed_notice_migration_replaces_only_the_previous_draft(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("apps.pages.migrations.0005_membership_closed_notice")
+        notice = (
+            "- Üyelik şu anda yeni kayıtlara kapalıdır. Üyelikle ilgili hükümler, "
+            "üyelik yeniden açıldığında ve yalnızca üye olanlar için uygulanır.\n"
+        )
+        terms = LegalPage.objects.get(kind="terms").body
+        self.assertIn(notice, terms)
+        old = terms.replace(notice, "")
+        self.assertEqual(migration._sha(old), migration.PREVIOUS["terms"])
+        LegalPage.objects.filter(kind="terms").update(body=old)
+        LegalPage.objects.filter(kind="privacy").update(body="Admin'de düzenlendi.")
+        migration.update(apps, None)
+        self.assertEqual(LegalPage.objects.get(kind="terms").body, terms)
+        self.assertEqual(LegalPage.objects.get(kind="privacy").body, "Admin'de düzenlendi.")
+
     def test_gmail_migration_replaces_only_the_brevo_draft(self):
         from importlib import import_module
 
@@ -66,7 +86,13 @@ class LegalPageTests(TestCase):
 
         migration = import_module("apps.pages.migrations.0004_gmail_email_provider")
         privacy = LegalPage.objects.get(kind="privacy").body
-        brevo = privacy.replace("Google LLC (Gmail; ABD;", "Brevo (Sendinblue SAS, Fransa;")
+        notice = (
+            " Üyelik şu anda yeni kayıtlara kapalıdır. Üyelikle ilgili hükümler, "
+            "üyelik yeniden açıldığında ve yalnızca üye olanlar için uygulanır."
+        )
+        brevo = privacy.replace(notice, "").replace(
+            "Google LLC (Gmail; ABD;", "Brevo (Sendinblue SAS, Fransa;"
+        )
         self.assertEqual(migration._sha(brevo), migration.PREVIOUS["privacy"])
         LegalPage.objects.filter(kind="privacy").update(body=brevo)
         LegalPage.objects.filter(kind="kvkk").update(body="Admin'de düzenlendi.")

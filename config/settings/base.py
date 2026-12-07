@@ -98,8 +98,9 @@ PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # verification and reset links: 3 day
 UNVERIFIED_ACCOUNT_DAYS = 7
 SIGNUP_RATE_LIMIT = 5  # per client per hour (also e-mail resend / password reset)
 
-# E-mail (K6: Gmail SMTP with an app password). Without EMAIL_HOST nothing is sent and membership
-# pages are closed (ACCOUNTS_ENABLED), so the site can deploy before e-mail is set up.
+# E-mail (K6: Gmail SMTP with an app password). Without EMAIL_HOST nothing is sent.
+# Membership is closed unless ACCOUNTS_ENABLED=true (closed 2026-12-07 until the legal review,
+# K14); closed pages answer 503 "Üyelik yakında" and no account links are shown.
 EMAIL_HOST = env("EMAIL_HOST", default="")
 EMAIL_PORT = _env_number("EMAIL_PORT", 587, int)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
@@ -113,7 +114,7 @@ EMAIL_BACKEND = (
     if EMAIL_HOST
     else "django.core.mail.backends.dummy.EmailBackend"
 )
-ACCOUNTS_ENABLED = env.bool("ACCOUNTS_ENABLED", default=bool(EMAIL_HOST))
+ACCOUNTS_ENABLED = env.bool("ACCOUNTS_ENABLED", default=False) and bool(EMAIL_HOST)
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"

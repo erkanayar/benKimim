@@ -109,6 +109,21 @@ Gizlilik Politikası, KVKK Aydınlatma Metni, Kullanım Koşulları (eğlence am
 8. Kullanım Koşulları'ndaki sorumluluk sınırlaması ve "uygulanacak hukuk" maddeleri tüketici mevzuatı (6502) karşısında geçerli mi?
 9. AI ile üretilen yorumlar için ek bilgilendirme/etiket yükümlülüğü var mı?
 
+### 9.2 Hukuki uyum durumu (2026-12-07, hukukçu görüşü değildir)
+Kullanıcı hukuki takibi Claude'a bıraktı (2026-12-07). Aşağıdakiler resmi kaynak ve hukuk bürosu yayınlarına dayanan bir durum özetidir; kesin görüş için §9.1 soruları hukukçuya sorulmalıdır (K14).
+
+| Konu | Durum | Not |
+|---|---|---|
+| Üyelik | **Kapalı** (2026-12-07, `ACCOUNTS_ENABLED` varsayılanı false) | E-posta, parola, Gmail üzerinden ABD'ye aktarım ve 13+ beyanı hukukçu incelemesine kadar devre dışı. Kod ve tablolar duruyor; açmak için Vercel'de `ACCOUNTS_ENABLED=true`. Yasal metinlerde "üyelik şu anda yeni kayıtlara kapalıdır" notu (`pages.0005`). |
+| Aydınlatma (KVKK m.10) | Var | 5 yasal sayfa sitenin gerçek veri akışından yazıldı. |
+| VERBİS (m.16) | Büyük olasılıkla **muaf** | 2018/87 sayılı Kurul kararı (2023/1154 ve 2025/1572 değişiklikleriyle): ana faaliyeti özel nitelikli veri işleme olmayan, yıllık çalışan sayısı 50'den ve mali bilançosu 100 milyon TL'den az gerçek/tüzel kişiler kayıttan muaf. Kişilik testleri özel nitelikli veri (sağlık, din, vb.) işlemez. Muafiyet aydınlatma, güvenlik ve hukuki sebep yükümlülüklerini kaldırmaz. Eşikler Kurul kararıyla değişebilir; yılda bir kontrol. |
+| Çerezler | Yalnızca zorunlu çerezler | Onay bannerı gerekmiyor yorumu (KVKK Çerez Rehberi) hukukçuya teyit ettirilmeli (§9.1-5). |
+| Yurt dışı aktarım (m.9, 2024) | **Açık risk** | Uygun güvence yollarından biri standart sözleşme: imzaların tamamlanmasından itibaren 5 iş günü içinde Kurum'a bildirilmeli (KVKK duyurusu). Vercel, Supabase ve OpenAI ile KVKK standart sözleşmesi imzalanmadı; bu sağlayıcıların Türk standart sözleşmesini imzalayıp imzalamadığı `[DOĞRULA]`. Riski azaltan önlemler: IP saklanmaz (günlük HMAC kodu), OpenAI'a kimlik/IP gitmez (`store=False`), Supabase ve Vercel fonksiyonu AB (Frankfurt) bölgesinde, üyelik kapalı. Hangi yolun izleneceği hukukçu kararı. |
+| Sağlayıcı DPA'ları | `[DOĞRULA]` | Vercel, Supabase ve OpenAI veri işleme sözleşmeleri (DPA) bulunup kabul edilmeli; kabul/imza kullanıcıya ait (Claude koşul kabul etmez ve imzalamaz). |
+| 5651 (içerik sağlayıcı) | İletişim sayfası var | Tanıtıcı bilgiler (ad, e-posta) İletişim sayfasında. |
+
+Kaynaklar: [KVKK – Standart Sözleşmeler](https://kvkk.gov.tr/Icerik/7991/Standard-Contracts), [KVKK – Standart Sözleşme Bildirim Modülü duyurusu](https://www.kvkk.gov.tr/Icerik/8043/Standart-Sozlesme-Bildirim-Modulu-Hakkinda-Kamuoyu-Duyurusu), [KVKK – Yurt Dışına Aktarım](https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim), [KVKK – VERBİS kamuoyu duyurusu](https://kvkk.gov.tr/Icerik/8388/KAMUOYU-DUYURUSU), [2025/1572 kararı özeti (hukukihaber.net)](https://www.hukukihaber.net/kisisel-verileri-koruma-kurulunun-04092025-tarihli-ve-20251572-sayili-karari-isiginda-verbis-kayit-yukumlulugunun-istisna-kapsaminda-degisimi).
+
 ## 10. Güvenlik kontrol listesi (her faz sonu)
 Faz 6 (2026-12-06): `check --deploy` temiz (W005/W021 gerekçeli susturuldu); `npm audit` 0 bulgu; Python paketleri OSV veritabanına karşı tarandı (pip-audit'in kullandığı veri) → uygulama paketlerinde bulgu yok, yalnızca lokal `pip` aracı eski; yeni endpoint'ler (yasal sayfalar GET/HEAD) testli; `|safe` yok (tek `mark_safe` JSON-LD'nin escape edilmiş çıktısı); git geçmişinde sır deseni yok; httpx2/httpcore2/openai logları WARNING; Security Advisor temiz.
 - [ ] `manage.py check --deploy` uyarısız (prod ayarlarıyla)

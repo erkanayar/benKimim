@@ -6,6 +6,7 @@
 - **Aktif faz:** Faz 9 — Büyüme (başladı 2026-12-07; öneri havuzu, her iş ayrı onay)
 - **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
+- **Üyelik:** kapalı (2026-12-07), K14 hukukçu incelemesine kadar; bkz. `docs/SECURITY_PRIVACY.md` §9.2.
 - **Sıradaki adım:** Faz 9 için ilk işin seçimi (öneri havuzu: `docs/DEVELOPMENT_PHASES.md` Faz 9). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
 
 ## Faz durumu
@@ -572,6 +573,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | Tarih | Karar | Gerekçe | Durum |
 |---|---|---|---|
 | 2026-12-07 | ~~K6: e-posta sağlayıcısı **Brevo** (ücretsiz plan, 300 e-posta/gün, SMTP); Django'nun yerleşik SMTP backend'i, yeni paket yok | AB (Fransa) şirketi, ücretsiz, kredi kartı yok; ücretsiz planda e-postalarda "Sent with Brevo" rozeti~~ → aynı gün Gmail SMTP'ye değişti (aşağıda) | Değişti |
+| 2026-12-07 | Üyelik **kapatıldı** (`ACCOUNTS_ENABLED` varsayılanı false; kod/tablolar duruyor), yasal metinlere "üyelik şu anda kapalı" notu (`pages.0005`); hukuki takip Claude'a bırakıldı → durum özeti `docs/SECURITY_PRIVACY.md` §9.2 | Hukukçu incelemesi (K14) yapılmadan e-posta/parola toplama ve Gmail (ABD) aktarımı riskini kaldırmak; site zaten girişsiz kullanılıyor | **Kesin** (açmak: Vercel `ACCOUNTS_ENABLED=true`) |
 | 2026-12-07 | K6 güncellendi: **Gmail SMTP** (ayrı gönderim hesabı + uygulama şifresi), yeni paket yok | Alan adı olmadan Brevo gönderici doğrulayamıyor; Gmail ücretsiz ve doğrudan Google'dan gönderdiği için teslim daha güvenilir | **Kesin** |
 | 2026-12-07 | K12 (geçici): üyelikte "13 yaşından büyüğüm" beyan kutusu, doğum tarihi istenmez; misafir kullanımda yaş sorulmaz | Veri minimizasyonu; hukukçu görüşüyle güncellenecek | **Geçici** |
 | 2026-12-07 | Faz 7 onaylandı; ilk hafta izleme beklenmeden Faz 8'e geçildi (izleme arka planda sürer). Faz 8 tam kapsam | Trafik düşük, bir hafta beklemek yeni bilgi getirmez (kullanıcı kararı) | **Kesin** |
