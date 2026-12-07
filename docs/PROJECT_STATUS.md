@@ -7,7 +7,7 @@
 - **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
 - **Üyelik:** açık ve isteğe bağlı (Gmail SMTP); hukuki durum `docs/SECURITY_PRIVACY.md` §9.2 (açık risk: yurt dışı aktarım, K14).
-- **Sıradaki adım:** Faz 9 öneri havuzundan sıradaki iş (adaylar: arkadaşla sonuç karşılaştırma, hukukçu incelemesi K14, yeni içerik turu). Canlıda 16 test ve arkadaşla karşılaştırma var. Sıradaki aday: kullanıcı geri bildirimi (\"Bu sonuç sana uydu mu?\"). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
+- **Sıradaki adım:** Canlıda 16 test ve arkadaşla karşılaştırma var. Faz 9 havuzunda sıradaki aday: kullanıcı geri bildirimi (sonuç sayfasında “Bu sonuç sana uydu mu?”). Kullanıcı tarafında açık: hukukçu incelemesi (K14) ve sağlayıcı DPA'larının kabulü. İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
