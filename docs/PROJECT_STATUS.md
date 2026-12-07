@@ -4,9 +4,9 @@
 
 ## Şu an
 - **Aktif faz:** Faz 8 — Üyelik (başladı 2026-12-07)
-- **Durum:** Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
+- **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); rapor aşağıda, kullanıcı onayı bekleniyor. Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
-- **Sıradaki adım:** Faz 8 açık kararları (K6 e-posta sağlayıcısı, K12 yaş politikası, kapsam). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
+- **Sıradaki adım:** Faz 8 onayı; ardından Faz 9 (öneri havuzu, her biri ayrı onay). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -19,13 +19,13 @@
 | 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
 | 6 Sağlamlaştırma | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 6 raporu" |
 | 7 İçerik + yayın | ✅ Tamamlandı (onay 2026-12-07) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 7 raporu" |
-| 8 Üyelik | 🟡 Devam ediyor | 2026-12-07 | | |
+| 8 Üyelik | 🟢 Rapor hazır, onay bekliyor | 2026-12-07 | 2026-12-07 | Aşağıda "Faz 8 raporu" |
 | 9 Büyüme | ⚪ | | | |
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
 - [x] A. E-posta gönderimi (2026-12-07): K6 **Brevo → Gmail SMTP** olarak değişti (kullanıcı kararı). Brevo hesabı açıldı ama kendi alan adı olmadan gönderici doğrulanamıyor (Brevo dokümanı: ücretsiz e-posta adresleri değiştirilir, spam riski yüksek). Gönderim yalnızca bu iş için ayrılmış Gmail hesabından, uygulama şifresiyle (2 Adımlı Doğrulama açık); şifreyi kullanıcı girdi. Lokal `.env`: `EMAIL_HOST=smtp.gmail.com`, 587/TLS. Lokal doğrulama: test e-postası gönderildi (SMTP kabul etti), kayıt → doğrulama e-postası gönderildi → doğrulama bağlantısı → hesap açıldı ve giriş yapıldı, sunucu log'unda hata yok. Yasal metinler (gizlilik, KVKK) Gmail'e göre güncellendi + `pages.0004` (yalnızca Brevo taslağını birebir taşıyan sayfayı değiştirir). Testler **355 geçti / 0 başarısız**; `ruff`, `makemigrations --check` temiz.
-  - **Doğrulanmadı:** e-postanın gelen kutusuna mı spam'e mi düştüğü (kullanıcının gelen kutusu, Claude göremez); Google'ın tüketici hesabında veri işleme sözleşmesi olmaması → K14 hukukçu incelemesi.
+  - **Doğrulanmadı:** Google'ın tüketici hesabında veri işleme sözleşmesi olmaması → K14 hukukçu incelemesi.
 - [x] B. `accounts` app: kayıt (kullanıcı adı, e-posta, parola, 13+ beyanı, yasal metin onayı, honeypot + rate limit), e-posta doğrulama, giriş/çıkış (`django-axes`), parola sıfırlama (Django yerleşik view'ları).
 - [x] C. Profil, geçmiş sonuçlar (`QuizAttempt.user`), favoriler, misafir sonuçlarını sahiplenme, üye AI limiti (`AI_USER_DAILY_LIMIT`).
 - [x] D. Hesap + veri silme (self-servis), veri saklama ve cron'a etkisi.
@@ -39,13 +39,14 @@ Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
   - Bulunan ve düzeltilen hata: doğrulanmamış hesap temizliği profili olmayan kullanıcıları (ör. `createsuperuser`) da silebiliyordu → `profile__isnull=False` + test.
   - **Doğrulanmadı:** gerçek SMTP (Brevo) ile gönderim ve spam durumu; Postgres'te `accounts.0002` (yalnızca SQLite'ta denendi); e-posta şablonlarında `autoescape off` (düz metin e-posta, HTML değil).
 - [x] E. Yasal metin güncellemeleri (2026-12-07, lokal, commit edilmedi): Gizlilik (üyelik verileri, hesap e-postaları/pazarlama yok, giriş denemesi kaydı, saklama: hesap silinene kadar / doğrulanmayan 7 gün / denemeler 1 saat, Brevo alt işleyen, 13+ beyanı, self-servis silme), KVKK (veri kategorileri, amaç, Brevo aktarımı, saklama, başvuru), Kullanım Koşulları (yeni "Üyelik" bölümü), Çerez (csrftoken/sessionid girişte, `messages` çerezi), İletişim (self-servis silme). `pages.0003`: sayfa yalnızca 2026-12-06 taslağıyla birebir aynıysa (SHA-256) güncellenir, admin'de düzenlenmiş sayfaya dokunmaz; prod'daki 5 sayfa taslakla aynı (md5 karşılaştırması, 2026-12-07). Son güncelleme tarihi 7 Aralık 2026. Testler: **354 geçti**. **Hukukçu incelemesi (K14) hâlâ öneriliyor**; Brevo'nun tüzel kişi adı (Sendinblue SAS) ve saklama süresi `[DOĞRULA]`.
-- [ ] F. Lokal doğrulama → onayla prod migrate (`dumpdata` yedeği) → canlı smoke test → Faz 8 raporu.
-  - Prod migrate (2026-12-07, kullanıcı onayıyla): yedek `dumpdata` → `Documentsenkimim-backupsenkimim-prod-20261207-before-phase8.json` (576 nesne; `accounts` tabloları henüz olmadığı için hariç tutuldu). `accounts.0001`, `accounts.0002`, `pages.0003`, `quizzes.0002` uygulandı, `migrate --check` temiz. `accounts_profile`/`accounts_favorite` oluştu, anon/authenticated yetkisi yok; `accounts_user_email_ci_uniq` (LOWER(email), boş e-posta hariç) Postgres'te oluştu; Security Advisor temiz. 5 yasal sayfa DB'de ve canlıda 7 Aralık 2026 metniyle (Brevo: gizlilik + KVKK). Cron temizlik sorgusu prod'da salt okunur denendi (0 aday). Canlı: `/kayit/` 503 (e-posta ayarı yok → üyelik kapalı, beklenen), `/hesap/` 302, robots `Disallow: /hesap/`.
+- [x] F. Lokal doğrulama → onayla prod migrate (`dumpdata` yedeği) → canlı smoke test → Faz 8 raporu.
+  - Prod migrate (2026-12-07, kullanıcı onayıyla): yedek `dumpdata` → `Documents\benkimim-backups\benkimim-prod-20261207-before-phase8.json` (576 nesne; `accounts` tabloları henüz olmadığı için hariç tutuldu). `accounts.0001`, `accounts.0002`, `pages.0003`, `quizzes.0002` uygulandı, `migrate --check` temiz. `accounts_profile`/`accounts_favorite` oluştu, anon/authenticated yetkisi yok; `accounts_user_email_ci_uniq` (LOWER(email), boş e-posta hariç) Postgres'te oluştu; Security Advisor temiz. 5 yasal sayfa DB'de ve canlıda 7 Aralık 2026 metniyle (Brevo: gizlilik + KVKK). Cron temizlik sorgusu prod'da salt okunur denendi (0 aday). Canlı: `/kayit/` 503 (e-posta ayarı yok → üyelik kapalı, beklenen), `/hesap/` 302, robots `Disallow: /hesap/`.
   - `pages.0004` (Gmail metni) prod'a uygulandı (2026-12-07, yedek 576 nesne `...-before-pages0004.json`); canlı gizlilik/KVKK "Google LLC" gösteriyor.
   - Vercel Production env (kullanıcı girdi): `EMAIL_HOST=smtp.gmail.com`, `EMAIL_PORT=587`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` (Sensitive), `DEFAULT_FROM_EMAIL`; redeploy → üyelik canlıda açık (`/kayit/` 200).
   - **Canlı smoke test (2026-12-07):** kayıt/giriş/sıfırlama/yeniden gönder sayfaları 200, `/hesap/` → giriş (302), `no-store`, CSP yerinde. Prod'da test üyesi (`canlitest`, doğrulanmamış, kod üzerinden) → canlıda "yeniden gönder" formu (Vercel'den gönderim) → doğrulama bağlantısı → hesap açıldı + otomatik giriş; misafir sonucu hesaba aktarıldı (kalıcı); favori ekleme; çıkış; "parolamı unuttum" formu → gönderildi sayfası. Test üyesi `delete_account` ile silindi. Kullanıcının kendi kaydı (`erkanayar`) prod'da doğrulanmamış duruyor (7 gün sonra cron siler).
-  - **Doğrulanmadı:** Vercel'den giden e-postaların gelen kutusuna ulaşıp ulaşmadığı / spam (gelen kutusu kullanıcıda; Vercel log'u için tarayıcı oturumu kapalı); hesap silme ve parola değiştirme canlıda (parola girmeyi gerektiriyor, Claude canlıda parola girmez — lokal testlerde kapsanıyor).
-  - Kalan: Faz 8 raporu.
+  - E-posta teslimi: kullanıcı Vercel'den giden e-postaların gelen kutusuna düştüğünü, spam'e düşmediğini doğruladı (2026-12-07).
+  - **Doğrulanmadı:** hesap silme ve parola değiştirme canlıda (parola girmeyi gerektiriyor, Claude canlıda parola girmez — lokal testlerde kapsanıyor).
+  - Faz 8 raporu yazıldı (aşağıda).
 
 ## Faz 7 görevleri
 Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görseller → D production kurulumu → E domain + yayın → F smoke test + rollback denemesi → G SEO (noindex kaldırma, Search Console) → H izleme planı + rapor.
@@ -69,6 +70,58 @@ Plan (kullanıcı onayı 2026-12-06): A içerik taslağı → B kod → C görse
 - **Adım D — production (2026-12-06, migrate ve içerik yükleme kullanıcı onaylı):** `kararsizim` duraklatıldı; `benkimim-prod` (ref `syhhzgniavjcbtnjyabl`, eu-central-1, Free, $0) açıldı. Data API kilidi: `postgres` rolünün tablo/sequence/fonksiyon varsayılan yetkileri anon/authenticated'dan alındı. Bucket `public-media` (public, 4 MB, yalnızca jpeg/png/webp). Migrate session pooler (5432) ile: 41 migration, `migrate --check` temiz, 33 tablo, `createcachetable`, anon/authenticated yetkisi 0, Security Advisor temiz. `load_content`: 6 kategori, 8 test yayında, 38 görsel (bucket'ta 54 nesne: 8 kapak + 16 boyut kopyası + 30 sonuç). Superuser oluşturuldu (parola `validate_password` ile denetlendi). Yedek: `dumpdata` (567 nesne, UTF-8) → kullanıcının `Documents\benkimim-backups\` klasörü. Vercel Production env: `DATABASE_URL` (transaction pooler 6543), S3 anahtarları, `SUPABASE_S3_ENDPOINT`, `SUPABASE_PUBLIC_MEDIA_URL` prod'a çevrildi + redeploy. İlk denemede değerler kaydedilmemişti (site staging'de kaldı), ikincisinde `DATABASE_URL`'ye parolasız 5432 satırı girildi → canlı 500 (`fe_sendauth: no password supplied`, Vercel logları); düzeltildi. **Canlı doğrulama (2026-12-06):** `/testler/` 8 test + 6 kategori, demo test yok (demo slug'ları 404); görseller `syhhzgniavjcbtnjyabl` üzerinden (sonuç görseli 640 px yüklendi); "Çalışma tarzın nasıl?" tarayıcıda baştan sona çözüldü → Stratejist; AI yorumu üretildi; prod DB'de 1 deneme + 1 AI sonucu + 1 kullanım kaydı; ana sayfa, kategori, arama, sitemap, robots ve 5 yasal sayfa 200; sonuç sayfası başka oturumdan 404 (tasarım gereği). **Doğrulanmadı:** admin girişi (parola kullanıcıda) ve S3'e yazma (admin'den görsel yükleme) — kullanıcı admin'e girince denenecek. Not: Storage nesneleri `Cache-Control: no-cache` ile sunuluyor; ileride yüklemede `CacheControl` parametresi eklenebilir. Not: E'deki "demo testlerin arşivlenmesi" prod'da gereksiz (prod'da demo yok); staging'de duruyor.
 - **Adım F — smoke test (2026-12-06, canlı `3f15f14`):** DEPLOYMENT §7'ye göre. ✓ ana sayfa, testler, kategori, test detayı 200 (0,2–0,4 sn), CSS 200 `text/css`; ✓ "Çalışma tarzın nasıl?" baştan sona çözüldü, sonuç sayfası açıldı; ✓ AI paneli doldu; ✓ paylaşım bağlantısı (`/test/<slug>/sonuc/<sonuç>/`) 200, OG başlık/açıklama sonuca özel, `og:image` test kapağı (Supabase, 960 px WebP, 200), canonical test sayfası; ✓ kart indirme: canlıda gerçek düğmeyle PNG üretildi (`benkimim-calisma-tarzin-nasil.png`), Supabase görseli `crossOrigin=anonymous` ile 640×640 yüklendi, canvas kirlenmedi (CORS ✓ — C'deki açık madde kapandı); ✓ `sitemap.xml` 22 adres (sonuç sayfaları yok, SEO.md §6'ya uygun), `robots.txt` `Disallow: /` + sayfalarda `noindex, follow` (`SEO_NOINDEX=true`, G'de kalkacak); ✓ güvenlik başlıkları (CSP, HSTS 31536000, XFO DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP); ✓ `http://` → 308 `https://`; ✓ 404 sayfası (bilinmeyen adres, demo slug'ları, başka oturumun sonucu); ✓ 375 px'te ana sayfa ve sonuç sayfasında yatay taşma yok, kırık görsel yok; ✓ Vercel loglarında yalnızca 17:18–17:27 arasındaki yanlış `DATABASE_URL` hataları (D), sonrasında hata yok. **Instant Rollback:** `3f15f14` → `0b25bcb` geri alındı (canlı HSTS başlığı ~10 sn içinde 3600'e döndü, site 200), ardından `3f15f14` "Promote" ile geri getirildi (~10 sn; rollback kilidi kalktı, otomatik Production ataması açık). Hobby planda yalnızca bir önceki Production deploy'a dönülebiliyor. **Doğrulanmadı:** admin girişi ve S3'e yazma (parola kullanıcıda); 500 sayfası canlıda kasıtlı tetiklenmedi (D'deki gerçek hata sırasında markalı "Bir hata oluştu" sayfası görüldü); kart indirme gerçek iOS Safari/Android Chrome'da (yalnızca masaüstü motoru + mobil görünüm); paylaşım hata ayıklayıcıları (Facebook/X) — `noindex` kalkınca G'de. **Not:** `og:image` WebP; WhatsApp/X/Facebook destekliyor, LinkedIn gibi bazı platformlar WebP önizleme göstermeyebilir (G'de hata ayıklayıcıyla bakılacak). Panelden "Redeploy" 403 veriyor (Rollback/Promote çalışıyor); deploy'lar commit push ile başlatılıyor.
 - **İçerik taslakları:** 6 kategori + 8 test `apps/quizzes/content/` (JSON) ve okunabilir hâli `docs/content/ICERIK_TASLAKLARI.md`. Hepsi motorun yayın doğrulamasından geçti; tüm cevap kombinasyonlarıyla sonuç dağılımı dengelendi (her sonuç ≥ %19, klasik puanlamada orta sonuç %48); açıklamalar 130–160 kelime; yasaklı ifade taraması temiz.
+
+## Faz 8 raporu — 2026-12-07
+### Yapılanlar
+- **Üyelik (`apps/accounts/`):** kullanıcı adı + e-posta + parola ile kayıt (Django parola doğrulayıcıları, 13+ beyanı, yasal metin onayı, honeypot, istemci başına saatte 5 deneme sınırı); e-posta doğrulama (3 gün, tek kullanımlık; GET düğme, POST açar); giriş (kullanıcı adı veya e-posta) / çıkış; `django-axes` ile 5 hatalı denemede 1 saat kilit; parola sıfırlama ve değiştirme (Django yerleşik view'ları); e-posta değişikliği (yeni adrese imzalı bağlantı); görünen ad.
+- **Üye alanı:** Hesabım, Sonuçlarım (sayfalı, tek tek silme), Favorilerim; misafir sonuçları giriş/doğrulamada hesaba geçer ve süresiz saklanır; üye AI limiti (`AI_USER_DAILY_LIMIT=5`).
+- **Silme ve saklama:** self-servis hesap + veri silme (parola + onay, staff hariç); doğrulanmayan kayıtlar 7 gün sonra cron ile silinir; `QuizAttempt.user` CASCADE.
+- **Güvenli açılış:** `ACCOUNTS_ENABLED` (`EMAIL_HOST` yoksa üyelik sayfaları 503 "yakında", menüde bağlantı yok) → kod e-posta ayarlanmadan canlıya çıkabildi.
+- **E-posta (K6):** önce Brevo seçildi; kendi alan adı olmadan gönderici doğrulanamadığı için (Brevo adresi değiştiriyor, spam riski) aynı gün **Gmail SMTP**'ye geçildi: yalnızca gönderim için ayrılmış Gmail hesabı + uygulama şifresi, Django yerleşik SMTP backend'i, yeni paket yok.
+- **Yasal metinler:** Gizlilik, KVKK, Kullanım Koşulları, Çerez ve İletişim üyeliği kapsıyor (veri kategorileri, saklama süreleri, Google/Gmail alt işleyen ve yurt dışı aktarım, 13+, self-servis silme); son güncelleme 7 Aralık 2026. `pages.0003` + `pages.0004` yalnızca taslağı birebir taşıyan sayfaları günceller.
+- **Prod:** iki kez `dumpdata` yedeği (576 nesne) sonrası `accounts.0001`, `accounts.0002` (LOWER(email) tekil index), `quizzes.0002`, `pages.0003`, `pages.0004` uygulandı; Vercel Production `EMAIL_*` env (kullanıcı girdi) + redeploy → üyelik canlıda açık.
+- Commit'ler: `fdd977d` (Faz 8 kodu), `06910c2`, `d44d49c` (Gmail geçişi), `f608f10` ve bu rapor.
+
+### Oluşturulan dosyalar
+`apps/accounts/` (models, forms, services, views, urls, admin, tokens, apps, migrations `0001`/`0002`, tests), `apps/core/context_processors.py`, `apps/quizzes/migrations/0002_alter_quizattempt_user.py`, `apps/pages/migrations/{0003_membership_legal_texts,0004_gmail_email_provider}.py`, `templates/accounts/*` (sayfalar + 5 düz metin e-posta), `templates/components/form_field.html`.
+
+### Değiştirilen dosyalar
+`config/settings/{base,dev,test}.py`, `apps/quizzes/{models,play,views}.py`, `apps/ai/{views,service,quota}.py`, `apps/core/cron.py` (+ testi), `apps/seo/views.py` (robots `/hesap/`), `apps/pages/legal_drafts/*.txt` (+ testleri), navbar ve `only` kullanan include'lar, `quizzes/{quiz_detail,result}.html`, `static/img/icons.svg`, `assets/css/input.css`, `requirements.txt` (`django-axes==9.1.0`), `.env.example`, `PROJECT_PLAN.md` (K6, K12), `docs/{DATABASE,DEPLOYMENT,SECURITY_PRIVACY,PROJECT_STATUS}.md`.
+
+### Silinen dosyalar
+Yok.
+
+### Çalıştırılan testler
+- `manage.py test --settings=config.settings.test`: **355 geçti / 0 başarısız** (Faz 7: 307; 43 yeni üyelik testi + cron, yasal metin ve migration testleri).
+- `ruff check`, `ruff format --check`, `makemigrations --check` temiz; prod `migrate --check` temiz.
+
+### Manuel kontroller
+- **Lokal (8010):** misafir test → sonuçta üye ol kutusu → kayıt → doğrulama → "1 sonuç hesabına eklendi"; favori; hesap silme (kullanıcı + sonuçlar DB'den silindi); 375 px taşma yok; konsol hatası yok; giriş yapmışken genel sayfalar kişisel veri içermiyor ve CDN önbellekli. Gmail SMTP ile gerçek test e-postası ve doğrulama e-postası gönderildi.
+- **Prod DB:** yeni tablolar, tekil e-posta index'i, anon/authenticated yetkisi yok, Security Advisor temiz; cron temizlik sorgusu salt okunur denendi.
+- **Canlı:** kayıt/giriş/sıfırlama/yeniden gönder sayfaları 200, `/hesap/` → giriş, `no-store`, CSP yerinde; test üyesiyle Vercel üzerinden doğrulama e-postası → doğrulama + otomatik giriş → misafir sonucu hesaba geçti → favori → çıkış → parola sıfırlama e-postası; test üyesi silindi. Kullanıcı e-postaların **gelen kutusuna düştüğünü, spam'e düşmediğini** doğruladı. Gizlilik/KVKK canlıda Google LLC metniyle.
+
+### Karşılaşılan sorunlar ve çözümleri
+- Doğrulanmamış hesap temizliği profili olmayan kullanıcıları da silebiliyordu → `profile__isnull=False` + test.
+- `only` ile çağrılan include'larda menüdeki hesap bağlantısı çıkmıyordu → `accounts_enabled` açıkça geçirildi.
+- Brevo ücretsiz adresle gönderici doğrulayamıyor → K6 Gmail SMTP'ye değişti, yasal metinler `pages.0004` ile güncellendi.
+- Prod yedeği `accounts` tabloları oluşmadan alınamadı → yedekte `accounts` hariç tutuldu (o an verisi yoktu).
+- Prod'a test üyesi yazma ilk denemede Claude Code güvenlik kontrolüne takıldı → kullanıcı açık onay verdi, sonra yapıldı.
+
+### Doğrulanan / doğrulanamayan varsayımlar
+- Doğrulandı: Gmail SMTP Vercel'den çalışıyor ve e-postalar gelen kutusuna düşüyor; `accounts.0002` Postgres'te çalışıyor; misafir sonucu sahiplenme ve favoriler canlıda çalışıyor.
+- Doğrulanmadı: canlıda hesap silme ve parola değiştirme (parola girmeyi gerektiriyor; lokal testlerde ve otomatik testlerde kapsanıyor); Gmail'in kişisel hesap günlük gönderim sınırı (~500/gün, resmi kaynaktan kontrol edilmedi); Google tüketici hesabında veri işleme sözleşmesi olmaması (K14).
+
+### Eksik kalanlar ve bilinen sorunlar
+- Hukukçu incelemesi (K14) hâlâ öneriliyor; özellikle Gmail üzerinden yurt dışına aktarım ve 13+ beyanı.
+- Gmail kişisel hesap; trafik artarsa veya alan adı alınırsa Brevo gibi bir işlem e-postası servisine geçilmeli.
+- Kullanıcının canlıdaki doğrulanmamış `erkanayar` kaydı 7 gün içinde doğrulanmazsa cron siler.
+- Faz 7'den açık: admin girişi ve görsel yükleme testi, Search Console sitemap gönderimi, `.env.prod`'daki `DJANGO_SUPERUSER_PASSWORD` satırının kaldırılması, gerçek telefonda kart indirme.
+
+### Kullanıcıdan beklenenler
+- Faz 8 onayı ve Faz 9'a (büyüme, her öneri ayrı onay) geçiş kararı.
+
+### Sonraki faz için öneri
+Faz 9 bir öneri havuzu; birkaç hafta kullanım ve geri bildirim toplayıp önceliklendirmek mantıklı. İlk adaylar: hukukçu incelemesi (K14), yeni test içerikleri, arkadaşla sonuç karşılaştırma.
 
 ## Faz 7 raporu — 2026-12-06
 ### Yapılanlar
