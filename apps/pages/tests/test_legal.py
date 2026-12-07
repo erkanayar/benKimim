@@ -59,46 +59,50 @@ class LegalPageTests(TestCase):
         migration.update(apps, None)
         self.assertEqual(LegalPage.objects.get(kind="terms").body, "Admin'de düzenlendi.")
 
-    def test_closed_notice_migration_replaces_only_the_previous_draft(self):
+    OPTIONAL = (
+        "Üyelik tamamen isteğe bağlıdır: testleri çözmek, sonucunu görmek ve paylaşmak için "
+        "üye olman ya da e-posta adresi vermen gerekmez. Üyelikle ilgili hükümler yalnızca "
+        "üye olmayı seçenler için uygulanır."
+    )
+    CLOSED = (
+        "Üyelik şu anda yeni kayıtlara kapalıdır. Üyelikle ilgili hükümler, "
+        "üyelik yeniden açıldığında ve yalnızca üye olanlar için uygulanır."
+    )
+
+    def _run(self, name, kind, old, other):
         from importlib import import_module
 
         from django.apps import apps
 
-        migration = import_module("apps.pages.migrations.0005_membership_closed_notice")
-        notice = (
-            "- Üyelik şu anda yeni kayıtlara kapalıdır. Üyelikle ilgili hükümler, "
-            "üyelik yeniden açıldığında ve yalnızca üye olanlar için uygulanır.\n"
-        )
-        terms = LegalPage.objects.get(kind="terms").body
-        self.assertIn(notice, terms)
-        old = terms.replace(notice, "")
-        self.assertEqual(migration._sha(old), migration.PREVIOUS["terms"])
-        LegalPage.objects.filter(kind="terms").update(body=old)
-        LegalPage.objects.filter(kind="privacy").update(body="Admin'de düzenlendi.")
+        migration = import_module(f"apps.pages.migrations.{name}")
+        current = LegalPage.objects.get(kind=kind).body
+        self.assertEqual(migration._sha(old), migration.PREVIOUS[kind])
+        LegalPage.objects.filter(kind=kind).update(body=old)
+        LegalPage.objects.filter(kind=other).update(body="Admin'de düzenlendi.")
         migration.update(apps, None)
-        self.assertEqual(LegalPage.objects.get(kind="terms").body, terms)
-        self.assertEqual(LegalPage.objects.get(kind="privacy").body, "Admin'de düzenlendi.")
+        self.assertEqual(LegalPage.objects.get(kind=kind).body, current)
+        self.assertEqual(LegalPage.objects.get(kind=other).body, "Admin'de düzenlendi.")
+
+    def test_every_text_says_membership_is_optional(self):
+        for kind in ("privacy", "kvkk", "terms"):
+            self.assertIn(self.OPTIONAL, LegalPage.objects.get(kind=kind).body)
+
+    def test_optional_notice_migration_replaces_only_the_closed_draft(self):
+        terms = LegalPage.objects.get(kind="terms").body
+        old = terms.replace(self.OPTIONAL, self.CLOSED)
+        self._run("0006_membership_optional_notice", "terms", old, "privacy")
+
+    def test_closed_notice_migration_replaces_only_the_previous_draft(self):
+        terms = LegalPage.objects.get(kind="terms").body
+        old = terms.replace(f"- {self.OPTIONAL}\n", "")
+        self._run("0005_membership_closed_notice", "terms", old, "privacy")
 
     def test_gmail_migration_replaces_only_the_brevo_draft(self):
-        from importlib import import_module
-
-        from django.apps import apps
-
-        migration = import_module("apps.pages.migrations.0004_gmail_email_provider")
         privacy = LegalPage.objects.get(kind="privacy").body
-        notice = (
-            " Üyelik şu anda yeni kayıtlara kapalıdır. Üyelikle ilgili hükümler, "
-            "üyelik yeniden açıldığında ve yalnızca üye olanlar için uygulanır."
-        )
-        brevo = privacy.replace(notice, "").replace(
+        old = privacy.replace(f" {self.OPTIONAL}", "").replace(
             "Google LLC (Gmail; ABD;", "Brevo (Sendinblue SAS, Fransa;"
         )
-        self.assertEqual(migration._sha(brevo), migration.PREVIOUS["privacy"])
-        LegalPage.objects.filter(kind="privacy").update(body=brevo)
-        LegalPage.objects.filter(kind="kvkk").update(body="Admin'de düzenlendi.")
-        migration.update(apps, None)
-        self.assertEqual(LegalPage.objects.get(kind="privacy").body, privacy)
-        self.assertEqual(LegalPage.objects.get(kind="kvkk").body, "Admin'de düzenlendi.")
+        self._run("0004_gmail_email_provider", "privacy", old, "kvkk")
 
     def test_body_is_escaped_never_trusted_as_html(self):
         LegalPage.objects.filter(kind="terms").update(

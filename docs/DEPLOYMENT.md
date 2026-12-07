@@ -74,7 +74,7 @@ CLIENT_KEY_SALT=               # IP HMAC tuzu
 CRON_SECRET=
 # Faz 8 (K6: Gmail SMTP; EMAIL_HOST=smtp.gmail.com, EMAIL_PORT=587, EMAIL_HOST_USER=gönderim hesabı, EMAIL_HOST_PASSWORD=o hesabın uygulama şifresi)
 EMAIL_HOST= EMAIL_PORT= EMAIL_HOST_USER= EMAIL_HOST_PASSWORD (Secret)= DEFAULT_FROM_EMAIL=
-ACCOUNTS_ENABLED=              # varsayılan kapalı (2026-12-07, K14 hukuk incelemesine kadar); açmak için true + EMAIL_HOST
+ACCOUNTS_ENABLED=              # boş: EMAIL_HOST varsa üyelik açık (isteğe bağlı); false: kapalı
 ```
 Vercel'de değişkenler ortam bazlı (Production / Preview / Development) ayrı girilir. Lokal: `.env` (gitignore'da).
 
