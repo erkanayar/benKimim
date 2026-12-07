@@ -15,6 +15,7 @@ from apps.quizzes.models import Outcome
 from apps.quizzes.services import build_snapshot, validate_quiz
 
 BANNED = ("bilimsel", "psikolog", "teşhis", "kanıtlanmış", "garanti")
+QUIZ_COUNT = 14  # 8 launch quizzes (Faz 7) + 6 from the growth pool (Faz 9)
 
 
 def score_with(quiz: Quiz, pick) -> Outcome:
@@ -31,7 +32,7 @@ class ContentFilesTests(TestCase):
     def test_scope_matches_the_plan(self):
         categories, quizzes = read_content()
         self.assertEqual(len(categories), 6)
-        self.assertTrue(5 <= len(quizzes) <= 10)
+        self.assertEqual(len(quizzes), QUIZ_COUNT)
         strategies = {q["strategy"] for q in quizzes}
         self.assertEqual(strategies, {"range", "outcome_match", "trait_profile"})
         self.assertGreaterEqual(sum(q["ai_mode"] == "enrich" for q in quizzes), 2)
@@ -54,8 +55,8 @@ class LoadContentTests(TestCase):
     def test_loads_and_publishes_everything(self):
         result = load_content()
         self.assertEqual(len(result.categories_created), 6)
-        self.assertEqual(len(result.quizzes_created), 8)
-        self.assertEqual(Quiz.objects.filter(status=Quiz.Status.PUBLISHED).count(), 8)
+        self.assertEqual(len(result.quizzes_created), QUIZ_COUNT)
+        self.assertEqual(Quiz.objects.filter(status=Quiz.Status.PUBLISHED).count(), QUIZ_COUNT)
         for quiz in Quiz.objects.all():
             with self.subTest(quiz.slug):
                 self.assertTrue(validate_quiz(quiz).is_valid)
@@ -66,7 +67,13 @@ class LoadContentTests(TestCase):
         )
         self.assertEqual(
             enriched,
-            {"enerjini-nereden-topluyorsun", "calisma-tarzin-nasil", "iletisim-tarzin-ne"},
+            {
+                "enerjini-nereden-topluyorsun",
+                "calisma-tarzin-nasil",
+                "iletisim-tarzin-ne",
+                "stres-aninda-nasil-birisin",
+                "karar-verirken-nasil-dusunursun",
+            },
         )
 
     def test_fields_and_weights_are_mapped(self):
@@ -100,7 +107,7 @@ class LoadContentTests(TestCase):
 
         result = load_content()
         self.assertEqual(len(result.quizzes_created), 0)
-        self.assertEqual(len(result.quizzes_skipped), 8)
+        self.assertEqual(len(result.quizzes_skipped), QUIZ_COUNT)
         self.assertEqual(len(result.categories_updated), 6)
         self.assertEqual(Category.objects.get(slug="eglence").name, "Eğlence")
         quiz.refresh_from_db()
@@ -109,7 +116,7 @@ class LoadContentTests(TestCase):
 
     def test_dry_run_writes_nothing(self):
         result = load_content(dry_run=True)
-        self.assertEqual(len(result.quizzes_created), 8)
+        self.assertEqual(len(result.quizzes_created), QUIZ_COUNT)
         self.assertFalse(Quiz.objects.exists())
         self.assertFalse(Category.objects.exists())
 

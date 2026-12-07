@@ -635,3 +635,365 @@ def hourglass(c):
     c.rect(-0.62, -0.96, 0.62, -0.8, 0.06, "b800")
     c.rect(-0.62, 0.8, 0.62, 0.96, 0.06, "b800")
     c.star(0.82, -0.5, 0.09, "e300")
+
+
+# ---------------------------------------------------------------------------------------
+# Faz 9 shared pieces
+# ---------------------------------------------------------------------------------------
+
+
+def _ring(cx, cy, r, start, end, count=48):
+    return [
+        (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
+        for a in (start + (end - start) * i / (count - 1) for i in range(count))
+    ]
+
+
+def _crescent(c, cx, cy, r, dx, dy, r2, color):
+    """A crescent: the disc (cx, cy, r) minus the disc (cx + dx, cy + dy, r2).
+
+    The two circles must intersect. The outline runs along the outer circle away from
+    the cut-out, then back along the cut-out circle inside the disc.
+    """
+    d = math.hypot(dx, dy)
+    phi = math.degrees(math.atan2(dy, dx))
+    a1 = math.degrees(math.acos((d * d + r * r - r2 * r2) / (2 * d * r)))
+    a2 = math.degrees(math.acos((d * d + r2 * r2 - r * r) / (2 * d * r2)))
+    outer = _ring(cx, cy, r, phi + a1, phi + 360 - a1, 120)
+    inner = _ring(cx + dx, cy + dy, r2, phi + 180 + a2, phi + 180 - a2, 80)
+    c.poly([*outer, *inner], color)
+
+
+def _gear(c, x, y, r, teeth, color, hole="white"):
+    for i in range(teeth):
+        a = math.radians(i * 360 / teeth)
+        tx, ty = x + r * math.cos(a), y + r * math.sin(a)
+        w = r * 0.22
+        c.poly(
+            [
+                (
+                    tx - w * math.sin(a) - w * 0.2 * math.cos(a),
+                    ty + w * math.cos(a) - w * 0.2 * math.sin(a),
+                ),
+                (
+                    tx + w * math.sin(a) - w * 0.2 * math.cos(a),
+                    ty - w * math.cos(a) - w * 0.2 * math.sin(a),
+                ),
+                (
+                    tx + w * 0.7 * math.sin(a) + w * 1.1 * math.cos(a),
+                    ty - w * 0.7 * math.cos(a) + w * 1.1 * math.sin(a),
+                ),
+                (
+                    tx - w * 0.7 * math.sin(a) + w * 1.1 * math.cos(a),
+                    ty + w * 0.7 * math.cos(a) + w * 1.1 * math.sin(a),
+                ),
+            ],
+            color,
+        )
+    c.circle(x, y, r, color)
+    c.circle(x, y, r * 0.38, hole)
+
+
+def _face(c, x, y, s, color="b800"):
+    c.arc(x - 0.3 * s, y - 0.12 * s, 0.12 * s, 200, 340, color, 0.07 * s)
+    c.arc(x + 0.3 * s, y - 0.12 * s, 0.12 * s, 200, 340, color, 0.07 * s)
+    c.arc(x, y + 0.05 * s, 0.38 * s, 25, 155, color, 0.08 * s)
+
+
+# ---------------------------------------------------------------------------------------
+# stres-aninda-nasil-birisin
+# ---------------------------------------------------------------------------------------
+
+
+def umbrella(c):
+    for x, y in ((-0.85, -0.2), (0.9, -0.35), (-0.55, 0.55), (0.75, 0.45), (0.0, -1.0)):
+        c.drop(x, y, 0.07, y - 0.2, "s300")
+    canopy = _ring(0, 0.05, 0.95, 180, 360)
+    scallops = []
+    for i in range(4):
+        x0 = 0.95 - i * 0.475
+        scallops += _ring(x0 - 0.2375, 0.05, 0.2375, 0, 180, 12)
+    c.poly([*canopy, *scallops], "b600")
+    c.poly([(0, -0.9), (-0.25, 0.05), (0.25, 0.05)], "b500")
+    c.line([(0, -0.9), (0, -1.08)], "b800", 0.07)
+    c.line([(0, 0.05), (0, 0.75)], "b800", 0.08)
+    c.arc(-0.16, 0.75, 0.16, 0, 180, "b800", 0.08)
+
+
+def ship_wheel(c):
+    c.wave(0, 0.92, 2.0, 0.05, 3, "s300", 0.08)
+    for i in range(8):
+        a = math.radians(i * 45 + 22.5)
+        c.line([(0, -0.1), (0.98 * math.cos(a), -0.1 + 0.98 * math.sin(a))], "b700", 0.1)
+        c.circle(1.0 * math.cos(a), -0.1 + 1.0 * math.sin(a), 0.09, "b700")
+    c.circle(0, -0.1, 0.72, "b600")
+    c.circle(0, -0.1, 0.56, "b100")
+    for i in range(8):
+        a = math.radians(i * 45 + 22.5)
+        c.line([(0, -0.1), (0.56 * math.cos(a), -0.1 + 0.56 * math.sin(a))], "b600", 0.08)
+    c.circle(0, -0.1, 0.17, "p400")
+    c.circle(0, -0.1, 0.07, "white")
+
+
+def tea_glasses(c):
+    for x in (-0.45, 0.45):
+        c.ellipse(x - 0.42, 0.72, x + 0.42, 0.88, "b600")
+        glass = [
+            (x - 0.28, -0.35),
+            (x + 0.28, -0.35),
+            (x + 0.18, 0.05),
+            (x + 0.26, 0.7),
+            (x - 0.26, 0.7),
+            (x - 0.18, 0.05),
+        ]
+        c.poly(glass, "white", "b200", 0.03)
+        c.poly(
+            [
+                (x - 0.25, -0.2),
+                (x + 0.25, -0.2),
+                (x + 0.17, 0.05),
+                (x + 0.24, 0.66),
+                (x - 0.24, 0.66),
+                (x - 0.17, 0.05),
+            ],
+            "e300",
+        )
+        c.line([(x - 0.13, -0.1), (x - 0.09, 0.5)], "white", 0.04)
+    _steam(c, (-0.5, -0.38), -0.45, "b200", width=0.05, height=0.45)
+    _steam(c, (0.4, 0.52), -0.45, "b200", width=0.05, height=0.45)
+    c.heart(0, -0.62, 0.12, "p400")
+
+
+# ---------------------------------------------------------------------------------------
+# arkadas-grubunda-hangi-rolsun
+# ---------------------------------------------------------------------------------------
+
+
+def smiley(c):
+    c.circle(0, 0, 0.92, "e300")
+    c.circle(-0.55, 0.22, 0.16, "p400")
+    c.circle(0.55, 0.22, 0.16, "p400")
+    c.arc(-0.32, -0.2, 0.14, 200, 340, "b800", 0.09)
+    c.arc(0.32, -0.2, 0.14, 200, 340, "b800", 0.09)
+    c.poly([*_ring(0, 0.08, 0.46, 0, 180, 30)], "b800")
+    c.poly([*_ring(0, 0.08, 0.36, 20, 160, 20)], "p400")
+    c.star(0.95, -0.85, 0.12, "b500")
+
+
+def key_lock(c):
+    c.arc(-0.3, -0.2, 0.36, 180, 360, "b700", 0.16)
+    c.line([(-0.66, -0.2), (-0.66, 0.0)], "b700", 0.16)
+    c.line([(0.06, -0.2), (0.06, 0.0)], "b700", 0.16)
+    c.rect(-0.9, -0.02, 0.3, 0.9, 0.14, "b600")
+    c.circle(-0.3, 0.34, 0.13, "b800")
+    c.poly([(-0.37, 0.38), (-0.23, 0.38), (-0.2, 0.66), (-0.4, 0.66)], "b800")
+
+    def key(c):
+        c.circle(0.72, -0.55, 0.26, "p400")
+        c.circle(0.72, -0.55, 0.1, "b100")
+        c.rect(0.66, -0.32, 0.78, 0.55, 0.04, "p400")
+        c.rect(0.78, 0.25, 0.95, 0.33, 0.02, "p400")
+        c.rect(0.78, 0.42, 0.9, 0.5, 0.02, "p400")
+
+    c.rotated(-12, 0.72, 0, key, tint="p400")
+
+
+# ---------------------------------------------------------------------------------------
+# sabah-insani-misin-gece-kusu-mu
+# ---------------------------------------------------------------------------------------
+
+
+def sun_moon(c):
+    c.circle(0, 0, 0.9, "b600")
+    c.poly(_ring(0, 0, 0.9, 90, 270, 60), "e300")  # left half: the sun
+    for i in range(5):
+        a = math.radians(135 + i * 22.5)
+        c.line(
+            [(1.0 * math.cos(a), 1.0 * math.sin(a)), (1.22 * math.cos(a), 1.22 * math.sin(a))],
+            "e300",
+            0.1,
+        )
+    _crescent(c, 0.38, 0, 0.36, 0.16, -0.08, 0.3, "b100")
+    c.star(0.55, -0.48, 0.09, "white")
+    c.star(0.6, 0.45, 0.07, "white")
+    c.circle(-0.38, 0, 0.32, "e100")
+
+
+def sunrise(c):
+    for i in range(7):
+        a = math.radians(195 + i * 25)
+        c.line(
+            [
+                (0.68 * math.cos(a), 0.3 + 0.68 * math.sin(a)),
+                (0.92 * math.cos(a), 0.3 + 0.92 * math.sin(a)),
+            ],
+            "e300",
+            0.09,
+        )
+    c.circle(0, 0.3, 0.55, "e300")
+    c.circle(0, 0.3, 0.4, "e100")
+    c.ellipse(-1.1, 0.25, 0.35, 1.0, "m300")
+    c.ellipse(-0.25, 0.35, 1.1, 1.05, "b200")
+    c.rect(-1.05, 0.62, 1.05, 0.98, 0.1, "m300")
+    c.circle(-0.7, -0.6, 0.05, "p400")
+    c.star(0.75, -0.65, 0.1, "white")
+
+
+def wall_clock(c):
+    c.circle(0, 0, 0.95, "b600")
+    c.circle(0, 0, 0.8, "white")
+    for i in range(12):
+        a = math.radians(i * 30)
+        r0 = 0.62 if i % 3 == 0 else 0.68
+        c.line(
+            [(r0 * math.cos(a), r0 * math.sin(a)), (0.74 * math.cos(a), 0.74 * math.sin(a))],
+            "b200",
+            0.06,
+        )
+    c.line([(0, 0), (0.0, -0.5)], "b800", 0.1)
+    c.line([(0, 0), (0.42, 0.18)], "p400", 0.08)
+    c.circle(0, 0, 0.09, "b800")
+    c.star(-1.0, -0.8, 0.12, "e300")
+    c.star(1.0, 0.75, 0.1, "p400")
+
+
+def crescent(c):
+    _crescent(c, -0.1, 0.0, 0.85, 0.42, -0.25, 0.72, "b600")
+    c.star(0.55, -0.55, 0.2, "e300", points=5, inner=0.45)
+    c.star(0.75, 0.25, 0.12, "white")
+    c.star(0.3, 0.7, 0.09, "p400")
+    c.circle(0.9, -0.95, 0.05, "white")
+
+
+# ---------------------------------------------------------------------------------------
+# karar-verirken-nasil-dusunursun
+# ---------------------------------------------------------------------------------------
+
+
+def signpost(c):
+    c.ellipse(-0.75, 0.82, 0.75, 1.02, "m300")
+    c.rect(-0.07, -0.95, 0.07, 0.92, 0.04, "b800")
+    c.poly([(-0.05, -0.75), (0.75, -0.75), (0.98, -0.55), (0.75, -0.35), (-0.05, -0.35)], "b600")
+    c.poly([(0.05, -0.15), (-0.75, -0.15), (-0.98, 0.05), (-0.75, 0.25), (0.05, 0.25)], "p400")
+    c.rect(0.12, -0.59, 0.62, -0.51, 0.03, "b200")
+    c.rect(-0.62, 0.01, -0.12, 0.09, 0.03, "white")
+    c.circle(0, -0.98, 0.09, "e300")
+
+
+def big_heart(c):
+    c.heart(0, -0.15, 0.75, "p400")
+    c.circle(-0.35, -0.42, 0.12, "p100")
+    c.star(0.85, -0.85, 0.15, "e300")
+    c.star(-0.9, 0.55, 0.11, "b500")
+    c.star(0.95, 0.5, 0.08, "white")
+
+
+# ---------------------------------------------------------------------------------------
+# hangi-mevsimsin
+# ---------------------------------------------------------------------------------------
+
+
+def season_tree(c):
+    c.ellipse(-0.8, 0.82, 0.8, 1.02, "m300")
+    c.poly([(-0.1, 0.92), (0.1, 0.92), (0.08, 0.1), (-0.08, 0.1)], "coffee2")
+    c.line([(0, 0.35), (0.35, 0.05)], "coffee2", 0.08)
+    for x, y, r, color in (
+        (-0.45, -0.2, 0.42, "b500"),
+        (0.45, -0.25, 0.42, "p400"),
+        (0, -0.55, 0.48, "b600"),
+        (-0.15, 0.05, 0.35, "p400"),
+        (0.3, 0.1, 0.3, "b500"),
+    ):
+        c.circle(x, y, r, color)
+    c.circle(-0.3, -0.6, 0.06, "white")
+    c.circle(0.42, -0.4, 0.05, "e300")
+
+
+def flower(c):
+    c.line([(0, 0.2), (0.05, 1.0)], "m300", 0.1)
+    for angle, x in ((-35, -0.3), (35, 0.38)):
+
+        def leaf(c, x=x):
+            c.ellipse(x - 0.28, 0.6, x + 0.28, 0.78, "m300")
+
+        c.rotated(angle, x, 0.69, leaf, tint="m300")
+    for i in range(5):
+        a = math.radians(i * 72 - 90)
+        c.circle(0.38 * math.cos(a), -0.2 + 0.38 * math.sin(a), 0.3, "p400")
+    c.circle(0, -0.2, 0.24, "e300")
+    c.circle(-0.07, -0.27, 0.06, "e100")
+
+
+def smiling_sun(c):
+    for i in range(12):
+        a = math.radians(i * 30)
+        pts = []
+        for j in range(12):
+            t = j / 11
+            r = 0.72 + 0.32 * t
+            off = 0.06 * math.sin(t * math.pi * 2)
+            pts.append((r * math.cos(a) - off * math.sin(a), r * math.sin(a) + off * math.cos(a)))
+        c.line(pts, "e300", 0.08)
+    c.circle(0, 0, 0.66, "e300")
+    c.circle(-0.38, 0.16, 0.1, "p400")
+    c.circle(0.38, 0.16, 0.1, "p400")
+    _face(c, 0, 0, 0.9)
+
+
+def autumn_leaf(c):
+    top, bottom = -0.95, 0.75
+    left = []
+    right = []
+    for i in range(21):
+        t = i / 20
+        y = top + (bottom - top) * t
+        w = 0.72 * math.sin(math.pi * t) ** 0.8 * (1 + 0.08 * math.sin(t * math.pi * 6))
+        left.append((-w, y))
+        right.append((w, y))
+    c.poly([*left, *right[::-1]], "e300")
+    c.poly([*right, (0, bottom)], "p400")
+    c.line([(0, top + 0.1), (0, 1.02)], "coffee2", 0.06)
+    for i in range(3):
+        y = -0.45 + i * 0.35
+        c.line([(0, y + 0.18), (-0.38, y - 0.05)], "coffee2", 0.035)
+        c.line([(0, y + 0.18), (0.38, y - 0.05)], "coffee2", 0.035)
+
+
+def snowflake(c):
+    for i in range(6):
+        a = math.radians(i * 60 - 90)
+        ca, sa = math.cos(a), math.sin(a)
+        c.line([(0, 0), (0.95 * ca, 0.95 * sa)], "s300", 0.11)
+        for d, length in ((0.45, 0.25), (0.72, 0.18)):
+            bx, by = d * ca, d * sa
+            for side in (-1, 1):
+                b = a + side * math.radians(45)
+                c.line(
+                    [(bx, by), (bx + length * math.cos(b), by + length * math.sin(b))], "s300", 0.08
+                )
+    c.circle(0, 0, 0.2, "s300")
+    c.circle(0, 0, 0.1, "white")
+    c.star(0.9, -0.85, 0.1, "b500")
+
+
+# ---------------------------------------------------------------------------------------
+# nasil-ogreniyorsun
+# ---------------------------------------------------------------------------------------
+
+
+def gears(c):
+    _gear(c, -0.3, 0.2, 0.52, 9, "b600")
+    _gear(c, 0.52, -0.42, 0.34, 7, "p400")
+    c.star(0.75, 0.6, 0.12, "e300")
+    c.circle(-0.9, -0.7, 0.05, "b500")
+
+
+def play_screen(c):
+    c.rect(-0.25, 0.62, 0.25, 0.82, 0.04, "b800")
+    c.rect(-0.5, 0.8, 0.5, 0.92, 0.05, "b700")
+    c.rect(-1.0, -0.78, 1.0, 0.66, 0.12, "b600")
+    c.rect(-0.86, -0.64, 0.86, 0.52, 0.06, "s100")
+    c.circle(0, -0.06, 0.38, "white")
+    c.poly([(-0.12, -0.26), (-0.12, 0.14), (0.22, -0.06)], "p400")
+    c.rect(-0.7, 0.36, 0.7, 0.42, 0.03, "b200")
+    c.rect(-0.7, 0.36, -0.15, 0.42, 0.03, "p400")

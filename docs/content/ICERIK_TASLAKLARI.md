@@ -931,3 +931,684 @@ Geçmiş senin için canlı bir yer. Eski mesajları silemiyor, oyuncakları sak
 | Bugünün insanı | Ekranında mesaj balonları ve kalp bildirimi olan bir akıllı telefon çizimi |
 | Tatlı nostaljik | Güneşli bir manzaranın polaroid fotoğrafı ve yanında pembe bir kalp çizimi |
 | Zaman yolcusu | Etrafını renkli yaylar saran bir kum saati çizimi |
+
+---
+
+# Faz 9 — Büyüme havuzu: 6 yeni test (taslak, 2026-12-07)
+
+> Kaynak yine `apps/quizzes/content/quizzes/*.json`. Testler 9–14; içerik denetimi (yasaklı kelime, SEO uzunlukları, en az 120 kelimelik açıklama) ve yayın doğrulaması testlerle geçti.
+
+## Özet
+
+| # | Test | Kategori | Strateji | AI | Tür | Soru |
+|---|---|---|---|---|---|---|
+| 9 | Stres anında nasıl birisin? | Kişilik | Kategori eşleştirme | ✔ enrich | Kendini keşif | 8 |
+| 10 | Arkadaş grubunda hangi rolsün? | İlişkiler ve İletişim | Kategori eşleştirme | — | Eğlence | 8 |
+| 11 | Sabah insanı mısın, gece kuşu mu? | Yaşam Tarzı | Klasik puanlama | — | Eğlence | 8 |
+| 12 | Karar verirken nasıl düşünürsün? | Zihin ve Alışkanlıklar | Özellik profili | ✔ enrich | Kendini keşif | 8 |
+| 13 | Hangi mevsimsin? | Eğlence | Kategori eşleştirme | — | Eğlence | 8 |
+| 14 | Nasıl öğreniyorsun? | Kariyer ve Çalışma | Kategori eşleştirme | — | Kendini keşif | 8 |
+
+---
+
+## Test 9: Stres anında nasıl birisin?
+
+- Adres: `/test/stres-aninda-nasil-birisin/` · Kategori: Kişilik · Strateji: Kategori eşleştirme · AI: enrich · Tür: Kendini keşif (“bilimsel/profesyonel değerlendirme değildir” notu) · Süre: 3 dk
+- SEO başlığı: Stres anında nasıl birisin? Kendini tanıma testi
+- SEO açıklaması: Zor anlarda sakin mi kalıyorsun, harekete mi geçiyorsun? 8 soruluk ücretsiz testle stres anındaki tavrını keşfet.
+- Kısa açıklama: İşler sarpa sardığında sakinleşip dümene mi geçiyorsun, hemen harekete mi, birine mi açılıyorsun, liste mi yapıyorsun? 8 soruda keşfet.
+
+**Açıklama**
+
+Herkes zaman zaman zor anlar yaşar: son dakikaya kalan bir iş, planların bozulduğu bir gün ya da üst üste gelen küçük aksilikler. Bu anlarda kimimiz derin bir nefes alıp sakinleşir, kimimiz hemen çözüm aramaya koyulur, kimimiz bir arkadaşını arar, kimimiz de oturup her şeyi bir listeye döker. Bu test, gündelik durumlara verdiğin cevaplara bakarak baskı altındayken en çok hangi yolu seçtiğini gösterir.
+
+Test 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; kendini en çok hangi seçenekte görüyorsan onu işaretlemen yeterli. Sonuçta sana en yakın tavrı ve diğer tavırlara ne kadar benzediğini görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.
+
+Bu test bir stres ölçeği ya da psikolojik bir değerlendirme değildir; kaygı veya stres düzeyini ölçtüğünü iddia etmez. Sonucunu, kendini gözlemlemen için eğlenceli bir başlangıç noktası olarak gör. Uzun süredir kendini çok bunalmış hissediyorsan bir uzmana danışmak her zaman iyi bir fikirdir.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Teslim tarihine bir gün kala işin yarısının bittiğini fark ettin. İlk tepkin ne olur?
+   - Derin bir nefes alır, neyin yetişeceğine sakince bakarım _(Sakin kaptan +2)_
+   - Hemen oturur, en kritik kısımdan başlarım _(Hızlı çözümcü +2)_
+   - Birine durumu anlatır, fikrini sorarım _(Paylaşarak rahatlayan +2)_
+   - Kalan işleri listeler, saat saat plan yaparım _(Liste ustası +2)_
+2. Yolculuğa çıkacağın gün uçuşun iptal oldu. Ne yaparsın?
+   - Önce bir kahve alır, seçenekleri düşünürüm _(Sakin kaptan +2)_
+   - Hemen başka bir uçuş ya da otobüs ararım _(Hızlı çözümcü +2)_
+   - Yakın birini arayıp dertleşirim _(Paylaşarak rahatlayan +2)_
+   - Tüm alternatifleri yazıp karşılaştırırım _(Liste ustası +2)_
+3. Kalabalık ve gergin bir toplantıdasın. Sen hangisisin?
+   - Ortamı yumuşatan sakin ses _(Sakin kaptan +2)_
+   - "Ne yapıyoruz?" diye somut adım isteyen kişi _(Hızlı çözümcü +2)_
+   - Herkesin ne hissettiğini anlamaya çalışan kişi _(Paylaşarak rahatlayan +2)_
+   - Konuşulanları not alıp toparlayan kişi _(Liste ustası +2)_
+4. Zor bir günün akşamında seni en çok ne rahatlatır?
+   - Sessiz bir ortamda biraz kendi başıma kalmak _(Sakin kaptan +2)_
+   - Ertelediğim bir işi bitirmek _(Hızlı çözümcü +2)_
+   - Bir arkadaşla uzun bir telefon konuşması _(Paylaşarak rahatlayan +2)_
+   - Yarının planını yapıp kafamı boşaltmak _(Liste ustası +2)_
+5. Bilgisayarın tam önemli bir anda çöktü. Aklından ne geçer?
+   - "Panik yok, bir çözümü vardır" _(Sakin kaptan +2)_
+   - "Hemen yeniden başlatayım, olmazsa başka bilgisayar bulurum" _(Hızlı çözümcü +2)_
+   - "Bunu anlamayan birini arayıp söylenmem lazım" _(Paylaşarak rahatlayan +1, Hızlı çözümcü +1)_
+   - "Neyi kaybettim, neyi kurtarabilirim, sırayla bakayım" _(Liste ustası +2)_
+6. Arkadaşların seni stresli bir anda nasıl tarif eder?
+   - "Hiç belli etmez, sakin görünür" _(Sakin kaptan +2)_
+   - "Hemen kolları sıvar" _(Hızlı çözümcü +2)_
+   - "Bizi arar, konuşunca rahatlar" _(Paylaşarak rahatlayan +2)_
+   - "Defterini çıkarır" _(Liste ustası +2)_
+7. Aynı hafta üç farklı işin teslimi çakıştı. Nasıl ilerlersin?
+   - Birini erteleyebilir miyim diye sakince bakarım _(Sakin kaptan +1, Liste ustası +1)_
+   - En kolayından başlayıp hızla bitiririm _(Hızlı çözümcü +2)_
+   - Yardım isteyebileceğim birini bulurum _(Paylaşarak rahatlayan +2)_
+   - Takvime yerleştirip her güne bir parça veririm _(Liste ustası +2)_
+8. Stresli bir dönem bittiğinde ilk ne yaparsın?
+   - Kendime sessiz ve sakin bir gün ayırırım _(Sakin kaptan +2)_
+   - Hemen yeni bir işe girişirim _(Hızlı çözümcü +2)_
+   - Sevdiklerimle buluşup kutlarım _(Paylaşarak rahatlayan +2)_
+   - Neler iyi gitti, neler gitmedi, not alırım _(Liste ustası +2)_
+
+**Sonuçlar**
+
+#### Sakin kaptan
+
+_Fırtına çıktığında önce derin bir nefes alıyor, sonra dümene geçiyorsun. Panik yerine sakinlik senin süper gücün._
+
+İşler karıştığında herkes telaşlanırken sen bir adım geri çekilip durumu tartıyorsun. Bu sakinlik çevrendekilere de iyi geliyor; zor bir günde insanlar senin yanında daha rahat nefes alıyor. Hemen tepki vermek yerine resmin bütününe bakmayı seçiyorsun. Yalnız bu sakinlik bazen dışarıdan ilgisizlik gibi görünebilir ya da harekete geçmen gereken anı biraz geciktirebilir.
+
+- Güçlü yönler: Baskı altında soğukkanlı kalırsın. · Çevrendekilere güven verirsin. · Aceleyle karar vermek yerine durumu tartarsın.
+- Geliştirilebilir: Sakinliğin bazen ilgisizlik gibi algılanabilir. · Hızlı davranman gereken anları kaçırabilirsin.
+- Öneriler: Sakin kalırken ne düşündüğünü çevrendekilerle kısaca paylaş. · Gerçekten acil olan işler için kendine küçük bir süre sınırı koy.
+
+#### Hızlı çözümcü
+
+_Sorun mu var? Beklemek sana göre değil. Kolları sıvayıp hemen harekete geçiyor, çözüm bulana kadar durmuyorsun._
+
+Stresli bir durumda en çok iyi gelen şey senin için bir şeyler yapmak. Oturup düşünmek yerine telefonu eline alıyor, ilk adımı atıyor, işi yoluna koyuyorsun. Bu enerji çoğu zaman sorunların hızla çözülmesini sağlıyor ve çevrendekiler zor bir anda ilk seni arıyor. Yine de her sorun hemen çözülmüyor; bazen biraz beklemek, en hızlı çözümden daha iyi sonuç verebilir.
+
+- Güçlü yönler: Zor anlarda harekete geçmekten çekinmezsin. · Somut adımlarla ilerlersin. · Krizleri hızla toparlarsın.
+- Geliştirilebilir: Düşünmeden hareket ettiğin anlar olabilir. · Kendine dinlenme payı bırakmayı unutabilirsin.
+- Öneriler: Harekete geçmeden önce kendine bir dakikalık düşünme molası ver. · Sorun çözüldükten sonra yorgunluğunu fark etmek için kısa bir ara ver.
+
+#### Paylaşarak rahatlayan
+
+_Zor anlarda yalnız kalmak yerine güvendiğin birine açılıyorsun. Bir sohbet, en büyük yükü bile hafifletiyor._
+
+Senin için stresi azaltmanın en iyi yolu onu paylaşmak. Bir arkadaşınla konuşmak, birinin seni dinlemesi ya da birlikte gülmek, kafandaki karmaşayı toparlamana yardım ediyor. Bu yüzden ilişkilerin senin için güçlü bir destek ağı. Başkalarının zor anlarında da kapın hep açık. Yalnız bazen kendi duygularını anlamak için biraz yalnız kalmak da iyi gelebilir.
+
+- Güçlü yönler: Güçlü bir destek ağın vardır. · Duygularını ifade etmekten çekinmezsin. · Başkalarının zor anlarında iyi bir dayanaksın.
+- Geliştirilebilir: Kendi başına sakinleşmekte zorlanabilirsin. · Bazen başkalarının fikirlerine fazla yaslanabilirsin.
+- Öneriler: Birine açılmadan önce ne hissettiğini kendine bir cümleyle anlat. · Zor bir günün sonunda kısa, yalnız bir yürüyüşü de dene.
+
+#### Liste ustası
+
+_Kafandaki karmaşayı kâğıda döküyor, her şeyi sıraya koyuyorsun. Plan hazır olunca içine su serpiliyor._
+
+Stres seni dağıtmak yerine düzenlemeye itiyor. Oturup yapılacakları yazıyor, öncelikleri belirliyor ve adım adım ilerliyorsun. Elinde bir plan olduğunda en zor durum bile daha yönetilebilir görünüyor. Bu düzen hem sana hem çevrene güven veriyor. Yine de her şey planlandığı gibi gitmeyebilir; listeye sığmayan sürprizlere biraz esneklik payı bırakmak işini kolaylaştırır.
+
+- Güçlü yönler: Karmaşayı düzene sokarsın. · Öncelikleri iyi belirlersin. · Adım adım ilerleyerek işi bitirirsin.
+- Geliştirilebilir: Plan bozulunca beklediğinden fazla etkilenebilirsin. · Plan yapmak bazen harekete geçmeyi geciktirebilir.
+- Öneriler: Listene bir madde olarak 'beklenmedik şeyler' payı ekle. · Planın yarısı hazır olduğunda ilk adımı atmayı dene.
+
+---
+
+## Test 10: Arkadaş grubunda hangi rolsün?
+
+- Adres: `/test/arkadas-grubunda-hangi-rolsun/` · Kategori: İlişkiler ve İletişim · Strateji: Kategori eşleştirme · AI: off · Tür: Eğlence (“Eğlence amaçlıdır” notu) · Süre: 2 dk
+- SEO başlığı: Arkadaş grubunda hangi rolsün? Eğlenceli test
+- SEO açıklaması: Organizatör, neşe kaynağı, sırdaş ya da maceracı? 8 soruluk eğlenceli testle arkadaş grubundaki rolünü öğren.
+- Kısa açıklama: Planı kuran organizatör mü, herkesi güldüren neşe kaynağı mı, sırları saklayan sırdaş mı, yeni maceralar bulan kâşif mi? 8 soruda öğren.
+
+**Açıklama**
+
+Her arkadaş grubunun görünmez bir rol dağılımı vardır. Biri buluşmanın yerini ve saatini ayarlar, biri ortam soğuduğunda herkesi güldürür, biri dertleri dinler ve sırları saklar, biri de "Hadi bu hafta sonu bambaşka bir şey yapalım" diye herkesi yeni maceralara sürükler. Bu test, arkadaşlarınla geçirdiğin anlara dair küçük sorulara verdiğin cevaplardan grubundaki rolünü tahmin eder.
+
+Test 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın rolü ve diğer rollere ne kadar benzediğini yüzde olarak görürsün.
+
+Bu test eğlence amaçlıdır; ilişkilerini ya da kişiliğini ölçmez. Çoğu insan farklı gruplarda farklı roller üstlenir; iş arkadaşlarınla başka, çocukluk arkadaşlarınla başka biri olabilirsin. Sonucunu arkadaş grubunla paylaş ve herkesin kendini nasıl gördüğünü karşılaştırın; tahminleriniz birbirini tutuyor mu, birlikte bakın.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Arkadaş grubunun mesajlaşma grubunda en çok ne yaparsın?
+   - Buluşma için anket açar, gün belirlerim _(Organizatör +2)_
+   - Komik videolar ve çıkartmalar atarım _(Neşe kaynağı +2)_
+   - Pek yazmam ama birebir mesajlarda hep oradayım _(Sırdaş +2)_
+   - "Şuraya gidelim mi?" diye yeni yerler paylaşırım _(Maceracı +2)_
+2. Bir arkadaşının doğum günü yaklaşıyor. Senin katkın ne olur?
+   - Sürpriz partiyi baştan sona ben ayarlarım _(Organizatör +2)_
+   - Herkesi güldürecek bir konuşma hazırlarım _(Neşe kaynağı +2)_
+   - Ona özel, anlamlı bir hediye seçerim _(Sırdaş +2)_
+   - Hiç yapılmamış bir deneyim hediye ederim _(Maceracı +2)_
+3. Gece yarısı bir arkadaşın "Konuşabilir miyiz?" diye yazdı. Ne yaparsın?
+   - Hemen ararım, ne olduysa dinlerim _(Sırdaş +2)_
+   - Önce onu biraz güldürüp moralini yükseltirim _(Neşe kaynağı +2)_
+   - Ertesi gün buluşmak için plan yaparım _(Organizatör +2)_
+   - "Hadi kafa dağıtmaya çıkalım" derim _(Maceracı +2)_
+4. Tatil planı yapılıyor. Sen ne yaparsın?
+   - Konaklamayı, ulaşımı ve bütçeyi hesaplarım _(Organizatör +2)_
+   - Yolculuğun eğlenceli geçmesini sağlarım _(Neşe kaynağı +2)_
+   - Herkesin ne istediğini dinleyip ortayı bulurum _(Sırdaş +1, Organizatör +1)_
+   - Kimsenin bilmediği bir rota öneririm _(Maceracı +2)_
+5. Grupta küçük bir tartışma çıktı. Nasıl davranırsın?
+   - Konuyu toparlayıp bir sonraki plana geçeriz _(Organizatör +2)_
+   - Bir espriyle gerginliği dağıtırım _(Neşe kaynağı +2)_
+   - Sonra iki tarafla ayrı ayrı konuşurum _(Sırdaş +2)_
+   - Ortam değişsin diye herkesi dışarı çıkarırım _(Maceracı +2)_
+6. Arkadaşlarının telefonunda adın nasıl kayıtlı olabilir?
+   - "Plan Bakanı" _(Organizatör +2)_
+   - "Kahkaha Makinesi" _(Neşe kaynağı +2)_
+   - "Dert Ortağı" _(Sırdaş +2)_
+   - "Yolda" _(Maceracı +2)_
+7. Hafta sonu boş. Gruba ne önerirsin?
+   - Herkesin geleceği bir kahvaltı, saati de belli _(Organizatör +2)_
+   - Oyun gecesi, bol kahkahalı _(Neşe kaynağı +2)_
+   - Birkaç kişiyle sakin bir sohbet akşamı _(Sırdaş +2)_
+   - Daha önce hiç gitmediğimiz bir kasabaya günübirlik gezi _(Maceracı +2)_
+8. Yıllar sonra arkadaşların seni en çok hangi anıyla hatırlar?
+   - Kusursuz organize ettiğim o büyük buluşma _(Organizatör +2)_
+   - Hepimizin gözünden yaş gelene kadar güldüğümüz an _(Neşe kaynağı +2)_
+   - Zor bir günde yanlarında olduğum gece _(Sırdaş +2)_
+   - Birlikte kaybolup en güzel yeri bulduğumuz yolculuk _(Maceracı +2)_
+
+**Sonuçlar**
+
+#### Organizatör
+
+_Grubun planlarını kuran, mesaj grubunu canlı tutan ve "Saat kaçta, nerede?" sorusunun cevabını bilen kişi sensin._
+
+Sen olmasan o buluşma belki hiç gerçekleşmezdi. Herkesin uygun olduğu günü buluyor, yeri ayarlıyor, son dakika değişikliklerini toparlıyorsun. Arkadaşların bir şey planlamak istediğinde ilk sana yazıyor. Bu rol çoğu zaman görünmez ama grubun bir arada kalmasında büyük payın var. Arada bir planı başkasına bırakıp sadece keyfini çıkarmak da sana iyi gelebilir.
+
+- Güçlü yönler: İnsanları bir araya getirirsin. · Ayrıntıları kaçırmazsın. · Grubun düzenli buluşmasını sağlarsın.
+- Geliştirilebilir: Her şeyi üstlenip yorulabilirsin. · Plan bozulunca canın sıkılabilir.
+- Öneriler: Bir sonraki buluşmanın planını başka birine bırak. · Plansız, kendiliğinden gelişen bir buluşmaya da şans ver.
+
+#### Neşe kaynağı
+
+_Ortam soğuduğunda ısıtan, en sıkıcı anı bile komik bir hikâyeye çeviren kişi sensin. Seninle her buluşma bir anıya dönüşüyor._
+
+Grubun gülme sebebi çoğu zaman sensin. Esprilerin, taklitlerin ya da en sıradan olayı anlatış biçimin herkesi kahkahaya boğuyor. Bir buluşmaya geldiğinde ortamın enerjisi yükseliyor. Bu neşe, zor günlerde arkadaşlarına da iyi geliyor. Yalnız bazen kendi dertlerini şakaların arkasına saklayabilirsin; ciddi bir şeyi paylaşmak da arkadaşlığın bir parçası.
+
+- Güçlü yönler: Ortamı hemen canlandırırsın. · Zor anlarda bile gülmeyi bulursun. · Unutulmaz anılar yaratırsın.
+- Geliştirilebilir: Kendi dertlerini şakayla geçiştirebilirsin. · Ciddi anlarda espri yapmak bazen yanlış anlaşılabilir.
+- Öneriler: Güvendiğin bir arkadaşınla şakasız, uzun bir sohbet et. · Ortamın havasını okumak için espriden önce bir an bekle.
+
+#### Sırdaş
+
+_Arkadaşların bir derdi olduğunda ilk sana geliyor. İyi dinliyor, sırları saklıyor ve doğru zamanda doğru sözü söylüyorsun._
+
+Grubun güvenli limanı sensin. İnsanlar sana açılırken kendilerini rahat hissediyor, çünkü yargılamadan dinliyor ve söylenenleri kendine saklıyorsun. Bir sorun olduğunda tavsiyene güveniliyor. Kalabalık ortamlarda belki en çok konuşan sen değilsin ama birebir sohbetlerde gerçek bağlar kuruyorsun. Başkalarını dinlerken kendi duygularını paylaşmayı da ihmal etme.
+
+- Güçlü yönler: Güvenilir ve sır saklayan birisin. · İnsanları yargılamadan dinlersin. · Derin ve kalıcı bağlar kurarsın.
+- Geliştirilebilir: Başkalarının yükünü fazla sırtlanabilirsin. · Kendi dertlerini paylaşmakta geri durabilirsin.
+- Öneriler: Bu hafta bir arkadaşına kendi gündemini anlat. · Dinlemekten yorulduğunda bunu nazikçe söylemekten çekinme.
+
+#### Maceracı
+
+_"Hadi bu sefer farklı bir şey yapalım!" diyen sensin. Yeni mekânlar, yeni deneyimler ve plansız yolculuklar senin işin._
+
+Grubu alışkanlıklarından çıkaran kişi sensin. Herkes aynı kafeye gitmeye hazırlanırken sen yeni açılan bir yeri, hiç gidilmemiş bir koyu ya da denenmemiş bir etkinliği öneriyorsun. Senin sayende grubun en güzel hikâyeleri yazılıyor. Merakın ve cesaretin bulaşıcı. Yalnız herkes senin kadar hızlı değil; bazen grubun temposuna uymak, maceranın herkese keyif vermesini sağlar.
+
+- Güçlü yönler: Gruba yeni deneyimler kazandırırsın. · Değişikliğe kolay uyum sağlarsın. · Cesaretinle başkalarına ilham verirsin.
+- Geliştirilebilir: Rutinleri sıkıcı bulup erteleyebilirsin. · Herkesin aynı hevesi taşımadığını gözden kaçırabilirsin.
+- Öneriler: Bir sonraki macerayı grupla birlikte seçin. · Tanıdık bir buluşmanın da keyfini çıkarmayı dene.
+
+---
+
+## Test 11: Sabah insanı mısın, gece kuşu mu?
+
+- Adres: `/test/sabah-insani-misin-gece-kusu-mu/` · Kategori: Yaşam Tarzı · Strateji: Klasik puanlama · AI: off · Tür: Eğlence (“Eğlence amaçlıdır” notu) · Süre: 2 dk
+- SEO başlığı: Sabah insanı mısın, gece kuşu mu? Eğlenceli test
+- SEO açıklaması: Erken kuş mu, gece kuşu mu, yoksa esnek saatli mi? 8 soruluk eğlenceli testle gün içindeki ritmini öğren.
+- Kısa açıklama: Güneşle birlikte mi uyanıyorsun, yoksa en verimli saatlerin herkes uyurken mi başlıyor? 8 soruda gün içindeki ritmini keşfet.
+
+**Açıklama**
+
+Kimimiz alarmdan önce gözünü açar ve sabahın sessizliğini sever; kimimiz için gün ancak öğleden sonra başlar, en iyi fikirler gece yarısına doğru gelir. Bir de ikisinin arasında, duruma göre ritmini ayarlayabilenler var. Bu test, uyku alışkanlıklarından hafta sonu tercihlerine kadar gündelik sorulara verdiğin cevaplara bakarak gün içindeki ritmini tahmin eder.
+
+Test 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en uygun seçeneği işaretlemen yeterli. Sonuçta üç ritimden hangisine yakın olduğunu ve kısa bir açıklamasını görürsün.
+
+Bu test eğlence amaçlıdır; uyku düzenini ya da sağlığını değerlendirmez ve tıbbi bir öneri içermez. Ritmimiz yaşa, işe, mevsime ve hayatımızdaki döneme göre değişebilir. Uykuyla ilgili sürekli bir sorun yaşıyorsan bir sağlık uzmanına danışmak en doğrusu. Sonucunu arkadaşlarınla paylaş; belki bir sonraki buluşmanın saatini de böylece daha kolay belirlersiniz.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Hafta sonu alarm yok. Kendiliğinden kaçta uyanırsın?
+   - Hafta içindeki saatte, belki daha erken _(0 puan)_
+   - Biraz geç ama öğleni bulmadan _(1 puan)_
+   - Öğlen ya da sonrası _(2 puan)_
+2. Günün hangi saatinde kafan en iyi çalışır?
+   - Sabah erken _(0 puan)_
+   - Öğleden sonra _(1 puan)_
+   - Gece geç saatlerde _(2 puan)_
+3. Gece yarısı bir arkadaşın "Çıkalım mı?" diye yazdı. Ne yaparsın?
+   - Çoktan uyumuşumdur _(0 puan)_
+   - Bağlıdır, keyfime göre _(1 puan)_
+   - Hemen hazırlanırım _(2 puan)_
+4. Kahvaltı senin için ne ifade eder?
+   - Günün en sevdiğim öğünü _(0 puan)_
+   - Vakit varsa güzel _(1 puan)_
+   - Benim kahvaltım öğlen yapılır _(2 puan)_
+5. Sabah alarmı çaldığında ne olur?
+   - Genelde ondan önce uyanmış olurum _(0 puan)_
+   - Bir kez ertelerim, sonra kalkarım _(1 puan)_
+   - Birkaç kez erteler, son dakikada kalkarım _(2 puan)_
+6. En sevdiğin yürüyüş saati hangisi?
+   - Gün doğarken _(0 puan)_
+   - Gün batarken _(1 puan)_
+   - Sokakların sessizleştiği gece saatleri _(2 puan)_
+7. Uzun bir yolculuğa çıkacaksın. Hangi saati seçersin?
+   - Sabahın köründe, yollar boşken _(0 puan)_
+   - Gün ortasında, rahat rahat _(1 puan)_
+   - Gece, herkes uyurken _(2 puan)_
+8. Bir dizinin yeni bölümü gece yarısı yayınlanıyor. Ne yaparsın?
+   - Sabah kalkınca izlerim _(0 puan)_
+   - Ertesi akşam izlerim _(1 puan)_
+   - Yayınlandığı anda izlerim _(2 puan)_
+
+**Sonuçlar**
+
+#### Erken kuş — puan 0–5
+
+_Gün doğarken uyanıyor, herkes daha yataktayken işlerinin yarısını bitiriyorsun. Sabahın sessizliği senin en verimli zamanın._
+
+Senin için günün en güzel saatleri sabahın ilk saatleri. Kahveni ya da çayını sessizlik içinde içmek, şehir uyanmadan yürüyüşe çıkmak ya da güne bir listeyle başlamak sana iyi geliyor. Enerjin öğleden önce zirvede. Akşamları ise erkenden yorulman ve gece yarısına kadar süren buluşmalarda göz kapaklarının ağırlaşması çok normal. Arkadaşların seni bazen kahvaltıya, nadiren gece yarısı sohbetine davet ediyor olabilir.
+
+- Güçlü yönler: Güne erken ve planlı başlarsın. · Sabah saatlerinde odaklanman kolaydır. · Düzenli bir günlük ritmin vardır.
+- Geliştirilebilir: Geç saatlerdeki buluşmalar seni yorabilir. · Akşam saatlerinde enerjin hızla düşebilir.
+- Öneriler: Önemli işlerini öğleden önceye yerleştir. · Arkadaşlarınla arada bir kahvaltı buluşması öner.
+
+#### Esnek saatli — puan 6–10
+
+_Ne tam sabahçısın ne tam gececi. Duruma göre ritmini ayarlıyor, hem kahvaltıya hem gece sohbetine yetişebiliyorsun._
+
+Gün içindeki ritmin oldukça esnek. Gerektiğinde erken kalkabiliyor, gerektiğinde gece geç saate kadar ayakta kalabiliyorsun. Bu uyum yeteneği, farklı programları olan insanlarla vakit geçirmeni kolaylaştırıyor. Enerjin çoğunlukla gün ortasında yüksek. Yalnız bu esneklik bazen düzensizliğe dönüşebilir; hangi saatlerde gerçekten en iyi hissettiğini fark etmek işini kolaylaştırır.
+
+- Güçlü yönler: Farklı programlara kolay uyum sağlarsın. · Hem sabah hem akşam planlarına katılabilirsin. · Değişen koşullarda dengeni korursun.
+- Geliştirilebilir: Uyku saatlerin zamanla düzensizleşebilir. · En verimli saatlerini fark etmeyebilirsin.
+- Öneriler: Bir hafta boyunca enerjinin en yüksek olduğu saati not et. · Hafta içi ve hafta sonu kalkış saatlerini birbirine yakın tut.
+
+#### Gece kuşu — puan 11–16
+
+_Herkes uyurken senin günün yeni başlıyor. En iyi fikirlerin, en derin sohbetlerin ve en verimli saatlerin gecenin ilerleyen saatlerinde._
+
+Sabah alarmı senin için küçük bir savaş olabilir ama gece olunca bambaşka birine dönüşüyorsun. Sessizlik, loş ışık ve kimsenin rahatsız etmediği saatler seni yaratıcı kılıyor. Film maratonları, uzun sohbetler ve gece yarısı fikirleri senin alanın. Yine de dünyanın büyük kısmı gündüz çalışıyor; sabah işlerin olduğunda yeterince dinlenebilmek için akşamlarına küçük bir sınır koymak iyi gelebilir.
+
+- Güçlü yönler: Gece saatlerinde yaratıcılığın artar. · Sessiz saatlerde derin odaklanabilirsin. · Gece sohbetlerinin vazgeçilmez ismisin.
+- Geliştirilebilir: Sabah saatleri sana zor gelebilir. · Geç yatmak ertesi günü etkileyebilir.
+- Öneriler: Sabah işlerin olan günlerin öncesinde ekranları erken kapat. · Yaratıcı işlerini akşam saatlerine planla.
+
+---
+
+## Test 12: Karar verirken nasıl düşünürsün?
+
+- Adres: `/test/karar-verirken-nasil-dusunursun/` · Kategori: Zihin ve Alışkanlıklar · Strateji: Özellik profili · AI: enrich · Tür: Kendini keşif (“bilimsel/profesyonel değerlendirme değildir” notu) · Süre: 3 dk
+- SEO başlığı: Karar verirken nasıl düşünürsün? Karar profili testi
+- SEO açıklaması: Analiz mi, sezgi mi? Hızlı mı, temkinli mi? 8 soruluk ücretsiz testle karar verme tarzını keşfet, sonucunu paylaş.
+- Kısa açıklama: Bilgi toplayıp tartıyor musun, içinden geleni mi dinliyorsun? Hızlı mı karar veriyorsun, zaman mı tanıyorsun? 8 soruda karar profilini keşfet.
+
+**Açıklama**
+
+Gün boyunca irili ufaklı yüzlerce karar veririz: ne yiyeceğimizden hangi işe başvuracağımıza kadar. Kimimiz yorumları okumadan tek adım atmaz, kimimiz içinden geleni dinler. Kimimiz saniyeler içinde karar verir, kimimiz üzerine bir gece uyumayı tercih eder. Bu test, gündelik durumlara verdiğin cevaplardan iki eksende bir karar profili çıkarır: karar öncesinde ne kadar bilgi toplayıp tarttığın ve ne kadar hızlı karar verdiğin.
+
+Test 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; sana en yakın seçeneği işaretlemen yeterli. Sonuçta dört karar tarzından sana en yakın olanı, iki eksendeki yerini ve diğer tarzlara ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.
+
+Bu test bir zekâ, yetenek ya da psikolojik ölçüm değildir; karar verme becerini puanlamaz. Çoğu insan konuya göre farklı bir tarz kullanır: market alışverişinde hızlı, ev seçerken titiz olabilirsin. Sonucunu, kendini gözlemlemen için eğlenceli bir başlangıç noktası olarak gör.
+
+**Özellikler (eksenler)**
+
+- `analiz` Bilgi toplama ve tartma: Karar vermeden önce seçenekleri araştırma, karşılaştırma ve tartma isteğin.
+- `hiz` Karar hızı: Bir seçeneğe ne kadar çabuk karar verip harekete geçtiğin.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Yeni bir telefon alacaksın. Nasıl seçersin?
+   - Haftalarca karşılaştırma ve inceleme okurum _(analiz +2, hiz -1)_
+   - Birkaç incelemeye bakar, aynı gün alırım _(analiz +1, hiz +2)_
+   - Mağazada elime en iyi gelen hangisiyse onu alırım _(hiz +2)_
+   - Biraz zaman geçsin, hangisini gerçekten istediğimi hissedeyim _(hiz -1)_
+2. Restoranda menü elinde. Ne kadar sürede sipariş verirsin?
+   - Hemen, zaten ne istediğimi biliyorum _(hiz +2)_
+   - Menüyü hızla tarayıp makul bir seçim yaparım _(analiz +1, hiz +1)_
+   - Her şeyi okurum, garsonu birkaç kez geri gönderirim _(analiz +2, hiz -1)_
+   - Canımın ne çektiğini hissetmek için biraz düşünürüm _(hiz -1)_
+3. Bir arkadaşın sana iş teklifi aldığını ve ne yapacağını bilmediğini söyledi. Ne önerirsin?
+   - Maaşı, yolu, ekibi tek tek yazıp karşılaştırmasını _(analiz +2)_
+   - Önemli üç kritere bakıp bu hafta karar vermesini _(analiz +1, hiz +1)_
+   - İlk hissine güvenmesini _(hiz +2, analiz -1)_
+   - Acele etmemesini, içine sinene kadar beklemesini _(hiz -1, analiz -1)_
+4. Tatil yeri seçiyorsun. Seni ne ikna eder?
+   - Yorumlar, puanlar ve fiyat karşılaştırması _(analiz +2)_
+   - Uygun fiyatlı ve iyi puanlı ilk seçenek _(analiz +1, hiz +2)_
+   - Bir fotoğraf görüp "İşte burası!" demek _(hiz +2, analiz -1)_
+   - Orada nasıl hissedeceğimi hayal etmek _(analiz -1)_
+5. Bir kararından sonra genellikle ne hissedersin?
+   - Rahatım, her şeye baktım _(analiz +2)_
+   - Tamam, sıradaki işe geçelim _(hiz +2)_
+   - Heyecanlıyım, bakalım ne olacak _(hiz +1, analiz -1)_
+   - İçime sindiyse huzurluyum _(hiz -1)_
+6. Önemli bir kararı vermek için ideal süre senin için ne kadar?
+   - Birkaç dakika yeter _(hiz +2)_
+   - Bir gün, araştırma için _(analiz +1, hiz +1)_
+   - Bir hafta, her yönüyle incelemek için _(analiz +2, hiz -1)_
+   - Ne kadar gerekirse, kendimi hazır hissedene kadar _(hiz -1, analiz -1)_
+7. Grup olarak hangi filme gideceğinize karar verilemiyor. Sen ne yaparsın?
+   - Puanlarına ve yorumlarına bakıp en iyisini öneririm _(analiz +2)_
+   - "Şunu izleyelim" deyip biletleri alırım _(hiz +2)_
+   - Herkesin içinden geleni sorarım _(analiz -1)_
+   - Kısa bir oylama yapıp hemen karar veririz _(analiz +1, hiz +1)_
+8. Pişman olduğun kararlar genelde hangisidir?
+   - Çok düşünüp fırsatı kaçırdıklarım _(analiz +2, hiz -1)_
+   - Pek pişmanlık yaşamam, hızla toparlarım _(hiz +2, analiz +1)_
+   - Hiç düşünmeden atladıklarım _(hiz +1, analiz -1)_
+   - İçimin sesini dinlemediklerim _(analiz -1, hiz -1)_
+
+**Sonuçlar**
+
+#### Titiz analist — hedef profil analiz 75, hiz 25
+
+_Karar vermeden önce her ayrıntıya bakıyor, seçenekleri tartıyor ve acele etmiyorsun. Verdiğin karar arkasında durabileceğin bir karar oluyor._
+
+Senin için iyi bir karar, iyi bir araştırmayla başlar. Yorumları okuyor, fiyatları karşılaştırıyor, artıları ve eksileri tartıyorsun. Bu titizlik seni aceleyle verilen kararların pişmanlığından koruyor; çevrendekiler önemli bir konuda fikrini almak istiyor. Yalnız her kararın bu kadar derin bir incelemeye ihtiyacı yok; küçük seçimlerde kendine hız tanımak zihnini yormaz.
+
+- Güçlü yönler: Kararlarını sağlam bilgiye dayandırırsın. · Riskleri önceden görürsün. · Aceleyle hata yapma olasılığın düşüktür.
+- Geliştirilebilir: Küçük kararlarda bile fazla zaman harcayabilirsin. · Her zaman daha fazla bilgi aramak seni bekletebilir.
+- Öneriler: Küçük kararlar için kendine beş dakikalık bir süre koy. · Bir karar için kaç seçeneğe bakacağını baştan belirle.
+
+#### Pratik karar verici — hedef profil analiz 75, hiz 75
+
+_Gerekli bilgiyi hızlıca topluyor, tartıyor ve vakit kaybetmeden karar veriyorsun. Hem dikkatli hem çevik olmayı başarıyorsun._
+
+Senin tarzın verimlilik. Bir konuyu araştırırken neyin önemli olduğunu çabucak ayırt ediyor, gereksiz ayrıntıda kaybolmadan sonuca gidiyorsun. Bu yüzden hem iş hem günlük hayatta işler senin elinde hızla yürüyor. İnsanlar zor bir seçim yaparken senin net bakışına güveniyor. Yine de hızın, başkalarının senin kadar çabuk ikna olmadığı durumlarda onları geride bırakabilir.
+
+- Güçlü yönler: Önemli bilgiyi hızla ayırt edersin. · Kararlarını gecikmeden uygularsın. · Belirsizlik karşısında net kalırsın.
+- Geliştirilebilir: Başkalarına düşünme payı bırakmayı unutabilirsin. · Duygusal yanları hızlı geçebilirsin.
+- Öneriler: Ortak kararlarda herkesin fikrini almak için kısa bir tur yap. · Önemli bir karardan sonra nasıl hissettiğini de not et.
+
+#### Sezgisel atak — hedef profil analiz 25, hiz 75
+
+_İçinden geleni dinliyor ve hızla harekete geçiyorsun. Uzun uzun düşünmek yerine ilk hissine güveniyorsun._
+
+Senin için çoğu karar bir histir: bir şey doğru geliyorsa hemen yapıyorsun. Bu cesaret, başkalarının tereddüt ettiği fırsatları yakalamanı sağlıyor ve hayatına renk katıyor. Sezgilerin çoğu zaman seni doğru yere götürüyor. Ama önemli ve geri dönüşü zor kararlarda, ilk hissini kısa bir kontrolle desteklemek sürprizleri azaltır.
+
+- Güçlü yönler: Fırsatları hızla yakalarsın. · Belirsizlikten korkmazsın. · Sezgilerin çoğu zaman güçlüdür.
+- Geliştirilebilir: Önemli ayrıntıları gözden kaçırabilirsin. · Aceleyle verilen kararlar bazen pişmanlık yaratabilir.
+- Öneriler: Büyük kararlar için ilk hissinden sonra bir gece bekle. · Karar vermeden önce güvendiğin bir kişiye tek bir soru sor.
+
+#### Kalbinin sesini dinleyen — hedef profil analiz 25, hiz 25
+
+_Kararlarını içinde olgunlaşmaya bırakıyorsun. Acele etmeden, sana iyi gelen seçeneği hissederek buluyorsun._
+
+Senin için doğru karar, kâğıt üzerinde en mantıklı olan değil, içine en çok sinen seçenek. Bu yüzden kararlarının olgunlaşması için zaman tanıyorsun; üzerine uyuyor, birkaç gün düşünüyor, sonra yönünü buluyorsun. Bu yaklaşım, değerlerine uygun ve huzurlu kararlar vermeni sağlıyor. Yalnız bazı durumlar beklemeye izin vermez; böyle anlarda içindeki sesi biraz daha hızlı dinlemeyi denemek işini kolaylaştırır.
+
+- Güçlü yönler: Değerlerine uygun kararlar verirsin. · Kararlarından sonra huzurlu hissedersin. · Başkalarının duygularını da hesaba katarsın.
+- Geliştirilebilir: Karar vermeyi gereğinden uzun erteleyebilirsin. · Somut verileri bazen geri planda bırakabilirsin.
+- Öneriler: Bekleyen bir karar için kendine nazik bir son tarih belirle. · Hislerinin yanına iki somut artı ve eksi ekle.
+
+---
+
+## Test 13: Hangi mevsimsin?
+
+- Adres: `/test/hangi-mevsimsin/` · Kategori: Eğlence · Strateji: Kategori eşleştirme · AI: off · Tür: Eğlence (“Eğlence amaçlıdır” notu) · Süre: 2 dk
+- SEO başlığı: Hangi mevsimsin? Eğlenceli kişilik testi
+- SEO açıklaması: İlkbahar, yaz, sonbahar ya da kış? 8 soruluk eğlenceli testle hangi mevsime benzediğini öğren, sonucunu paylaş.
+- Kısa açıklama: Taze ve umut dolu bir ilkbahar mı, sıcak ve neşeli bir yaz mı, derin ve nostaljik bir sonbahar mı, huzurlu ve sıcacık bir kış mı? 8 soruda öğren.
+
+**Açıklama**
+
+Her mevsimin kendine özgü bir havası var. İlkbahar yeni başlangıçların ve merakın mevsimi, yaz neşenin ve enerjinin, sonbahar düşünmenin ve derinliğin, kış ise sıcak bir evin, sevdiklerle paylaşılan sakin akşamların. Bu test, sevdiğin renklerden tatil hayallerine kadar küçük sorulara verdiğin cevaplara bakarak hangi mevsime en çok benzediğini söyler.
+
+Test 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın mevsimi ve diğer mevsimlere ne kadar benzediğini yüzde olarak görürsün.
+
+Bu test tamamen eğlence amaçlıdır; kişiliğini ölçmez, yalnızca keyifli bir tahmin yapar. En sevdiğin mevsimle sonucun farklı çıkabilir; bu da gayet normal. Sonucunu arkadaşlarınla paylaş ve hangi mevsimlerin bir araya geldiğine birlikte bakın; belki grubunuzda dört mevsim birden vardır.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Hangi renk paleti seni daha çok yansıtır?
+   - Açık yeşil ve pastel pembe _(İlkbahar +2)_
+   - Parlak sarı ve turkuaz _(Yaz +2)_
+   - Hardal, bordo ve kahverengi _(Sonbahar +2)_
+   - Beyaz, gri ve lacivert _(Kış +2)_
+2. Hayalindeki tatil hangisi?
+   - Çiçek açmış bir köyde bisiklet turu _(İlkbahar +2)_
+   - Kalabalık bir sahil kasabası _(Yaz +2)_
+   - Ormanın içinde ahşap bir kulübe _(Sonbahar +2)_
+   - Karlı bir dağ evi ve şömine _(Kış +2)_
+3. En sevdiğin içecek hangisi?
+   - Taze sıkılmış meyve suyu _(İlkbahar +2)_
+   - Buz gibi limonata _(Yaz +2)_
+   - Tarçınlı bir kahve _(Sonbahar +2)_
+   - Sıcak salep ya da çikolata _(Kış +2)_
+4. Hafta sonu sabahı uyandın. İlk ne yapmak istersin?
+   - Pencereyi açıp güne yeni bir planla başlamak _(İlkbahar +2)_
+   - Arkadaşlarla dışarıda kahvaltı _(Yaz +2)_
+   - Yavaş bir sabah, kitap ve müzik _(Sonbahar +2)_
+   - Battaniyenin altında biraz daha kalmak _(Kış +2)_
+5. Arkadaşların seni hangi kelimeyle tarif eder?
+   - Meraklı _(İlkbahar +2)_
+   - Neşeli _(Yaz +2)_
+   - Derin _(Sonbahar +2)_
+   - Güvenilir _(Kış +2)_
+6. Hangi ses sana en çok huzur verir?
+   - Kuş cıvıltıları _(İlkbahar +2)_
+   - Dalga sesi _(Yaz +2)_
+   - Cama vuran yağmur _(Sonbahar +2)_
+   - Çıtırdayan şömine _(Kış +2)_
+7. Yeni bir hobi edinecek olsan hangisini seçerdin?
+   - Bahçecilik _(İlkbahar +2)_
+   - Sörf ya da dans _(Yaz +2)_
+   - Fotoğrafçılık ya da yazı yazmak _(Sonbahar +2)_
+   - Örgü ya da yemek yapmak _(Kış +2)_
+8. Bir partide sen nerede olursun?
+   - Yeni insanlarla tanışırken _(İlkbahar +1, Yaz +1)_
+   - Dans pistinin ortasında _(Yaz +2)_
+   - Köşede, birkaç kişiyle derin bir sohbette _(Sonbahar +2)_
+   - Mutfakta, herkesin tabağını doldururken _(Kış +2)_
+
+**Sonuçlar**
+
+#### İlkbahar
+
+_Taze, meraklı ve umut dolusun. Yeni başlangıçlar seni heyecanlandırıyor, her günü bir fırsat olarak görüyorsun._
+
+Tıpkı ilkbahar gibi, girdiğin her ortama tazelik getiriyorsun. Yeni bir hobiye başlamak, yeni insanlarla tanışmak ya da bir şeyi ilk kez denemek seni mutlu ediyor. İyimserliğin çevrendekilere de bulaşıyor. Bazen çok fazla şeye aynı anda başlayıp hepsini tamamlamakta zorlanabilirsin; ama senin için asıl keyif zaten yolun başında.
+
+- Güçlü yönler: Yeniliklere açıksın. · İyimserliğinle çevrene enerji verirsin. · Değişime kolay uyum sağlarsın.
+- Geliştirilebilir: Başladığın işleri bitirmekte zorlanabilirsin. · Heyecanın bazen çabuk sönebilir.
+- Öneriler: Başladığın bir işi bu ay bitirmeyi hedefle. · Yeni bir şey denerken eskisini bir kenara not et.
+
+#### Yaz
+
+_Neşeli, sıcakkanlı ve enerji dolusun. Kalabalık sofralar, uzun günler ve spontane planlar tam sana göre._
+
+Sen yaz gibi parlak ve sıcak birisin. Arkadaşlarınla dışarıda geçen uzun akşamlar, deniz kenarı, müzik ve kahkaha senin doğal ortamın. İnsanlar yanında kendilerini rahat hissediyor, çünkü neşen bulaşıcı. Tempon yüksek; bu yüzden ara sıra gölgede biraz dinlenmek, enerjini uzun süre korumana yardımcı olur.
+
+- Güçlü yönler: Sıcakkanlı ve sosyalsin. · Ortama neşe katarsın. · Anın tadını çıkarmayı bilirsin.
+- Geliştirilebilir: Sakin ve yalnız anlarda sıkılabilirsin. · Yoğun tempoda dinlenmeyi unutabilirsin.
+- Öneriler: Haftada bir akşamı tamamen sakin geçir. · Enerjinin düştüğü anları fark etmek için kendine kulak ver.
+
+#### Sonbahar
+
+_Derin düşünen, nostaljik ve estetiğe düşkün birisin. Bir fincan sıcak içecek, güzel bir kitap ve anlamlı sohbetler sana yetiyor._
+
+Sonbahar gibi sakin ama derin bir ruhun var. Renklere, kokulara ve küçük ayrıntılara dikkat ediyorsun. Kalabalık eğlenceler yerine birkaç yakın dostla uzun sohbetleri, yağmurlu bir günde kitap okumayı ya da hatıralar üzerine düşünmeyi seviyorsun. İnsanlar senin anlayışına ve derinliğine değer veriyor. Arada bir geçmişe değil, gelecekteki güzel şeylere bakmak da sana iyi gelecek.
+
+- Güçlü yönler: Ayrıntıları ve güzellikleri fark edersin. · Derin ve anlamlı sohbetler kurarsın. · Duygularını iyi tanırsın.
+- Geliştirilebilir: Bazen geçmişe fazla takılabilirsin. · Değişimlere alışmak zaman alabilir.
+- Öneriler: Bu hafta geleceğe dair küçük bir plan yap. · Sevdiğin bir anıyı bir arkadaşınla paylaş.
+
+#### Kış
+
+_Sakin, güvenilir ve sıcacık bir yuva gibisin. Dışarısı soğuk olsa da senin yanında herkes kendini evinde hissediyor._
+
+Kış gibi sakin ve dingin bir tarafın var ama içinde bir şömine sıcaklığı taşıyorsun. Sevdiklerinle evde geçen akşamlar, battaniye, sıcak bir çorba ve uzun film geceleri sana huzur veriyor. Sözüne güvenilir, istikrarlı birisin; insanlar zor zamanlarda sana yaslanıyor. Yalnız bazen kabuğuna fazla çekilebilirsin; arada bir dışarı çıkıp yeni şeyler denemek, sıcaklığını daha çok insanla paylaşmanı sağlar.
+
+- Güçlü yönler: Güvenilir ve istikrarlısın. · Sevdiklerine sıcak bir yuva sunarsın. · Sakinliğinle çevrene huzur verirsin.
+- Geliştirilebilir: Konfor alanından çıkmakta zorlanabilirsin. · Yeni insanlara açılman zaman alabilir.
+- Öneriler: Bu ay hiç gitmediğin bir yeri ziyaret et. · Evde topladığın keyifli bir akşama yeni birini davet et.
+
+---
+
+## Test 14: Nasıl öğreniyorsun?
+
+- Adres: `/test/nasil-ogreniyorsun/` · Kategori: Kariyer ve Çalışma · Strateji: Kategori eşleştirme · AI: off · Tür: Kendini keşif (“bilimsel/profesyonel değerlendirme değildir” notu) · Süre: 2 dk
+- SEO başlığı: Nasıl öğreniyorsun? Öğrenme tarzı testi
+- SEO açıklaması: Deneyerek, okuyarak, izleyerek ya da konuşarak mı? 8 soruluk ücretsiz testle en sevdiğin öğrenme yolunu keşfet.
+- Kısa açıklama: Deneyerek mi, okuyarak mı, izleyerek mi, konuşarak mı? Yeni bir şey öğrenirken en çok hangi yolu sevdiğini 8 soruda keşfet.
+
+**Açıklama**
+
+Yeni bir program, bir dil, bir tarif ya da yeni bir işin incelikleri... Öğrenme hayatımız boyunca hiç bitmiyor. Kimimiz kılavuzu bir kenara atıp hemen denemeye başlar, kimimiz önce baştan sona okur. Kimimiz birinin nasıl yaptığını izlemeden adım atmaz, kimimiz de konuyu biriyle konuşarak kafasında oturtur. Bu test, gündelik öğrenme anlarına verdiğin cevaplara bakarak hangi yolu daha çok sevdiğini gösterir.
+
+Test 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; kendine en yakın seçeneği işaretlemen yeterli. Sonuçta sana en yakın öğrenme tarzını ve diğer tarzlara ne kadar benzediğini yüzde olarak görürsün.
+
+Bu test bir öğrenme stili ölçeği değildir ve öğrenme başarını ya da yeteneğini değerlendirmez. Araştırmalar çoğu insanın konuya göre farklı yollardan öğrendiğini ve birden fazla yolu birleştirmenin genellikle iyi sonuç verdiğini gösteriyor. Sonucunu, hangi yöntemleri daha keyifli bulduğunu fark etmek için bir başlangıç noktası olarak kullan.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Yeni bir uygulama indirdin. İlk ne yaparsın?
+   - Hemen kurcalamaya başlarım _(Deneyerek öğrenen +2)_
+   - Yardım sayfasına göz atarım _(Okuyarak öğrenen +2)_
+   - Kısa bir tanıtım videosu izlerim _(İzleyerek öğrenen +2)_
+   - Kullanan birine nasıl olduğunu sorarım _(Konuşarak öğrenen +2)_
+2. Daha önce hiç yapmadığın bir yemeği yapacaksın. Nasıl başlarsın?
+   - Göz kararı, tadına bakarak ilerlerim _(Deneyerek öğrenen +2)_
+   - Tarifi baştan sona okur, malzemeleri hazırlarım _(Okuyarak öğrenen +2)_
+   - Yapılışını gösteren bir video açarım _(İzleyerek öğrenen +2)_
+   - Annemi ya da bilen birini ararım _(Konuşarak öğrenen +2)_
+3. Okulda ya da kursta en çok hangi derslerden keyif aldın?
+   - Laboratuvar ve atölye dersleri _(Deneyerek öğrenen +2)_
+   - Bol okumalı, kaynakçalı dersler _(Okuyarak öğrenen +2)_
+   - Görsellerle ve gösterimlerle anlatılan dersler _(İzleyerek öğrenen +2)_
+   - Tartışmalı, grup çalışmalı dersler _(Konuşarak öğrenen +2)_
+4. Bir sınava ya da sunuma nasıl hazırlanırsın?
+   - Örnek sorular çözerek ya da prova yaparak _(Deneyerek öğrenen +2)_
+   - Notlarımı ve kaynakları tekrar okuyarak _(Okuyarak öğrenen +2)_
+   - Konu anlatım videoları izleyerek _(İzleyerek öğrenen +2)_
+   - Bir arkadaşla birbirimize anlatarak _(Konuşarak öğrenen +2)_
+5. Yeni bir işe başladın. İlk haftayı nasıl geçirmek istersin?
+   - Hemen küçük bir işi üstlenerek _(Deneyerek öğrenen +2)_
+   - Şirketin belgelerini ve süreçlerini okuyarak _(Okuyarak öğrenen +2)_
+   - Deneyimli birinin yanında onu izleyerek _(İzleyerek öğrenen +2)_
+   - Ekipteki herkesle tanışıp sorular sorarak _(Konuşarak öğrenen +2)_
+6. Yeni bir dil öğrenmek istiyorsun. Hangi yöntem sana daha çekici gelir?
+   - O dilin konuşulduğu bir yere gidip yaşayarak _(Deneyerek öğrenen +1, Konuşarak öğrenen +1)_
+   - Dilbilgisi kitabıyla düzenli çalışarak _(Okuyarak öğrenen +2)_
+   - O dilde dizi ve film izleyerek _(İzleyerek öğrenen +2)_
+   - Bir konuşma partneriyle haftalık sohbet ederek _(Konuşarak öğrenen +2)_
+7. Mobilya kurman gerekiyor. Ne yaparsın?
+   - Parçalara bakıp sezgiyle kurarım _(Deneyerek öğrenen +2)_
+   - Kılavuzu adım adım takip ederim _(Okuyarak öğrenen +2)_
+   - Kurulum videosu ararım _(İzleyerek öğrenen +2)_
+   - Bir arkadaşı çağırır, birlikte kurarız _(Konuşarak öğrenen +2)_
+8. Öğrendiğin bir şeyi en iyi ne zaman anladığını hissedersin?
+   - Kendi başıma yapabildiğimde _(Deneyerek öğrenen +2)_
+   - Mantığını tam olarak kavradığımda _(Okuyarak öğrenen +2)_
+   - Gözümde canlandırabildiğimde _(İzleyerek öğrenen +2)_
+   - Başkasına anlatabildiğimde _(Konuşarak öğrenen +2)_
+
+**Sonuçlar**
+
+#### Deneyerek öğrenen
+
+_Kılavuzu sonra okursun, önce elini işe sokarsın. Denemek, yanılmak ve yeniden denemek senin en iyi öğretmenin._
+
+Senin için bir şeyi anlamanın en iyi yolu onu yapmak. Yeni bir uygulamayı açıp düğmelere basarak, bir tarifi göz kararıyla deneyerek ya da bir aleti söküp takarak öğreniyorsun. Hatalardan korkmuyorsun; her deneme sana bir şey öğretiyor. Bu cesaret seni hızlı ilerletiyor. Yalnız bazı konularda temel bilgiyi önce edinmek, aynı hatayı tekrar tekrar yapmanı önler.
+
+- Güçlü yönler: Hatalardan korkmazsın. · Pratikte hızla ilerlersin. · Somut sonuç almayı seversin.
+- Geliştirilebilir: Temel bilgileri atlayabilirsin. · Aynı hatayı birkaç kez tekrarlayabilirsin.
+- Öneriler: Yeni bir şeye başlamadan önce beş dakikalık kısa bir özet oku. · Denemelerinden öğrendiklerini kısaca not al.
+
+#### Okuyarak öğrenen
+
+_Önce okur, anlar, sonra başlarsın. Kitaplar, makaleler ve iyi yazılmış notlar senin en sevdiğin kaynaklar._
+
+Yeni bir konuya başlarken önce sağlam bir zemin kurmayı seviyorsun. Kılavuzu baştan sona okuyor, not alıyor, konunun mantığını kavradıktan sonra uygulamaya geçiyorsun. Bu sayede öğrendiğin şeyleri derinlemesine anlıyor ve uzun süre hatırlıyorsun. Yalnız bazen okumak, başlamayı geciktirebilir; ilk adımı atmak için her şeyi bilmen gerekmez.
+
+- Güçlü yönler: Konuları derinlemesine anlarsın. · Düzenli notlar tutarsın. · Öğrendiklerini uzun süre hatırlarsın.
+- Geliştirilebilir: Uygulamaya geçmeyi erteleyebilirsin. · Teoride fazla vakit geçirebilirsin.
+- Öneriler: Okuduğun her bölümden sonra küçük bir uygulama yap. · Bir konuyu birine anlatarak bilgini test et.
+
+#### İzleyerek öğrenen
+
+_Birinin nasıl yaptığını görmek senin için her şeyi kolaylaştırıyor. Videolar, gösterimler ve görsel örnekler senin dilin._
+
+Bir şeyin nasıl yapıldığını görmek, senin için uzun açıklamalardan çok daha değerli. Bir video izleyerek, bir ustayı gözlemleyerek ya da şemalara bakarak hızla kavrıyorsun. Görsel hafızan güçlü; gördüğün bir adımı kolayca hatırlıyorsun. Yalnız izlemek ile yapmak aynı şey değil; izlediğin şeyi hemen ardından denemek, öğrendiklerini kalıcı hale getirir.
+
+- Güçlü yönler: Görsel hafızan güçlüdür. · Örneklerden hızla öğrenirsin. · Ustaları gözlemleyerek incelikleri yakalarsın.
+- Geliştirilebilir: İzlemekte kalıp denemeyi erteleyebilirsin. · Yazılı kaynaklar sana sıkıcı gelebilir.
+- Öneriler: Bir video izledikten hemen sonra aynı adımı kendin dene. · Öğrendiklerini küçük çizimler ya da şemalarla not al.
+
+#### Konuşarak öğrenen
+
+_Bir konuyu birine anlatınca ya da tartışınca kafanda netleşiyor. Sorular sormak ve fikir alışverişi senin öğrenme yolun._
+
+Senin için öğrenmek sosyal bir şey. Bir konuyu arkadaşlarınla tartışırken, uzman birine sorular sorarken ya da öğrendiğini birine anlatırken en iyi anlıyorsun. Çalışma grupları, atölyeler ve sohbetler sana çok şey katıyor. Farklı bakış açılarını duymak düşünceni zenginleştiriyor. Yalnız bazen tek başına düşünmek ve konuyu kendi kafanda oturtmak da öğrenmenin önemli bir parçası.
+
+- Güçlü yönler: Soru sormaktan çekinmezsin. · Farklı bakış açılarından beslenirsin. · Öğrendiklerini başkalarına iyi anlatırsın.
+- Geliştirilebilir: Tek başına çalışırken motivasyonun düşebilir. · Başkalarının fikirlerine fazla yaslanabilirsin.
+- Öneriler: Öğrendiğin bir şeyi bu hafta bir arkadaşına anlat. · Konuşmadan önce kendi düşüncelerini kısaca yaz.
+
+---
+
+## Faz 9 görselleri ve alt metinleri
+
+Aynı yöntemle üretildi (`manage.py build_content_images --quiz <slug>`); yeni motifler `apps/quizzes/art/motifs.py` sonunda.
+
+### Stres anında nasıl birisin?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Yağmur damlaları altında açılmış mor bir şemsiye ve çevresinde dümen, hedef, çay bardakları ve not panosu simgeleri |
+| Sakin kaptan | Dalgaların üzerinde duran mor ve beyaz bir gemi dümeni çizimi |
+| Hızlı çözümcü | Ortasına bir ok saplanmış pembe ve mor halkalı bir hedef tahtası çizimi |
+| Paylaşarak rahatlayan | Buharı tüten, tabaklarında duran iki çay bardağı ve aralarında küçük bir kalp çizimi |
+| Liste ustası | Üzerinde işaretlenmiş maddeler olan mor bir not panosu çizimi |
+
+### Arkadaş grubunda hangi rolsün?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Yan yana duran üç kişi figürü ve çevresinde takvim, gülen yüz, anahtar ve pusula simgeleri |
+| Organizatör | Mor başlıklı, bir günü kalple işaretlenmiş bir takvim çizimi |
+| Neşe kaynağı | Kocaman gülümseyen, yanakları pembe turuncu bir yüz çizimi |
+| Sırdaş | Mor bir asma kilidin yanında duran pembe bir anahtar çizimi |
+| Maceracı | İğnesi kuzeydoğuyu gösteren mor çerçeveli bir pusula çizimi |
+
+### Sabah insanı mısın, gece kuşu mu?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Yarısı güneş yarısı hilal olan mor bir daire ve çevresinde doğan güneş, saat ve yıldızlı ay simgeleri |
+| Erken kuş | Ufukta yükselen turuncu bir güneş ve önünde yumuşak tepeler çizimi |
+| Esnek saatli | Akrep ve yelkovanı olan, kenarında küçük yıldızlar bulunan mor bir duvar saati çizimi |
+| Gece kuşu | Çevresinde parlayan yıldızlar olan mor bir hilal çizimi |
+
+### Karar verirken nasıl düşünürsün?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Biri mor biri pembe, iki yöne ok gösteren bir yol tabelası ve çevresinde büyüteç, hedef, kâğıt uçak ve kalp simgeleri |
+| Titiz analist | Camında pembe bir yıldız parlayan, koyu mor saplı bir büyüteç çizimi |
+| Pratik karar verici | Ortasına bir ok saplanmış mor ve pembe halkalı bir hedef tahtası çizimi |
+| Sezgisel atak | Noktalı bir iz bırakarak yukarı süzülen beyaz bir kâğıt uçak ve bulut çizimi |
+| Kalbinin sesini dinleyen | Çevresinde küçük parıltılar olan büyük pembe bir kalp çizimi |
+
+### Hangi mevsimsin?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Yaprakları mor ve pembe olan yuvarlak bir ağaç ve çevresinde çiçek, güneş, yaprak ve kar tanesi simgeleri |
+| İlkbahar | Beş pembe yapraklı, ortası turuncu bir çiçek ve iki yeşil yaprak çizimi |
+| Yaz | Işınları dalgalı, gülümseyen turuncu bir güneş çizimi |
+| Sonbahar | Ortasından damarları geçen, turuncu ve pembe tonlarında bir sonbahar yaprağı çizimi |
+| Kış | Altı kollu, uçları çatallı açık mavi bir kar tanesi çizimi |
+
+### Nasıl öğreniyorsun?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Parlayan turuncu bir ampul ve çevresinde dişli çark, açık kitap, oynat düğmeli ekran ve konuşma balonları simgeleri |
+| Deneyerek öğrenen | İç içe geçmiş mor ve pembe iki dişli çark çizimi |
+| Okuyarak öğrenen | Üzerinde küçük yıldızlar parlayan, açık duran mor kapaklı bir kitap çizimi |
+| İzleyerek öğrenen | Ortasında pembe bir oynat düğmesi olan mor çerçeveli bir ekran çizimi |
+| Konuşarak öğrenen | Üç noktalı mor bir konuşma balonu ve kalpli pembe bir konuşma balonu çizimi |

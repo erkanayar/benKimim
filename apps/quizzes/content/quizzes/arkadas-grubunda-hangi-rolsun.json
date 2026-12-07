@@ -1,0 +1,172 @@
+{
+  "slug": "arkadas-grubunda-hangi-rolsun",
+  "category": "iliskiler-ve-iletisim",
+  "title": "Arkadaş grubunda hangi rolsün?",
+  "short_description": "Planı kuran organizatör mü, herkesi güldüren neşe kaynağı mı, sırları saklayan sırdaş mı, yeni maceralar bulan kâşif mi? 8 soruda öğren.",
+  "description": "Her arkadaş grubunun görünmez bir rol dağılımı vardır. Biri buluşmanın yerini ve saatini ayarlar, biri ortam soğuduğunda herkesi güldürür, biri dertleri dinler ve sırları saklar, biri de \"Hadi bu hafta sonu bambaşka bir şey yapalım\" diye herkesi yeni maceralara sürükler. Bu test, arkadaşlarınla geçirdiğin anlara dair küçük sorulara verdiğin cevaplardan grubundaki rolünü tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın rolü ve diğer rollere ne kadar benzediğini yüzde olarak görürsün.\n\nBu test eğlence amaçlıdır; ilişkilerini ya da kişiliğini ölçmez. Çoğu insan farklı gruplarda farklı roller üstlenir; iş arkadaşlarınla başka, çocukluk arkadaşlarınla başka biri olabilirsin. Sonucunu arkadaş grubunla paylaş ve herkesin kendini nasıl gördüğünü karşılaştırın; tahminleriniz birbirini tutuyor mu, birlikte bakın.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "off",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Arkadaş grubunda hangi rolsün? Eğlenceli test",
+  "seo_description": "Organizatör, neşe kaynağı, sırdaş ya da maceracı? 8 soruluk eğlenceli testle arkadaş grubundaki rolünü öğren.",
+  "cover_alt": "Yan yana duran üç kişi figürü ve çevresinde takvim, gülen yüz, anahtar ve pusula simgeleri",
+  "outcomes": [
+    {
+      "key": "organizator",
+      "title": "Organizatör",
+      "image_alt": "Mor başlıklı, bir günü kalple işaretlenmiş bir takvim çizimi",
+      "short_description": "Grubun planlarını kuran, mesaj grubunu canlı tutan ve \"Saat kaçta, nerede?\" sorusunun cevabını bilen kişi sensin.",
+      "long_description": "Sen olmasan o buluşma belki hiç gerçekleşmezdi. Herkesin uygun olduğu günü buluyor, yeri ayarlıyor, son dakika değişikliklerini toparlıyorsun. Arkadaşların bir şey planlamak istediğinde ilk sana yazıyor. Bu rol çoğu zaman görünmez ama grubun bir arada kalmasında büyük payın var. Arada bir planı başkasına bırakıp sadece keyfini çıkarmak da sana iyi gelebilir.",
+      "strengths": [
+        "İnsanları bir araya getirirsin.",
+        "Ayrıntıları kaçırmazsın.",
+        "Grubun düzenli buluşmasını sağlarsın."
+      ],
+      "improvements": [
+        "Her şeyi üstlenip yorulabilirsin.",
+        "Plan bozulunca canın sıkılabilir."
+      ],
+      "suggestions": [
+        "Bir sonraki buluşmanın planını başka birine bırak.",
+        "Plansız, kendiliğinden gelişen bir buluşmaya da şans ver."
+      ]
+    },
+    {
+      "key": "nese-kaynagi",
+      "title": "Neşe kaynağı",
+      "image_alt": "Kocaman gülümseyen, yanakları pembe turuncu bir yüz çizimi",
+      "short_description": "Ortam soğuduğunda ısıtan, en sıkıcı anı bile komik bir hikâyeye çeviren kişi sensin. Seninle her buluşma bir anıya dönüşüyor.",
+      "long_description": "Grubun gülme sebebi çoğu zaman sensin. Esprilerin, taklitlerin ya da en sıradan olayı anlatış biçimin herkesi kahkahaya boğuyor. Bir buluşmaya geldiğinde ortamın enerjisi yükseliyor. Bu neşe, zor günlerde arkadaşlarına da iyi geliyor. Yalnız bazen kendi dertlerini şakaların arkasına saklayabilirsin; ciddi bir şeyi paylaşmak da arkadaşlığın bir parçası.",
+      "strengths": [
+        "Ortamı hemen canlandırırsın.",
+        "Zor anlarda bile gülmeyi bulursun.",
+        "Unutulmaz anılar yaratırsın."
+      ],
+      "improvements": [
+        "Kendi dertlerini şakayla geçiştirebilirsin.",
+        "Ciddi anlarda espri yapmak bazen yanlış anlaşılabilir."
+      ],
+      "suggestions": [
+        "Güvendiğin bir arkadaşınla şakasız, uzun bir sohbet et.",
+        "Ortamın havasını okumak için espriden önce bir an bekle."
+      ]
+    },
+    {
+      "key": "sirdas",
+      "title": "Sırdaş",
+      "image_alt": "Mor bir asma kilidin yanında duran pembe bir anahtar çizimi",
+      "short_description": "Arkadaşların bir derdi olduğunda ilk sana geliyor. İyi dinliyor, sırları saklıyor ve doğru zamanda doğru sözü söylüyorsun.",
+      "long_description": "Grubun güvenli limanı sensin. İnsanlar sana açılırken kendilerini rahat hissediyor, çünkü yargılamadan dinliyor ve söylenenleri kendine saklıyorsun. Bir sorun olduğunda tavsiyene güveniliyor. Kalabalık ortamlarda belki en çok konuşan sen değilsin ama birebir sohbetlerde gerçek bağlar kuruyorsun. Başkalarını dinlerken kendi duygularını paylaşmayı da ihmal etme.",
+      "strengths": [
+        "Güvenilir ve sır saklayan birisin.",
+        "İnsanları yargılamadan dinlersin.",
+        "Derin ve kalıcı bağlar kurarsın."
+      ],
+      "improvements": [
+        "Başkalarının yükünü fazla sırtlanabilirsin.",
+        "Kendi dertlerini paylaşmakta geri durabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir arkadaşına kendi gündemini anlat.",
+        "Dinlemekten yorulduğunda bunu nazikçe söylemekten çekinme."
+      ]
+    },
+    {
+      "key": "maceraci",
+      "title": "Maceracı",
+      "image_alt": "İğnesi kuzeydoğuyu gösteren mor çerçeveli bir pusula çizimi",
+      "short_description": "\"Hadi bu sefer farklı bir şey yapalım!\" diyen sensin. Yeni mekânlar, yeni deneyimler ve plansız yolculuklar senin işin.",
+      "long_description": "Grubu alışkanlıklarından çıkaran kişi sensin. Herkes aynı kafeye gitmeye hazırlanırken sen yeni açılan bir yeri, hiç gidilmemiş bir koyu ya da denenmemiş bir etkinliği öneriyorsun. Senin sayende grubun en güzel hikâyeleri yazılıyor. Merakın ve cesaretin bulaşıcı. Yalnız herkes senin kadar hızlı değil; bazen grubun temposuna uymak, maceranın herkese keyif vermesini sağlar.",
+      "strengths": [
+        "Gruba yeni deneyimler kazandırırsın.",
+        "Değişikliğe kolay uyum sağlarsın.",
+        "Cesaretinle başkalarına ilham verirsin."
+      ],
+      "improvements": [
+        "Rutinleri sıkıcı bulup erteleyebilirsin.",
+        "Herkesin aynı hevesi taşımadığını gözden kaçırabilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki macerayı grupla birlikte seçin.",
+        "Tanıdık bir buluşmanın da keyfini çıkarmayı dene."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Arkadaş grubunun mesajlaşma grubunda en çok ne yaparsın?",
+      "options": [
+        ["Buluşma için anket açar, gün belirlerim", {"organizator": 2}],
+        ["Komik videolar ve çıkartmalar atarım", {"nese-kaynagi": 2}],
+        ["Pek yazmam ama birebir mesajlarda hep oradayım", {"sirdas": 2}],
+        ["\"Şuraya gidelim mi?\" diye yeni yerler paylaşırım", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Bir arkadaşının doğum günü yaklaşıyor. Senin katkın ne olur?",
+      "options": [
+        ["Sürpriz partiyi baştan sona ben ayarlarım", {"organizator": 2}],
+        ["Herkesi güldürecek bir konuşma hazırlarım", {"nese-kaynagi": 2}],
+        ["Ona özel, anlamlı bir hediye seçerim", {"sirdas": 2}],
+        ["Hiç yapılmamış bir deneyim hediye ederim", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Gece yarısı bir arkadaşın \"Konuşabilir miyiz?\" diye yazdı. Ne yaparsın?",
+      "options": [
+        ["Hemen ararım, ne olduysa dinlerim", {"sirdas": 2}],
+        ["Önce onu biraz güldürüp moralini yükseltirim", {"nese-kaynagi": 2}],
+        ["Ertesi gün buluşmak için plan yaparım", {"organizator": 2}],
+        ["\"Hadi kafa dağıtmaya çıkalım\" derim", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Tatil planı yapılıyor. Sen ne yaparsın?",
+      "options": [
+        ["Konaklamayı, ulaşımı ve bütçeyi hesaplarım", {"organizator": 2}],
+        ["Yolculuğun eğlenceli geçmesini sağlarım", {"nese-kaynagi": 2}],
+        ["Herkesin ne istediğini dinleyip ortayı bulurum", {"sirdas": 1, "organizator": 1}],
+        ["Kimsenin bilmediği bir rota öneririm", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Grupta küçük bir tartışma çıktı. Nasıl davranırsın?",
+      "options": [
+        ["Konuyu toparlayıp bir sonraki plana geçeriz", {"organizator": 2}],
+        ["Bir espriyle gerginliği dağıtırım", {"nese-kaynagi": 2}],
+        ["Sonra iki tarafla ayrı ayrı konuşurum", {"sirdas": 2}],
+        ["Ortam değişsin diye herkesi dışarı çıkarırım", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Arkadaşlarının telefonunda adın nasıl kayıtlı olabilir?",
+      "options": [
+        ["\"Plan Bakanı\"", {"organizator": 2}],
+        ["\"Kahkaha Makinesi\"", {"nese-kaynagi": 2}],
+        ["\"Dert Ortağı\"", {"sirdas": 2}],
+        ["\"Yolda\"", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Hafta sonu boş. Gruba ne önerirsin?",
+      "options": [
+        ["Herkesin geleceği bir kahvaltı, saati de belli", {"organizator": 2}],
+        ["Oyun gecesi, bol kahkahalı", {"nese-kaynagi": 2}],
+        ["Birkaç kişiyle sakin bir sohbet akşamı", {"sirdas": 2}],
+        ["Daha önce hiç gitmediğimiz bir kasabaya günübirlik gezi", {"maceraci": 2}]
+      ]
+    },
+    {
+      "text": "Yıllar sonra arkadaşların seni en çok hangi anıyla hatırlar?",
+      "options": [
+        ["Kusursuz organize ettiğim o büyük buluşma", {"organizator": 2}],
+        ["Hepimizin gözünden yaş gelene kadar güldüğümüz an", {"nese-kaynagi": 2}],
+        ["Zor bir günde yanlarında olduğum gece", {"sirdas": 2}],
+        ["Birlikte kaybolup en güzel yeri bulduğumuz yolculuk", {"maceraci": 2}]
+      ]
+    }
+  ]
+}

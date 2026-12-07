@@ -1,0 +1,200 @@
+{
+  "slug": "karar-verirken-nasil-dusunursun",
+  "category": "zihin-ve-aliskanliklar",
+  "title": "Karar verirken nasıl düşünürsün?",
+  "short_description": "Bilgi toplayıp tartıyor musun, içinden geleni mi dinliyorsun? Hızlı mı karar veriyorsun, zaman mı tanıyorsun? 8 soruda karar profilini keşfet.",
+  "description": "Gün boyunca irili ufaklı yüzlerce karar veririz: ne yiyeceğimizden hangi işe başvuracağımıza kadar. Kimimiz yorumları okumadan tek adım atmaz, kimimiz içinden geleni dinler. Kimimiz saniyeler içinde karar verir, kimimiz üzerine bir gece uyumayı tercih eder. Bu test, gündelik durumlara verdiğin cevaplardan iki eksende bir karar profili çıkarır: karar öncesinde ne kadar bilgi toplayıp tarttığın ve ne kadar hızlı karar verdiğin.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; sana en yakın seçeneği işaretlemen yeterli. Sonuçta dört karar tarzından sana en yakın olanı, iki eksendeki yerini ve diğer tarzlara ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir zekâ, yetenek ya da psikolojik ölçüm değildir; karar verme becerini puanlamaz. Çoğu insan konuya göre farklı bir tarz kullanır: market alışverişinde hızlı, ev seçerken titiz olabilirsin. Sonucunu, kendini gözlemlemen için eğlenceli bir başlangıç noktası olarak gör.",
+  "strategy": "trait_profile",
+  "result_layout": "profile",
+  "ai_mode": "enrich",
+  "content_type": "self_reflection",
+  "estimated_minutes": 3,
+  "is_featured": false,
+  "seo_title": "Karar verirken nasıl düşünürsün? Karar profili testi",
+  "seo_description": "Analiz mi, sezgi mi? Hızlı mı, temkinli mi? 8 soruluk ücretsiz testle karar verme tarzını keşfet, sonucunu paylaş.",
+  "traits": [
+    {
+      "key": "analiz",
+      "name": "Bilgi toplama ve tartma",
+      "description": "Karar vermeden önce seçenekleri araştırma, karşılaştırma ve tartma isteğin."
+    },
+    {
+      "key": "hiz",
+      "name": "Karar hızı",
+      "description": "Bir seçeneğe ne kadar çabuk karar verip harekete geçtiğin."
+    }
+  ],
+  "cover_alt": "Biri mor biri pembe, iki yöne ok gösteren bir yol tabelası ve çevresinde büyüteç, hedef, kâğıt uçak ve kalp simgeleri",
+  "outcomes": [
+    {
+      "key": "titiz-analist",
+      "title": "Titiz analist",
+      "image_alt": "Camında pembe bir yıldız parlayan, koyu mor saplı bir büyüteç çizimi",
+      "short_description": "Karar vermeden önce her ayrıntıya bakıyor, seçenekleri tartıyor ve acele etmiyorsun. Verdiğin karar arkasında durabileceğin bir karar oluyor.",
+      "long_description": "Senin için iyi bir karar, iyi bir araştırmayla başlar. Yorumları okuyor, fiyatları karşılaştırıyor, artıları ve eksileri tartıyorsun. Bu titizlik seni aceleyle verilen kararların pişmanlığından koruyor; çevrendekiler önemli bir konuda fikrini almak istiyor. Yalnız her kararın bu kadar derin bir incelemeye ihtiyacı yok; küçük seçimlerde kendine hız tanımak zihnini yormaz.",
+      "strengths": [
+        "Kararlarını sağlam bilgiye dayandırırsın.",
+        "Riskleri önceden görürsün.",
+        "Aceleyle hata yapma olasılığın düşüktür."
+      ],
+      "improvements": [
+        "Küçük kararlarda bile fazla zaman harcayabilirsin.",
+        "Her zaman daha fazla bilgi aramak seni bekletebilir."
+      ],
+      "suggestions": [
+        "Küçük kararlar için kendine beş dakikalık bir süre koy.",
+        "Bir karar için kaç seçeneğe bakacağını baştan belirle."
+      ],
+      "target_profile": {
+        "analiz": 75,
+        "hiz": 25
+      }
+    },
+    {
+      "key": "pratik-karar-verici",
+      "title": "Pratik karar verici",
+      "image_alt": "Ortasına bir ok saplanmış mor ve pembe halkalı bir hedef tahtası çizimi",
+      "short_description": "Gerekli bilgiyi hızlıca topluyor, tartıyor ve vakit kaybetmeden karar veriyorsun. Hem dikkatli hem çevik olmayı başarıyorsun.",
+      "long_description": "Senin tarzın verimlilik. Bir konuyu araştırırken neyin önemli olduğunu çabucak ayırt ediyor, gereksiz ayrıntıda kaybolmadan sonuca gidiyorsun. Bu yüzden hem iş hem günlük hayatta işler senin elinde hızla yürüyor. İnsanlar zor bir seçim yaparken senin net bakışına güveniyor. Yine de hızın, başkalarının senin kadar çabuk ikna olmadığı durumlarda onları geride bırakabilir.",
+      "strengths": [
+        "Önemli bilgiyi hızla ayırt edersin.",
+        "Kararlarını gecikmeden uygularsın.",
+        "Belirsizlik karşısında net kalırsın."
+      ],
+      "improvements": [
+        "Başkalarına düşünme payı bırakmayı unutabilirsin.",
+        "Duygusal yanları hızlı geçebilirsin."
+      ],
+      "suggestions": [
+        "Ortak kararlarda herkesin fikrini almak için kısa bir tur yap.",
+        "Önemli bir karardan sonra nasıl hissettiğini de not et."
+      ],
+      "target_profile": {
+        "analiz": 75,
+        "hiz": 75
+      }
+    },
+    {
+      "key": "sezgisel-atak",
+      "title": "Sezgisel atak",
+      "image_alt": "Noktalı bir iz bırakarak yukarı süzülen beyaz bir kâğıt uçak ve bulut çizimi",
+      "short_description": "İçinden geleni dinliyor ve hızla harekete geçiyorsun. Uzun uzun düşünmek yerine ilk hissine güveniyorsun.",
+      "long_description": "Senin için çoğu karar bir histir: bir şey doğru geliyorsa hemen yapıyorsun. Bu cesaret, başkalarının tereddüt ettiği fırsatları yakalamanı sağlıyor ve hayatına renk katıyor. Sezgilerin çoğu zaman seni doğru yere götürüyor. Ama önemli ve geri dönüşü zor kararlarda, ilk hissini kısa bir kontrolle desteklemek sürprizleri azaltır.",
+      "strengths": [
+        "Fırsatları hızla yakalarsın.",
+        "Belirsizlikten korkmazsın.",
+        "Sezgilerin çoğu zaman güçlüdür."
+      ],
+      "improvements": [
+        "Önemli ayrıntıları gözden kaçırabilirsin.",
+        "Aceleyle verilen kararlar bazen pişmanlık yaratabilir."
+      ],
+      "suggestions": [
+        "Büyük kararlar için ilk hissinden sonra bir gece bekle.",
+        "Karar vermeden önce güvendiğin bir kişiye tek bir soru sor."
+      ],
+      "target_profile": {
+        "analiz": 25,
+        "hiz": 75
+      }
+    },
+    {
+      "key": "kalbinin-sesi",
+      "title": "Kalbinin sesini dinleyen",
+      "image_alt": "Çevresinde küçük parıltılar olan büyük pembe bir kalp çizimi",
+      "short_description": "Kararlarını içinde olgunlaşmaya bırakıyorsun. Acele etmeden, sana iyi gelen seçeneği hissederek buluyorsun.",
+      "long_description": "Senin için doğru karar, kâğıt üzerinde en mantıklı olan değil, içine en çok sinen seçenek. Bu yüzden kararlarının olgunlaşması için zaman tanıyorsun; üzerine uyuyor, birkaç gün düşünüyor, sonra yönünü buluyorsun. Bu yaklaşım, değerlerine uygun ve huzurlu kararlar vermeni sağlıyor. Yalnız bazı durumlar beklemeye izin vermez; böyle anlarda içindeki sesi biraz daha hızlı dinlemeyi denemek işini kolaylaştırır.",
+      "strengths": [
+        "Değerlerine uygun kararlar verirsin.",
+        "Kararlarından sonra huzurlu hissedersin.",
+        "Başkalarının duygularını da hesaba katarsın."
+      ],
+      "improvements": [
+        "Karar vermeyi gereğinden uzun erteleyebilirsin.",
+        "Somut verileri bazen geri planda bırakabilirsin."
+      ],
+      "suggestions": [
+        "Bekleyen bir karar için kendine nazik bir son tarih belirle.",
+        "Hislerinin yanına iki somut artı ve eksi ekle."
+      ],
+      "target_profile": {
+        "analiz": 25,
+        "hiz": 25
+      }
+    }
+  ],
+  "questions": [
+    {
+      "text": "Yeni bir telefon alacaksın. Nasıl seçersin?",
+      "options": [
+        ["Haftalarca karşılaştırma ve inceleme okurum", {"analiz": 2, "hiz": -1}],
+        ["Birkaç incelemeye bakar, aynı gün alırım", {"analiz": 1, "hiz": 2}],
+        ["Mağazada elime en iyi gelen hangisiyse onu alırım", {"hiz": 2}],
+        ["Biraz zaman geçsin, hangisini gerçekten istediğimi hissedeyim", {"hiz": -1}]
+      ]
+    },
+    {
+      "text": "Restoranda menü elinde. Ne kadar sürede sipariş verirsin?",
+      "options": [
+        ["Hemen, zaten ne istediğimi biliyorum", {"hiz": 2}],
+        ["Menüyü hızla tarayıp makul bir seçim yaparım", {"analiz": 1, "hiz": 1}],
+        ["Her şeyi okurum, garsonu birkaç kez geri gönderirim", {"analiz": 2, "hiz": -1}],
+        ["Canımın ne çektiğini hissetmek için biraz düşünürüm", {"hiz": -1}]
+      ]
+    },
+    {
+      "text": "Bir arkadaşın sana iş teklifi aldığını ve ne yapacağını bilmediğini söyledi. Ne önerirsin?",
+      "options": [
+        ["Maaşı, yolu, ekibi tek tek yazıp karşılaştırmasını", {"analiz": 2}],
+        ["Önemli üç kritere bakıp bu hafta karar vermesini", {"analiz": 1, "hiz": 1}],
+        ["İlk hissine güvenmesini", {"hiz": 2, "analiz": -1}],
+        ["Acele etmemesini, içine sinene kadar beklemesini", {"hiz": -1, "analiz": -1}]
+      ]
+    },
+    {
+      "text": "Tatil yeri seçiyorsun. Seni ne ikna eder?",
+      "options": [
+        ["Yorumlar, puanlar ve fiyat karşılaştırması", {"analiz": 2}],
+        ["Uygun fiyatlı ve iyi puanlı ilk seçenek", {"analiz": 1, "hiz": 2}],
+        ["Bir fotoğraf görüp \"İşte burası!\" demek", {"hiz": 2, "analiz": -1}],
+        ["Orada nasıl hissedeceğimi hayal etmek", {"analiz": -1}]
+      ]
+    },
+    {
+      "text": "Bir kararından sonra genellikle ne hissedersin?",
+      "options": [
+        ["Rahatım, her şeye baktım", {"analiz": 2}],
+        ["Tamam, sıradaki işe geçelim", {"hiz": 2}],
+        ["Heyecanlıyım, bakalım ne olacak", {"hiz": 1, "analiz": -1}],
+        ["İçime sindiyse huzurluyum", {"hiz": -1}]
+      ]
+    },
+    {
+      "text": "Önemli bir kararı vermek için ideal süre senin için ne kadar?",
+      "options": [
+        ["Birkaç dakika yeter", {"hiz": 2}],
+        ["Bir gün, araştırma için", {"analiz": 1, "hiz": 1}],
+        ["Bir hafta, her yönüyle incelemek için", {"analiz": 2, "hiz": -1}],
+        ["Ne kadar gerekirse, kendimi hazır hissedene kadar", {"hiz": -1, "analiz": -1}]
+      ]
+    },
+    {
+      "text": "Grup olarak hangi filme gideceğinize karar verilemiyor. Sen ne yaparsın?",
+      "options": [
+        ["Puanlarına ve yorumlarına bakıp en iyisini öneririm", {"analiz": 2}],
+        ["\"Şunu izleyelim\" deyip biletleri alırım", {"hiz": 2}],
+        ["Herkesin içinden geleni sorarım", {"analiz": -1}],
+        ["Kısa bir oylama yapıp hemen karar veririz", {"analiz": 1, "hiz": 1}]
+      ]
+    },
+    {
+      "text": "Pişman olduğun kararlar genelde hangisidir?",
+      "options": [
+        ["Çok düşünüp fırsatı kaçırdıklarım", {"analiz": 2, "hiz": -1}],
+        ["Pek pişmanlık yaşamam, hızla toparlarım", {"hiz": 2, "analiz": 1}],
+        ["Hiç düşünmeden atladıklarım", {"hiz": 1, "analiz": -1}],
+        ["İçimin sesini dinlemediklerim", {"analiz": -1, "hiz": -1}]
+      ]
+    }
+  ]
+}

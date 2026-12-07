@@ -1,0 +1,172 @@
+{
+  "slug": "hangi-mevsimsin",
+  "category": "eglence",
+  "title": "Hangi mevsimsin?",
+  "short_description": "Taze ve umut dolu bir ilkbahar mı, sıcak ve neşeli bir yaz mı, derin ve nostaljik bir sonbahar mı, huzurlu ve sıcacık bir kış mı? 8 soruda öğren.",
+  "description": "Her mevsimin kendine özgü bir havası var. İlkbahar yeni başlangıçların ve merakın mevsimi, yaz neşenin ve enerjinin, sonbahar düşünmenin ve derinliğin, kış ise sıcak bir evin, sevdiklerle paylaşılan sakin akşamların. Bu test, sevdiğin renklerden tatil hayallerine kadar küçük sorulara verdiğin cevaplara bakarak hangi mevsime en çok benzediğini söyler.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın mevsimi ve diğer mevsimlere ne kadar benzediğini yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez, yalnızca keyifli bir tahmin yapar. En sevdiğin mevsimle sonucun farklı çıkabilir; bu da gayet normal. Sonucunu arkadaşlarınla paylaş ve hangi mevsimlerin bir araya geldiğine birlikte bakın; belki grubunuzda dört mevsim birden vardır.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "off",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Hangi mevsimsin? Eğlenceli kişilik testi",
+  "seo_description": "İlkbahar, yaz, sonbahar ya da kış? 8 soruluk eğlenceli testle hangi mevsime benzediğini öğren, sonucunu paylaş.",
+  "cover_alt": "Yaprakları mor ve pembe olan yuvarlak bir ağaç ve çevresinde çiçek, güneş, yaprak ve kar tanesi simgeleri",
+  "outcomes": [
+    {
+      "key": "ilkbahar",
+      "title": "İlkbahar",
+      "image_alt": "Beş pembe yapraklı, ortası turuncu bir çiçek ve iki yeşil yaprak çizimi",
+      "short_description": "Taze, meraklı ve umut dolusun. Yeni başlangıçlar seni heyecanlandırıyor, her günü bir fırsat olarak görüyorsun.",
+      "long_description": "Tıpkı ilkbahar gibi, girdiğin her ortama tazelik getiriyorsun. Yeni bir hobiye başlamak, yeni insanlarla tanışmak ya da bir şeyi ilk kez denemek seni mutlu ediyor. İyimserliğin çevrendekilere de bulaşıyor. Bazen çok fazla şeye aynı anda başlayıp hepsini tamamlamakta zorlanabilirsin; ama senin için asıl keyif zaten yolun başında.",
+      "strengths": [
+        "Yeniliklere açıksın.",
+        "İyimserliğinle çevrene enerji verirsin.",
+        "Değişime kolay uyum sağlarsın."
+      ],
+      "improvements": [
+        "Başladığın işleri bitirmekte zorlanabilirsin.",
+        "Heyecanın bazen çabuk sönebilir."
+      ],
+      "suggestions": [
+        "Başladığın bir işi bu ay bitirmeyi hedefle.",
+        "Yeni bir şey denerken eskisini bir kenara not et."
+      ]
+    },
+    {
+      "key": "yaz",
+      "title": "Yaz",
+      "image_alt": "Işınları dalgalı, gülümseyen turuncu bir güneş çizimi",
+      "short_description": "Neşeli, sıcakkanlı ve enerji dolusun. Kalabalık sofralar, uzun günler ve spontane planlar tam sana göre.",
+      "long_description": "Sen yaz gibi parlak ve sıcak birisin. Arkadaşlarınla dışarıda geçen uzun akşamlar, deniz kenarı, müzik ve kahkaha senin doğal ortamın. İnsanlar yanında kendilerini rahat hissediyor, çünkü neşen bulaşıcı. Tempon yüksek; bu yüzden ara sıra gölgede biraz dinlenmek, enerjini uzun süre korumana yardımcı olur.",
+      "strengths": [
+        "Sıcakkanlı ve sosyalsin.",
+        "Ortama neşe katarsın.",
+        "Anın tadını çıkarmayı bilirsin."
+      ],
+      "improvements": [
+        "Sakin ve yalnız anlarda sıkılabilirsin.",
+        "Yoğun tempoda dinlenmeyi unutabilirsin."
+      ],
+      "suggestions": [
+        "Haftada bir akşamı tamamen sakin geçir.",
+        "Enerjinin düştüğü anları fark etmek için kendine kulak ver."
+      ]
+    },
+    {
+      "key": "sonbahar",
+      "title": "Sonbahar",
+      "image_alt": "Ortasından damarları geçen, turuncu ve pembe tonlarında bir sonbahar yaprağı çizimi",
+      "short_description": "Derin düşünen, nostaljik ve estetiğe düşkün birisin. Bir fincan sıcak içecek, güzel bir kitap ve anlamlı sohbetler sana yetiyor.",
+      "long_description": "Sonbahar gibi sakin ama derin bir ruhun var. Renklere, kokulara ve küçük ayrıntılara dikkat ediyorsun. Kalabalık eğlenceler yerine birkaç yakın dostla uzun sohbetleri, yağmurlu bir günde kitap okumayı ya da hatıralar üzerine düşünmeyi seviyorsun. İnsanlar senin anlayışına ve derinliğine değer veriyor. Arada bir geçmişe değil, gelecekteki güzel şeylere bakmak da sana iyi gelecek.",
+      "strengths": [
+        "Ayrıntıları ve güzellikleri fark edersin.",
+        "Derin ve anlamlı sohbetler kurarsın.",
+        "Duygularını iyi tanırsın."
+      ],
+      "improvements": [
+        "Bazen geçmişe fazla takılabilirsin.",
+        "Değişimlere alışmak zaman alabilir."
+      ],
+      "suggestions": [
+        "Bu hafta geleceğe dair küçük bir plan yap.",
+        "Sevdiğin bir anıyı bir arkadaşınla paylaş."
+      ]
+    },
+    {
+      "key": "kis",
+      "title": "Kış",
+      "image_alt": "Altı kollu, uçları çatallı açık mavi bir kar tanesi çizimi",
+      "short_description": "Sakin, güvenilir ve sıcacık bir yuva gibisin. Dışarısı soğuk olsa da senin yanında herkes kendini evinde hissediyor.",
+      "long_description": "Kış gibi sakin ve dingin bir tarafın var ama içinde bir şömine sıcaklığı taşıyorsun. Sevdiklerinle evde geçen akşamlar, battaniye, sıcak bir çorba ve uzun film geceleri sana huzur veriyor. Sözüne güvenilir, istikrarlı birisin; insanlar zor zamanlarda sana yaslanıyor. Yalnız bazen kabuğuna fazla çekilebilirsin; arada bir dışarı çıkıp yeni şeyler denemek, sıcaklığını daha çok insanla paylaşmanı sağlar.",
+      "strengths": [
+        "Güvenilir ve istikrarlısın.",
+        "Sevdiklerine sıcak bir yuva sunarsın.",
+        "Sakinliğinle çevrene huzur verirsin."
+      ],
+      "improvements": [
+        "Konfor alanından çıkmakta zorlanabilirsin.",
+        "Yeni insanlara açılman zaman alabilir."
+      ],
+      "suggestions": [
+        "Bu ay hiç gitmediğin bir yeri ziyaret et.",
+        "Evde topladığın keyifli bir akşama yeni birini davet et."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Hangi renk paleti seni daha çok yansıtır?",
+      "options": [
+        ["Açık yeşil ve pastel pembe", {"ilkbahar": 2}],
+        ["Parlak sarı ve turkuaz", {"yaz": 2}],
+        ["Hardal, bordo ve kahverengi", {"sonbahar": 2}],
+        ["Beyaz, gri ve lacivert", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "Hayalindeki tatil hangisi?",
+      "options": [
+        ["Çiçek açmış bir köyde bisiklet turu", {"ilkbahar": 2}],
+        ["Kalabalık bir sahil kasabası", {"yaz": 2}],
+        ["Ormanın içinde ahşap bir kulübe", {"sonbahar": 2}],
+        ["Karlı bir dağ evi ve şömine", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "En sevdiğin içecek hangisi?",
+      "options": [
+        ["Taze sıkılmış meyve suyu", {"ilkbahar": 2}],
+        ["Buz gibi limonata", {"yaz": 2}],
+        ["Tarçınlı bir kahve", {"sonbahar": 2}],
+        ["Sıcak salep ya da çikolata", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "Hafta sonu sabahı uyandın. İlk ne yapmak istersin?",
+      "options": [
+        ["Pencereyi açıp güne yeni bir planla başlamak", {"ilkbahar": 2}],
+        ["Arkadaşlarla dışarıda kahvaltı", {"yaz": 2}],
+        ["Yavaş bir sabah, kitap ve müzik", {"sonbahar": 2}],
+        ["Battaniyenin altında biraz daha kalmak", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "Arkadaşların seni hangi kelimeyle tarif eder?",
+      "options": [
+        ["Meraklı", {"ilkbahar": 2}],
+        ["Neşeli", {"yaz": 2}],
+        ["Derin", {"sonbahar": 2}],
+        ["Güvenilir", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "Hangi ses sana en çok huzur verir?",
+      "options": [
+        ["Kuş cıvıltıları", {"ilkbahar": 2}],
+        ["Dalga sesi", {"yaz": 2}],
+        ["Cama vuran yağmur", {"sonbahar": 2}],
+        ["Çıtırdayan şömine", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "Yeni bir hobi edinecek olsan hangisini seçerdin?",
+      "options": [
+        ["Bahçecilik", {"ilkbahar": 2}],
+        ["Sörf ya da dans", {"yaz": 2}],
+        ["Fotoğrafçılık ya da yazı yazmak", {"sonbahar": 2}],
+        ["Örgü ya da yemek yapmak", {"kis": 2}]
+      ]
+    },
+    {
+      "text": "Bir partide sen nerede olursun?",
+      "options": [
+        ["Yeni insanlarla tanışırken", {"ilkbahar": 1, "yaz": 1}],
+        ["Dans pistinin ortasında", {"yaz": 2}],
+        ["Köşede, birkaç kişiyle derin bir sohbette", {"sonbahar": 2}],
+        ["Mutfakta, herkesin tabağını doldururken", {"kis": 2}]
+      ]
+    }
+  ]
+}

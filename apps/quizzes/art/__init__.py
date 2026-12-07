@@ -88,6 +88,60 @@ ART = {
             "zaman-yolcusu": m.hourglass,
         },
     ),
+    # Faz 9 content
+    "stres-aninda-nasil-birisin": (
+        m.umbrella,
+        {
+            "sakin-kaptan": m.ship_wheel,
+            "hizli-cozumcu": m.target,
+            "paylasan": m.tea_glasses,
+            "liste-ustasi": m.clipboard,
+        },
+    ),
+    "arkadas-grubunda-hangi-rolsun": (
+        m.team,
+        {
+            "organizator": m.calendar,
+            "nese-kaynagi": m.smiley,
+            "sirdas": m.key_lock,
+            "maceraci": m.compass,
+        },
+    ),
+    "sabah-insani-misin-gece-kusu-mu": (
+        m.sun_moon,
+        {
+            "erken-kus": m.sunrise,
+            "esnek-saatli": m.wall_clock,
+            "gece-kusu": m.crescent,
+        },
+    ),
+    "karar-verirken-nasil-dusunursun": (
+        m.signpost,
+        {
+            "titiz-analist": m.magnifier,
+            "pratik-karar-verici": m.target,
+            "sezgisel-atak": m.paper_plane,
+            "kalbinin-sesi": m.big_heart,
+        },
+    ),
+    "hangi-mevsimsin": (
+        m.season_tree,
+        {
+            "ilkbahar": m.flower,
+            "yaz": m.smiling_sun,
+            "sonbahar": m.autumn_leaf,
+            "kis": m.snowflake,
+        },
+    ),
+    "nasil-ogreniyorsun": (
+        m.bulb,
+        {
+            "deneyerek": m.gears,
+            "okuyarak": m.storybook,
+            "izleyerek": m.play_screen,
+            "konusarak": m.bubbles,
+        },
+    ),
 }
 
 # Orb centers around the cover hero, relative to the image center (1920×1080 pixels).
