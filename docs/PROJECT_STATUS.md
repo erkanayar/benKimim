@@ -51,7 +51,7 @@
   - Kart `sizes` değerleri ızgaraya göre düzeltildi (büyük kart 542px, normal 355px üst sınır); kapak kopyalarına 1440 px eklendi (`cover_1440`, `catalog.0004`), kopya kalitesi 80 → 90; kaynak WebP'ler kalite 94, sonuç görselleri 640 → 800 px (85 dosya yeniden üretildi; en büyük kapak 107 KB).
   - `load_content --replace-images`: kapakları ve sonuç görsellerini yeni dosyalarla değiştirir; sürüm artmaz, eski dosyalar depoda kalır (eski sonuç sayfaları onları gösterir).
   - Testler **406 geçti / 0 başarısız**; `ruff` temiz. Yerel ölçüm (DPR 1,25): büyük kart 588 px gerekiyor → 960 kopyası seçiliyor; küçük kart 384 px → 480 kopyası.
-  - Prod: yedek `prod-2026-12-08-before-image-fix.json` → `catalog.0004` → `--replace-images --dry-run` → gerçek (85 görsel) → push.
+  - Prod: yedek `prod-2026-12-08-before-image-fix.json` → `catalog.0004` → `--replace-images --dry-run` → gerçek (85 görsel) → push (`88acbde`). Vercel bu push için deploy başlatmadı (GitHub'da durum kaydı hiç oluşmadı); boş commit `f71a5b6` ile tetiklendi. Canlı ölçüm: yeni `sizes` değerleri yayında, srcset'te 1440w var, büyük kartlar 960 kopyasını, küçükler 480'i seçiyor (DPR 1,25), kırık görsel yok; sonuç görseli 800×800.
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
