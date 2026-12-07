@@ -7,7 +7,7 @@
 - **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
 - **Üyelik:** açık ve isteğe bağlı (Gmail SMTP); hukuki durum `docs/SECURITY_PRIVACY.md` §9.2 (açık risk: yurt dışı aktarım, K14).
-- **Sıradaki adım:** Canlıda 16 test ve arkadaşla karşılaştırma var. Faz 9 havuzunda sıradaki aday: kullanıcı geri bildirimi (sonuç sayfasında “Bu sonuç sana uydu mu?”). Sağlayıcı DPA'ları koşullara dahil ve otomatik geçerli; imzalanacak bir şey yok (`docs/SECURITY_PRIVACY.md` §9.2). Bilerek kabul edilen açık risk: KVKK standart sözleşmesi yok (K14). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
+- **Sıradaki adım:** Canlıda 16 test ve arkadaşla karşılaştırma var. Faz 9 havuzunda sıradaki aday: kullanıcı geri bildirimi (sonuç sayfasında “Bu sonuç sana uydu mu?”). Sağlayıcı DPA'ları koşullara dahil ve otomatik geçerli; imzalanacak bir şey yok (`docs/SECURITY_PRIVACY.md` §9.2). KVKK'da kalan iş (standart sözleşme, K14) site tamamlanana kadar ertelendi (kullanıcı kararı 2026-12-07); yasal sayfalar yayında kalır. İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -592,6 +592,7 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 | 2026-12-07 | K6 güncellendi: **Gmail SMTP** (ayrı gönderim hesabı + uygulama şifresi), yeni paket yok | Alan adı olmadan Brevo gönderici doğrulayamıyor; Gmail ücretsiz ve doğrudan Google'dan gönderdiği için teslim daha güvenilir | **Kesin** |
 | 2026-12-07 | K12 (geçici): üyelikte "13 yaşından büyüğüm" beyan kutusu, doğum tarihi istenmez; misafir kullanımda yaş sorulmaz | Veri minimizasyonu; hukukçu görüşüyle güncellenecek | **Geçici** |
 | 2026-12-07 | Faz 7 onaylandı; ilk hafta izleme beklenmeden Faz 8'e geçildi (izleme arka planda sürer). Faz 8 tam kapsam | Trafik düşük, bir hafta beklemek yeni bilgi getirmez (kullanıcı kararı) | **Kesin** |
+| 2026-12-07 | KVKK'da kalan iş (yurt dışı aktarım/standart sözleşme, K14) erteleniyor; önce site tamamlanacak. Mevcut yasal sayfalar ve önlemler (IP saklanmaz, AB bölgesi, isteğe bağlı üyelik) yerinde kalır | Henüz gerçek kullanıcı yok; risk düşük (kullanıcı kararı). Ertelemek yükümlülüğü kaldırmaz: ilk gerçek kişisel veri işlendiği anda geçerlidir | **Geçici** |
 | 2026-12-06 | Bu proje tek veritabanı kullanır: yalnızca `benkimim-prod`; `benkimim-staging` duraklatıldı (silinmedi, yedeği alındı). Preview/staging ortamı yok; değişiklikler lokalde doğrulanır, prod migrate onay + yedekle | Supabase Free 2 aktif proje sınırı; ikinci aktif proje kullanıcının `kararsizim` projesine ayrıldı (kullanıcı kararı) | **Kesin** |
 | 2026-12-06 | HSTS doğrudan 1 yıl (kademeli artırım yok) | `.app` tarayıcıların preload listesinde; kademenin koruduğu risk yok (kullanıcı kararı) | **Kesin** |
 | 2026-12-04 | Django 6.1.x + Python 3.14 (ilk öneri 3.13'tü) | Lokal venv 3.14; Django 6.1 ve Vercel 3.14'ü destekliyor | **Kesin** (kullanıcı kararı) |
