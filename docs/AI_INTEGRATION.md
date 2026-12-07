@@ -85,7 +85,7 @@ Platform ücretsiz olduğu ve gelir üretmediği için OpenAI maliyeti doğrudan
 | 8 | **Kısa ve sınırlı çıktı:** Şemadaki karakter limitleri + `max_output_tokens` (hedef ≤ 450). Çıktı tokenı girdiden çok daha pahalı olduğu için en etkili kalem budur. | Şema §3 |
 | 9 | **Akıl yürütme (reasoning) en düşük seviyede:** Seçilen model reasoning destekliyorsa `reasoning.effort` en düşük değere ayarlanır; gizli düşünme tokenları da ücretlendirilir. | `[DOĞRULA]` Faz 5'te seçilen modelin desteklediği değerler |
 | 10 | **Prompt caching'e güvenilmez:** OpenAI'ın otomatik önbelleği yaklaşık 1024 tokendan uzun öneklerde devreye giriyor; bizim promptlarımız bilerek daha kısa tutulduğu için zaten ucuz. Yine de sabit sistem talimatı her zaman başta, değişken veri sonda tutulur. Yeni model ailelerinde önbelleğe yazmanın ek ücretli olabileceği belirtiliyor; seçilen modelde kontrol edilir `[DOĞRULA]`. | Prompt yapısı kuralı |
-| 11 | **Batch API kullanılmaz:** Yarı fiyatlı ama 24 saate kadar gecikmeli; anlık sonuç deneyimine uygun değil. İleride popüler kombinasyonları önceden üretmek için değerlendirilebilir `[VARSAYIM]`. | — |
+| 11 | **Batch API kullanılmaz:** Yarı fiyatlı ama 24 saate kadar gecikmeli; anlık sonuç deneyimine uygun değil. İleride popüler kombinasyonları önceden üretmek için değerlendirilebilir; 2026-12-08'de trafik ve tekrar eden cevap seti olmadığı için ertelendi (`PROJECT_STATUS.md` karar kaydı). | — |
 
 ### 6.3 Bütçe tavanları ve kötüye kullanım koruması
 Limitler ücret almak için değil, bütçeyi ve hizmetin herkes için sürmesini korumak içindir. Önbellekten gelen yorumlar limite sayılmaz.
