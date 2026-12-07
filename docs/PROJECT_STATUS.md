@@ -7,7 +7,7 @@
 - **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
 - **Üyelik:** açık ve isteğe bağlı (Gmail SMTP); hukuki durum `docs/SECURITY_PRIVACY.md` §9.2 (açık risk: yurt dışı aktarım, K14).
-- **Sıradaki adım:** Faz 9 öneri havuzundan sıradaki iş (adaylar: arkadaşla sonuç karşılaştırma, hukukçu incelemesi K14, yeni içerik turu). Canlıda 14 test var. İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
+- **Sıradaki adım:** Faz 9 öneri havuzundan sıradaki iş (adaylar: arkadaşla sonuç karşılaştırma, hukukçu incelemesi K14, yeni içerik turu). Canlıda 16 test var. Sıradaki iş: arkadaşla sonuç karşılaştırma (kullanıcı onayladı). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -32,6 +32,7 @@
   - Testler **358 geçti / 0 başarısız**; içerik testleri 14 test / 67 görsel sayıyor. `ruff` temiz.
   - Prod: yedek `prod-2026-12-07-before-faz9-quizzes.json` (584 nesne) → `load_content` (6 test oluşturuldu, 29 görsel yüklendi). Canlıda 6 testin hepsi baştan sona çözüldü (Sakin kaptan, Neşe kaynağı, Gece kuşu, Titiz analist, Kış, İzleyerek öğrenen), görseller yükleniyor, sitemap 14 test adresi içeriyor; "Karar verirken" sonucunda AI yorumu canlıda üretildi.
   - Kullanıcı içerik incelemesi yapmadı (kalıcı onayla yayınlandı); düzeltme istenirse admin'den ya da JSON + yeniden yükleme ile yapılır.
+- [x] Burç testleri (2026-12-07, kullanıcı isteği, commit `cdce558`): "Karakterine göre hangi elementsin?" (4 sonuç, 8 soru) ve "Karakterine göre hangi burçsun?" (12 burç, 10 soru; element × tutum eksenleri, her birleşim tek burç). İkisi de Eğlence, AI kapalı, doğum tarihi sorulmaz. Beraberlikler sonuç sırasına gitmesin diye dönüşümlü +1 ağırlık: rastgele cevaplarda burçlar %6–11, elementler %22–29. 12 sonuçlu kapak için halka düzeni (`ORB_LAYOUTS[12]`, küçük simgeler). Testler 358 geçti (16 test / 85 görsel sayılıyor). Prod yedeği `prod-2026-12-07-before-zodiac-quizzes.json` (1040 nesne) → yükleme (18 görsel). Canlıda çözüldü: İkizler, Su.
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
