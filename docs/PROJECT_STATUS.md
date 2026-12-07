@@ -3,10 +3,10 @@
 > Yeni bir Claude Code oturumu önce bu dosyayı okur. Her faz sonunda ve önemli bir karar alındığında güncellenir.
 
 ## Şu an
-- **Aktif faz:** Faz 8 — Üyelik (başladı 2026-12-07)
-- **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); rapor aşağıda, kullanıcı onayı bekleniyor. Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
+- **Aktif faz:** Faz 9 — Büyüme (başladı 2026-12-07; öneri havuzu, her iş ayrı onay)
+- **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
-- **Sıradaki adım:** Faz 8 onayı; ardından Faz 9 (öneri havuzu, her biri ayrı onay). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
+- **Sıradaki adım:** Faz 9 için ilk işin seçimi (öneri havuzu: `docs/DEVELOPMENT_PHASES.md` Faz 9). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -19,8 +19,8 @@
 | 5 OpenAI | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-05 | 2026-12-06 | Aşağıda "Faz 5 raporu" |
 | 6 Sağlamlaştırma | ✅ Tamamlandı (onay 2026-12-06) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 6 raporu" |
 | 7 İçerik + yayın | ✅ Tamamlandı (onay 2026-12-07) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 7 raporu" |
-| 8 Üyelik | 🟢 Rapor hazır, onay bekliyor | 2026-12-07 | 2026-12-07 | Aşağıda "Faz 8 raporu" |
-| 9 Büyüme | ⚪ | | | |
+| 8 Üyelik | ✅ Tamamlandı (onay 2026-12-07) | 2026-12-07 | 2026-12-07 | Aşağıda "Faz 8 raporu" |
+| 9 Büyüme | 🟡 Başladı (öneri havuzu) | 2026-12-07 | | |
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
