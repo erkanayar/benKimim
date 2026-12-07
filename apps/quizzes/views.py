@@ -16,17 +16,18 @@ from apps.core.clients import client_key, hit_rate_limit
 from apps.core.http import public_cache
 from apps.seo.meta import absolute_url, build_meta
 
-from . import play
+from . import compare, play
 
 
 def _wants_json(request) -> bool:
     return "application/json" in request.headers.get("Accept", "")
 
 
-def _play_context(quiz, selected=None, error=None):
+def _play_context(quiz, selected=None, error=None, compare_code=""):
     detail_path = reverse("catalog:quiz_detail", args=[quiz.slug])
     return {
         "quiz": quiz,
+        "compare_code": compare_code if compare.CODE_PATTERN.match(compare_code or "") else "",
         "questions": play.play_questions(quiz),
         "selected": set((selected or {}).values()),  # checked option ids
         "error": error,
@@ -41,7 +42,8 @@ def play_quiz(request, slug):
     quiz = play.published_quiz(slug)
     if quiz is None:
         raise Http404
-    return render(request, "quizzes/play.html", _play_context(quiz))
+    context = _play_context(quiz, compare_code=request.GET.get("karsilastir", ""))
+    return render(request, "quizzes/play.html", context)
 
 
 @never_cache
@@ -57,8 +59,15 @@ def complete_quiz(request, slug):
                 "rate_limited", _("Çok hızlı gidiyorsun. Bir dakika sonra tekrar dene.")
             )
         answers = play.parse_answers(request.POST)
+        member = _member(request)
+        inviter = compare.inviter_for(
+            quiz,
+            request.POST.get("compare"),
+            request.session.get(play.SESSION_KEY, []),
+            member,
+        )
         attempt = play.complete_quiz(
-            quiz, request.POST.get("version"), answers, key, user=_member(request)
+            quiz, request.POST.get("version"), answers, key, user=member, compared_with=inviter
         )
     except play.SubmissionError as exc:
         status = 429 if exc.code == "rate_limited" else 400
@@ -67,7 +76,12 @@ def complete_quiz(request, slug):
                 {"error": exc.code, "message": exc.message, "question_id": exc.question_id},
                 status=status,
             )
-        context = _play_context(quiz, selected=_safe_answers(request.POST), error=exc)
+        context = _play_context(
+            quiz,
+            selected=_safe_answers(request.POST),
+            error=exc,
+            compare_code=request.POST.get("compare", ""),
+        )
         return render(request, "quizzes/play.html", context, status=status)
 
     play.remember_attempt(request.session, attempt)
@@ -124,6 +138,7 @@ def result(request, public_id):
             "similar": _similar(quiz),
             "meta": meta,
             "ai": _ai_panel(attempt),
+            "compare": compare.panel(attempt),
         },
     )
     response["X-Robots-Tag"] = "noindex, nofollow"
@@ -162,6 +177,32 @@ def outcome(request, slug, outcome_slug):
             "meta": meta,
         },
     )
+
+
+@never_cache
+@require_safe
+def compare_invite(request, code):
+    """Landing page of a friend's invite: the quiz, never the friend's result or answers."""
+    inviter = compare.invite_attempt(code)
+    quiz = inviter.quiz if inviter else None
+    own = inviter is not None and (
+        str(inviter.public_id) in request.session.get(play.SESSION_KEY, [])
+        or (request.user.is_authenticated and inviter.user_id == request.user.pk)
+    )
+    meta = build_meta(
+        title=_("Arkadaşınla karşılaştır"),
+        path=reverse("quizzes:compare", args=[code]),
+        noindex=True,
+        image_url=quiz.cover_large_url if quiz else "",
+    )
+    response = render(
+        request,
+        "quizzes/compare_invite.html",
+        {"quiz": quiz, "code": code, "own": own, "meta": meta},
+        status=200 if quiz else 404,
+    )
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
 
 
 def _ai_panel(attempt):

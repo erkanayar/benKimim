@@ -87,6 +87,20 @@ class LegalPageTests(TestCase):
         for kind in ("privacy", "kvkk", "terms"):
             self.assertIn(self.OPTIONAL, LegalPage.objects.get(kind=kind).body)
 
+    COMPARE = "- Arkadaşınla karşılaştırma: Sonuç sayfandaki davet bağlantısını paylaşırsan"
+
+    def test_privacy_explains_friend_comparison(self):
+        self.assertIn(self.COMPARE, LegalPage.objects.get(kind="privacy").body)
+
+    def _privacy_without_comparison(self):
+        privacy = LegalPage.objects.get(kind="privacy").body
+        line = next(line for line in privacy.splitlines() if line.startswith(self.COMPARE))
+        return privacy.replace(f"{line}\n", "")
+
+    def test_comparison_migration_replaces_only_the_previous_draft(self):
+        old = self._privacy_without_comparison()
+        self._run("0007_friend_comparison_notice", "privacy", old, "kvkk")
+
     def test_optional_notice_migration_replaces_only_the_closed_draft(self):
         terms = LegalPage.objects.get(kind="terms").body
         old = terms.replace(self.OPTIONAL, self.CLOSED)
@@ -98,7 +112,7 @@ class LegalPageTests(TestCase):
         self._run("0005_membership_closed_notice", "terms", old, "privacy")
 
     def test_gmail_migration_replaces_only_the_brevo_draft(self):
-        privacy = LegalPage.objects.get(kind="privacy").body
+        privacy = self._privacy_without_comparison()
         old = privacy.replace(f" {self.OPTIONAL}", "").replace(
             "Google LLC (Gmail; ABD;", "Brevo (Sendinblue SAS, Fransa;"
         )

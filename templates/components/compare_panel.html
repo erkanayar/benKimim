@@ -1,0 +1,24 @@
+{% load i18n %}{% comment %}Params: compare (apps.quizzes.compare.panel), quiz. The owner's invite link and the friends who answered it.{% endcomment %}
+{% blocktranslate with quiz=quiz.title asvar invite_text %}benkimim?'de “{{ quiz }}” testini çözdüm. Sen de çöz, sonuçlarımızı karşılaştıralım:{% endblocktranslate %}
+<section aria-labelledby="davet" class="card p-6" data-compare data-url="{{ compare.invite_url }}" data-text="{{ invite_text }}"
+  data-text-copied="{% translate 'Davet bağlantısı kopyalandı!' %}" data-text-copy-failed="{% translate 'Kopyalanamadı; adresi elle kopyalayabilirsin.' %}">
+  <h2 id="davet" class="text-lg">{% translate "Arkadaşınla karşılaştır" %}</h2>
+  <p class="mt-2 text-ink-900">{% translate "Bu bağlantıyı bir arkadaşına gönder. O da aynı testi çözünce sonuçlarınızı yan yana ve ne kadar benzediğinizi görürsünüz." %}</p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class="btn btn-primary hidden" data-compare-native>{% translate "Davet gönder" %}</button>
+    <a class="btn btn-secondary" href="https://wa.me/?text={{ invite_text|add:' '|add:compare.invite_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button type="button" class="btn btn-secondary hidden" data-compare-copy>{% translate "Davet bağlantısını kopyala" %}</button>
+  </div>
+  <p class="mt-3 min-h-6 text-sm font-semibold text-brand-800" aria-live="polite" data-compare-status></p>
+  <p class="text-xs text-ink-600">{% translate "Karşılaştırmada yalnızca sonuç tipleri ve benzerlik oranı görünür; cevaplar paylaşılmaz." %}{% if compare.guest %} {% translate "Davet, sonucun saklandığı sürece (30 gün) geçerlidir." %}{% endif %}</p>
+  {% if compare.friends %}
+  <h3 class="mt-6 text-base font-extrabold">{% translate "Seninle karşılaştıranlar" %}</h3>
+  <ul class="mt-3 flex flex-col gap-4">
+    {% for friend in compare.friends %}<li>
+      <div class="flex justify-between gap-3 text-sm font-bold"><span>{% blocktranslate with number=forloop.counter title=friend.outcome.title %}{{ number }}. arkadaş: {{ title }}{% endblocktranslate %}</span>{% if friend.percent is not None %}<span class="shrink-0 text-brand-700">%{{ friend.percent }} {% translate "benzer" %}</span>{% endif %}</div>
+      {% if friend.percent is not None %}<meter class="result-meter mt-1.5" min="0" max="100" value="{{ friend.percent }}">%{{ friend.percent }}</meter>{% endif %}
+      <p class="mt-1 text-sm text-ink-600">{{ friend.verdict }}</p>
+    </li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>

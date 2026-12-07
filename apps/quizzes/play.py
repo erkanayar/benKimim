@@ -17,7 +17,7 @@ from django.utils.translation import gettext as _
 
 from apps.catalog.models import Quiz
 
-from . import engine
+from . import compare, engine
 from .models import Option, Outcome, Question, QuizAttempt, Trait
 from .services import build_snapshot
 
@@ -159,11 +159,17 @@ def _answer_snapshot(quiz: Quiz, answers: dict[int, int]) -> list[dict]:
 
 
 def complete_quiz(
-    quiz: Quiz, version, answers: dict[int, int], client_key: str, user=None
+    quiz: Quiz,
+    version,
+    answers: dict[int, int],
+    client_key: str,
+    user=None,
+    compared_with: QuizAttempt | None = None,
 ) -> QuizAttempt:
     """Validate, score and store an attempt; bump the quiz's completion counter.
 
     A member's attempt is theirs and does not expire; a guest's lasts ATTEMPT_RETENTION_DAYS.
+    ``compared_with`` is the friend's result when this one was solved through an invite.
     """
     check_answers(quiz, version, answers)
     try:
@@ -181,6 +187,8 @@ def complete_quiz(
             answers_hash=answers_hash(quiz, answers),
             client_key=client_key,
             user=user,
+            compare_code=compare.new_code(),
+            compared_with=compared_with,
             expires_at=None
             if user
             else timezone.now() + timedelta(days=settings.ATTEMPT_RETENTION_DAYS),

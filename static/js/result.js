@@ -224,3 +224,40 @@
     });
   }
 })();
+
+/* Friend comparison invite: Web Share and copy for the invite link (apps/quizzes/compare.py). */
+(function () {
+  "use strict";
+
+  var panel = document.querySelector("[data-compare]");
+  if (!panel) return;
+
+  var url = panel.dataset.url;
+  var text = panel.dataset.text;
+  var status = panel.querySelector("[data-compare-status]");
+  var nativeButton = panel.querySelector("[data-compare-native]");
+  var copyButton = panel.querySelector("[data-compare-copy]");
+
+  if (navigator.share) {
+    nativeButton.classList.remove("hidden");
+    nativeButton.addEventListener("click", function () {
+      navigator.share({ title: document.title, text: text, url: url }).catch(function () {
+        /* user closed the share sheet */
+      });
+    });
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    copyButton.classList.remove("hidden");
+    copyButton.addEventListener("click", function () {
+      navigator.clipboard.writeText(url).then(
+        function () {
+          status.textContent = panel.dataset.textCopied;
+        },
+        function () {
+          status.textContent = panel.dataset.textCopyFailed;
+        }
+      );
+    });
+  }
+})();

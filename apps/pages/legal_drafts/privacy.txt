@@ -5,6 +5,7 @@ Veri sorumlusu Erkan Ayar'dır (gerçek kişi). Bize support.erasoft@gmail.com a
 
 ## Hangi bilgileri işliyoruz?
 - Test cevapların ve sonucun: Bir testi bitirdiğinde seçtiğin cevaplar, hesaplanan sonuç ve sonucun ayrıntıları (ör. özellik puanları) kaydedilir. Bu kayıtta adın, e-posta adresin veya IP adresin bulunmaz.
+- Arkadaşınla karşılaştırma: Sonuç sayfandaki davet bağlantısını paylaşırsan, bu bağlantıyla aynı testi çözen kişi senin sonuç tipini ve ikinizin benzerlik oranını görür; sen de onunkini görürsün. Cevaplar, kimlik veya iletişim bilgisi paylaşılmaz. İki sonuç arasındaki bağ, sonuçlardan biri silinince kendiliğinden kalkar.
 - Oturum çerezi: Sonuç sayfanın yalnızca sana açılması ve günlük kullanım sınırları için tarayıcına rastgele bir oturum kimliği yerleştirilir.
 - IP adresinden türetilmiş günlük kod: IP adresini saklamayız. Kötüye kullanımı önlemek ve sınırları uygulamak için IP adresin, her gün değişen gizli bir anahtarla tek yönlü olarak şifrelenir (HMAC). Bu kod günler arasında eşleştirilemez.
 - "Sana özel yorum" istersen: Yalnızca butona bastığında, testin adı, sonucun, özellik puanların ve seçtiğin cevapların metni yorumu hazırlaması için OpenAI'a gönderilir. Kimliğin, IP adresin veya oturum bilgin gönderilmez. İstek, yanıtın OpenAI'da saklanmaması seçeneğiyle yapılır; OpenAI kendi politikası gereği kötüye kullanım denetimi için verileri sınırlı bir süre tutabilir.

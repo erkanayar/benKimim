@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block navbar %}{% include "components/navbar.html" with active="quizzes" accounts_enabled=accounts_enabled only %}{% endblock %}
+{% block content %}
+<article class="container-page max-w-2xl pt-6 md:pt-10">
+  {% if quiz %}
+  <div class="card overflow-hidden">
+    {% include "components/quiz_cover.html" with quiz=quiz eager=True sizes="(min-width: 672px) 672px, 100vw" only %}
+    <div class="flex flex-col items-center gap-3 p-6 text-center md:p-8">
+      <p class="text-sm font-bold text-brand-700">{% translate "Arkadaşınla karşılaştır" %}</p>
+      <h1 class="text-2xl md:text-3xl">{{ quiz.title }}</h1>
+      {% if own %}
+      <p class="text-ink-900">{% translate "Bu senin davet bağlantın. Bir arkadaşına gönder; o çözünce sonuçlarınızı yan yana görürsünüz." %}</p>
+      <a href="{% url 'catalog:quiz_detail' quiz.slug %}" class="btn btn-secondary">{% translate "Teste dön" %}</a>
+      {% else %}
+      <p class="text-ink-900">{% translate "Bir arkadaşın bu testi çözdü ve seni karşılaştırmaya çağırdı. Sen de çöz; bitirince ikinizin sonucunu ve ne kadar benzediğinizi görürsün." %}</p>
+      <a href="{% url 'quizzes:play' quiz.slug %}?karsilastir={{ code|urlencode }}" class="btn btn-primary">{% include "components/icon.html" with name="play" only %}{% translate "Testi çöz" %}</a>
+      <p class="text-xs text-ink-600">{% translate "Yalnızca sonuç tipleriniz ve benzerlik oranı görünür; kimsenin cevapları paylaşılmaz. Üye olman gerekmez." %}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="card flex flex-col items-center gap-3 p-6 text-center md:p-8">
+    <h1 class="text-2xl">{% translate "Bu davetin süresi dolmuş" %}</h1>
+    <p class="text-ink-900">{% translate "Davet bağlantısı artık geçerli değil. Yine de testlerimize göz atabilirsin." %}</p>
+    <a href="{% url 'catalog:quiz_list' %}" class="btn btn-primary">{% translate "Testlere göz at" %}</a>
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

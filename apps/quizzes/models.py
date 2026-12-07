@@ -259,6 +259,19 @@ class QuizAttempt(TimeStampedModel):
     answers_hash = models.CharField(_("cevap özeti"), max_length=64)
     client_key = models.CharField(_("istemci anahtarı"), max_length=64, blank=True)
     expires_at = models.DateTimeField(_("silinme zamanı"), null=True, blank=True)
+    # Friend comparison (Faz 9): the owner shares /karsilastir/<compare_code>/; a friend's
+    # attempt made through it points back here. Only outcome types are ever shown.
+    compare_code = models.CharField(
+        _("karşılaştırma kodu"), max_length=16, unique=True, null=True, blank=True
+    )
+    compared_with = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="comparisons",
+        verbose_name=_("karşılaştırılan sonuç"),
+    )
 
     class Meta:
         verbose_name = _("test çözümü")

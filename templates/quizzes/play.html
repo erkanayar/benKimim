@@ -12,6 +12,7 @@
 {% block content %}
 <div class="container-page max-w-3xl pt-6 pb-16">
   <h1 class="text-lg text-ink-600 md:text-xl">{{ quiz.title }}</h1>
+  {% if compare_code %}<p class="mt-2 text-sm font-semibold text-brand-800">{% translate "Arkadaşının davetiyle çözüyorsun: bitirince sonuçlarınızı yan yana göreceksiniz." %}</p>{% endif %}
 
   <div class="mt-4 hidden" data-progress>
     <div class="flex items-center justify-between text-sm font-bold text-ink-600">
@@ -29,6 +30,7 @@
     data-text-network="{% translate 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.' %}" novalidate>
     {% csrf_token %}
     <input type="hidden" name="version" value="{{ quiz.version }}">
+    {% if compare_code %}<input type="hidden" name="compare" value="{{ compare_code }}">{% endif %}
     {% for question in questions %}
     <fieldset class="card p-5 md:p-8" id="soru-{{ question.id }}" data-question="{{ question.id }}">
       <legend class="float-left mb-5 w-full text-xl font-extrabold md:text-2xl"><span class="sr-only">{% blocktranslate with number=forloop.counter total=questions|length %}Soru {{ number }} / {{ total }}:{% endblocktranslate %} </span>{{ question.text }}</legend>

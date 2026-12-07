@@ -133,6 +133,11 @@ Admin 2FA cihazları (paket tabloları; migration'lar paketle gelir). Yalnızca 
 - `auth_user` için `LOWER(email)` üzerinde kısmi unique index (`email <> ''`), `accounts.0002` RunSQL ile (User modeli Django'nun; SQLite + Postgres).
 - `QuizAttempt.user`: `SET_NULL` → **`CASCADE`** (`quizzes.0002`; DB'de değişiklik yok, Django tarafında): üye silinince sonuçları ve AI yorumları da silinir. Üye sonuçlarında `expires_at = NULL` (süresiz); misafir sonucu girişte/doğrulamada üyeye geçince de `NULL` olur.
 
+### Faz 9: arkadaşla karşılaştırma (`quizzes.0003`)
+- `QuizAttempt.compare_code` Char(16) unique null: davet kodu (`secrets.token_urlsafe(9)`, 12 karakter). Yeni sonuçlarda oluşturulur; eski sonuçlarda sahibi sonuç sayfasını ilk açtığında.
+- `QuizAttempt.compared_with` FK self `SET_NULL` null (`related_name="comparisons"`): davetle çözülen sonucun bağlı olduğu sonuç. Sonuçlardan biri silinince (süre dolumu, hesap silme, tek sonuç silme) bağ kendiliğinden kalkar; süresi dolmuş ama henüz silinmemiş sonuçlar gösterilmez.
+- Karşı tarafa yalnızca sonuç tipi (başlık, görsel) ve backend'de `score_data`'dan hesaplanan benzerlik yüzdesi gösterilir; cevaplar ve puanlar gösterilmez (`apps/quizzes/compare.py`).
+
 ## 3. Veri saklama ve silme
 | Veri | Saklama | Mekanizma |
 |---|---|---|

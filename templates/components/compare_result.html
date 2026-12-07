@@ -1,0 +1,27 @@
+{% load i18n %}{% comment %}Params: compare (apps.quizzes.compare.panel). Shown on a result solved through a friend's invite.{% endcomment %}
+<section aria-labelledby="karsilastirma" class="card p-6 md:p-8">
+  <h2 id="karsilastirma" class="text-xl md:text-2xl">{% translate "Arkadaşınla karşılaştırma" %}</h2>
+  {% if compare.friend %}
+  <div class="mt-5 grid grid-cols-2 gap-4 text-center">
+    <div class="flex flex-col items-center gap-2">
+      {% if compare.mine.image.url %}<img src="{{ compare.mine.image.url }}" alt="{{ compare.mine.image.alt }}" width="160" height="160" loading="lazy" decoding="async" class="size-24 rounded-full object-cover md:size-32">{% endif %}
+      <span class="text-sm font-bold text-ink-600">{% translate "Sen" %}</span>
+      <span class="text-lg font-extrabold">{{ compare.mine.title }}</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      {% if compare.friend.outcome.image.url %}<img src="{{ compare.friend.outcome.image.url }}" alt="{{ compare.friend.outcome.image.alt }}" width="160" height="160" loading="lazy" decoding="async" class="size-24 rounded-full object-cover md:size-32">{% endif %}
+      <span class="text-sm font-bold text-ink-600">{% translate "Arkadaşın" %}</span>
+      <span class="text-lg font-extrabold">{{ compare.friend.outcome.title }}</span>
+    </div>
+  </div>
+  {% if compare.friend.percent is not None %}
+  <div class="mt-6">
+    <div class="flex justify-between text-sm font-bold"><span>{% translate "Benzerliğiniz" %}</span><span class="text-brand-700">%{{ compare.friend.percent }}</span></div>
+    <meter class="result-meter mt-1.5" min="0" max="100" value="{{ compare.friend.percent }}">%{{ compare.friend.percent }}</meter>
+  </div>
+  {% endif %}
+  <p class="mt-4 text-center text-lg font-bold text-brand-800">{{ compare.friend.verdict }}</p>
+  {% else %}
+  <p class="mt-3 text-ink-600">{% translate "Arkadaşının sonucu artık saklanmıyor, bu yüzden karşılaştırma gösterilemiyor." %}</p>
+  {% endif %}
+</section>

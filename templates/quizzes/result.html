@@ -5,10 +5,14 @@
   {% translate "Senin sonucun" as kicker %}
   {% include "components/result_hero.html" with title=result.outcome.title text=result.outcome.short_description image_url=result.outcome.image.url image_alt=result.outcome.image.alt kicker=kicker only %}
 
+  {% if compare.friend or compare.invited_but_gone %}<div class="mt-6">{% include "components/compare_result.html" with compare=compare only %}</div>{% endif %}
+
   <div class="mt-6">
     {% blocktranslate with outcome=result.outcome.title asvar share_text %}{{ outcome }} çıktım! Sen hangisisin?{% endblocktranslate %}
     {% include "components/share_panel.html" with share_url=share_url share_text=share_text card=card only %}
   </div>
+
+  <div class="mt-6">{% include "components/compare_panel.html" with compare=compare quiz=quiz only %}</div>
 
   {% if accounts_enabled and not user.is_authenticated %}
   <aside class="card mt-6 flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between" aria-label="{% translate 'Sonucunu sakla' %}">

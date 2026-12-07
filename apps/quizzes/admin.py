@@ -397,6 +397,7 @@ class QuizAttemptAdmin(admin.ModelAdmin):
         "quiz_version",
         "outcome",
         "score_data",
+        "compared_with",
         "created_at",
         "expires_at",
     ]
