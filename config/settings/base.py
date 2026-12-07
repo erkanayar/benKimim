@@ -237,11 +237,11 @@ OPENAI_KEY_EXPIRES_AT = env.str("OPENAI_KEY_EXPIRES_AT", default="").strip() or 
 AI_TIMEOUT_SECONDS = _env_number("AI_TIMEOUT_SECONDS", 25)
 AI_REASONING_EFFORT = env("AI_REASONING_EFFORT", default="")  # only for reasoning models
 AI_MONTHLY_BUDGET_USD = _env_number("AI_MONTHLY_BUDGET_USD", 1)
-AI_DAILY_REQUEST_LIMIT = _env_number("AI_DAILY_REQUEST_LIMIT", 30, int)
-AI_CLIENT_DAILY_LIMIT = _env_number("AI_CLIENT_DAILY_LIMIT", 2, int)
-AI_SESSION_DAILY_LIMIT = _env_number("AI_SESSION_DAILY_LIMIT", 2, int)
+AI_DAILY_REQUEST_LIMIT = _env_number("AI_DAILY_REQUEST_LIMIT", 60, int)
+AI_CLIENT_DAILY_LIMIT = _env_number("AI_CLIENT_DAILY_LIMIT", 4, int)
+AI_SESSION_DAILY_LIMIT = _env_number("AI_SESSION_DAILY_LIMIT", 4, int)
 # Members get one daily limit of their own instead of the client/session limits above.
-AI_USER_DAILY_LIMIT = _env_number("AI_USER_DAILY_LIMIT", 5, int)
+AI_USER_DAILY_LIMIT = _env_number("AI_USER_DAILY_LIMIT", 8, int)
 AI_PRICE_INPUT_PER_MTOK = _env_number("AI_PRICE_INPUT_PER_MTOK", 0)
 AI_PRICE_OUTPUT_PER_MTOK = _env_number("AI_PRICE_OUTPUT_PER_MTOK", 0)
 AI_CACHE_RETENTION_DAYS = 90

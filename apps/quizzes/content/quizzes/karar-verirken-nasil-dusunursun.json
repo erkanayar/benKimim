@@ -130,7 +130,8 @@
         ["Haftalarca karşılaştırma ve inceleme okurum", {"analiz": 2, "hiz": -1}],
         ["Birkaç incelemeye bakar, aynı gün alırım", {"analiz": 1, "hiz": 2}],
         ["Mağazada elime en iyi gelen hangisiyse onu alırım", {"hiz": 2}],
-        ["Biraz zaman geçsin, hangisini gerçekten istediğimi hissedeyim", {"hiz": -1}]
+        ["Biraz zaman geçsin, hangisini gerçekten istediğimi hissedeyim", {"hiz": -1}],
+        ["Bildiğim birine sorarım, onun önerisini alırım", {"analiz": 1, "hiz": 1}]
       ]
     },
     {
@@ -139,7 +140,8 @@
         ["Hemen, zaten ne istediğimi biliyorum", {"hiz": 2}],
         ["Menüyü hızla tarayıp makul bir seçim yaparım", {"analiz": 1, "hiz": 1}],
         ["Her şeyi okurum, garsonu birkaç kez geri gönderirim", {"analiz": 2, "hiz": -1}],
-        ["Canımın ne çektiğini hissetmek için biraz düşünürüm", {"hiz": -1}]
+        ["Canımın ne çektiğini hissetmek için biraz düşünürüm", {"hiz": -1}],
+        ["Garsona ne önerdiğini sorarım", {"hiz": 1}]
       ]
     },
     {
@@ -148,7 +150,8 @@
         ["Maaşı, yolu, ekibi tek tek yazıp karşılaştırmasını", {"analiz": 2}],
         ["Önemli üç kritere bakıp bu hafta karar vermesini", {"analiz": 1, "hiz": 1}],
         ["İlk hissine güvenmesini", {"hiz": 2, "analiz": -1}],
-        ["Acele etmemesini, içine sinene kadar beklemesini", {"hiz": -1, "analiz": -1}]
+        ["Acele etmemesini, içine sinene kadar beklemesini", {"hiz": -1, "analiz": -1}],
+        ["Önce ne istediğini konuşur, birlikte düşünürüz", {}]
       ]
     },
     {
@@ -157,7 +160,8 @@
         ["Yorumlar, puanlar ve fiyat karşılaştırması", {"analiz": 2}],
         ["Uygun fiyatlı ve iyi puanlı ilk seçenek", {"analiz": 1, "hiz": 2}],
         ["Bir fotoğraf görüp \"İşte burası!\" demek", {"hiz": 2, "analiz": -1}],
-        ["Orada nasıl hissedeceğimi hayal etmek", {"analiz": -1}]
+        ["Orada nasıl hissedeceğimi hayal etmek", {"analiz": -1}],
+        ["Gidenlerin anlattıkları", {"analiz": 1}]
       ]
     },
     {
@@ -166,7 +170,8 @@
         ["Rahatım, her şeye baktım", {"analiz": 2}],
         ["Tamam, sıradaki işe geçelim", {"hiz": 2}],
         ["Heyecanlıyım, bakalım ne olacak", {"hiz": 1, "analiz": -1}],
-        ["İçime sindiyse huzurluyum", {"hiz": -1}]
+        ["İçime sindiyse huzurluyum", {"hiz": -1}],
+        ["Karara göre değişir", {}]
       ]
     },
     {
@@ -175,7 +180,8 @@
         ["Birkaç dakika yeter", {"hiz": 2}],
         ["Bir gün, araştırma için", {"analiz": 1, "hiz": 1}],
         ["Bir hafta, her yönüyle incelemek için", {"analiz": 2, "hiz": -1}],
-        ["Ne kadar gerekirse, kendimi hazır hissedene kadar", {"hiz": -1, "analiz": -1}]
+        ["Ne kadar gerekirse, kendimi hazır hissedene kadar", {"hiz": -1, "analiz": -1}],
+        ["Kararın büyüklüğüne göre değişir", {"analiz": 1, "hiz": 1}]
       ]
     },
     {
@@ -184,7 +190,8 @@
         ["Puanlarına ve yorumlarına bakıp en iyisini öneririm", {"analiz": 2}],
         ["\"Şunu izleyelim\" deyip biletleri alırım", {"hiz": 2}],
         ["Herkesin içinden geleni sorarım", {"analiz": -1}],
-        ["Kısa bir oylama yapıp hemen karar veririz", {"analiz": 1, "hiz": 1}]
+        ["Kısa bir oylama yapıp hemen karar veririz", {"analiz": 1, "hiz": 1}],
+        ["Ne izleneceği fark etmez, uyarım", {"hiz": 1}]
       ]
     },
     {
@@ -193,7 +200,8 @@
         ["Çok düşünüp fırsatı kaçırdıklarım", {"analiz": 2, "hiz": -1}],
         ["Pek pişmanlık yaşamam, hızla toparlarım", {"hiz": 2, "analiz": 1}],
         ["Hiç düşünmeden atladıklarım", {"hiz": 1, "analiz": -1}],
-        ["İçimin sesini dinlemediklerim", {"analiz": -1, "hiz": -1}]
+        ["İçimin sesini dinlemediklerim", {"analiz": -1, "hiz": -1}],
+        ["Başkalarına uyup kendi fikrimi söylemediklerim", {}]
       ]
     }
   ]

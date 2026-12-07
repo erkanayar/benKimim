@@ -73,6 +73,7 @@ class LoadResult:
     categories_updated: list[str] = field(default_factory=list)
     quizzes_created: list[Quiz] = field(default_factory=list)
     quizzes_skipped: list[str] = field(default_factory=list)
+    quizzes_synced: list[str] = field(default_factory=list)
     images_added: list[str] = field(default_factory=list)
     warnings: dict[str, list[str]] = field(default_factory=dict)
 
@@ -149,6 +150,7 @@ def load_content(
     publish: bool = True,
     dry_run: bool = False,
     fill_images: bool = False,
+    sync_questions: bool = False,
 ) -> LoadResult:
     categories, quizzes = read_content(content_dir)
     images = {spec["slug"]: collect_images(spec, content_dir) for spec in quizzes}
@@ -167,6 +169,7 @@ def load_content(
                     publish=publish,
                     upload=upload,
                     fill_images=fill_images,
+                    sync_questions=sync_questions,
                 )
             if dry_run:
                 raise _DryRun
@@ -194,11 +197,15 @@ def _load_quiz(
     publish: bool,
     upload: bool,
     fill_images: bool,
+    sync_questions: bool = False,
 ) -> None:
     slug = spec["slug"]
     existing = Quiz.objects.filter(slug=slug).first()
     if existing is not None:
-        result.quizzes_skipped.append(slug)
+        if sync_questions and _sync_questions(existing, spec):
+            result.quizzes_synced.append(slug)
+        else:
+            result.quizzes_skipped.append(slug)
         if fill_images:
             _fill_images(existing, images, result, upload=upload)
         return
@@ -259,6 +266,77 @@ def _load_quiz(
     elif not report.is_valid:
         raise ContentError(f"{slug}: {'; '.join(report.errors)}")
     result.quizzes_created.append(quiz)
+
+
+def _sync_questions(quiz: Quiz, spec: dict) -> bool:
+    """Bring an existing quiz's question and option texts, points, weights and AI mode in
+    line with its JSON. Questions and options are matched by order; options may be added
+    or removed, questions may not (that would change the quiz too much to edit in place).
+    Only what differs is saved, so an unchanged quiz keeps its version. True if changed.
+    Past results are unaffected: they keep their own answer and outcome snapshots.
+    """
+    questions = list(quiz.questions.order_by("order").prefetch_related("options__weights"))
+    if len(questions) != len(spec["questions"]):
+        raise ContentError(f"{quiz.slug}: question count differs; sync cannot add or remove")
+    outcomes = {item.slug: item for item in quiz.outcomes.all()}
+    traits = {item.key: item for item in quiz.traits.all()}
+    changed = False
+    if spec.get("ai_mode", quiz.ai_mode) != quiz.ai_mode:
+        quiz.ai_mode = spec["ai_mode"]
+        quiz.save(update_fields=["ai_mode", "updated_at"])
+        changed = True
+    for question, item in zip(questions, spec["questions"], strict=True):
+        if question.text != item["text"]:
+            question.text = item["text"]
+            question.save(update_fields=["text", "updated_at"])
+            changed = True
+        options = sorted(question.options.all(), key=lambda option: option.order)
+        for o_order, (text, payload) in enumerate(item["options"], start=1):
+            option = options[o_order - 1] if o_order <= len(options) else None
+            if option is None:
+                _create_option(quiz, question, o_order, text, payload, outcomes, traits)
+                changed = True
+            else:
+                changed |= _sync_option(quiz, option, text, payload, outcomes, traits)
+        for option in options[len(item["options"]) :]:
+            option.delete()
+            changed = True
+    if changed:
+        report = validate_quiz(quiz)
+        if not report.is_valid:
+            raise ContentError(f"{quiz.slug}: {'; '.join(report.errors)}")
+    return changed
+
+
+def _sync_option(quiz, option, text, payload, outcomes, traits) -> bool:
+    is_range = quiz.scoring_strategy == Quiz.ScoringStrategy.RANGE
+    if is_range != isinstance(payload, int):
+        raise ContentError(f"{quiz.slug}: option {text!r} has the wrong payload for the strategy")
+    changed = False
+    points = payload if is_range else 0
+    if (option.text, option.points) != (text, points):
+        option.text, option.points = text, points
+        option.save(update_fields=["text", "points", "updated_at"])
+        changed = True
+    if is_range:
+        return changed
+    targets = traits if quiz.scoring_strategy == Quiz.ScoringStrategy.TRAIT_PROFILE else outcomes
+    target_field = "trait" if targets is traits else "outcome"
+    for key in payload:
+        if key not in targets:
+            raise ContentError(f"{quiz.slug}: option {text!r} refers to unknown {key!r}")
+    current = {
+        getattr(weight, f"{target_field}_id"): weight.weight for weight in option.weights.all()
+    }
+    wanted = {targets[key].pk: weight for key, weight in payload.items()}
+    if current != wanted:
+        option.weights.all().delete()
+        for key, weight in payload.items():
+            OptionWeight.objects.create(
+                option=option, weight=weight, **{target_field: targets[key]}
+            )
+        changed = True
+    return changed
 
 
 def _outcome_image(slug, key, images: QuizImages, result: LoadResult, *, upload: bool) -> dict:

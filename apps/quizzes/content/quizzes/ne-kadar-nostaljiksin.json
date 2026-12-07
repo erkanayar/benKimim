@@ -6,7 +6,7 @@
   "description": "Bazılarımız eski bir şarkının ilk notasında yıllar öncesine ışınlanır, çocukluk fotoğraflarına bakarken saatlerin nasıl geçtiğini anlamaz. Bazılarımız ise geçmişi güzel bir anı olarak bırakıp hep yeniyi, sıradakini merak eder. Bu test, anılar, eşyalar ve alışkanlıklarla ilgili küçük durumlara verdiğin cevapları puanlayarak ne kadar nostaljik olduğunu üç seviyeden biriyle gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle. Her cevabın küçük bir puanı vardır; toplam puanın hangi aralığa düşerse o sonucu görürsün. Puanlar yalnızca bu testteki cevaplarına göre hesaplanır.\n\nBu test tamamen eğlence amaçlıdır ve bir iddiası yoktur. Nostaljik olmak geçmişte yaşamak anlamına gelmez; tıpkı yeniliği sevmenin anıları önemsememek anlamına gelmediği gibi. Sonucun, o günkü ruh haline ve son zamanlarda yaşadıklarına göre değişebilir. Sonucunu eski arkadaşlarınla paylaş; belki bir “hatırlıyor musun” sohbeti başlatır.",
   "strategy": "range",
   "result_layout": "card",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": false,
@@ -96,7 +96,9 @@
         [
           "Yeni çıkanları tercih ederim, değiştiririm",
           0
-        ]
+        ],
+        ["Eşlik ederim ama hemen ardından yeni şarkılara dönerim", 1],
+        ["Kimseye belli etmeden duygulanırım", 2]
       ]
     },
     {
@@ -113,7 +115,9 @@
         [
           "Bayramlarda, aile toplanınca",
           1
-        ]
+        ],
+        ["Telefonumda karşıma çıktıkça", 1],
+        ["Neredeyse hiç fotoğrafım yok", 0]
       ]
     },
     {
@@ -130,7 +134,9 @@
         [
           "Saklarım, belki bir rafa koyarım",
           2
-        ]
+        ],
+        ["Sakladığım bir anı kutusuna koyarım", 2],
+        ["Bir süre dururum, sonra yerine bırakırım", 1]
       ]
     },
     {
@@ -147,7 +153,9 @@
         [
           "Hep yeni bir şey izlemeyi tercih ederim",
           0
-        ]
+        ],
+        ["Zor bir günde bildiğim bir şeyi açarım", 1],
+        ["Sadece çok sevdiklerimi", 2]
       ]
     },
     {
@@ -164,7 +172,9 @@
         [
           "Genellikle ben",
           2
-        ]
+        ],
+        ["Ortam güzelse ben de katılırım", 1],
+        ["Bu sohbetler bazen beni hüzünlendirir", 2]
       ]
     },
     {
@@ -181,7 +191,9 @@
         [
           "Önemli olanları saklarım",
           1
-        ]
+        ],
+        ["Hiç bakmam ama silmem de", 1],
+        ["Yer açmak için arada bir silerim", 0]
       ]
     },
     {
@@ -198,7 +210,9 @@
         [
           "Neler değişmiş diye bakarım",
           1
-        ]
+        ],
+        ["Hiç öyle bir yere dönmedim", 0],
+        ["Kısa bir fotoğraf çeker, devam ederim", 1]
       ]
     },
     {
@@ -215,7 +229,9 @@
         [
           "Evet, hatta arada kullanırım",
           2
-        ]
+        ],
+        ["Ailemde var, ben pek ilgilenmem", 0],
+        ["Hatıra olarak bir iki tane sakladım", 2]
       ]
     }
   ]

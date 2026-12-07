@@ -6,7 +6,7 @@
   "description": "Burcunu doğum tarihin belirler; peki karakterin hangi burca benziyor? Astrolojide her burca geleneksel olarak bazı özellikler yakıştırılır: Koç'un cesareti, Boğa'nın sabrı, İkizler'in merakı, Yengeç'in şefkati, Aslan'ın özgüveni... Bu test doğum tarihine bakmaz. Gündelik durumlara verdiğin cevaplara göre, on iki burçtan hangisinin anlatılan özelliklerine en çok benzediğini eğlencesine tahmin eder.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Sorular iki şeye bakar: dört elementten (ateş, toprak, hava, su) hangisine yakın olduğun ve işlere nasıl yaklaştığın; yani bir şeyi başlatan mı, sürdüren mi, yoksa duruma uyum sağlayan mı olduğun. Sonuçta sana en yakın burcu ve en çok benzediğin diğer burçları yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; burçların kişiliği belirlediğini iddia etmez ve senin hakkında bir değerlendirme yapmaz. Sonucun kendi burcunla aynı çıkarsa keyifli bir tesadüf, farklı çıkarsa güzel bir sohbet konusu olur. Sonucunu arkadaşlarınla paylaş, kimin hangi burca benzediğine birlikte bakın.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 3,
   "is_featured": false,
@@ -290,7 +290,8 @@
             "akrep": 2,
             "balik": 2
           }
-        ]
+        ],
+        ["Önce bir iki kişiyle tanışır, sonra açılırım", {"koc": 1, "aslan": 1, "yay": 1, "yengec": 1, "akrep": 1, "balik": 1}]
       ]
     },
     {
@@ -327,7 +328,8 @@
             "akrep": 3,
             "balik": 2
           }
-        ]
+        ],
+        ["Hepsinden biraz; güzel bir rota yeter", {"boga": 1, "basak": 1, "oglak": 1, "ikizler": 1, "terazi": 1, "kova": 1}]
       ]
     },
     {
@@ -364,7 +366,8 @@
             "akrep": 2,
             "balik": 3
           }
-        ]
+        ],
+        ["Pek tartışmam, ortam sakinleşince konuşurum", {"boga": 1, "basak": 1, "oglak": 1, "yengec": 1, "akrep": 1, "balik": 1}]
       ]
     },
     {
@@ -401,7 +404,8 @@
             "akrep": 2,
             "balik": 2
           }
-        ]
+        ],
+        ["Birlikte yapacağımız bir etkinlik", {"koc": 1, "aslan": 1, "yay": 1, "ikizler": 1, "terazi": 1, "kova": 1}]
       ]
     },
     {
@@ -438,7 +442,8 @@
             "akrep": 3,
             "balik": 2
           }
-        ]
+        ],
+        ["Dışarı çıkıp biraz yürürüm", {"koc": 1, "aslan": 1, "yay": 1, "boga": 1, "basak": 1, "oglak": 1}]
       ]
     },
     {
@@ -475,7 +480,8 @@
             "akrep": 2,
             "balik": 3
           }
-        ]
+        ],
+        ["Gündelik dertlerde, sadece dinlenmek istediklerinde", {"ikizler": 1, "terazi": 1, "kova": 1, "yengec": 1, "akrep": 1, "balik": 1}]
       ]
     },
     {
@@ -507,7 +513,8 @@
             "yay": 2,
             "balik": 2
           }
-        ]
+        ],
+        ["İşi bitirip sonucunu görmeyi", {"koc": 1, "yengec": 1, "terazi": 1, "oglak": 1, "boga": 1, "aslan": 1, "akrep": 1, "kova": 1}]
       ]
     },
     {
@@ -539,7 +546,8 @@
             "yay": 2,
             "balik": 2
           }
-        ]
+        ],
+        ["Biraz söylenirim ama uyum sağlarım", {"boga": 1, "aslan": 1, "akrep": 1, "kova": 1, "ikizler": 1, "basak": 1, "yay": 1, "balik": 1}]
       ]
     },
     {
@@ -571,7 +579,8 @@
             "yay": 3,
             "balik": 2
           }
-        ]
+        ],
+        ["Her duruma göre biraz değişirim", {"koc": 1, "yengec": 1, "terazi": 1, "oglak": 1, "ikizler": 1, "basak": 1, "yay": 1, "balik": 1}]
       ]
     },
     {
@@ -603,7 +612,8 @@
             "yay": 2,
             "balik": 3
           }
-        ]
+        ],
+        ["Duruma göre her biri", {"koc": 1, "yengec": 1, "terazi": 1, "oglak": 1, "boga": 1, "aslan": 1, "akrep": 1, "kova": 1, "ikizler": 1, "basak": 1, "yay": 1, "balik": 1}]
       ]
     }
   ]

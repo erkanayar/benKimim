@@ -6,7 +6,7 @@
   "description": "Yeni bir program, bir dil, bir tarif ya da yeni bir işin incelikleri... Öğrenme hayatımız boyunca hiç bitmiyor. Kimimiz kılavuzu bir kenara atıp hemen denemeye başlar, kimimiz önce baştan sona okur. Kimimiz birinin nasıl yaptığını izlemeden adım atmaz, kimimiz de konuyu biriyle konuşarak kafasında oturtur. Bu test, gündelik öğrenme anlarına verdiğin cevaplara bakarak hangi yolu daha çok sevdiğini gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; kendine en yakın seçeneği işaretlemen yeterli. Sonuçta sana en yakın öğrenme tarzını ve diğer tarzlara ne kadar benzediğini yüzde olarak görürsün.\n\nBu test bir öğrenme stili ölçeği değildir ve öğrenme başarını ya da yeteneğini değerlendirmez. Araştırmalar çoğu insanın konuya göre farklı yollardan öğrendiğini ve birden fazla yolu birleştirmenin genellikle iyi sonuç verdiğini gösteriyor. Sonucunu, hangi yöntemleri daha keyifli bulduğunu fark etmek için bir başlangıç noktası olarak kullan.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 2,
   "is_featured": false,
@@ -102,7 +102,8 @@
         ["Hemen kurcalamaya başlarım", {"deneyerek": 2}],
         ["Yardım sayfasına göz atarım", {"okuyarak": 2}],
         ["Kısa bir tanıtım videosu izlerim", {"izleyerek": 2}],
-        ["Kullanan birine nasıl olduğunu sorarım", {"konusarak": 2}]
+        ["Kullanan birine nasıl olduğunu sorarım", {"konusarak": 2}],
+        ["Önce birkaç ekran görüntüsüne bakar, sonra kurcalarım", {"izleyerek": 1, "deneyerek": 1}]
       ]
     },
     {
@@ -111,7 +112,8 @@
         ["Göz kararı, tadına bakarak ilerlerim", {"deneyerek": 2}],
         ["Tarifi baştan sona okur, malzemeleri hazırlarım", {"okuyarak": 2}],
         ["Yapılışını gösteren bir video açarım", {"izleyerek": 2}],
-        ["Annemi ya da bilen birini ararım", {"konusarak": 2}]
+        ["Annemi ya da bilen birini ararım", {"konusarak": 2}],
+        ["Tarife bakarım ama göz kararıyla değiştiririm", {"okuyarak": 1, "deneyerek": 1}]
       ]
     },
     {
@@ -120,7 +122,8 @@
         ["Laboratuvar ve atölye dersleri", {"deneyerek": 2}],
         ["Bol okumalı, kaynakçalı dersler", {"okuyarak": 2}],
         ["Görsellerle ve gösterimlerle anlatılan dersler", {"izleyerek": 2}],
-        ["Tartışmalı, grup çalışmalı dersler", {"konusarak": 2}]
+        ["Tartışmalı, grup çalışmalı dersler", {"konusarak": 2}],
+        ["Konusunu sevdiğim her ders", {"konusarak": 1, "izleyerek": 1}]
       ]
     },
     {
@@ -129,7 +132,8 @@
         ["Örnek sorular çözerek ya da prova yaparak", {"deneyerek": 2}],
         ["Notlarımı ve kaynakları tekrar okuyarak", {"okuyarak": 2}],
         ["Konu anlatım videoları izleyerek", {"izleyerek": 2}],
-        ["Bir arkadaşla birbirimize anlatarak", {"konusarak": 2}]
+        ["Bir arkadaşla birbirimize anlatarak", {"konusarak": 2}],
+        ["Kendime kısa notlar çıkarıp tekrar ederim", {"okuyarak": 1, "deneyerek": 1}]
       ]
     },
     {
@@ -138,7 +142,8 @@
         ["Hemen küçük bir işi üstlenerek", {"deneyerek": 2}],
         ["Şirketin belgelerini ve süreçlerini okuyarak", {"okuyarak": 2}],
         ["Deneyimli birinin yanında onu izleyerek", {"izleyerek": 2}],
-        ["Ekipteki herkesle tanışıp sorular sorarak", {"konusarak": 2}]
+        ["Ekipteki herkesle tanışıp sorular sorarak", {"konusarak": 2}],
+        ["Hem okuyup hem sorarak", {"okuyarak": 1, "konusarak": 1}]
       ]
     },
     {
@@ -147,7 +152,8 @@
         ["O dilin konuşulduğu bir yere gidip yaşayarak", {"deneyerek": 1, "konusarak": 1}],
         ["Dilbilgisi kitabıyla düzenli çalışarak", {"okuyarak": 2}],
         ["O dilde dizi ve film izleyerek", {"izleyerek": 2}],
-        ["Bir konuşma partneriyle haftalık sohbet ederek", {"konusarak": 2}]
+        ["Bir konuşma partneriyle haftalık sohbet ederek", {"konusarak": 2}],
+        ["Telefona bir uygulama indirip her gün biraz çalışarak", {"deneyerek": 1, "izleyerek": 1}]
       ]
     },
     {
@@ -156,7 +162,8 @@
         ["Parçalara bakıp sezgiyle kurarım", {"deneyerek": 2}],
         ["Kılavuzu adım adım takip ederim", {"okuyarak": 2}],
         ["Kurulum videosu ararım", {"izleyerek": 2}],
-        ["Bir arkadaşı çağırır, birlikte kurarız", {"konusarak": 2}]
+        ["Bir arkadaşı çağırır, birlikte kurarız", {"konusarak": 2}],
+        ["Kılavuza göz atar, takıldığım yerde video açarım", {"okuyarak": 1, "izleyerek": 1}]
       ]
     },
     {
@@ -165,7 +172,8 @@
         ["Kendi başıma yapabildiğimde", {"deneyerek": 2}],
         ["Mantığını tam olarak kavradığımda", {"okuyarak": 2}],
         ["Gözümde canlandırabildiğimde", {"izleyerek": 2}],
-        ["Başkasına anlatabildiğimde", {"konusarak": 2}]
+        ["Başkasına anlatabildiğimde", {"konusarak": 2}],
+        ["Gerçek hayatta işime yaradığında", {"deneyerek": 1, "konusarak": 1}]
       ]
     }
   ]

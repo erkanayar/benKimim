@@ -6,7 +6,7 @@
   "description": "Her arkadaş grubunun görünmez bir rol dağılımı vardır. Biri buluşmanın yerini ve saatini ayarlar, biri ortam soğuduğunda herkesi güldürür, biri dertleri dinler ve sırları saklar, biri de \"Hadi bu hafta sonu bambaşka bir şey yapalım\" diye herkesi yeni maceralara sürükler. Bu test, arkadaşlarınla geçirdiğin anlara dair küçük sorulara verdiğin cevaplardan grubundaki rolünü tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın rolü ve diğer rollere ne kadar benzediğini yüzde olarak görürsün.\n\nBu test eğlence amaçlıdır; ilişkilerini ya da kişiliğini ölçmez. Çoğu insan farklı gruplarda farklı roller üstlenir; iş arkadaşlarınla başka, çocukluk arkadaşlarınla başka biri olabilirsin. Sonucunu arkadaş grubunla paylaş ve herkesin kendini nasıl gördüğünü karşılaştırın; tahminleriniz birbirini tutuyor mu, birlikte bakın.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": false,
@@ -102,7 +102,8 @@
         ["Buluşma için anket açar, gün belirlerim", {"organizator": 2}],
         ["Komik videolar ve çıkartmalar atarım", {"nese-kaynagi": 2}],
         ["Pek yazmam ama birebir mesajlarda hep oradayım", {"sirdas": 2}],
-        ["\"Şuraya gidelim mi?\" diye yeni yerler paylaşırım", {"maceraci": 2}]
+        ["\"Şuraya gidelim mi?\" diye yeni yerler paylaşırım", {"maceraci": 2}],
+        ["Bazen plan yaparım, bazen sadece emojiyle katılırım", {"organizator": 1, "nese-kaynagi": 1}]
       ]
     },
     {
@@ -111,7 +112,8 @@
         ["Sürpriz partiyi baştan sona ben ayarlarım", {"organizator": 2}],
         ["Herkesi güldürecek bir konuşma hazırlarım", {"nese-kaynagi": 2}],
         ["Ona özel, anlamlı bir hediye seçerim", {"sirdas": 2}],
-        ["Hiç yapılmamış bir deneyim hediye ederim", {"maceraci": 2}]
+        ["Hiç yapılmamış bir deneyim hediye ederim", {"maceraci": 2}],
+        ["Kartına içten bir not yazar, kutlamaya seve seve katılırım", {"sirdas": 1, "nese-kaynagi": 1}]
       ]
     },
     {
@@ -120,7 +122,8 @@
         ["Hemen ararım, ne olduysa dinlerim", {"sirdas": 2}],
         ["Önce onu biraz güldürüp moralini yükseltirim", {"nese-kaynagi": 2}],
         ["Ertesi gün buluşmak için plan yaparım", {"organizator": 2}],
-        ["\"Hadi kafa dağıtmaya çıkalım\" derim", {"maceraci": 2}]
+        ["\"Hadi kafa dağıtmaya çıkalım\" derim", {"maceraci": 2}],
+        ["Önce ne olduğunu sorar, ona göre arar ya da yanına giderim", {"sirdas": 1, "maceraci": 1}]
       ]
     },
     {
@@ -129,7 +132,8 @@
         ["Konaklamayı, ulaşımı ve bütçeyi hesaplarım", {"organizator": 2}],
         ["Yolculuğun eğlenceli geçmesini sağlarım", {"nese-kaynagi": 2}],
         ["Herkesin ne istediğini dinleyip ortayı bulurum", {"sirdas": 1, "organizator": 1}],
-        ["Kimsenin bilmediği bir rota öneririm", {"maceraci": 2}]
+        ["Kimsenin bilmediği bir rota öneririm", {"maceraci": 2}],
+        ["Ne karar verilirse uyarım, yeter ki birlikte olalım", {"nese-kaynagi": 1, "sirdas": 1}]
       ]
     },
     {
@@ -138,7 +142,8 @@
         ["Konuyu toparlayıp bir sonraki plana geçeriz", {"organizator": 2}],
         ["Bir espriyle gerginliği dağıtırım", {"nese-kaynagi": 2}],
         ["Sonra iki tarafla ayrı ayrı konuşurum", {"sirdas": 2}],
-        ["Ortam değişsin diye herkesi dışarı çıkarırım", {"maceraci": 2}]
+        ["Ortam değişsin diye herkesi dışarı çıkarırım", {"maceraci": 2}],
+        ["Sakin kalırım, ortam yatışınca konuyu yeniden açarım", {"organizator": 1, "sirdas": 1}]
       ]
     },
     {
@@ -147,7 +152,8 @@
         ["\"Plan Bakanı\"", {"organizator": 2}],
         ["\"Kahkaha Makinesi\"", {"nese-kaynagi": 2}],
         ["\"Dert Ortağı\"", {"sirdas": 2}],
-        ["\"Yolda\"", {"maceraci": 2}]
+        ["\"Yolda\"", {"maceraci": 2}],
+        ["\"Her plana varım\"", {"maceraci": 1, "organizator": 1}]
       ]
     },
     {
@@ -156,7 +162,8 @@
         ["Herkesin geleceği bir kahvaltı, saati de belli", {"organizator": 2}],
         ["Oyun gecesi, bol kahkahalı", {"nese-kaynagi": 2}],
         ["Birkaç kişiyle sakin bir sohbet akşamı", {"sirdas": 2}],
-        ["Daha önce hiç gitmediğimiz bir kasabaya günübirlik gezi", {"maceraci": 2}]
+        ["Daha önce hiç gitmediğimiz bir kasabaya günübirlik gezi", {"maceraci": 2}],
+        ["Kim ne önerirse katılırım, önemli olan buluşmak", {"nese-kaynagi": 1, "maceraci": 1}]
       ]
     },
     {
@@ -165,7 +172,8 @@
         ["Kusursuz organize ettiğim o büyük buluşma", {"organizator": 2}],
         ["Hepimizin gözünden yaş gelene kadar güldüğümüz an", {"nese-kaynagi": 2}],
         ["Zor bir günde yanlarında olduğum gece", {"sirdas": 2}],
-        ["Birlikte kaybolup en güzel yeri bulduğumuz yolculuk", {"maceraci": 2}]
+        ["Birlikte kaybolup en güzel yeri bulduğumuz yolculuk", {"maceraci": 2}],
+        ["Sıradan bir günde birlikte yaptığımız küçük ama güzel şeyler", {"organizator": 1, "maceraci": 1}]
       ]
     }
   ]

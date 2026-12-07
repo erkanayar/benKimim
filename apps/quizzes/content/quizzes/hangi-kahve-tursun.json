@@ -6,7 +6,7 @@
   "description": "Kahve sadece bir içecek değil, biraz da bir tavır. Kimi güne hızlı ve kararlı başlar, kimi acele etmeden, sohbetle. Kimi yumuşak ve uyumludur, kimi kendi temposunda, sakin ve özgün. Bu test, sabah alışkanlıklarından müzik zevkine, tatil tercihinden hediye seçimine kadar küçük sorulara verdiğin cevaplara bakarak hangi kahve türüne en çok benzediğini söyler.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Kahve içmiyor olman hiç sorun değil; sorular kahveyle değil, senin tarzınla ilgili. Sonuçta sana en yakın kahve türünü ve diğer iki türe ne kadar benzediğini yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez, beslenme ya da sağlıkla ilgili bir öneri içermez. Sonuçlardaki kahve türleri yalnızca birer benzetmedir ve herhangi bir marka ya da ürünle ilgisi yoktur. Sonucunu arkadaşlarınla paylaş, kimin hangi kahve olduğunu karşılaştırın; belki bir sonraki kahve buluşmasının siparişleri de böylece belli olur.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": true,
@@ -122,7 +122,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Güne göre değişir, bazen telaşlı bazen yavaş", {"espresso": 1, "latte": 1}]
       ]
     },
     {
@@ -151,7 +152,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Güvenilir ve samimi", {"turk-kahvesi": 1, "soguk-demleme": 1}]
       ]
     },
     {
@@ -180,7 +182,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Doğada, dinlendirici bir yerde", {"soguk-demleme": 1, "latte": 1}]
       ]
     },
     {
@@ -209,7 +212,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Önce kısa bir plan yapar, sonra hızlanırım", {"espresso": 1, "soguk-demleme": 1}]
       ]
     },
     {
@@ -238,7 +242,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Ruh hâlime göre her şey", {"latte": 1, "turk-kahvesi": 1}]
       ]
     },
     {
@@ -267,7 +272,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Sevmem ama sabırla beklerim", {"soguk-demleme": 1, "turk-kahvesi": 1}]
       ]
     },
     {
@@ -296,7 +302,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Ilık bir bahar günü", {"latte": 1, "espresso": 1}]
       ]
     },
     {
@@ -325,7 +332,8 @@
           {
             "soguk-demleme": 2
           }
-        ]
+        ],
+        ["Birlikte yapacağımız bir etkinlik", {"turk-kahvesi": 1, "espresso": 1}]
       ]
     }
   ]

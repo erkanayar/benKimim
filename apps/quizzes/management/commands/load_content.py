@@ -21,6 +21,14 @@ class Command(BaseCommand):
             action="store_true",
             help="Also give existing quizzes the images they are missing (never replaces one).",
         )
+        parser.add_argument(
+            "--sync-questions",
+            action="store_true",
+            help=(
+                "Update existing quizzes' question/option texts, points, weights and AI mode "
+                "from the JSON (matched by order; options may be added or removed)."
+            ),
+        )
 
     def handle(self, *args, **options):
         try:
@@ -28,6 +36,7 @@ class Command(BaseCommand):
                 publish=not options["draft"],
                 dry_run=options["dry_run"],
                 fill_images=options["fill_images"],
+                sync_questions=options["sync_questions"],
             )
         except ContentError as exc:
             raise CommandError(f"Nothing was written. {exc}") from exc
@@ -41,6 +50,8 @@ class Command(BaseCommand):
             self.stdout.write(
                 self.style.SUCCESS(f"{prefix}created: {quiz.slug} ({quiz.get_status_display()})")
             )
+        for slug in result.quizzes_synced:
+            self.stdout.write(self.style.SUCCESS(f"{prefix}synced: {slug}"))
         for slug in result.quizzes_skipped:
             self.stdout.write(f"exists, skipped: {slug}")
         self.stdout.write(f"{prefix}images: {len(result.images_added)} added")

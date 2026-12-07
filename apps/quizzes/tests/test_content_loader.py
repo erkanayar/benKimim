@@ -35,7 +35,20 @@ class ContentFilesTests(TestCase):
         self.assertEqual(len(quizzes), QUIZ_COUNT)
         strategies = {q["strategy"] for q in quizzes}
         self.assertEqual(strategies, {"range", "outcome_match", "trait_profile"})
-        self.assertGreaterEqual(sum(q["ai_mode"] == "enrich" for q in quizzes), 2)
+        # Every quiz offers the AI comment (2026-12-08); it is still made only on request.
+        self.assertTrue(all(q["ai_mode"] == "enrich" for q in quizzes))
+
+    def test_most_questions_offer_five_options(self):
+        # Wider choice so more people find their own answer (2026-12-08). The zodiac quiz's
+        # modality questions keep 4: three modalities and one "it depends" answer.
+        _categories, quizzes = read_content()
+        for spec in quizzes:
+            with self.subTest(spec["slug"]):
+                counts = [len(question["options"]) for question in spec["questions"]]
+                self.assertTrue(all(4 <= count <= 5 for count in counts), counts)
+                self.assertGreaterEqual(counts.count(5), 6)
+                texts = [o[0] for question in spec["questions"] for o in question["options"]]
+                self.assertEqual(len(texts), len(set(texts)))
 
     def test_content_checklist(self):
         _categories, quizzes = read_content()
@@ -62,19 +75,7 @@ class LoadContentTests(TestCase):
                 self.assertTrue(validate_quiz(quiz).is_valid)
                 self.assertGreaterEqual(quiz.question_count, 8)
                 self.assertIsNotNone(quiz.published_at)
-        enriched = set(
-            Quiz.objects.filter(ai_mode=Quiz.AIMode.ENRICH).values_list("slug", flat=True)
-        )
-        self.assertEqual(
-            enriched,
-            {
-                "enerjini-nereden-topluyorsun",
-                "calisma-tarzin-nasil",
-                "iletisim-tarzin-ne",
-                "stres-aninda-nasil-birisin",
-                "karar-verirken-nasil-dusunursun",
-            },
-        )
+        self.assertFalse(Quiz.objects.exclude(ai_mode=Quiz.AIMode.ENRICH).exists())
 
     def test_fields_and_weights_are_mapped(self):
         load_content()
@@ -123,6 +124,116 @@ class LoadContentTests(TestCase):
     def test_draft_mode(self):
         load_content(publish=False)
         self.assertFalse(Quiz.objects.exclude(status=Quiz.Status.DRAFT).exists())
+
+
+class SyncQuestionsTests(TestCase):
+    """--sync-questions brings an existing quiz's options in line with its JSON."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+        shutil.copytree(CONTENT_DIR, self.dir, dirs_exist_ok=True)
+        load_content(self.dir)
+        self.quiz = Quiz.objects.get(slug="hangi-kahve-tursun")
+
+    def edit(self, change, slug="hangi-kahve-tursun"):
+        path = self.dir / "quizzes" / f"{slug}.json"
+        spec = json.loads(path.read_text("utf-8"))
+        change(spec)
+        path.write_text(json.dumps(spec, ensure_ascii=False), "utf-8")
+
+    def options(self, quiz=None):
+        question = (quiz or self.quiz).questions.order_by("order").first()
+        return [
+            (o.text, {w.outcome.slug: w.weight for w in o.weights.all()})
+            for o in question.options.order_by("order")
+        ]
+
+    def test_unchanged_content_keeps_the_version(self):
+        version = self.quiz.version
+        result = load_content(self.dir, sync_questions=True)
+        self.assertEqual(result.quizzes_synced, [])
+        self.assertEqual(len(result.quizzes_skipped), QUIZ_COUNT)
+        self.quiz.refresh_from_db()
+        self.assertEqual(self.quiz.version, version)
+
+    def test_adds_edits_and_removes_options(self):
+        def change(spec):
+            options = spec["questions"][0]["options"]
+            options[0] = ["Yepyeni metin", {"latte": 1, "espresso": 1}]
+            options.pop()  # last option goes away
+            options.append(["Eklenen şık", {"turk-kahvesi": 2}])
+            spec["ai_mode"] = "off"
+
+        version = self.quiz.version
+        attempt_answers = self.options()
+        self.edit(change)
+        result = load_content(self.dir, sync_questions=True)
+        self.assertEqual(result.quizzes_synced, ["hangi-kahve-tursun"])
+        self.quiz.refresh_from_db()
+        options = self.options()
+        self.assertEqual(options[0], ("Yepyeni metin", {"latte": 1, "espresso": 1}))
+        self.assertEqual(options[-1], ("Eklenen şık", {"turk-kahvesi": 2}))
+        self.assertEqual(len(options), len(attempt_answers))
+        self.assertEqual(self.quiz.ai_mode, "off")
+        self.assertGreater(self.quiz.version, version)
+        self.assertTrue(self.quiz.is_published)
+        self.assertTrue(validate_quiz(self.quiz).is_valid)
+
+    def test_range_points(self):
+        self.edit(
+            lambda spec: spec["questions"][0]["options"].append(["Yeni orta şık", 1]),
+            slug="ne-kadar-meraklisin",
+        )
+        load_content(self.dir, sync_questions=True)
+        quiz = Quiz.objects.get(slug="ne-kadar-meraklisin")
+        option = quiz.questions.order_by("order").first().options.order_by("order").last()
+        self.assertEqual((option.text, option.points), ("Yeni orta şık", 1))
+
+    def test_question_count_must_match(self):
+        self.edit(lambda spec: spec["questions"].pop())
+        with self.assertRaisesMessage(ContentError, "question count differs"):
+            load_content(self.dir, sync_questions=True)
+
+    def test_invalid_result_rolls_back(self):
+        def break_it(spec):
+            for question in spec["questions"]:
+                question["options"] = question["options"][:1]
+
+        before = self.options()
+        self.edit(break_it)
+        with self.assertRaises(ContentError):
+            load_content(self.dir, sync_questions=True)
+        self.assertEqual(self.options(), before)
+
+    def test_past_results_keep_their_snapshot(self):
+        from django.test import Client
+        from django.urls import reverse
+
+        from apps.quizzes.models import QuizAttempt
+        from apps.quizzes.tests.test_play import answer_data
+
+        client = Client()
+        client.post(reverse("quizzes:complete", args=[self.quiz.slug]), answer_data(self.quiz, 0))
+        attempt = QuizAttempt.objects.get()
+        first = attempt.answers[0]["option"]
+        self.edit(
+            lambda spec: spec["questions"][0]["options"].__setitem__(0, ["Değişti", {"latte": 2}])
+        )
+        load_content(self.dir, sync_questions=True)
+        attempt.refresh_from_db()
+        self.assertEqual(attempt.answers[0]["option"], first)
+        response = client.get(reverse("quizzes:result", args=[attempt.public_id]))
+        self.assertEqual(response.status_code, 200)
+
+    def test_command_flag(self):
+        self.edit(lambda spec: spec["questions"][0].__setitem__("text", "Yeni soru metni?"))
+        out = StringIO()
+        with mock.patch("apps.quizzes.management.commands.load_content.load_content") as load:
+            load.return_value = load_content(self.dir, sync_questions=True)
+            call_command("load_content", "--sync-questions", stdout=out)
+        self.assertTrue(load.call_args.kwargs["sync_questions"])
+        self.assertIn("synced: hangi-kahve-tursun", out.getvalue())
 
 
 class BrokenContentTests(TestCase):

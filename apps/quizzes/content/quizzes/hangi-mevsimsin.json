@@ -6,7 +6,7 @@
   "description": "Her mevsimin kendine özgü bir havası var. İlkbahar yeni başlangıçların ve merakın mevsimi, yaz neşenin ve enerjinin, sonbahar düşünmenin ve derinliğin, kış ise sıcak bir evin, sevdiklerle paylaşılan sakin akşamların. Bu test, sevdiğin renklerden tatil hayallerine kadar küçük sorulara verdiğin cevaplara bakarak hangi mevsime en çok benzediğini söyler.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın mevsimi ve diğer mevsimlere ne kadar benzediğini yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez, yalnızca keyifli bir tahmin yapar. En sevdiğin mevsimle sonucun farklı çıkabilir; bu da gayet normal. Sonucunu arkadaşlarınla paylaş ve hangi mevsimlerin bir araya geldiğine birlikte bakın; belki grubunuzda dört mevsim birden vardır.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": false,
@@ -102,7 +102,8 @@
         ["Açık yeşil ve pastel pembe", {"ilkbahar": 2}],
         ["Parlak sarı ve turkuaz", {"yaz": 2}],
         ["Hardal, bordo ve kahverengi", {"sonbahar": 2}],
-        ["Beyaz, gri ve lacivert", {"kis": 2}]
+        ["Beyaz, gri ve lacivert", {"kis": 2}],
+        ["Sade ve doğal tonlar: bej, krem ve haki", {"sonbahar": 1, "kis": 1}]
       ]
     },
     {
@@ -111,7 +112,8 @@
         ["Çiçek açmış bir köyde bisiklet turu", {"ilkbahar": 2}],
         ["Kalabalık bir sahil kasabası", {"yaz": 2}],
         ["Ormanın içinde ahşap bir kulübe", {"sonbahar": 2}],
-        ["Karlı bir dağ evi ve şömine", {"kis": 2}]
+        ["Karlı bir dağ evi ve şömine", {"kis": 2}],
+        ["Kendi şehrimde gezmediğim yerleri keşfetmek", {"ilkbahar": 1, "sonbahar": 1}]
       ]
     },
     {
@@ -120,7 +122,8 @@
         ["Taze sıkılmış meyve suyu", {"ilkbahar": 2}],
         ["Buz gibi limonata", {"yaz": 2}],
         ["Tarçınlı bir kahve", {"sonbahar": 2}],
-        ["Sıcak salep ya da çikolata", {"kis": 2}]
+        ["Sıcak salep ya da çikolata", {"kis": 2}],
+        ["Demlik çay, her mevsim", {"kis": 1, "sonbahar": 1}]
       ]
     },
     {
@@ -129,7 +132,8 @@
         ["Pencereyi açıp güne yeni bir planla başlamak", {"ilkbahar": 2}],
         ["Arkadaşlarla dışarıda kahvaltı", {"yaz": 2}],
         ["Yavaş bir sabah, kitap ve müzik", {"sonbahar": 2}],
-        ["Battaniyenin altında biraz daha kalmak", {"kis": 2}]
+        ["Battaniyenin altında biraz daha kalmak", {"kis": 2}],
+        ["Güzel bir kahvaltı hazırlamak", {"ilkbahar": 1, "kis": 1}]
       ]
     },
     {
@@ -138,7 +142,8 @@
         ["Meraklı", {"ilkbahar": 2}],
         ["Neşeli", {"yaz": 2}],
         ["Derin", {"sonbahar": 2}],
-        ["Güvenilir", {"kis": 2}]
+        ["Güvenilir", {"kis": 2}],
+        ["Sakin", {"sonbahar": 1, "kis": 1}]
       ]
     },
     {
@@ -147,7 +152,8 @@
         ["Kuş cıvıltıları", {"ilkbahar": 2}],
         ["Dalga sesi", {"yaz": 2}],
         ["Cama vuran yağmur", {"sonbahar": 2}],
-        ["Çıtırdayan şömine", {"kis": 2}]
+        ["Çıtırdayan şömine", {"kis": 2}],
+        ["Sevdiklerimin sesi", {"yaz": 1, "ilkbahar": 1}]
       ]
     },
     {
@@ -156,7 +162,8 @@
         ["Bahçecilik", {"ilkbahar": 2}],
         ["Sörf ya da dans", {"yaz": 2}],
         ["Fotoğrafçılık ya da yazı yazmak", {"sonbahar": 2}],
-        ["Örgü ya da yemek yapmak", {"kis": 2}]
+        ["Örgü ya da yemek yapmak", {"kis": 2}],
+        ["Yürüyüş ya da bisiklet", {"ilkbahar": 1, "yaz": 1}]
       ]
     },
     {
@@ -165,7 +172,8 @@
         ["Yeni insanlarla tanışırken", {"ilkbahar": 1, "yaz": 1}],
         ["Dans pistinin ortasında", {"yaz": 2}],
         ["Köşede, birkaç kişiyle derin bir sohbette", {"sonbahar": 2}],
-        ["Mutfakta, herkesin tabağını doldururken", {"kis": 2}]
+        ["Mutfakta, herkesin tabağını doldururken", {"kis": 2}],
+        ["Tanıdığım birkaç kişiyle sohbet ederken", {"yaz": 1, "sonbahar": 1}]
       ]
     }
   ]

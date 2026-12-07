@@ -6,7 +6,7 @@
   "description": "Astrolojide on iki burç dört elemente ayrılır: Koç, Aslan ve Yay ateş; Boğa, Başak ve Oğlak toprak; İkizler, Terazi ve Kova hava; Yengeç, Akrep ve Balık ise su grubundadır. Her elemente geleneksel olarak bazı özellikler yakıştırılır: ateş coşkuyu ve cesareti, toprak sabrı ve sağlamlığı, hava merakı ve iletişimi, su ise duyguları ve sezgiyi anlatır. Bu test doğum tarihine bakmaz; gündelik durumlara verdiğin cevaplara göre karakterinin hangi elementin anlatılan özelliklerine daha çok benzediğini tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın elementi ve diğer elementlere ne kadar benzediğini yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; burçların ya da elementlerin kişiliği belirlediğini iddia etmez ve senin hakkında bir değerlendirme yapmaz. Sonucun kendi burcunun elementiyle aynı çıkabilir ya da çıkmayabilir; ikisi de eğlencenin bir parçası. Sonucunu arkadaşlarınla paylaş, grubunuzda kimin ateş, kimin su olduğuna birlikte bakın.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
-  "ai_mode": "off",
+  "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": false,
@@ -122,7 +122,8 @@
           {
             "su": 2
           }
-        ]
+        ],
+        ["Ortama göre değişir; bazen coşarım, bazen dinlerim", {"ates": 1, "hava": 1}]
       ]
     },
     {
@@ -151,7 +152,8 @@
           {
             "su": 2
           }
-        ]
+        ],
+        ["Hem aklıma hem içime danışırım", {"toprak": 1, "su": 1}]
       ]
     },
     {
@@ -180,7 +182,8 @@
           {
             "su": 3
           }
-        ]
+        ],
+        ["Karla kaplı sessiz bir dağ zirvesi", {"toprak": 1, "hava": 1}]
       ]
     },
     {
@@ -209,7 +212,8 @@
           {
             "su": 2
           }
-        ]
+        ],
+        ["Biraz bekler, kafam netleşince karar veririm", {"hava": 1, "su": 1}]
       ]
     },
     {
@@ -238,7 +242,8 @@
           {
             "su": 2
           }
-        ]
+        ],
+        ["Sakinliğim ve yardımseverliğimle", {"su": 1, "toprak": 1}]
       ]
     },
     {
@@ -267,7 +272,8 @@
           {
             "su": 2
           }
-        ]
+        ],
+        ["Plan yapmadan, canım ne isterse", {"hava": 1, "ates": 1}]
       ]
     },
     {
@@ -296,7 +302,8 @@
           {
             "su": 3
           }
-        ]
+        ],
+        ["Gereksiz tartışmalar", {"ates": 1, "su": 1}]
       ]
     },
     {
@@ -325,7 +332,8 @@
           {
             "su": 2
           }
-        ]
+        ],
+        ["Her şeyin bir zamanı vardır", {"toprak": 1, "hava": 1}]
       ]
     }
   ]

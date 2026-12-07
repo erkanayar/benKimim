@@ -151,7 +151,8 @@
           {
             "planlilik": -1
           }
-        ]
+        ],
+        ["Önce biraz kendi başıma düşünür, sonra ekiple paylaşırım", {"planlilik": 1}]
       ]
     },
     {
@@ -180,7 +181,8 @@
           {
             "isbirligi": -1
           }
-        ]
+        ],
+        ["İşe göre değişir; bazen gerekli, bazen değil", {}]
       ]
     },
     {
@@ -210,7 +212,8 @@
           {
             "planlilik": -1
           }
-        ]
+        ],
+        ["Biraz sıkışırım ama genelde yetiştiririm", {"planlilik": 1}]
       ]
     },
     {
@@ -237,7 +240,8 @@
           {
             "planlilik": -1
           }
-        ]
+        ],
+        ["Önemli şeyler düzenli, gerisi idare eder", {"planlilik": 1}]
       ]
     },
     {
@@ -267,7 +271,8 @@
           {
             "isbirligi": -1
           }
-        ]
+        ],
+        ["Önce kısa bir araştırma yapar, gerekirse birine sorarım", {"planlilik": 1, "isbirligi": 1}]
       ]
     },
     {
@@ -298,7 +303,8 @@
           {
             "planlilik": -1
           }
-        ]
+        ],
+        ["Evde, kendi köşemde ama ekiple mesajlaşarak", {"isbirligi": 1}]
       ]
     },
     {
@@ -326,7 +332,8 @@
         [
           "Sorusu olursa yazar, hallederiz",
           {}
-        ]
+        ],
+        ["Kısa bir mesajla özetler, gerisini o sorarsa anlatırım", {"isbirligi": 1}]
       ]
     },
     {
@@ -357,7 +364,8 @@
             "isbirligi": -1,
             "planlilik": -1
           }
-        ]
+        ],
+        ["Zor bir işi sonunda çözmüş olmak", {}]
       ]
     }
   ]

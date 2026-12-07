@@ -152,7 +152,8 @@
             "insan": -1,
             "tempo": -1
           }
-        ]
+        ],
+        ["Ruh hâlime göre değişir: bazen buluşma, bazen ev", {}]
       ]
     },
     {
@@ -179,7 +180,8 @@
           {
             "insan": -1
           }
-        ]
+        ],
+        ["İlk saatler güzel, akşama doğru birini ararım", {"insan": 1}]
       ]
     },
     {
@@ -210,7 +212,8 @@
             "insan": 1,
             "tempo": -1
           }
-        ]
+        ],
+        ["Gündüz gezip akşam sakin bir yerde dinlenmek", {"tempo": 1}]
       ]
     },
     {
@@ -238,7 +241,8 @@
           {
             "insan": -1
           }
-        ]
+        ],
+        ["Sayı fark etmez, kiminle olduğu önemli", {"insan": 1}]
       ]
     },
     {
@@ -265,7 +269,8 @@
           {
             "tempo": -1
           }
-        ]
+        ],
+        ["Duruma bağlı; bazen sevinirim, bazen sıkılırım", {}]
       ]
     },
     {
@@ -295,7 +300,8 @@
           {
             "tempo": -1
           }
-        ]
+        ],
+        ["Bir kursa katılıp yeni insanlarla tanışmak", {"insan": 1, "tempo": 1}]
       ]
     },
     {
@@ -326,7 +332,8 @@
           {
             "insan": -1
           }
-        ]
+        ],
+        ["Kahvesi güzel, yeri rahat olsun yeter", {}]
       ]
     },
     {
@@ -356,7 +363,8 @@
             "insan": -1,
             "tempo": 2
           }
-        ]
+        ],
+        ["Kime ve neye göre değişir", {"insan": 1, "tempo": 1}]
       ]
     }
   ]

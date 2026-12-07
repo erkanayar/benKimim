@@ -122,7 +122,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Pek yorum yapmam, “sana yakışmış” der geçerim", {"arabulucu": 1, "iyi-dinleyici": 1}]
       ]
     },
     {
@@ -151,7 +152,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Konuya göre değişir; bazen çok yazarım, bazen hiç", {"hikaye-anlaticisi": 1, "acik-sozlu": 1}]
       ]
     },
     {
@@ -180,7 +182,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Önce dinler, sonra ne istediğini sorarım: çözüm mü, destek mi?", {"iyi-dinleyici": 1, "acik-sozlu": 1}]
       ]
     },
     {
@@ -210,7 +213,8 @@
             "hikaye-anlaticisi": 2,
             "acik-sozlu": 1
           }
-        ]
+        ],
+        ["Toplantıda bir şey demem, sonra ilgili kişiyle konuşurum", {"iyi-dinleyici": 1, "arabulucu": 1}]
       ]
     },
     {
@@ -240,7 +244,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Kime yazdığıma göre değişir", {"arabulucu": 1, "hikaye-anlaticisi": 1}]
       ]
     },
     {
@@ -269,7 +274,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Araya girmem, zamanla düzelmesini beklerim", {"iyi-dinleyici": 1, "hikaye-anlaticisi": 1}]
       ]
     },
     {
@@ -298,7 +304,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Pratik bir yardım ya da fikir için", {"acik-sozlu": 1, "arabulucu": 1}]
       ]
     },
     {
@@ -327,7 +334,8 @@
           {
             "hikaye-anlaticisi": 2
           }
-        ]
+        ],
+        ["Bir süre bekler, uygun bir anda açıklarım", {"arabulucu": 1, "hikaye-anlaticisi": 1}]
       ]
     }
   ]
