@@ -7,7 +7,7 @@
 - **Durum:** Faz 8 görevleri A–F tamamlandı, üyelik canlıda açık (Gmail SMTP); Faz 8 kullanıcı tarafından onaylandı (2026-12-07). Faz 7 görevleri A–H tamamlandı; site `https://benkimim-three.vercel.app` adresinde yayında (`benkimim-prod`, HSTS 1 yıl, noindex kapalı, Search Console doğrulandı). Faz 7 kullanıcı tarafından onaylandı (2026-12-07; ilk hafta bekleme yapılmadı, trafik düşük). Admin 2FA kodu var ama kullanıcı kararıyla kapalı (yalnızca parola).
 - **Son güncelleme:** 2026-12-07
 - **Üyelik:** açık ve isteğe bağlı (Gmail SMTP); hukuki durum `docs/SECURITY_PRIVACY.md` §9.2 (açık risk: yurt dışı aktarım, K14).
-- **Sıradaki adım:** Faz 9 için ilk işin seçimi (öneri havuzu: `docs/DEVELOPMENT_PHASES.md` Faz 9). İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer. İlk prod cron çalışması doğrulandı (2026-12-07, `pg_stat_statements`: temizlik DELETE sorguları 1 kez çalıştı; Vercel log'una oturum kapandığı için bakılamadı).
+- **Sıradaki adım:** Faz 9 öneri havuzundan sıradaki iş (adaylar: arkadaşla sonuç karşılaştırma, hukukçu incelemesi K14, yeni içerik turu). Canlıda 14 test var. İzleme planı (`docs/DEPLOYMENT.md` §10) arka planda sürer.
 
 ## Faz durumu
 | Faz | Durum | Başlangıç | Bitiş | Rapor |
@@ -22,6 +22,16 @@
 | 7 İçerik + yayın | ✅ Tamamlandı (onay 2026-12-07) | 2026-12-06 | 2026-12-06 | Aşağıda "Faz 7 raporu" |
 | 8 Üyelik | ✅ Tamamlandı (onay 2026-12-07) | 2026-12-07 | 2026-12-07 | Aşağıda "Faz 8 raporu" |
 | 9 Büyüme | 🟡 Başladı (öneri havuzu) | 2026-12-07 | | |
+
+## Faz 9 görevleri
+Öneri havuzu (`docs/DEVELOPMENT_PHASES.md` Faz 9); kullanıcının kalıcı onayıyla (2026-12-07) ilerleniyor, her iş sonrası rapor.
+- [x] Faz 7–8 artıkları (2026-12-07): `.env.prod`'dan `DJANGO_SUPERUSER_PASSWORD` satırı kaldırıldı; sitemap Search Console'a gönderildi (Başarılı, 22 adres).
+- [x] Yeni içerik turu: 6 test (2026-12-07, commit `f6e153a`). Stres anında nasıl birisin? (Kişilik, kategori eşleştirme, AI enrich), Arkadaş grubunda hangi rolsün? (İlişkiler, eşleştirme), Sabah insanı mısın, gece kuşu mu? (Yaşam Tarzı, klasik puanlama), Karar verirken nasıl düşünürsün? (Zihin, özellik profili, AI enrich), Hangi mevsimsin? (Eğlence, eşleştirme), Nasıl öğreniyorsun? (Kariyer, eşleştirme). Taslaklar `docs/content/ICERIK_TASLAKLARI.md` (Test 9–14).
+  - 6 kapak + 23 sonuç görseli (yeni motifler `apps/quizzes/art/motifs.py`; hilal çizimi kesişim noktalarından hesaplanacak şekilde düzeltildi), alt metinler çizimlerle tek tek karşılaştırıldı.
+  - Rastgele 3000 cevapla her testte tüm sonuçlara ulaşılabildiği doğrulandı (geçici test, commit edilmedi). Klasik puanlamalı "Sabah" testinde rastgele cevaplarda orta sonuç (%71) baskın; gerçek kullanıcılarda dağılım izlenecek. "Pratik karar verici" sonucu rastgele cevaplarda %9.
+  - Testler **358 geçti / 0 başarısız**; içerik testleri 14 test / 67 görsel sayıyor. `ruff` temiz.
+  - Prod: yedek `prod-2026-12-07-before-faz9-quizzes.json` (584 nesne) → `load_content` (6 test oluşturuldu, 29 görsel yüklendi). Canlıda 6 testin hepsi baştan sona çözüldü (Sakin kaptan, Neşe kaynağı, Gece kuşu, Titiz analist, Kış, İzleyerek öğrenen), görseller yükleniyor, sitemap 14 test adresi içeriyor; "Karar verirken" sonucunda AI yorumu canlıda üretildi.
+  - Kullanıcı içerik incelemesi yapmadı (kalıcı onayla yayınlandı); düzeltme istenirse admin'den ya da JSON + yeniden yükleme ile yapılır.
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
