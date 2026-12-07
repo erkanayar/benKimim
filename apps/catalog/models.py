@@ -102,6 +102,7 @@ class Quiz(TimeStampedModel):
     # Responsive WebP copies, generated on upload (see Quiz.save / build_cover_variants).
     cover_480 = models.ImageField(upload_to="quizzes/covers/", blank=True, editable=False)
     cover_960 = models.ImageField(upload_to="quizzes/covers/", blank=True, editable=False)
+    cover_1440 = models.ImageField(upload_to="quizzes/covers/", blank=True, editable=False)
     cover_width = models.PositiveSmallIntegerField(null=True, blank=True, editable=False)
     cover_height = models.PositiveSmallIntegerField(null=True, blank=True, editable=False)
     status = models.CharField(
@@ -173,7 +174,10 @@ class Quiz(TimeStampedModel):
     def cover_srcset(self) -> str:
         if not (self.cover_480 and self.cover_960):
             return ""
-        return f"{self.cover_480.url} 480w, {self.cover_960.url} 960w"
+        srcset = f"{self.cover_480.url} 480w, {self.cover_960.url} 960w"
+        if self.cover_1440:  # covers built before 2026-12-08 have no 1440 px copy
+            srcset += f", {self.cover_1440.url} 1440w"
+        return srcset
 
     @property
     def cover_src(self) -> str:
@@ -184,19 +188,24 @@ class Quiz(TimeStampedModel):
     @property
     def cover_large_url(self) -> str:
         """Largest web copy of the cover (share previews)."""
+        if self.cover_1440:
+            return self.cover_1440.url
         if self.cover_960:
             return self.cover_960.url
         return self.cover_image.url if self.cover_image else ""
 
     def build_cover_variants(self) -> None:
-        """(Re)build the 480/960 px WebP copies from ``cover_image``; clear them without one."""
+        """(Re)build the 480/960/1440 px WebP copies from ``cover_image``; clear them without
+        one. Sharp copies matter: the flat-colour illustrations show compression and
+        upscaling blur easily (2026-12-08)."""
         if not self.cover_image:
-            self.cover_480 = self.cover_960 = None
+            self.cover_480 = self.cover_960 = self.cover_1440 = None
             self.cover_width = self.cover_height = None
             return
         variants, (width, height) = webp_variants(self.cover_image)
         self.cover_480.save(variants[480].name, variants[480], save=False)
         self.cover_960.save(variants[960].name, variants[960], save=False)
+        self.cover_1440.save(variants[1440].name, variants[1440], save=False)
         self.cover_width, self.cover_height = width, height
 
     def save(self, *args, **kwargs):

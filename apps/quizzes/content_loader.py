@@ -151,6 +151,7 @@ def load_content(
     dry_run: bool = False,
     fill_images: bool = False,
     sync_questions: bool = False,
+    replace_images: bool = False,
 ) -> LoadResult:
     categories, quizzes = read_content(content_dir)
     images = {spec["slug"]: collect_images(spec, content_dir) for spec in quizzes}
@@ -170,6 +171,7 @@ def load_content(
                     upload=upload,
                     fill_images=fill_images,
                     sync_questions=sync_questions,
+                    replace_images=replace_images,
                 )
             if dry_run:
                 raise _DryRun
@@ -198,6 +200,7 @@ def _load_quiz(
     upload: bool,
     fill_images: bool,
     sync_questions: bool = False,
+    replace_images: bool = False,
 ) -> None:
     slug = spec["slug"]
     existing = Quiz.objects.filter(slug=slug).first()
@@ -206,8 +209,8 @@ def _load_quiz(
             result.quizzes_synced.append(slug)
         else:
             result.quizzes_skipped.append(slug)
-        if fill_images:
-            _fill_images(existing, images, result, upload=upload)
+        if fill_images or replace_images:
+            _fill_images(existing, images, result, upload=upload, replace=replace_images)
         return
     if spec["category"] not in categories:
         raise ContentError(f"{slug}: unknown category {spec['category']!r}")
@@ -350,21 +353,34 @@ def _outcome_image(slug, key, images: QuizImages, result: LoadResult, *, upload:
     return values
 
 
-def _fill_images(quiz: Quiz, images: QuizImages, result: LoadResult, *, upload: bool) -> None:
-    """Add the images an existing quiz is missing; never replace one that is set."""
-    if images.cover and not quiz.cover_image:
+def _fill_images(
+    quiz: Quiz, images: QuizImages, result: LoadResult, *, upload: bool, replace: bool = False
+) -> None:
+    """Add the images an existing quiz is missing; with ``replace`` also swap the ones it
+    has for the files in the content folder (sharper re-renders).
+
+    Replaced files stay in storage: past results keep the outcome image URL in their
+    snapshot. Outcome images are set with an UPDATE so the quiz version does not change.
+    """
+    if images.cover and (replace or not quiz.cover_image):
         path, alt = images.cover
         result.images_added.append(f"{quiz.slug}/{COVER_NAME}")
         if upload:
             quiz.cover_image = _image_upload(path, quiz.slug)
             quiz.cover_alt = alt
-            quiz.save()  # also builds the 480/960 px WebP copies
+            quiz.save()  # also builds the 480/960/1440 px WebP copies
     for outcome in quiz.outcomes.all():
-        if outcome.slug not in images.outcomes or outcome.image:
+        if outcome.slug not in images.outcomes or (outcome.image and not replace):
             continue
         path, alt = images.outcomes[outcome.slug]
         result.images_added.append(f"{quiz.slug}/{outcome.slug}")
-        if upload:
+        if upload and outcome.image:
+            field = Outcome._meta.get_field("image")
+            upload_file = _image_upload(path, f"{quiz.slug}-{outcome.slug}")
+            name = field.generate_filename(outcome, upload_file.name)
+            name = field.storage.save(name, upload_file, max_length=field.max_length)
+            Outcome.objects.filter(pk=outcome.pk).update(image=name, image_alt=alt)
+        elif upload:
             outcome.image = _image_upload(path, f"{quiz.slug}-{outcome.slug}")
             outcome.image_alt = alt
             outcome.save()  # a published quiz's version goes up (signals)

@@ -22,6 +22,14 @@ class Command(BaseCommand):
             help="Also give existing quizzes the images they are missing (never replaces one).",
         )
         parser.add_argument(
+            "--replace-images",
+            action="store_true",
+            help=(
+                "Replace existing quizzes' cover and outcome images with the files in the "
+                "content folder. Old files are kept: past results still point at them."
+            ),
+        )
+        parser.add_argument(
             "--sync-questions",
             action="store_true",
             help=(
@@ -37,6 +45,7 @@ class Command(BaseCommand):
                 dry_run=options["dry_run"],
                 fill_images=options["fill_images"],
                 sync_questions=options["sync_questions"],
+                replace_images=options["replace_images"],
             )
         except ContentError as exc:
             raise CommandError(f"Nothing was written. {exc}") from exc

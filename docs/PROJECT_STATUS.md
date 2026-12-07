@@ -47,6 +47,11 @@
   - Testler **402 geçti / 0 başarısız** (8 yeni: senkron modu, 5 şık kontrolü); `ruff` temiz. Yerel: mobilde 5 şık taşmıyor, 1–5 tuşları çalışıyor.
   - Prod: yedek `prod-2026-12-08-before-option-sync.json` (1307 nesne, 492 şık) → `--sync-questions --dry-run` → gerçek (16 test güncellendi, 646 şık, hepsi geçerli ve yayında) → push. Canlıda "Hangi mevsimsin?" çözüldü, AI yorumu üretildi ve cevaplara tek tek değindi (0,000237 USD). Canlı denemeden 1 misafir sonucu kaldı (30 günde silinir).
   - **Doğrulanmadı:** Vercel ortam değişkenlerinde AI limitlerini ezen bir değer olmadığı (Vercel API erişimi yetki istedi; `.env.prod`'da AI_ değişkeni yok). Kullanıcı şıkları incelemedi (kalıcı onayla yayınlandı).
+- [x] Test görselleri daha net (2026-12-08, kullanıcı: "görseller biraz kalitesiz gözüküyor"). Ölçülen sebep: kartların `sizes` değeri gerçek genişlikten küçüktü (360px yazıyordu, kart 470px), tarayıcı 480'lik kopyayı seçip büyütüyordu; ayrıca kopyalar kalite 80, sonuç görselleri 640px idi.
+  - Kart `sizes` değerleri ızgaraya göre düzeltildi (büyük kart 542px, normal 355px üst sınır); kapak kopyalarına 1440 px eklendi (`cover_1440`, `catalog.0004`), kopya kalitesi 80 → 90; kaynak WebP'ler kalite 94, sonuç görselleri 640 → 800 px (85 dosya yeniden üretildi; en büyük kapak 107 KB).
+  - `load_content --replace-images`: kapakları ve sonuç görsellerini yeni dosyalarla değiştirir; sürüm artmaz, eski dosyalar depoda kalır (eski sonuç sayfaları onları gösterir).
+  - Testler **406 geçti / 0 başarısız**; `ruff` temiz. Yerel ölçüm (DPR 1,25): büyük kart 588 px gerekiyor → 960 kopyası seçiliyor; küçük kart 384 px → 480 kopyası.
+  - Prod: yedek `prod-2026-12-08-before-image-fix.json` → `catalog.0004` → `--replace-images --dry-run` → gerçek (85 görsel) → push.
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):

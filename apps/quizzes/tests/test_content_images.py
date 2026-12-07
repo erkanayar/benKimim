@@ -48,7 +48,7 @@ class ContentImageFilesTests(TestCase):
         for path in sorted(IMAGE_DIR.glob("*/*.webp")):
             with self.subTest(str(path.relative_to(IMAGE_DIR))), Image.open(path) as image:
                 self.assertEqual(image.format, "WEBP")
-                expected = (1920, 1080) if path.stem == "cover" else (640, 640)
+                expected = (1920, 1080) if path.stem == "cover" else (800, 800)
                 self.assertEqual(image.size, expected)
                 self.assertLess(path.stat().st_size, 200 * 1024)
 
@@ -137,7 +137,7 @@ class LoadImagesTests(TestCase):
                 self.assertTrue(quiz.cover_image)
                 self.assertTrue(quiz.cover_alt)
                 self.assertTrue(quiz.cover_480 and quiz.cover_960)
-                self.assertEqual((quiz.cover_width, quiz.cover_height), (960, 540))
+                self.assertEqual((quiz.cover_width, quiz.cover_height), (1440, 810))
                 self.assertTrue(quiz.cover_image.name.startswith(f"quizzes/covers/{quiz.slug}-"))
         self.assertFalse(Outcome.objects.filter(image="").exists())
         self.assertFalse(Outcome.objects.filter(image_alt="").exists())
@@ -203,6 +203,35 @@ class LoadImagesTests(TestCase):
         self.assertEqual(espresso.image.name, admin_name)
         self.assertEqual(espresso.image_alt, "Admin'den yüklendi")
         self.assertGreater(coffee.version, version)  # outcome change resets progress/AI cache
+
+    def test_replace_images_uploads_new_files_without_a_version_bump(self):
+        load_content()
+        coffee = Quiz.objects.get(slug="hangi-kahve-tursun")
+        Quiz.objects.filter(pk=coffee.pk).update(cover_1440="")
+        old_cover = coffee.cover_image.name
+        latte = Outcome.objects.get(quiz=coffee, slug="latte")
+        old_latte = latte.image.name
+        version = coffee.version
+
+        result = load_content(replace_images=True)
+
+        self.assertIn("hangi-kahve-tursun/cover", result.images_added)
+        self.assertIn("hangi-kahve-tursun/latte", result.images_added)
+        coffee.refresh_from_db()
+        latte.refresh_from_db()
+        self.assertNotEqual(coffee.cover_image.name, old_cover)
+        self.assertTrue(coffee.cover_1440)
+        self.assertNotEqual(latte.image.name, old_latte)
+        self.assertTrue(latte.image.storage.exists(old_latte))  # old snapshots keep working
+        self.assertEqual(coffee.version, version)
+
+    def test_replace_images_dry_run_writes_nothing(self):
+        load_content()
+        latte = Outcome.objects.get(slug="latte")
+        result = load_content(replace_images=True, dry_run=True)
+        self.assertEqual(len(result.images_added), IMAGE_COUNT)
+        latte_after = Outcome.objects.get(slug="latte")
+        self.assertEqual(latte_after.image.name, latte.image.name)
 
     def test_fill_images_dry_run_reports_without_writing(self):
         load_content()

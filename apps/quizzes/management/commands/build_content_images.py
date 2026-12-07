@@ -5,6 +5,10 @@ from django.core.management.base import BaseCommand, CommandError
 from apps.quizzes.art import ART, render_cover, render_outcome
 from apps.quizzes.content_loader import CONTENT_DIR, IMAGE_DIR_NAME, read_content
 
+# High enough that the flat colours and sharp edges stay clean after the site makes its
+# own 480/960/1440 px copies of the cover (86 until 2026-12-08).
+QUALITY = 94
+
 
 class Command(BaseCommand):
     help = (
@@ -36,5 +40,5 @@ class Command(BaseCommand):
                 images[outcome["key"]] = render_outcome(slug, outcome["key"], tone)
             for name, image in images.items():
                 path = folder / f"{name}.webp"
-                image.save(path, "WEBP", quality=86, method=6)
+                image.save(path, "WEBP", quality=QUALITY, method=6)
                 self.stdout.write(f"{path.relative_to(root)} ({path.stat().st_size // 1024} KB)")

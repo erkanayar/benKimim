@@ -1,5 +1,5 @@
-{% comment %}Params: quiz, eager (LCP image: no lazy-loading, high priority), sizes.{% endcomment %}
-{% if quiz.cover_image %}<img src="{{ quiz.cover_src }}"{% if quiz.cover_srcset %} srcset="{{ quiz.cover_srcset }}" sizes="{{ sizes|default:'(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw' }}"{% endif %}
+{% comment %}Params: quiz, eager (LCP image: no lazy-loading, high priority), sizes (the image's real CSS width per breakpoint; a too small value makes the browser pick a copy that gets upscaled and looks blurry).{% endcomment %}
+{% if quiz.cover_image %}<img src="{{ quiz.cover_src }}"{% if quiz.cover_srcset %} srcset="{{ quiz.cover_srcset }}" sizes="{{ sizes|default:'100vw' }}"{% endif %}
   width="{{ quiz.cover_width|default:960 }}" height="{{ quiz.cover_height|default:540 }}" alt="{{ quiz.cover_alt }}"
   {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" class="aspect-video w-full object-cover">
 {% else %}<div class="tone-{{ quiz.category.color }} bg-tone-soft flex aspect-video w-full items-center justify-center" aria-hidden="true">

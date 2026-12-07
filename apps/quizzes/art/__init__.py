@@ -15,7 +15,7 @@ from . import motifs as m
 from .canvas import TONES, Canvas
 
 COVER_SIZE = (1920, 1080)
-OUTCOME_SIZE = (640, 640)
+OUTCOME_SIZE = (800, 800)  # 640 until 2026-12-08
 
 # quiz slug -> (cover hero motif, {outcome key: outcome motif})
 ART = {
@@ -190,7 +190,9 @@ def _random(*parts: str) -> random.Random:
     return random.Random(zlib.crc32("/".join(parts).encode()))  # noqa: S311
 
 
-def render_outcome(quiz_slug: str, outcome_key: str, tone: str, size: int = 640) -> Image.Image:
+def render_outcome(
+    quiz_slug: str, outcome_key: str, tone: str, size: int = OUTCOME_SIZE[0]
+) -> Image.Image:
     motif = ART[quiz_slug][1][outcome_key]
     c = Canvas(size, size, ss=3)
     rnd = _random(quiz_slug, outcome_key)

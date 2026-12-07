@@ -75,7 +75,7 @@ def reencode_image(file):
     )
 
 
-def webp_variants(file, widths=(480, 960), quality=80):
+def webp_variants(file, widths=(480, 960, 1440), quality=90):
     """Return ``{width: ContentFile}`` WebP copies (never upscaled) and the largest size.
 
     Used for responsive ``srcset`` images; the source is an already validated upload.
