@@ -1,0 +1,332 @@
+{
+  "slug": "karakterine-gore-hangi-elementsin",
+  "category": "eglence",
+  "title": "Karakterine göre hangi elementsin?",
+  "short_description": "Ateş gibi coşkulu mu, toprak gibi sağlam mı, hava gibi meraklı mı, su gibi derin mi? Burçların dört elementinden hangisine benzediğini 8 soruda öğren.",
+  "description": "Astrolojide on iki burç dört elemente ayrılır: Koç, Aslan ve Yay ateş; Boğa, Başak ve Oğlak toprak; İkizler, Terazi ve Kova hava; Yengeç, Akrep ve Balık ise su grubundadır. Her elemente geleneksel olarak bazı özellikler yakıştırılır: ateş coşkuyu ve cesareti, toprak sabrı ve sağlamlığı, hava merakı ve iletişimi, su ise duyguları ve sezgiyi anlatır. Bu test doğum tarihine bakmaz; gündelik durumlara verdiğin cevaplara göre karakterinin hangi elementin anlatılan özelliklerine daha çok benzediğini tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın elementi ve diğer elementlere ne kadar benzediğini yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; burçların ya da elementlerin kişiliği belirlediğini iddia etmez ve senin hakkında bir değerlendirme yapmaz. Sonucun kendi burcunun elementiyle aynı çıkabilir ya da çıkmayabilir; ikisi de eğlencenin bir parçası. Sonucunu arkadaşlarınla paylaş, grubunuzda kimin ateş, kimin su olduğuna birlikte bakın.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "off",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Karakterine göre hangi elementsin? Burç elementi testi",
+  "seo_description": "Ateş, toprak, hava ya da su? 8 soruluk eğlenceli burç testiyle karakterinin hangi elemente benzediğini öğren, sonucunu paylaş.",
+  "cover_alt": "Turuncu, yeşil, lila ve mavi dilimlere ayrılmış bir daire ve çevresinde alev, fidan, rüzgâr ve su damlası simgeleri",
+  "outcomes": [
+    {
+      "key": "ates",
+      "title": "Ateş",
+      "image_alt": "Turuncu, pembe ve açık sarı katmanlı, yukarı doğru yükselen bir alev çizimi",
+      "short_description": "Coşkulu, cesur ve enerji dolusun. Bir fikir aklına düştüğünde beklemek yerine harekete geçmeyi seçiyorsun.",
+      "long_description": "Ateş elementine yakıştırılan özellikler sana çok uyuyor: tutku, cesaret ve bulaşıcı bir enerji. Yeni bir şeye başlamak, insanları peşinden sürüklemek ve heyecanını paylaşmak sana doğal geliyor. Ortamı ısıtan, ilk adımı atan kişi çoğu zaman sensin. Yalnız ateş hızlı yanar; sabır gerektiren işlerde temponu biraz düşürmek, enerjini daha uzun süre korumana yardım eder.",
+      "strengths": [
+        "Cesaretle ilk adımı atarsın.",
+        "Coşkunla çevreni harekete geçirirsin.",
+        "Zorluklar karşısında çabuk toparlanırsın."
+      ],
+      "improvements": [
+        "Sabır gerektiren işlerde çabuk sıkılabilirsin.",
+        "Heyecanla aceleci kararlar verebilirsin."
+      ],
+      "suggestions": [
+        "Büyük bir karar vermeden önce bir gece beklemeyi dene.",
+        "Başladığın bir işi bitirmeden yenisine başlama."
+      ]
+    },
+    {
+      "key": "toprak",
+      "title": "Toprak",
+      "image_alt": "Turuncu bir tepenin üzerinde iki yeşil yapraklı küçük bir fidan çizimi",
+      "short_description": "Sağlam, sabırlı ve güvenilirsin. Hayaller kurarken ayakların yere basıyor; söz verdiğin şeyi yapıyorsun.",
+      "long_description": "Toprak elementine yakıştırılan özellikler sende öne çıkıyor: istikrar, sabır ve somut sonuçlar. Planlı ilerlemeyi, emek verip karşılığını görmeyi seviyorsun. Çevrendekiler zor bir zamanda sana güveniyor, çünkü sakin ve ayakları yere basan birisin. Yalnız bazen alıştığın düzenin dışına çıkmak zor gelebilir; küçük değişiklikler hayatına beklemediğin bir tazelik katabilir.",
+      "strengths": [
+        "Sözünün arkasında durursun.",
+        "Sabırla emek verip sonuç alırsın.",
+        "Pratik ve gerçekçi çözümler bulursun."
+      ],
+      "improvements": [
+        "Değişime alışmak zaman alabilir.",
+        "Risk almaktan fazla kaçınabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay rutinine küçük bir yenilik ekle.",
+        "Planının dışında gelen bir daveti kabul et."
+      ]
+    },
+    {
+      "key": "hava",
+      "title": "Hava",
+      "image_alt": "Uçları kıvrılarak birbirinin altında uzanan üç açık mavi rüzgâr çizgisi çizimi",
+      "short_description": "Meraklı, konuşkan ve fikir dolusun. Yeni insanlar, yeni bilgiler ve iyi bir sohbet seni canlandırıyor.",
+      "long_description": "Hava elementine yakıştırılan özellikler sana uyuyor: merak, iletişim ve özgür bir düşünce yapısı. Bir konudan diğerine kolayca geçiyor, farklı bakış açılarını dinlemekten keyif alıyorsun. Fikirlerinle ortama hareket getiriyor, insanlar arasında köprü kuruyorsun. Yalnız bazen aklın o kadar hızlı koşuyor ki duygular geride kalabiliyor; arada bir düşünmeyi bırakıp sadece hissetmek de iyi gelir.",
+      "strengths": [
+        "Yeni fikirlere açıksın.",
+        "İnsanlarla kolayca iletişim kurarsın.",
+        "Olaylara farklı açılardan bakabilirsin."
+      ],
+      "improvements": [
+        "Dikkatin çabuk dağılabilir.",
+        "Duygularını mantıkla geçiştirebilirsin."
+      ],
+      "suggestions": [
+        "Merak ettiğin tek bir konuya bu ay derinlemesine eğil.",
+        "Bir sohbette fikirlerinin yanında hislerini de paylaş."
+      ]
+    },
+    {
+      "key": "su",
+      "title": "Su",
+      "image_alt": "Parlayan açık mavi bir su damlası ve altında dalgalı çizgiler çizimi",
+      "short_description": "Duygusal, sezgili ve şefkatlisin. İnsanların söylemediklerini bile hissediyor, derin bağlar kuruyorsun.",
+      "long_description": "Su elementine yakıştırılan özellikler sende belirgin: duygusal derinlik, sezgi ve empati. Çevrendekilerin ruh halini çabucak fark ediyor, onlara iyi gelecek sözü buluyorsun. Sanat, müzik ve anlamlı sohbetler seni besliyor. Yalnız başkalarının duygularını bu kadar kolay hissetmek bazen seni yorabilir; kendi duygusal alanını korumak da sevginin bir parçası.",
+      "strengths": [
+        "Empati kurmakta çok iyisin.",
+        "Sezgilerin güçlüdür.",
+        "Derin ve kalıcı bağlar kurarsın."
+      ],
+      "improvements": [
+        "Başkalarının duygularını fazla üstlenebilirsin.",
+        "Kırgınlıkları uzun süre içinde taşıyabilirsin."
+      ],
+      "suggestions": [
+        "Kendine haftada bir sakin, yalnız bir akşam ayır.",
+        "Seni üzen bir şeyi biriktirmeden nazikçe dile getir."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Bir arkadaş buluşmasında genelde nasılsındır?",
+      "options": [
+        [
+          "Ortamı coşturan, ilk dansa kalkan kişiyim",
+          {
+            "ates": 2
+          }
+        ],
+        [
+          "Herkesin rahat ettiğinden emin olan kişiyim",
+          {
+            "toprak": 3
+          }
+        ],
+        [
+          "Masadan masaya gezip herkesle sohbet ederim",
+          {
+            "hava": 2
+          }
+        ],
+        [
+          "Birkaç kişiyle derin bir sohbete dalarım",
+          {
+            "su": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Önemli bir karar verirken en çok neye güvenirsin?",
+      "options": [
+        [
+          "İçimdeki heyecana",
+          {
+            "ates": 2
+          }
+        ],
+        [
+          "Somut bilgilere ve deneyime",
+          {
+            "toprak": 2
+          }
+        ],
+        [
+          "Farklı fikirleri dinleyip tartmaya",
+          {
+            "hava": 3
+          }
+        ],
+        [
+          "Sezgilerime ve hislerime",
+          {
+            "su": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Hangi manzara seni daha çok çeker?",
+      "options": [
+        [
+          "Gün batımında kızıl bir gökyüzü",
+          {
+            "ates": 2
+          }
+        ],
+        [
+          "Uçsuz bucaksız yeşil bir orman",
+          {
+            "toprak": 2
+          }
+        ],
+        [
+          "Rüzgârlı bir tepeden şehir manzarası",
+          {
+            "hava": 2
+          }
+        ],
+        [
+          "Dalgaların vurduğu sakin bir sahil",
+          {
+            "su": 3
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir sorunla karşılaştığında ilk ne yaparsın?",
+      "options": [
+        [
+          "Hemen harekete geçerim",
+          {
+            "ates": 3
+          }
+        ],
+        [
+          "Adım adım bir plan yaparım",
+          {
+            "toprak": 2
+          }
+        ],
+        [
+          "Konuyu biriyle konuşup fikir alırım",
+          {
+            "hava": 2
+          }
+        ],
+        [
+          "Önce ne hissettiğimi anlamaya çalışırım",
+          {
+            "su": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Arkadaşların seni en çok neyle tanır?",
+      "options": [
+        [
+          "Cesaretim ve enerjimle",
+          {
+            "ates": 2
+          }
+        ],
+        [
+          "Güvenilirliğim ve sabrımla",
+          {
+            "toprak": 3
+          }
+        ],
+        [
+          "Esprilerim ve meraklı sorularımla",
+          {
+            "hava": 2
+          }
+        ],
+        [
+          "Anlayışım ve şefkatimle",
+          {
+            "su": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Boş bir günün nasıl geçsin istersin?",
+      "options": [
+        [
+          "Yeni bir macerayla: spor, gezi ya da bir etkinlik",
+          {
+            "ates": 2
+          }
+        ],
+        [
+          "Evde yemek yaparak ya da bir el işiyle uğraşarak",
+          {
+            "toprak": 2
+          }
+        ],
+        [
+          "Kitap, podcast ve arkadaşlarla uzun sohbetlerle",
+          {
+            "hava": 3
+          }
+        ],
+        [
+          "Müzik, film ve kendime ayırdığım sakin saatlerle",
+          {
+            "su": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Seni en çok ne yorar?",
+      "options": [
+        [
+          "Uzun süre yerimde saymak",
+          {
+            "ates": 2
+          }
+        ],
+        [
+          "Belirsizlik ve son dakika değişiklikleri",
+          {
+            "toprak": 2
+          }
+        ],
+        [
+          "Tekdüze, yeniliksiz günler",
+          {
+            "hava": 2
+          }
+        ],
+        [
+          "Gergin ve soğuk ortamlar",
+          {
+            "su": 3
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Hangi söz sana daha çok uyuyor?",
+      "options": [
+        [
+          "Fırsat cesur olanındır",
+          {
+            "ates": 3
+          }
+        ],
+        [
+          "Damlaya damlaya göl olur",
+          {
+            "toprak": 2
+          }
+        ],
+        [
+          "Merak her şeyin başıdır",
+          {
+            "hava": 2
+          }
+        ],
+        [
+          "Gönülden gönüle yol vardır",
+          {
+            "su": 2
+          }
+        ]
+      ]
+    }
+  ]
+}

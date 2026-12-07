@@ -15,7 +15,7 @@ from apps.quizzes.models import Outcome
 from apps.quizzes.services import build_snapshot, validate_quiz
 
 BANNED = ("bilimsel", "psikolog", "teşhis", "kanıtlanmış", "garanti")
-QUIZ_COUNT = 14  # 8 launch quizzes (Faz 7) + 6 from the growth pool (Faz 9)
+QUIZ_COUNT = 16  # 8 launch quizzes (Faz 7) + 8 from the growth pool (Faz 9)
 
 
 def score_with(quiz: Quiz, pick) -> Outcome:
@@ -60,7 +60,7 @@ class LoadContentTests(TestCase):
         for quiz in Quiz.objects.all():
             with self.subTest(quiz.slug):
                 self.assertTrue(validate_quiz(quiz).is_valid)
-                self.assertEqual(quiz.question_count, 8)
+                self.assertGreaterEqual(quiz.question_count, 8)
                 self.assertIsNotNone(quiz.published_at)
         enriched = set(
             Quiz.objects.filter(ai_mode=Quiz.AIMode.ENRICH).values_list("slug", flat=True)

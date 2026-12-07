@@ -5,6 +5,7 @@ Drawn with Pillow only, in the brand colors (docs/DESIGN_SYSTEM.md §3), text-fr
 committed and ``load_content`` attaches them.
 """
 
+import math
 import random
 import zlib
 
@@ -142,13 +143,45 @@ ART = {
             "konusarak": m.bubbles,
         },
     ),
+    "karakterine-gore-hangi-elementsin": (
+        m.four_elements,
+        {
+            "ates": m.flame,
+            "toprak": m.sprout,
+            "hava": m.wind,
+            "su": m.water_drop,
+        },
+    ),
+    "karakterine-gore-hangi-burcsun": (
+        m.zodiac_wheel,
+        {
+            "koc": m.koc_stars,
+            "boga": m.boga_stars,
+            "ikizler": m.ikizler_stars,
+            "yengec": m.yengec_stars,
+            "aslan": m.aslan_stars,
+            "basak": m.basak_stars,
+            "terazi": m.terazi_stars,
+            "akrep": m.akrep_stars,
+            "yay": m.yay_stars,
+            "oglak": m.oglak_stars,
+            "kova": m.kova_stars,
+            "balik": m.balik_stars,
+        },
+    ),
 }
 
 # Orb centers around the cover hero, relative to the image center (1920×1080 pixels).
 ORB_LAYOUTS = {
     3: ((-560, -170), (-470, 230), (540, 30)),
     4: ((-560, -170), (-470, 230), (560, -170), (470, 230)),
+    # A ring around the hero, clockwise from the top (smaller orbs, see ORB_RADIUS).
+    12: tuple(
+        (round(640 * math.sin(math.radians(a))), round(-410 * math.cos(math.radians(a))))
+        for a in range(0, 360, 30)
+    ),
 }
+ORB_RADIUS = {12: 84}  # pixels at 1920 wide; default 125
 CONFETTI = ["b500", "p400", "white", "s300", "b200"]
 
 
@@ -178,7 +211,7 @@ def render_cover(quiz_slug: str, tone: str, width: int = 1920) -> Image.Image:
     c.background(tone, rnd)
     cx, cy = width / 2, height / 2
     orbs = [(cx + dx * scale, cy + dy * scale) for dx, dy in ORB_LAYOUTS[len(outcomes)]]
-    orb_r = 125 * scale
+    orb_r = ORB_RADIUS.get(len(outcomes), 125) * scale
     keep_out = [(cx, cy, 380 * scale), *((x, y, orb_r * 1.3) for x, y in orbs)]
     c.confetti(rnd, 26, CONFETTI, keep_out=keep_out)
 

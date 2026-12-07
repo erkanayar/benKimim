@@ -1612,3 +1612,340 @@ Aynı yöntemle üretildi (`manage.py build_content_images --quiz <slug>`); yeni
 | Okuyarak öğrenen | Üzerinde küçük yıldızlar parlayan, açık duran mor kapaklı bir kitap çizimi |
 | İzleyerek öğrenen | Ortasında pembe bir oynat düğmesi olan mor çerçeveli bir ekran çizimi |
 | Konuşarak öğrenen | Üç noktalı mor bir konuşma balonu ve kalpli pembe bir konuşma balonu çizimi |
+
+---
+
+# Faz 9 — Burç testleri (2026-12-07)
+
+> Kaynak yine `apps/quizzes/content/quizzes/*.json`. Testler 15–16; kullanıcı isteğiyle eklendi, doğum tarihi sorulmaz; içerik denetimi (yasaklı kelime, SEO uzunlukları, en az 120 kelimelik açıklama) ve yayın doğrulaması testlerle geçti.
+
+## Özet
+
+| # | Test | Kategori | Strateji | AI | Tür | Soru |
+|---|---|---|---|---|---|---|
+| 15 | Karakterine göre hangi elementsin? | Eğlence | Kategori eşleştirme | — | Eğlence | 8 |
+| 16 | Karakterine göre hangi burçsun? | Eğlence | Kategori eşleştirme | — | Eğlence | 10 |
+
+---
+
+## Test 15: Karakterine göre hangi elementsin?
+
+- Adres: `/test/karakterine-gore-hangi-elementsin/` · Kategori: Eğlence · Strateji: Kategori eşleştirme · AI: off · Tür: Eğlence (“Eğlence amaçlıdır” notu) · Süre: 2 dk
+- SEO başlığı: Karakterine göre hangi elementsin? Burç elementi testi
+- SEO açıklaması: Ateş, toprak, hava ya da su? 8 soruluk eğlenceli burç testiyle karakterinin hangi elemente benzediğini öğren, sonucunu paylaş.
+- Kısa açıklama: Ateş gibi coşkulu mu, toprak gibi sağlam mı, hava gibi meraklı mı, su gibi derin mi? Burçların dört elementinden hangisine benzediğini 8 soruda öğren.
+
+**Açıklama**
+
+Astrolojide on iki burç dört elemente ayrılır: Koç, Aslan ve Yay ateş; Boğa, Başak ve Oğlak toprak; İkizler, Terazi ve Kova hava; Yengeç, Akrep ve Balık ise su grubundadır. Her elemente geleneksel olarak bazı özellikler yakıştırılır: ateş coşkuyu ve cesareti, toprak sabrı ve sağlamlığı, hava merakı ve iletişimi, su ise duyguları ve sezgiyi anlatır. Bu test doğum tarihine bakmaz; gündelik durumlara verdiğin cevaplara göre karakterinin hangi elementin anlatılan özelliklerine daha çok benzediğini tahmin eder.
+
+Test 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; aklına ilk gelen seçeneği işaretlemen yeterli. Sonuçta sana en yakın elementi ve diğer elementlere ne kadar benzediğini yüzde olarak görürsün.
+
+Bu test tamamen eğlence amaçlıdır; burçların ya da elementlerin kişiliği belirlediğini iddia etmez ve senin hakkında bir değerlendirme yapmaz. Sonucun kendi burcunun elementiyle aynı çıkabilir ya da çıkmayabilir; ikisi de eğlencenin bir parçası. Sonucunu arkadaşlarınla paylaş, grubunuzda kimin ateş, kimin su olduğuna birlikte bakın.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Bir arkadaş buluşmasında genelde nasılsındır?
+   - Ortamı coşturan, ilk dansa kalkan kişiyim _(Ateş +2)_
+   - Herkesin rahat ettiğinden emin olan kişiyim _(Toprak +3)_
+   - Masadan masaya gezip herkesle sohbet ederim _(Hava +2)_
+   - Birkaç kişiyle derin bir sohbete dalarım _(Su +2)_
+2. Önemli bir karar verirken en çok neye güvenirsin?
+   - İçimdeki heyecana _(Ateş +2)_
+   - Somut bilgilere ve deneyime _(Toprak +2)_
+   - Farklı fikirleri dinleyip tartmaya _(Hava +3)_
+   - Sezgilerime ve hislerime _(Su +2)_
+3. Hangi manzara seni daha çok çeker?
+   - Gün batımında kızıl bir gökyüzü _(Ateş +2)_
+   - Uçsuz bucaksız yeşil bir orman _(Toprak +2)_
+   - Rüzgârlı bir tepeden şehir manzarası _(Hava +2)_
+   - Dalgaların vurduğu sakin bir sahil _(Su +3)_
+4. Bir sorunla karşılaştığında ilk ne yaparsın?
+   - Hemen harekete geçerim _(Ateş +3)_
+   - Adım adım bir plan yaparım _(Toprak +2)_
+   - Konuyu biriyle konuşup fikir alırım _(Hava +2)_
+   - Önce ne hissettiğimi anlamaya çalışırım _(Su +2)_
+5. Arkadaşların seni en çok neyle tanır?
+   - Cesaretim ve enerjimle _(Ateş +2)_
+   - Güvenilirliğim ve sabrımla _(Toprak +3)_
+   - Esprilerim ve meraklı sorularımla _(Hava +2)_
+   - Anlayışım ve şefkatimle _(Su +2)_
+6. Boş bir günün nasıl geçsin istersin?
+   - Yeni bir macerayla: spor, gezi ya da bir etkinlik _(Ateş +2)_
+   - Evde yemek yaparak ya da bir el işiyle uğraşarak _(Toprak +2)_
+   - Kitap, podcast ve arkadaşlarla uzun sohbetlerle _(Hava +3)_
+   - Müzik, film ve kendime ayırdığım sakin saatlerle _(Su +2)_
+7. Seni en çok ne yorar?
+   - Uzun süre yerimde saymak _(Ateş +2)_
+   - Belirsizlik ve son dakika değişiklikleri _(Toprak +2)_
+   - Tekdüze, yeniliksiz günler _(Hava +2)_
+   - Gergin ve soğuk ortamlar _(Su +3)_
+8. Hangi söz sana daha çok uyuyor?
+   - Fırsat cesur olanındır _(Ateş +3)_
+   - Damlaya damlaya göl olur _(Toprak +2)_
+   - Merak her şeyin başıdır _(Hava +2)_
+   - Gönülden gönüle yol vardır _(Su +2)_
+
+**Sonuçlar**
+
+#### Ateş
+
+_Coşkulu, cesur ve enerji dolusun. Bir fikir aklına düştüğünde beklemek yerine harekete geçmeyi seçiyorsun._
+
+Ateş elementine yakıştırılan özellikler sana çok uyuyor: tutku, cesaret ve bulaşıcı bir enerji. Yeni bir şeye başlamak, insanları peşinden sürüklemek ve heyecanını paylaşmak sana doğal geliyor. Ortamı ısıtan, ilk adımı atan kişi çoğu zaman sensin. Yalnız ateş hızlı yanar; sabır gerektiren işlerde temponu biraz düşürmek, enerjini daha uzun süre korumana yardım eder.
+
+- Güçlü yönler: Cesaretle ilk adımı atarsın. · Coşkunla çevreni harekete geçirirsin. · Zorluklar karşısında çabuk toparlanırsın.
+- Geliştirilebilir: Sabır gerektiren işlerde çabuk sıkılabilirsin. · Heyecanla aceleci kararlar verebilirsin.
+- Öneriler: Büyük bir karar vermeden önce bir gece beklemeyi dene. · Başladığın bir işi bitirmeden yenisine başlama.
+
+#### Toprak
+
+_Sağlam, sabırlı ve güvenilirsin. Hayaller kurarken ayakların yere basıyor; söz verdiğin şeyi yapıyorsun._
+
+Toprak elementine yakıştırılan özellikler sende öne çıkıyor: istikrar, sabır ve somut sonuçlar. Planlı ilerlemeyi, emek verip karşılığını görmeyi seviyorsun. Çevrendekiler zor bir zamanda sana güveniyor, çünkü sakin ve ayakları yere basan birisin. Yalnız bazen alıştığın düzenin dışına çıkmak zor gelebilir; küçük değişiklikler hayatına beklemediğin bir tazelik katabilir.
+
+- Güçlü yönler: Sözünün arkasında durursun. · Sabırla emek verip sonuç alırsın. · Pratik ve gerçekçi çözümler bulursun.
+- Geliştirilebilir: Değişime alışmak zaman alabilir. · Risk almaktan fazla kaçınabilirsin.
+- Öneriler: Bu ay rutinine küçük bir yenilik ekle. · Planının dışında gelen bir daveti kabul et.
+
+#### Hava
+
+_Meraklı, konuşkan ve fikir dolusun. Yeni insanlar, yeni bilgiler ve iyi bir sohbet seni canlandırıyor._
+
+Hava elementine yakıştırılan özellikler sana uyuyor: merak, iletişim ve özgür bir düşünce yapısı. Bir konudan diğerine kolayca geçiyor, farklı bakış açılarını dinlemekten keyif alıyorsun. Fikirlerinle ortama hareket getiriyor, insanlar arasında köprü kuruyorsun. Yalnız bazen aklın o kadar hızlı koşuyor ki duygular geride kalabiliyor; arada bir düşünmeyi bırakıp sadece hissetmek de iyi gelir.
+
+- Güçlü yönler: Yeni fikirlere açıksın. · İnsanlarla kolayca iletişim kurarsın. · Olaylara farklı açılardan bakabilirsin.
+- Geliştirilebilir: Dikkatin çabuk dağılabilir. · Duygularını mantıkla geçiştirebilirsin.
+- Öneriler: Merak ettiğin tek bir konuya bu ay derinlemesine eğil. · Bir sohbette fikirlerinin yanında hislerini de paylaş.
+
+#### Su
+
+_Duygusal, sezgili ve şefkatlisin. İnsanların söylemediklerini bile hissediyor, derin bağlar kuruyorsun._
+
+Su elementine yakıştırılan özellikler sende belirgin: duygusal derinlik, sezgi ve empati. Çevrendekilerin ruh halini çabucak fark ediyor, onlara iyi gelecek sözü buluyorsun. Sanat, müzik ve anlamlı sohbetler seni besliyor. Yalnız başkalarının duygularını bu kadar kolay hissetmek bazen seni yorabilir; kendi duygusal alanını korumak da sevginin bir parçası.
+
+- Güçlü yönler: Empati kurmakta çok iyisin. · Sezgilerin güçlüdür. · Derin ve kalıcı bağlar kurarsın.
+- Geliştirilebilir: Başkalarının duygularını fazla üstlenebilirsin. · Kırgınlıkları uzun süre içinde taşıyabilirsin.
+- Öneriler: Kendine haftada bir sakin, yalnız bir akşam ayır. · Seni üzen bir şeyi biriktirmeden nazikçe dile getir.
+
+---
+
+## Test 16: Karakterine göre hangi burçsun?
+
+- Adres: `/test/karakterine-gore-hangi-burcsun/` · Kategori: Eğlence · Strateji: Kategori eşleştirme · AI: off · Tür: Eğlence (“Eğlence amaçlıdır” notu) · Süre: 3 dk
+- SEO başlığı: Karakterine göre hangi burçsun? Eğlenceli burç testi
+- SEO açıklaması: Koç, Boğa, İkizler ya da Balık? 10 soruluk eğlenceli burç testiyle karakterinin hangi burca benzediğini öğren, paylaş.
+- Kısa açıklama: Koç'un cesareti mi, Boğa'nın sabrı mı, İkizler'in merakı mı, Balık'ın hayal gücü mü? Karakterinin hangi burca benzediğini 10 soruda öğren.
+
+**Açıklama**
+
+Burcunu doğum tarihin belirler; peki karakterin hangi burca benziyor? Astrolojide her burca geleneksel olarak bazı özellikler yakıştırılır: Koç'un cesareti, Boğa'nın sabrı, İkizler'in merakı, Yengeç'in şefkati, Aslan'ın özgüveni... Bu test doğum tarihine bakmaz. Gündelik durumlara verdiğin cevaplara göre, on iki burçtan hangisinin anlatılan özelliklerine en çok benzediğini eğlencesine tahmin eder.
+
+Test 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Sorular iki şeye bakar: dört elementten (ateş, toprak, hava, su) hangisine yakın olduğun ve işlere nasıl yaklaştığın; yani bir şeyi başlatan mı, sürdüren mi, yoksa duruma uyum sağlayan mı olduğun. Sonuçta sana en yakın burcu ve en çok benzediğin diğer burçları yüzde olarak görürsün.
+
+Bu test tamamen eğlence amaçlıdır; burçların kişiliği belirlediğini iddia etmez ve senin hakkında bir değerlendirme yapmaz. Sonucun kendi burcunla aynı çıkarsa keyifli bir tesadüf, farklı çıkarsa güzel bir sohbet konusu olur. Sonucunu arkadaşlarınla paylaş, kimin hangi burca benzediğine birlikte bakın.
+
+**Sorular** (parantez içi: puan / ağırlık; kullanıcıya gösterilmez)
+
+1. Yeni bir ortama girdiğinde ilk ne yaparsın?
+   - Kendimi tanıtır, ortama hemen karışırım _(Koç +3, Aslan +2, Yay +2)_
+   - Önce etrafı gözlemler, sonra rahatlarım _(Boğa +3, Başak +2, Oğlak +2)_
+   - En ilginç sohbeti bulup dahil olurum _(İkizler +3, Terazi +2, Kova +2)_
+   - Kendimi yakın hissettiğim birini ararım _(Yengeç +3, Akrep +2, Balık +2)_
+2. Bir tatil planında senin önceliğin ne olur?
+   - Heyecan ve macera _(Koç +2, Aslan +3, Yay +2)_
+   - Konfor ve güzel yemekler _(Boğa +2, Başak +3, Oğlak +2)_
+   - Yeni insanlar ve yeni şeyler öğrenmek _(İkizler +2, Terazi +3, Kova +2)_
+   - Huzur ve sevdiklerimle baş başa kalmak _(Yengeç +2, Akrep +3, Balık +2)_
+3. Bir tartışmada nasıl birisin?
+   - Fikrimi tutkuyla savunurum _(Koç +2, Aslan +2, Yay +3)_
+   - Gerçeklere ve mantığa bakarım _(Boğa +2, Başak +2, Oğlak +3)_
+   - Karşı tarafın fikrini de anlamaya çalışırım _(İkizler +2, Terazi +2, Kova +3)_
+   - Kimsenin kırılmamasına dikkat ederim _(Yengeç +2, Akrep +2, Balık +3)_
+4. Sana en çok hangi hediye iyi gelir?
+   - Bir konser ya da macera bileti _(Koç +3, Aslan +2, Yay +2)_
+   - Yıllarca kullanacağım kaliteli bir eşya _(Boğa +3, Başak +2, Oğlak +2)_
+   - İlginç bir kitap ya da yeni bir hobi seti _(İkizler +3, Terazi +2, Kova +2)_
+   - Anlamlı bir not ya da el yapımı bir şey _(Yengeç +3, Akrep +2, Balık +2)_
+5. Stresli bir günün sonunda ne yaparsın?
+   - Spor yapar, enerjimi atarım _(Koç +2, Aslan +3, Yay +2)_
+   - Güzel bir yemek yer, erkenden yatarım _(Boğa +2, Başak +3, Oğlak +2)_
+   - Bir arkadaşımı arayıp uzun uzun konuşurum _(İkizler +2, Terazi +3, Kova +2)_
+   - Müzik açar, düşüncelerime dalarım _(Yengeç +2, Akrep +3, Balık +2)_
+6. İnsanlar sana en çok hangi konuda danışır?
+   - Cesaret isteyen bir adım atarken _(Koç +2, Aslan +2, Yay +3)_
+   - Para, iş ya da pratik konularda _(Boğa +2, Başak +2, Oğlak +3)_
+   - Yeni bir fikir ya da bakış açısı ararken _(İkizler +2, Terazi +2, Kova +3)_
+   - Kalpleri kırıldığında _(Yengeç +2, Akrep +2, Balık +3)_
+7. Bir projenin en çok hangi aşamasını seversin?
+   - Fikri ortaya atıp işi başlatmayı _(Koç +3, Yengeç +2, Terazi +2, Oğlak +2)_
+   - İşi sabırla sonuna kadar götürmeyi _(Boğa +3, Aslan +2, Akrep +2, Kova +2)_
+   - İşler değiştikçe planı uyarlamayı _(İkizler +3, Başak +2, Yay +2, Balık +2)_
+8. Planlar son anda değişti. Ne yaparsın?
+   - Hemen yeni bir plan kurarım _(Koç +2, Yengeç +3, Terazi +2, Oğlak +2)_
+   - Canım sıkılır, ilk plana bağlı kalmak isterim _(Boğa +2, Aslan +3, Akrep +2, Kova +2)_
+   - Sorun değil, akışına bırakırım _(İkizler +2, Başak +3, Yay +2, Balık +2)_
+9. Kendini en iyi hangi cümle anlatır?
+   - Bir şeyi ben başlatırım _(Koç +2, Yengeç +2, Terazi +3, Oğlak +2)_
+   - Bir şeye başladıysam bırakmam _(Boğa +2, Aslan +2, Akrep +3, Kova +2)_
+   - Her duruma ayak uydururum _(İkizler +2, Başak +2, Yay +3, Balık +2)_
+10. Bir grup içinde genelde hangi roldesin?
+   - Yönü belirleyen _(Koç +2, Yengeç +2, Terazi +2, Oğlak +3)_
+   - Herkesi bir arada tutan _(Boğa +2, Aslan +2, Akrep +2, Kova +3)_
+   - Farklı fikirleri buluşturan _(İkizler +2, Başak +2, Yay +2, Balık +3)_
+
+**Sonuçlar**
+
+#### Koç
+
+_Cesur, enerjik ve girişkensin. Bir şeyi başlatmak için kimseyi beklemiyor, ilk adımı sen atıyorsun._
+
+Koç burcuna yakıştırılan özellikler sende öne çıkıyor: cesaret, enerji ve öncülük. Yeni bir işe ilk atılan, grubu harekete geçiren kişi çoğu zaman sensin. Rekabet seni canlandırıyor, zorluklar karşısında geri çekilmiyorsun. Yalnız hızın bazen sabrının önüne geçebilir; bir adım geri durup resmin bütününe bakmak, enerjini en doğru yere harcamanı sağlar.
+
+- Güçlü yönler: İlk adımı atmaktan çekinmezsin. · Enerjinle çevrendekileri harekete geçirirsin. · Zorluklar karşısında yılmazsın.
+- Geliştirilebilir: Sabırsız davranabilirsin. · Başladığın işleri yarıda bırakabilirsin.
+- Öneriler: Bu hafta bir işi başlattığın hızla bitirmeyi hedefle. · Karar vermeden önce bir arkadaşının fikrini sor.
+
+#### Boğa
+
+_Sakin, sabırlı ve kararlısın. Güzel bir sofra, rahat bir ev ve güvendiğin insanlar sana yetiyor._
+
+Boğa burcuna yakıştırılan özellikler sana çok uyuyor: sabır, sadakat ve hayatın güzelliklerinden keyif almak. Bir işe başladığında istikrarla sonuna kadar götürüyor, sevdiklerine sağlam bir dayanak oluyorsun. Lezzetli bir yemek, güzel bir müzik ya da konforlu bir köşe seni mutlu etmeye yetiyor. Yalnız kararlılığın bazen inada dönüşebilir; farklı bir fikre şans vermek seni şaşırtabilir.
+
+- Güçlü yönler: Sabırlı ve kararlısın. · Sevdiklerine sadık ve güvenilirsin. · Hayatın küçük keyiflerini fark edersin.
+- Geliştirilebilir: Değişikliklere direnebilirsin. · Fikrinden dönmekte zorlanabilirsin.
+- Öneriler: Bu ay daha önce hiç denemediğin bir yemeği tat. · Bir tartışmada karşı tarafın haklı olabileceği bir nokta bul.
+
+#### İkizler
+
+_Meraklı, esprili ve çok yönlüsün. Aynı anda birkaç konuyla ilgilenmek ve herkesle sohbet etmek sana enerji veriyor._
+
+İkizler burcuna yakıştırılan özellikler sende belirgin: merak, iletişim ve çok yönlülük. Bir konudan diğerine kolayca geçiyor, her ortamda konuşacak bir şey buluyorsun. Esprilerin ve ilginç bilgilerinle sohbetleri canlandırıyorsun. Yalnız ilgi alanların o kadar çok ki bazen hepsine yetişmek zorlaşabilir; birkaçını seçip derinleşmek sana yeni bir keyif verebilir.
+
+- Güçlü yönler: Hızlı öğrenir, kolay uyum sağlarsın. · Sohbetleri canlandırırsın. · Birçok konuya ilgi duyarsın.
+- Geliştirilebilir: Dikkatin çabuk dağılabilir. · Kararsız kalabilirsin.
+- Öneriler: Merak ettiğin bir konuyu bu ay derinlemesine öğren. · Gününü planlarken en önemli üç işi seç.
+
+#### Yengeç
+
+_Şefkatli, korumacı ve duygusalsın. Sevdiklerin için sıcak bir yuva kuruyor, onları hiç yalnız bırakmıyorsun._
+
+Yengeç burcuna yakıştırılan özellikler sende öne çıkıyor: şefkat, vefa ve sevdiklerine güçlü bir bağlılık. Yakınlarının ihtiyaçlarını onlar söylemeden fark ediyor, onlara iyi gelecek küçük jestler yapıyorsun. Evin ve anıların senin için çok değerli. Yalnız başkalarını korurken kendi duygularını içine atabilirsin; ihtiyaçlarını dile getirmek de sevginin bir parçası.
+
+- Güçlü yönler: Sevdiklerini korur ve kollarsın. · Duyguları kolayca fark edersin. · Sadık ve vefalısın.
+- Geliştirilebilir: Kırgınlıklarını içinde saklayabilirsin. · Değişikliklere karşı tedirgin olabilirsin.
+- Öneriler: Bu hafta kendi ihtiyacın olan bir şeyi açıkça iste. · Uzun zamandır görüşmediğin bir arkadaşını arayıp hâlini sor.
+
+#### Aslan
+
+_Sıcakkanlı, cömert ve kendinden eminsin. Girdiğin ortamı aydınlatıyor, insanları etrafında topluyorsun._
+
+Aslan burcuna yakıştırılan özellikler sana çok yakışıyor: özgüven, cömertlik ve sahne ışığı. İnsanları motive etmeyi, onlara cesaret vermeyi ve güzel anlar yaratmayı seviyorsun. Sadakatin ve sıcaklığın sayesinde etrafında seni seven insanlar eksik olmuyor. Yalnız takdir görmediğinde kırılabilirsin; kendi değerini başkalarının alkışından bağımsız görmek seni daha da güçlü kılar.
+
+- Güçlü yönler: Özgüvenle öne çıkarsın. · Cömert ve sıcakkanlısın. · İnsanlara cesaret verirsin.
+- Geliştirilebilir: Takdir görmediğinde kırılabilirsin. · Gururun bazen geri adım atmanı zorlaştırabilir.
+- Öneriler: Bu hafta bir başkasının başarısını içtenlikle kutla. · Hata yaptığında bunu kabul etmeyi bir güç olarak gör.
+
+#### Başak
+
+_Dikkatli, düzenli ve yardımseversin. Ayrıntıları herkesten önce fark ediyor, işleri en iyi hâle getirmeye çalışıyorsun._
+
+Başak burcuna yakıştırılan özellikler sende belirgin: titizlik, çözümleme ve yardımseverlik. Bir işin nasıl daha iyi yapılabileceğini hemen görüyor, sorunları sessizce çözüyorsun. Çevrendekiler düzenine ve güvenilirliğine hayran. Yalnız her şeyin kusursuz olmasını beklemek bazen seni yorabilir; bazı işlerin yeterince iyi olduğunda bitmiş sayılabileceğini hatırlamak içini rahatlatır.
+
+- Güçlü yönler: Ayrıntıları gözden kaçırmazsın. · Düzenli ve planlısın. · Başkalarına pratik yardımlar sunarsın.
+- Geliştirilebilir: Kendine karşı fazla eleştirel olabilirsin. · Küçük kusurlara fazla takılabilirsin.
+- Öneriler: Bu hafta bir işi yeterince iyi olduğunda bitmiş say. · Kendine yaptığın her eleştiriyi bir övgüyle dengele.
+
+#### Terazi
+
+_Uyumlu, zarif ve adil birisin. İnsanlar arasında denge kuruyor, her ortamı daha güzel bir yere dönüştürüyorsun._
+
+Terazi burcuna yakıştırılan özellikler sana çok uyuyor: denge, adalet duygusu ve estetik. Tartışmalarda iki tarafı da dinliyor, herkesin içine sinecek bir orta yol buluyorsun. Güzel şeylere, uyumlu renklere ve nazik sözlere değer veriyorsun. Yalnız herkesi memnun etmeye çalışırken kendi isteğini geri plana atabilirsin; bazen net bir "hayır" da dengeyi korur.
+
+- Güçlü yönler: Adil ve diplomatiksin. · İnsanlar arasında köprü kurarsın. · Güzelliği ve uyumu fark edersin.
+- Geliştirilebilir: Karar vermekte zorlanabilirsin. · Çatışmadan kaçmak için kendi isteğinden vazgeçebilirsin.
+- Öneriler: Küçük bir kararı bu hafta beş dakika içinde ver. · Gerçekten istemediğin bir şeye kibarca "hayır" de.
+
+#### Akrep
+
+_Tutkulu, derin ve kararlısın. Yüzeyde kalmak yerine her şeyin özüne inmek istiyorsun._
+
+Akrep burcuna yakıştırılan özellikler sende öne çıkıyor: tutku, derinlik ve güçlü bir sezgi. İnsanların söylemediklerini fark ediyor, bir konuya daldığında sonuna kadar gidiyorsun. Güvendiğin insanlara karşı son derece sadıksın. Yalnız duygularını gizli tutmayı seçtiğinde çevrendekiler seni anlamakta zorlanabilir; biraz açılmak bağlarını daha da güçlendirir.
+
+- Güçlü yönler: Kararlı ve odaklısın. · Sezgilerin güçlüdür. · Sadakatin derindir.
+- Geliştirilebilir: Duygularını fazla saklayabilirsin. · Kırgınlıkları kolay unutmayabilirsin.
+- Öneriler: Güvendiğin birine bu hafta içinden geçen bir şeyi anlat. · Seni kıran eski bir olayı geride bırakmak için küçük bir adım at.
+
+#### Yay
+
+_Özgür ruhlu, iyimser ve maceraperestsin. Yeni yerler, yeni fikirler ve uzun yolculuklar seni çağırıyor._
+
+Yay burcuna yakıştırılan özellikler sana çok yakışıyor: macera, iyimserlik ve özgürlük. Yeni kültürleri, farklı fikirleri ve büyük soruları keşfetmeyi seviyorsun. Neşen ve açık sözlülüğün ortama ferahlık getiriyor. Yalnız özgürlüğüne düşkünlüğün bazen sorumlulukları ertelemene yol açabilir; küçük rutinler büyük maceralarına da sağlam bir zemin hazırlar.
+
+- Güçlü yönler: İyimserliğinle çevrene umut verirsin. · Yeniliklere ve farklılıklara açıksın. · Açık sözlü ve dürüstsün.
+- Geliştirilebilir: Sorumlulukları erteleyebilirsin. · Açık sözlülüğün bazen kırıcı olabilir.
+- Öneriler: Bu ay hiç gitmediğin bir yere küçük bir gezi planla. · Açık sözlü bir yorum yapmadan önce nasıl söyleyeceğini bir kez düşün.
+
+#### Oğlak
+
+_Hırslı, disiplinli ve sorumluluk sahibisin. Hedefine adım adım, sabırla ve emin adımlarla ilerliyorsun._
+
+Oğlak burcuna yakıştırılan özellikler sende belirgin: disiplin, sorumluluk ve uzun vadeli düşünme. Büyük hedefler koyuyor, onlara ulaşmak için gereken emeği vermekten çekinmiyorsun. Zor zamanlarda insanlar sana yaslanıyor, çünkü sağlam ve güvenilirsin. Yalnız işe ve hedeflere odaklanırken dinlenmeyi unutabilirsin; eğlenmek de başarının bir parçası.
+
+- Güçlü yönler: Disiplinli ve çalışkansın. · Uzun vadeli planlar yaparsın. · Sorumluluk almaktan kaçmazsın.
+- Geliştirilebilir: Kendine dinlenme izni vermekte zorlanabilirsin. · Fazla ciddi görünebilirsin.
+- Öneriler: Bu hafta takviminde yalnızca eğlenceye ayrılmış bir saat aç. · Ulaştığın küçük bir hedefi kendine bir ödülle kutla.
+
+#### Kova
+
+_Özgün, bağımsız ve yenilikçisin. Herkesin yürüdüğü yoldan değil, kendi çizdiğin yoldan gitmeyi seviyorsun._
+
+Kova burcuna yakıştırılan özellikler sana çok uyuyor: özgünlük, bağımsızlık ve geleceğe dönük düşünme. Alışılmışın dışındaki fikirler seni heyecanlandırıyor, insanlara faydalı bir şeyler yapmak istiyorsun. Arkadaşlıklarına değer veriyor, herkesi olduğu gibi kabul ediyorsun. Yalnız bağımsızlığın bazen mesafeli görünmene yol açabilir; duygularını paylaşmak yakınlarını sana daha da bağlar.
+
+- Güçlü yönler: Yenilikçi fikirler üretirsin. · Bağımsız düşünürsün. · İnsanları olduğu gibi kabul edersin.
+- Geliştirilebilir: Mesafeli görünebilirsin. · Kurallara uymakta zorlanabilirsin.
+- Öneriler: Bu hafta bir arkadaşına onu ne kadar önemsediğini söyle. · Aklındaki farklı bir fikri küçük bir denemeyle hayata geçir.
+
+#### Balık
+
+_Hayalperest, şefkatli ve sezgilisin. Zengin bir iç dünyan var; sanat, müzik ve duygular seni besliyor._
+
+Balık burcuna yakıştırılan özellikler sende öne çıkıyor: hayal gücü, empati ve sezgi. Başkalarının duygularını kendininmiş gibi hissediyor, onlara içtenlikle destek oluyorsun. Yaratıcılığın ve hayal gücün seni farklı dünyalara taşıyor. Yalnız hayallere dalarken gündelik işleri unutabilirsin; küçük ve somut adımlar hayallerini gerçeğe yaklaştırır.
+
+- Güçlü yönler: Başkalarının duygularını derinden anlarsın. · Hayal gücün zengindir. · İnsanlara koşulsuz destek olursun.
+- Geliştirilebilir: Gündelik işleri erteleyebilirsin. · Başkalarının sorunlarını fazla üstlenebilirsin.
+- Öneriler: Bir hayalin için bu hafta küçük ve somut bir adım at. · Yorulduğunda kendine sakin bir mola ver.
+
+---
+
+## Burç testlerinin görselleri ve alt metinleri
+
+Aynı yöntemle üretildi (`manage.py build_content_images --quiz <slug>`); takımyıldızlar sadeleştirilmiş, yazısız çizimlerdir; 12 sonuçlu kapakta simgeler halka biçiminde dizilir.
+
+### Karakterine göre hangi elementsin?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Turuncu, yeşil, lila ve mavi dilimlere ayrılmış bir daire ve çevresinde alev, fidan, rüzgâr ve su damlası simgeleri |
+| Ateş | Turuncu, pembe ve açık sarı katmanlı, yukarı doğru yükselen bir alev çizimi |
+| Toprak | Turuncu bir tepenin üzerinde iki yeşil yapraklı küçük bir fidan çizimi |
+| Hava | Uçları kıvrılarak birbirinin altında uzanan üç açık mavi rüzgâr çizgisi çizimi |
+| Su | Parlayan açık mavi bir su damlası ve altında dalgalı çizgiler çizimi |
+
+### Karakterine göre hangi burçsun?
+
+| Görsel | Alt metin |
+|---|---|
+| Kapak | Ortasında parlayan bir yıldız olan mor bir burç çarkı ve çevresinde on iki küçük takımyıldız simgesi |
+| Koç | Mor gökyüzünde birkaç parlak yıldızın kavisli bir çizgiyle birleştiği Koç takımyıldızı çizimi |
+| Boğa | Mor gökyüzünde V biçiminde dizilmiş yıldızlardan oluşan Boğa takımyıldızı çizimi |
+| İkizler | Mor gökyüzünde yan yana uzanan iki yıldız dizisinden oluşan İkizler takımyıldızı çizimi |
+| Yengeç | Mor gökyüzünde ortadaki yıldızdan üç yöne uzanan çizgilerle Yengeç takımyıldızı çizimi |
+| Aslan | Mor gökyüzünde soru işaretine benzeyen kıvrımlı bir yıldız dizisiyle Aslan takımyıldızı çizimi |
+| Başak | Mor gökyüzünde uzun ve dallanan bir yıldız dizisinden oluşan Başak takımyıldızı çizimi |
+| Terazi | Mor gökyüzünde iki kefeli bir teraziyi andıran yıldızlarla Terazi takımyıldızı çizimi |
+| Akrep | Mor gökyüzünde kıvrık bir kuyrukla biten uzun bir yıldız dizisiyle Akrep takımyıldızı çizimi |
+| Yay | Mor gökyüzünde gerilmiş bir yayı ve oku andıran yıldızlarla Yay takımyıldızı çizimi |
+| Oğlak | Mor gökyüzünde üçgene benzeyen bir yıldız dizisiyle Oğlak takımyıldızı çizimi |
+| Kova | Mor gökyüzünde zikzak çizen dalgaları andıran yıldızlarla Kova takımyıldızı çizimi |
+| Balık | Mor gökyüzünde bir V çizgisiyle birbirine bağlanan iki yıldız kümesiyle Balık takımyıldızı çizimi |

@@ -1,0 +1,610 @@
+{
+  "slug": "karakterine-gore-hangi-burcsun",
+  "category": "eglence",
+  "title": "Karakterine göre hangi burçsun?",
+  "short_description": "Koç'un cesareti mi, Boğa'nın sabrı mı, İkizler'in merakı mı, Balık'ın hayal gücü mü? Karakterinin hangi burca benzediğini 10 soruda öğren.",
+  "description": "Burcunu doğum tarihin belirler; peki karakterin hangi burca benziyor? Astrolojide her burca geleneksel olarak bazı özellikler yakıştırılır: Koç'un cesareti, Boğa'nın sabrı, İkizler'in merakı, Yengeç'in şefkati, Aslan'ın özgüveni... Bu test doğum tarihine bakmaz. Gündelik durumlara verdiğin cevaplara göre, on iki burçtan hangisinin anlatılan özelliklerine en çok benzediğini eğlencesine tahmin eder.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Sorular iki şeye bakar: dört elementten (ateş, toprak, hava, su) hangisine yakın olduğun ve işlere nasıl yaklaştığın; yani bir şeyi başlatan mı, sürdüren mi, yoksa duruma uyum sağlayan mı olduğun. Sonuçta sana en yakın burcu ve en çok benzediğin diğer burçları yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; burçların kişiliği belirlediğini iddia etmez ve senin hakkında bir değerlendirme yapmaz. Sonucun kendi burcunla aynı çıkarsa keyifli bir tesadüf, farklı çıkarsa güzel bir sohbet konusu olur. Sonucunu arkadaşlarınla paylaş, kimin hangi burca benzediğine birlikte bakın.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "off",
+  "content_type": "entertainment",
+  "estimated_minutes": 3,
+  "is_featured": false,
+  "seo_title": "Karakterine göre hangi burçsun? Eğlenceli burç testi",
+  "seo_description": "Koç, Boğa, İkizler ya da Balık? 10 soruluk eğlenceli burç testiyle karakterinin hangi burca benzediğini öğren, paylaş.",
+  "cover_alt": "Ortasında parlayan bir yıldız olan mor bir burç çarkı ve çevresinde on iki küçük takımyıldız simgesi",
+  "outcomes": [
+    {
+      "key": "koc",
+      "title": "Koç",
+      "image_alt": "Mor gökyüzünde birkaç parlak yıldızın kavisli bir çizgiyle birleştiği Koç takımyıldızı çizimi",
+      "short_description": "Cesur, enerjik ve girişkensin. Bir şeyi başlatmak için kimseyi beklemiyor, ilk adımı sen atıyorsun.",
+      "long_description": "Koç burcuna yakıştırılan özellikler sende öne çıkıyor: cesaret, enerji ve öncülük. Yeni bir işe ilk atılan, grubu harekete geçiren kişi çoğu zaman sensin. Rekabet seni canlandırıyor, zorluklar karşısında geri çekilmiyorsun. Yalnız hızın bazen sabrının önüne geçebilir; bir adım geri durup resmin bütününe bakmak, enerjini en doğru yere harcamanı sağlar.",
+      "strengths": [
+        "İlk adımı atmaktan çekinmezsin.",
+        "Enerjinle çevrendekileri harekete geçirirsin.",
+        "Zorluklar karşısında yılmazsın."
+      ],
+      "improvements": [
+        "Sabırsız davranabilirsin.",
+        "Başladığın işleri yarıda bırakabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir işi başlattığın hızla bitirmeyi hedefle.",
+        "Karar vermeden önce bir arkadaşının fikrini sor."
+      ]
+    },
+    {
+      "key": "boga",
+      "title": "Boğa",
+      "image_alt": "Mor gökyüzünde V biçiminde dizilmiş yıldızlardan oluşan Boğa takımyıldızı çizimi",
+      "short_description": "Sakin, sabırlı ve kararlısın. Güzel bir sofra, rahat bir ev ve güvendiğin insanlar sana yetiyor.",
+      "long_description": "Boğa burcuna yakıştırılan özellikler sana çok uyuyor: sabır, sadakat ve hayatın güzelliklerinden keyif almak. Bir işe başladığında istikrarla sonuna kadar götürüyor, sevdiklerine sağlam bir dayanak oluyorsun. Lezzetli bir yemek, güzel bir müzik ya da konforlu bir köşe seni mutlu etmeye yetiyor. Yalnız kararlılığın bazen inada dönüşebilir; farklı bir fikre şans vermek seni şaşırtabilir.",
+      "strengths": [
+        "Sabırlı ve kararlısın.",
+        "Sevdiklerine sadık ve güvenilirsin.",
+        "Hayatın küçük keyiflerini fark edersin."
+      ],
+      "improvements": [
+        "Değişikliklere direnebilirsin.",
+        "Fikrinden dönmekte zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay daha önce hiç denemediğin bir yemeği tat.",
+        "Bir tartışmada karşı tarafın haklı olabileceği bir nokta bul."
+      ]
+    },
+    {
+      "key": "ikizler",
+      "title": "İkizler",
+      "image_alt": "Mor gökyüzünde yan yana uzanan iki yıldız dizisinden oluşan İkizler takımyıldızı çizimi",
+      "short_description": "Meraklı, esprili ve çok yönlüsün. Aynı anda birkaç konuyla ilgilenmek ve herkesle sohbet etmek sana enerji veriyor.",
+      "long_description": "İkizler burcuna yakıştırılan özellikler sende belirgin: merak, iletişim ve çok yönlülük. Bir konudan diğerine kolayca geçiyor, her ortamda konuşacak bir şey buluyorsun. Esprilerin ve ilginç bilgilerinle sohbetleri canlandırıyorsun. Yalnız ilgi alanların o kadar çok ki bazen hepsine yetişmek zorlaşabilir; birkaçını seçip derinleşmek sana yeni bir keyif verebilir.",
+      "strengths": [
+        "Hızlı öğrenir, kolay uyum sağlarsın.",
+        "Sohbetleri canlandırırsın.",
+        "Birçok konuya ilgi duyarsın."
+      ],
+      "improvements": [
+        "Dikkatin çabuk dağılabilir.",
+        "Kararsız kalabilirsin."
+      ],
+      "suggestions": [
+        "Merak ettiğin bir konuyu bu ay derinlemesine öğren.",
+        "Gününü planlarken en önemli üç işi seç."
+      ]
+    },
+    {
+      "key": "yengec",
+      "title": "Yengeç",
+      "image_alt": "Mor gökyüzünde ortadaki yıldızdan üç yöne uzanan çizgilerle Yengeç takımyıldızı çizimi",
+      "short_description": "Şefkatli, korumacı ve duygusalsın. Sevdiklerin için sıcak bir yuva kuruyor, onları hiç yalnız bırakmıyorsun.",
+      "long_description": "Yengeç burcuna yakıştırılan özellikler sende öne çıkıyor: şefkat, vefa ve sevdiklerine güçlü bir bağlılık. Yakınlarının ihtiyaçlarını onlar söylemeden fark ediyor, onlara iyi gelecek küçük jestler yapıyorsun. Evin ve anıların senin için çok değerli. Yalnız başkalarını korurken kendi duygularını içine atabilirsin; ihtiyaçlarını dile getirmek de sevginin bir parçası.",
+      "strengths": [
+        "Sevdiklerini korur ve kollarsın.",
+        "Duyguları kolayca fark edersin.",
+        "Sadık ve vefalısın."
+      ],
+      "improvements": [
+        "Kırgınlıklarını içinde saklayabilirsin.",
+        "Değişikliklere karşı tedirgin olabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta kendi ihtiyacın olan bir şeyi açıkça iste.",
+        "Uzun zamandır görüşmediğin bir arkadaşını arayıp hâlini sor."
+      ]
+    },
+    {
+      "key": "aslan",
+      "title": "Aslan",
+      "image_alt": "Mor gökyüzünde soru işaretine benzeyen kıvrımlı bir yıldız dizisiyle Aslan takımyıldızı çizimi",
+      "short_description": "Sıcakkanlı, cömert ve kendinden eminsin. Girdiğin ortamı aydınlatıyor, insanları etrafında topluyorsun.",
+      "long_description": "Aslan burcuna yakıştırılan özellikler sana çok yakışıyor: özgüven, cömertlik ve sahne ışığı. İnsanları motive etmeyi, onlara cesaret vermeyi ve güzel anlar yaratmayı seviyorsun. Sadakatin ve sıcaklığın sayesinde etrafında seni seven insanlar eksik olmuyor. Yalnız takdir görmediğinde kırılabilirsin; kendi değerini başkalarının alkışından bağımsız görmek seni daha da güçlü kılar.",
+      "strengths": [
+        "Özgüvenle öne çıkarsın.",
+        "Cömert ve sıcakkanlısın.",
+        "İnsanlara cesaret verirsin."
+      ],
+      "improvements": [
+        "Takdir görmediğinde kırılabilirsin.",
+        "Gururun bazen geri adım atmanı zorlaştırabilir."
+      ],
+      "suggestions": [
+        "Bu hafta bir başkasının başarısını içtenlikle kutla.",
+        "Hata yaptığında bunu kabul etmeyi bir güç olarak gör."
+      ]
+    },
+    {
+      "key": "basak",
+      "title": "Başak",
+      "image_alt": "Mor gökyüzünde uzun ve dallanan bir yıldız dizisinden oluşan Başak takımyıldızı çizimi",
+      "short_description": "Dikkatli, düzenli ve yardımseversin. Ayrıntıları herkesten önce fark ediyor, işleri en iyi hâle getirmeye çalışıyorsun.",
+      "long_description": "Başak burcuna yakıştırılan özellikler sende belirgin: titizlik, çözümleme ve yardımseverlik. Bir işin nasıl daha iyi yapılabileceğini hemen görüyor, sorunları sessizce çözüyorsun. Çevrendekiler düzenine ve güvenilirliğine hayran. Yalnız her şeyin kusursuz olmasını beklemek bazen seni yorabilir; bazı işlerin yeterince iyi olduğunda bitmiş sayılabileceğini hatırlamak içini rahatlatır.",
+      "strengths": [
+        "Ayrıntıları gözden kaçırmazsın.",
+        "Düzenli ve planlısın.",
+        "Başkalarına pratik yardımlar sunarsın."
+      ],
+      "improvements": [
+        "Kendine karşı fazla eleştirel olabilirsin.",
+        "Küçük kusurlara fazla takılabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir işi yeterince iyi olduğunda bitmiş say.",
+        "Kendine yaptığın her eleştiriyi bir övgüyle dengele."
+      ]
+    },
+    {
+      "key": "terazi",
+      "title": "Terazi",
+      "image_alt": "Mor gökyüzünde iki kefeli bir teraziyi andıran yıldızlarla Terazi takımyıldızı çizimi",
+      "short_description": "Uyumlu, zarif ve adil birisin. İnsanlar arasında denge kuruyor, her ortamı daha güzel bir yere dönüştürüyorsun.",
+      "long_description": "Terazi burcuna yakıştırılan özellikler sana çok uyuyor: denge, adalet duygusu ve estetik. Tartışmalarda iki tarafı da dinliyor, herkesin içine sinecek bir orta yol buluyorsun. Güzel şeylere, uyumlu renklere ve nazik sözlere değer veriyorsun. Yalnız herkesi memnun etmeye çalışırken kendi isteğini geri plana atabilirsin; bazen net bir \"hayır\" da dengeyi korur.",
+      "strengths": [
+        "Adil ve diplomatiksin.",
+        "İnsanlar arasında köprü kurarsın.",
+        "Güzelliği ve uyumu fark edersin."
+      ],
+      "improvements": [
+        "Karar vermekte zorlanabilirsin.",
+        "Çatışmadan kaçmak için kendi isteğinden vazgeçebilirsin."
+      ],
+      "suggestions": [
+        "Küçük bir kararı bu hafta beş dakika içinde ver.",
+        "Gerçekten istemediğin bir şeye kibarca \"hayır\" de."
+      ]
+    },
+    {
+      "key": "akrep",
+      "title": "Akrep",
+      "image_alt": "Mor gökyüzünde kıvrık bir kuyrukla biten uzun bir yıldız dizisiyle Akrep takımyıldızı çizimi",
+      "short_description": "Tutkulu, derin ve kararlısın. Yüzeyde kalmak yerine her şeyin özüne inmek istiyorsun.",
+      "long_description": "Akrep burcuna yakıştırılan özellikler sende öne çıkıyor: tutku, derinlik ve güçlü bir sezgi. İnsanların söylemediklerini fark ediyor, bir konuya daldığında sonuna kadar gidiyorsun. Güvendiğin insanlara karşı son derece sadıksın. Yalnız duygularını gizli tutmayı seçtiğinde çevrendekiler seni anlamakta zorlanabilir; biraz açılmak bağlarını daha da güçlendirir.",
+      "strengths": [
+        "Kararlı ve odaklısın.",
+        "Sezgilerin güçlüdür.",
+        "Sadakatin derindir."
+      ],
+      "improvements": [
+        "Duygularını fazla saklayabilirsin.",
+        "Kırgınlıkları kolay unutmayabilirsin."
+      ],
+      "suggestions": [
+        "Güvendiğin birine bu hafta içinden geçen bir şeyi anlat.",
+        "Seni kıran eski bir olayı geride bırakmak için küçük bir adım at."
+      ]
+    },
+    {
+      "key": "yay",
+      "title": "Yay",
+      "image_alt": "Mor gökyüzünde gerilmiş bir yayı ve oku andıran yıldızlarla Yay takımyıldızı çizimi",
+      "short_description": "Özgür ruhlu, iyimser ve maceraperestsin. Yeni yerler, yeni fikirler ve uzun yolculuklar seni çağırıyor.",
+      "long_description": "Yay burcuna yakıştırılan özellikler sana çok yakışıyor: macera, iyimserlik ve özgürlük. Yeni kültürleri, farklı fikirleri ve büyük soruları keşfetmeyi seviyorsun. Neşen ve açık sözlülüğün ortama ferahlık getiriyor. Yalnız özgürlüğüne düşkünlüğün bazen sorumlulukları ertelemene yol açabilir; küçük rutinler büyük maceralarına da sağlam bir zemin hazırlar.",
+      "strengths": [
+        "İyimserliğinle çevrene umut verirsin.",
+        "Yeniliklere ve farklılıklara açıksın.",
+        "Açık sözlü ve dürüstsün."
+      ],
+      "improvements": [
+        "Sorumlulukları erteleyebilirsin.",
+        "Açık sözlülüğün bazen kırıcı olabilir."
+      ],
+      "suggestions": [
+        "Bu ay hiç gitmediğin bir yere küçük bir gezi planla.",
+        "Açık sözlü bir yorum yapmadan önce nasıl söyleyeceğini bir kez düşün."
+      ]
+    },
+    {
+      "key": "oglak",
+      "title": "Oğlak",
+      "image_alt": "Mor gökyüzünde üçgene benzeyen bir yıldız dizisiyle Oğlak takımyıldızı çizimi",
+      "short_description": "Hırslı, disiplinli ve sorumluluk sahibisin. Hedefine adım adım, sabırla ve emin adımlarla ilerliyorsun.",
+      "long_description": "Oğlak burcuna yakıştırılan özellikler sende belirgin: disiplin, sorumluluk ve uzun vadeli düşünme. Büyük hedefler koyuyor, onlara ulaşmak için gereken emeği vermekten çekinmiyorsun. Zor zamanlarda insanlar sana yaslanıyor, çünkü sağlam ve güvenilirsin. Yalnız işe ve hedeflere odaklanırken dinlenmeyi unutabilirsin; eğlenmek de başarının bir parçası.",
+      "strengths": [
+        "Disiplinli ve çalışkansın.",
+        "Uzun vadeli planlar yaparsın.",
+        "Sorumluluk almaktan kaçmazsın."
+      ],
+      "improvements": [
+        "Kendine dinlenme izni vermekte zorlanabilirsin.",
+        "Fazla ciddi görünebilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta takviminde yalnızca eğlenceye ayrılmış bir saat aç.",
+        "Ulaştığın küçük bir hedefi kendine bir ödülle kutla."
+      ]
+    },
+    {
+      "key": "kova",
+      "title": "Kova",
+      "image_alt": "Mor gökyüzünde zikzak çizen dalgaları andıran yıldızlarla Kova takımyıldızı çizimi",
+      "short_description": "Özgün, bağımsız ve yenilikçisin. Herkesin yürüdüğü yoldan değil, kendi çizdiğin yoldan gitmeyi seviyorsun.",
+      "long_description": "Kova burcuna yakıştırılan özellikler sana çok uyuyor: özgünlük, bağımsızlık ve geleceğe dönük düşünme. Alışılmışın dışındaki fikirler seni heyecanlandırıyor, insanlara faydalı bir şeyler yapmak istiyorsun. Arkadaşlıklarına değer veriyor, herkesi olduğu gibi kabul ediyorsun. Yalnız bağımsızlığın bazen mesafeli görünmene yol açabilir; duygularını paylaşmak yakınlarını sana daha da bağlar.",
+      "strengths": [
+        "Yenilikçi fikirler üretirsin.",
+        "Bağımsız düşünürsün.",
+        "İnsanları olduğu gibi kabul edersin."
+      ],
+      "improvements": [
+        "Mesafeli görünebilirsin.",
+        "Kurallara uymakta zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir arkadaşına onu ne kadar önemsediğini söyle.",
+        "Aklındaki farklı bir fikri küçük bir denemeyle hayata geçir."
+      ]
+    },
+    {
+      "key": "balik",
+      "title": "Balık",
+      "image_alt": "Mor gökyüzünde bir V çizgisiyle birbirine bağlanan iki yıldız kümesiyle Balık takımyıldızı çizimi",
+      "short_description": "Hayalperest, şefkatli ve sezgilisin. Zengin bir iç dünyan var; sanat, müzik ve duygular seni besliyor.",
+      "long_description": "Balık burcuna yakıştırılan özellikler sende öne çıkıyor: hayal gücü, empati ve sezgi. Başkalarının duygularını kendininmiş gibi hissediyor, onlara içtenlikle destek oluyorsun. Yaratıcılığın ve hayal gücün seni farklı dünyalara taşıyor. Yalnız hayallere dalarken gündelik işleri unutabilirsin; küçük ve somut adımlar hayallerini gerçeğe yaklaştırır.",
+      "strengths": [
+        "Başkalarının duygularını derinden anlarsın.",
+        "Hayal gücün zengindir.",
+        "İnsanlara koşulsuz destek olursun."
+      ],
+      "improvements": [
+        "Gündelik işleri erteleyebilirsin.",
+        "Başkalarının sorunlarını fazla üstlenebilirsin."
+      ],
+      "suggestions": [
+        "Bir hayalin için bu hafta küçük ve somut bir adım at.",
+        "Yorulduğunda kendine sakin bir mola ver."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Yeni bir ortama girdiğinde ilk ne yaparsın?",
+      "options": [
+        [
+          "Kendimi tanıtır, ortama hemen karışırım",
+          {
+            "koc": 3,
+            "aslan": 2,
+            "yay": 2
+          }
+        ],
+        [
+          "Önce etrafı gözlemler, sonra rahatlarım",
+          {
+            "boga": 3,
+            "basak": 2,
+            "oglak": 2
+          }
+        ],
+        [
+          "En ilginç sohbeti bulup dahil olurum",
+          {
+            "ikizler": 3,
+            "terazi": 2,
+            "kova": 2
+          }
+        ],
+        [
+          "Kendimi yakın hissettiğim birini ararım",
+          {
+            "yengec": 3,
+            "akrep": 2,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir tatil planında senin önceliğin ne olur?",
+      "options": [
+        [
+          "Heyecan ve macera",
+          {
+            "koc": 2,
+            "aslan": 3,
+            "yay": 2
+          }
+        ],
+        [
+          "Konfor ve güzel yemekler",
+          {
+            "boga": 2,
+            "basak": 3,
+            "oglak": 2
+          }
+        ],
+        [
+          "Yeni insanlar ve yeni şeyler öğrenmek",
+          {
+            "ikizler": 2,
+            "terazi": 3,
+            "kova": 2
+          }
+        ],
+        [
+          "Huzur ve sevdiklerimle baş başa kalmak",
+          {
+            "yengec": 2,
+            "akrep": 3,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir tartışmada nasıl birisin?",
+      "options": [
+        [
+          "Fikrimi tutkuyla savunurum",
+          {
+            "koc": 2,
+            "aslan": 2,
+            "yay": 3
+          }
+        ],
+        [
+          "Gerçeklere ve mantığa bakarım",
+          {
+            "boga": 2,
+            "basak": 2,
+            "oglak": 3
+          }
+        ],
+        [
+          "Karşı tarafın fikrini de anlamaya çalışırım",
+          {
+            "ikizler": 2,
+            "terazi": 2,
+            "kova": 3
+          }
+        ],
+        [
+          "Kimsenin kırılmamasına dikkat ederim",
+          {
+            "yengec": 2,
+            "akrep": 2,
+            "balik": 3
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Sana en çok hangi hediye iyi gelir?",
+      "options": [
+        [
+          "Bir konser ya da macera bileti",
+          {
+            "koc": 3,
+            "aslan": 2,
+            "yay": 2
+          }
+        ],
+        [
+          "Yıllarca kullanacağım kaliteli bir eşya",
+          {
+            "boga": 3,
+            "basak": 2,
+            "oglak": 2
+          }
+        ],
+        [
+          "İlginç bir kitap ya da yeni bir hobi seti",
+          {
+            "ikizler": 3,
+            "terazi": 2,
+            "kova": 2
+          }
+        ],
+        [
+          "Anlamlı bir not ya da el yapımı bir şey",
+          {
+            "yengec": 3,
+            "akrep": 2,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Stresli bir günün sonunda ne yaparsın?",
+      "options": [
+        [
+          "Spor yapar, enerjimi atarım",
+          {
+            "koc": 2,
+            "aslan": 3,
+            "yay": 2
+          }
+        ],
+        [
+          "Güzel bir yemek yer, erkenden yatarım",
+          {
+            "boga": 2,
+            "basak": 3,
+            "oglak": 2
+          }
+        ],
+        [
+          "Bir arkadaşımı arayıp uzun uzun konuşurum",
+          {
+            "ikizler": 2,
+            "terazi": 3,
+            "kova": 2
+          }
+        ],
+        [
+          "Müzik açar, düşüncelerime dalarım",
+          {
+            "yengec": 2,
+            "akrep": 3,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "İnsanlar sana en çok hangi konuda danışır?",
+      "options": [
+        [
+          "Cesaret isteyen bir adım atarken",
+          {
+            "koc": 2,
+            "aslan": 2,
+            "yay": 3
+          }
+        ],
+        [
+          "Para, iş ya da pratik konularda",
+          {
+            "boga": 2,
+            "basak": 2,
+            "oglak": 3
+          }
+        ],
+        [
+          "Yeni bir fikir ya da bakış açısı ararken",
+          {
+            "ikizler": 2,
+            "terazi": 2,
+            "kova": 3
+          }
+        ],
+        [
+          "Kalpleri kırıldığında",
+          {
+            "yengec": 2,
+            "akrep": 2,
+            "balik": 3
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir projenin en çok hangi aşamasını seversin?",
+      "options": [
+        [
+          "Fikri ortaya atıp işi başlatmayı",
+          {
+            "koc": 3,
+            "yengec": 2,
+            "terazi": 2,
+            "oglak": 2
+          }
+        ],
+        [
+          "İşi sabırla sonuna kadar götürmeyi",
+          {
+            "boga": 3,
+            "aslan": 2,
+            "akrep": 2,
+            "kova": 2
+          }
+        ],
+        [
+          "İşler değiştikçe planı uyarlamayı",
+          {
+            "ikizler": 3,
+            "basak": 2,
+            "yay": 2,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Planlar son anda değişti. Ne yaparsın?",
+      "options": [
+        [
+          "Hemen yeni bir plan kurarım",
+          {
+            "koc": 2,
+            "yengec": 3,
+            "terazi": 2,
+            "oglak": 2
+          }
+        ],
+        [
+          "Canım sıkılır, ilk plana bağlı kalmak isterim",
+          {
+            "boga": 2,
+            "aslan": 3,
+            "akrep": 2,
+            "kova": 2
+          }
+        ],
+        [
+          "Sorun değil, akışına bırakırım",
+          {
+            "ikizler": 2,
+            "basak": 3,
+            "yay": 2,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Kendini en iyi hangi cümle anlatır?",
+      "options": [
+        [
+          "Bir şeyi ben başlatırım",
+          {
+            "koc": 2,
+            "yengec": 2,
+            "terazi": 3,
+            "oglak": 2
+          }
+        ],
+        [
+          "Bir şeye başladıysam bırakmam",
+          {
+            "boga": 2,
+            "aslan": 2,
+            "akrep": 3,
+            "kova": 2
+          }
+        ],
+        [
+          "Her duruma ayak uydururum",
+          {
+            "ikizler": 2,
+            "basak": 2,
+            "yay": 3,
+            "balik": 2
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Bir grup içinde genelde hangi roldesin?",
+      "options": [
+        [
+          "Yönü belirleyen",
+          {
+            "koc": 2,
+            "yengec": 2,
+            "terazi": 2,
+            "oglak": 3
+          }
+        ],
+        [
+          "Herkesi bir arada tutan",
+          {
+            "boga": 2,
+            "aslan": 2,
+            "akrep": 2,
+            "kova": 3
+          }
+        ],
+        [
+          "Farklı fikirleri buluşturan",
+          {
+            "ikizler": 2,
+            "basak": 2,
+            "yay": 2,
+            "balik": 3
+          }
+        ]
+      ]
+    }
+  ]
+}
