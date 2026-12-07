@@ -63,7 +63,7 @@
 
 Veri envanteri Faz 6'da (2026-12-06) kodla karşılaştırılarak doğrulandı; yasal taslaklar bu tabloya göre yazıldı.
 | Faz 8: kullanıcı adı, e-posta, parola hash'i, görünen ad (ops.), favoriler, sonuç geçmişi, yaş beyanı ve koşul kabul zamanı, e-posta doğrulama zamanı | Üye | Hesap hizmeti | Hesap silinene kadar (doğrulanmayan kayıt 7 gün) | Evet |
-| Faz 8: e-posta adresi + e-posta içeriği (doğrulama, parola sıfırlama, e-posta değişikliği) | Üye | Hesap e-postaları | Brevo'da (alt işleyen, K6) sağlayıcının saklama süresi `[DOĞRULA]` | Evet |
+| Faz 8: e-posta adresi + e-posta içeriği (doğrulama, parola sıfırlama, e-posta değişikliği) | Üye | Hesap e-postaları | Google'da (Gmail gönderim hesabı, K6): gönderilen e-postalar hesabın "Gönderilmiş" klasöründe kalır; düzenli temizlik `[DOĞRULA]` | Evet |
 | Faz 8: üye giriş denemeleri (`django-axes`) | Üye | Kaba kuvvet koruması | 1 saat (cron) | Evet (IP, kullanıcı adı) |
 
 İlkeler: veri minimizasyonu, amaçla sınırlılık, süreli saklama, varsayılan gizlilik (sonuçlar herkese açık değil), AI'a kişisel veri gönderilmemesi.

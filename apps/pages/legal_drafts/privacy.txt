@@ -36,7 +36,7 @@ Bilgilerini satmayız, reklam için kullanmayız. Hizmeti sunmak için şu sağl
 - Vercel Inc. (barındırma; sunucu bölgesi Frankfurt, Almanya; şirket ABD merkezli)
 - Supabase Inc. (veritabanı ve dosya depolama; bölge Frankfurt, Almanya)
 - OpenAI (yalnızca "Sana özel yorum" istendiğinde; ABD)
-- Brevo (Sendinblue SAS, Fransa; yalnızca üyelik e-postalarının gönderimi için e-posta adresin ve e-postanın içeriği)
+- Google LLC (Gmail; ABD; yalnızca üyelik e-postalarının gönderimi için e-posta adresin ve e-postanın içeriği)
 Bu sağlayıcılardan bazıları yurt dışında bulunduğu veya yurt dışı merkezli olduğu için veriler Türkiye dışına aktarılabilir. Aktarımın dayandığı güvenceler hakkında bilgi almak için bize yazabilirsin.
 
 ## Çerezler

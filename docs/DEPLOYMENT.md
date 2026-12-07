@@ -72,7 +72,7 @@ AI_PRICE_INPUT_PER_MTOK=
 AI_PRICE_OUTPUT_PER_MTOK=
 CLIENT_KEY_SALT=               # IP HMAC tuzu
 CRON_SECRET=
-# Faz 8 (K6: Brevo SMTP; EMAIL_HOST=smtp-relay.brevo.com, EMAIL_PORT=587)
+# Faz 8 (K6: Gmail SMTP; EMAIL_HOST=smtp.gmail.com, EMAIL_PORT=587, EMAIL_HOST_USER=gönderim hesabı, EMAIL_HOST_PASSWORD=o hesabın uygulama şifresi)
 EMAIL_HOST= EMAIL_PORT= EMAIL_HOST_USER= EMAIL_HOST_PASSWORD (Secret)= DEFAULT_FROM_EMAIL=
 ACCOUNTS_ENABLED=              # boş: EMAIL_HOST varsa açık; yasal metinler güncellenmeden false tutulabilir
 ```

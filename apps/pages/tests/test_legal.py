@@ -42,9 +42,9 @@ class LegalPageTests(TestCase):
     def test_drafts_cover_membership(self):
         # Must match apps/accounts: retention, deletion, e-mail processor, age statement.
         pages = {page.kind: page.body for page in LegalPage.objects.all()}
-        for fact in ("7 gün", "Brevo", "13 yaşından büyü", "Hesabım", "Pazarlama e-postası"):
+        for fact in ("7 gün", "Gmail", "13 yaşından büyü", "Hesabım", "Pazarlama e-postası"):
             self.assertIn(fact, pages["privacy"])
-        for fact in ("Brevo", "kullanıcı adı", "hesap silinene kadar"):
+        for fact in ("Gmail", "kullanıcı adı", "hesap silinene kadar"):
             self.assertIn(fact, pages["kvkk"])
         self.assertIn("## Üyelik", pages["terms"])
         self.assertIn("giriş yaptığında", pages["cookies"])
@@ -58,6 +58,21 @@ class LegalPageTests(TestCase):
         LegalPage.objects.filter(kind="terms").update(body="Admin'de düzenlendi.")
         migration.update(apps, None)
         self.assertEqual(LegalPage.objects.get(kind="terms").body, "Admin'de düzenlendi.")
+
+    def test_gmail_migration_replaces_only_the_brevo_draft(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("apps.pages.migrations.0004_gmail_email_provider")
+        privacy = LegalPage.objects.get(kind="privacy").body
+        brevo = privacy.replace("Google LLC (Gmail; ABD;", "Brevo (Sendinblue SAS, Fransa;")
+        self.assertEqual(migration._sha(brevo), migration.PREVIOUS["privacy"])
+        LegalPage.objects.filter(kind="privacy").update(body=brevo)
+        LegalPage.objects.filter(kind="kvkk").update(body="Admin'de düzenlendi.")
+        migration.update(apps, None)
+        self.assertEqual(LegalPage.objects.get(kind="privacy").body, privacy)
+        self.assertEqual(LegalPage.objects.get(kind="kvkk").body, "Admin'de düzenlendi.")
 
     def test_body_is_escaped_never_trusted_as_html(self):
         LegalPage.objects.filter(kind="terms").update(

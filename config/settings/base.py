@@ -98,7 +98,7 @@ PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # verification and reset links: 3 day
 UNVERIFIED_ACCOUNT_DAYS = 7
 SIGNUP_RATE_LIMIT = 5  # per client per hour (also e-mail resend / password reset)
 
-# E-mail (K6: Brevo SMTP relay). Without EMAIL_HOST nothing is sent and membership
+# E-mail (K6: Gmail SMTP with an app password). Without EMAIL_HOST nothing is sent and membership
 # pages are closed (ACCOUNTS_ENABLED), so the site can deploy before e-mail is set up.
 EMAIL_HOST = env("EMAIL_HOST", default="")
 EMAIL_PORT = _env_number("EMAIL_PORT", 587, int)

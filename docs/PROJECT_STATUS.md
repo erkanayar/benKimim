@@ -24,7 +24,8 @@
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
-- [ ] A. Brevo hesabı + gönderici doğrulama + SMTP anahtarı (kullanıcı); `.env` / Vercel env adları (`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL`).
+- [x] A. E-posta gönderimi (2026-12-07): K6 **Brevo → Gmail SMTP** olarak değişti (kullanıcı kararı). Brevo hesabı açıldı ama kendi alan adı olmadan gönderici doğrulanamıyor (Brevo dokümanı: ücretsiz e-posta adresleri değiştirilir, spam riski yüksek). Gönderim yalnızca bu iş için ayrılmış Gmail hesabından, uygulama şifresiyle (2 Adımlı Doğrulama açık); şifreyi kullanıcı girdi. Lokal `.env`: `EMAIL_HOST=smtp.gmail.com`, 587/TLS. Lokal doğrulama: test e-postası gönderildi (SMTP kabul etti), kayıt → doğrulama e-postası gönderildi → doğrulama bağlantısı → hesap açıldı ve giriş yapıldı, sunucu log'unda hata yok. Yasal metinler (gizlilik, KVKK) Gmail'e göre güncellendi + `pages.0004` (yalnızca Brevo taslağını birebir taşıyan sayfayı değiştirir). Testler **355 geçti / 0 başarısız**; `ruff`, `makemigrations --check` temiz.
+  - **Doğrulanmadı:** e-postanın gelen kutusuna mı spam'e mi düştüğü (kullanıcının gelen kutusu, Claude göremez); Google'ın tüketici hesabında veri işleme sözleşmesi olmaması → K14 hukukçu incelemesi.
 - [x] B. `accounts` app: kayıt (kullanıcı adı, e-posta, parola, 13+ beyanı, yasal metin onayı, honeypot + rate limit), e-posta doğrulama, giriş/çıkış (`django-axes`), parola sıfırlama (Django yerleşik view'ları).
 - [x] C. Profil, geçmiş sonuçlar (`QuizAttempt.user`), favoriler, misafir sonuçlarını sahiplenme, üye AI limiti (`AI_USER_DAILY_LIMIT`).
 - [x] D. Hesap + veri silme (self-servis), veri saklama ve cron'a etkisi.
@@ -513,7 +514,8 @@ Yeni paketler (kullanıcı onayı 2026-12-04): `django-axes==9.1.0` (prod), `cov
 ## Karar kaydı
 | Tarih | Karar | Gerekçe | Durum |
 |---|---|---|---|
-| 2026-12-07 | K6: e-posta sağlayıcısı **Brevo** (ücretsiz plan, 300 e-posta/gün, SMTP); Django'nun yerleşik SMTP backend'i, yeni paket yok | AB (Fransa) şirketi, ücretsiz, kredi kartı yok; ücretsiz planda e-postalarda "Sent with Brevo" rozeti | **Kesin** |
+| 2026-12-07 | ~~K6: e-posta sağlayıcısı **Brevo** (ücretsiz plan, 300 e-posta/gün, SMTP); Django'nun yerleşik SMTP backend'i, yeni paket yok | AB (Fransa) şirketi, ücretsiz, kredi kartı yok; ücretsiz planda e-postalarda "Sent with Brevo" rozeti~~ → aynı gün Gmail SMTP'ye değişti (aşağıda) | Değişti |
+| 2026-12-07 | K6 güncellendi: **Gmail SMTP** (ayrı gönderim hesabı + uygulama şifresi), yeni paket yok | Alan adı olmadan Brevo gönderici doğrulayamıyor; Gmail ücretsiz ve doğrudan Google'dan gönderdiği için teslim daha güvenilir | **Kesin** |
 | 2026-12-07 | K12 (geçici): üyelikte "13 yaşından büyüğüm" beyan kutusu, doğum tarihi istenmez; misafir kullanımda yaş sorulmaz | Veri minimizasyonu; hukukçu görüşüyle güncellenecek | **Geçici** |
 | 2026-12-07 | Faz 7 onaylandı; ilk hafta izleme beklenmeden Faz 8'e geçildi (izleme arka planda sürer). Faz 8 tam kapsam | Trafik düşük, bir hafta beklemek yeni bilgi getirmez (kullanıcı kararı) | **Kesin** |
 | 2026-12-06 | Bu proje tek veritabanı kullanır: yalnızca `benkimim-prod`; `benkimim-staging` duraklatıldı (silinmedi, yedeği alındı). Preview/staging ortamı yok; değişiklikler lokalde doğrulanır, prod migrate onay + yedekle | Supabase Free 2 aktif proje sınırı; ikinci aktif proje kullanıcının `kararsizim` projesine ayrıldı (kullanıcı kararı) | **Kesin** |
