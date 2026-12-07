@@ -71,7 +71,7 @@ Platform ücretsiz olduğu ve gelir üretmediği için OpenAI maliyeti doğrudan
 ### 6.1 Çağrı sayısını azaltma (en büyük etki)
 | # | Önlem | Etki |
 |---|---|---|
-| 1 | **AI yalnızca seçili testlerde** (`ai_mode=enrich`). Burç, hayvan, film karakteri gibi testler hazır sonuçla çalışır. | Bu testlerde maliyet 0 |
+| 1 | **AI test bazında açılır** (`ai_mode=enrich`). 2026-12-08'den beri kullanıcı kararıyla 16 testin hepsinde açık; yorum yine yalnızca butonla üretilir. Yorum başına ~0,00024 USD (774 girdi + 320 çıktı token, canlı ölçüm). | `ai_mode=off` olan testte maliyet 0 |
 | 2 | **İsteğe bağlı üretim (buton).** Sonucu görüp çıkan kullanıcı için çağrı yapılmaz. | Çağrıların önemli kısmı hiç oluşmaz `[VARSAYIM]` oran Faz 5/7'de ölçülür |
 | 3 | **Paylaşılan önbellek (`AICacheEntry`).** Aynı testte aynı cevapları veren herkes aynı yorumu alır. Az soru/seçenekli testlerde olası kombinasyon sayısı sınırlıdır; popüler kombinasyonlar zamanla önbellekten gelir. | Trafik arttıkça isabet oranı yükselir |
 | 4 | **İdempotent endpoint.** Aynı attempt için çift tıklama, sayfa yenileme, geri dönme yeni çağrı üretmez. | Tekrar çağrı 0 |
@@ -94,10 +94,10 @@ Limitler ücret almak için değil, bütçeyi ve hizmetin herkes için sürmesin
 |---|---|---|
 | OpenAI proje bütçesi/limit uyarısı | Toplam kredi 4 USD; aylık tavan 1 USD + %50/%80 uyarı e-postası | OpenAI paneli (kullanıcı ayarlar) |
 | Global aylık maliyet | `AI_MONTHLY_BUDGET_USD=1` | `quota.py` |
-| Global günlük yeni üretim | `AI_DAILY_REQUEST_LIMIT=30` | `quota.py` |
-| İstemci (IP-hash) günlük | `AI_CLIENT_DAILY_LIMIT=2` | `quota.py` |
-| Oturum günlük | `AI_SESSION_DAILY_LIMIT=2` | `quota.py` |
-| Üye günlük (Faz 8) | `AI_USER_DAILY_LIMIT=5` | `quota.py` |
+| Global günlük yeni üretim | `AI_DAILY_REQUEST_LIMIT=60` (2026-12-08; önce 30) | `quota.py` |
+| İstemci (IP-hash) günlük | `AI_CLIENT_DAILY_LIMIT=4` (önce 2) | `quota.py` |
+| Oturum günlük | `AI_SESSION_DAILY_LIMIT=4` (önce 2) | `quota.py` |
+| Üye günlük (Faz 8) | `AI_USER_DAILY_LIMIT=8` (önce 5) | `quota.py` |
 | Acil kapatma | `AI_ENABLED=false` → AI butonu gizlenir, temel sonuç | env |
 
 Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel yorum hakkın doldu; yarın tekrar deneyebilirsin. Sonucunun tam açıklaması bu sayfada". Ödeme veya üyelik baskısı yapılmaz.
@@ -139,3 +139,9 @@ Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel
 - **Model kararı (2026-12-05):** `OPENAI_MODEL=gpt-6-luna`, `AI_REASONING_EFFORT=none`, fiyat 0,10 / 0,50 USD/1M; ölçülen ort. 530 girdi / 283 çıktı token, yorum başına ≈ 0,0002 USD (ayrıntı: `PROJECT_STATUS.md` Faz 5).
 - **Anahtar süresi:** `OPENAI_KEY_EXPIRES_AT` (YYYY-MM-DD); admin bitişe 7 gün kala her sayfada uyarır.
 - **Model denemesi:** `manage.py ai_compare --quiz <slug> --models a,b --samples 10 --price a=in:out --effort a=none --out dosya.json --confirm` — gerçek istek atar, DB'ye yazmaz; yalnızca onayla.
+
+## 10. Cevap odaklı yorum (Faz 9, 2026-12-08)
+- Yerleşik prompt (`prompts.DEFAULT_TEMPLATE`, sürüm 1): summary'de en az üç cevaba kendi sözleriyle değinmesi, cevapların birlikte ne anlattığını ve zıt görünen cevapları yorumlaması, strengths/growth_areas/tips'in cevaplara dayanması istenir. Şema ve uzunluklar aynı (çıktı maliyeti değişmedi).
+- Sürüm önbellek anahtarına girer; yerleşik prompt her değiştiğinde sürüm artırılmalıdır (eski önbellekli yorumlar yeni prompt yerine kullanılmasın diye).
+- En kötü durum maliyeti: günde 60 yeni yorum × ~0,00024 USD ≈ ayda 0,45 USD; aylık 1 USD tavanı ve OpenAI panelindeki limit aynen geçerli.
+- Canlı deneme (Hangi mevsimsin?): yorum 8 cevabın 6'sına doğrudan değindi, yeni eklenen ara şıklar da dahil; 5,7 s, 0,000237 USD.
