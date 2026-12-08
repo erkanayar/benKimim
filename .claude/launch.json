@@ -4,8 +4,23 @@
     {
       "name": "django",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["manage.py", "runserver", "8010"],
+      "runtimeArgs": [
+        "manage.py",
+        "runserver",
+        "8010"
+      ],
       "port": 8010
+    },
+    {
+      "name": "django-alt",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "manage.py",
+        "runserver",
+        "8012"
+      ],
+      "port": 8012,
+      "autoPort": false
     }
   ]
 }

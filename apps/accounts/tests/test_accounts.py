@@ -295,6 +295,63 @@ class LoginTests(AccountsTestCase):
             self.assertContains(response, f'href="{reverse(name)}"')
         self.assertNotContains(response, "csrfmiddlewaretoken")
 
+    def test_navbar_ships_guest_menu_and_hidden_member_menu(self):
+        response = self.client.get(reverse("catalog:home"))
+        html = response.content.decode()
+        guest = html[html.index("data-nav-guest") : html.index("data-nav-member")]
+        self.assertIn(f'href="{reverse("accounts:login")}"', guest)
+        self.assertIn(f'href="{reverse("accounts:signup")}"', guest)
+        self.assertNotIn(reverse("accounts:logout"), guest)
+        self.assertContains(response, "data-nav-member hidden")
+
+
+class MemberHintCookieTests(AccountsTestCase):
+    cookie = "bk_member"
+
+    def setUp(self):
+        super().setUp()
+        self.user = make_member()
+
+    def test_login_sets_hint_and_logout_clears_it(self):
+        response = self.client.post(
+            reverse("accounts:login"), {"username": "uye", "password": PASSWORD}
+        )
+        hint = response.cookies[self.cookie]
+        self.assertEqual(hint.value, "1")
+        self.assertFalse(hint["httponly"])
+        self.assertEqual(hint["samesite"], "Lax")
+        response = self.client.post(reverse("accounts:logout"))
+        self.assertEqual(response.cookies[self.cookie].value, "")
+        self.assertEqual(response.cookies[self.cookie]["max-age"], 0)
+
+    def test_failed_login_sets_no_hint(self):
+        response = self.client.post(
+            reverse("accounts:login"), {"username": "uye", "password": "yanlis"}
+        )
+        self.assertNotIn(self.cookie, response.cookies)
+
+    def test_stale_hint_is_cleared_on_a_private_page(self):
+        self.client.cookies[self.cookie] = "1"
+        response = self.client.get(reverse("accounts:login"))
+        self.assertEqual(response.cookies[self.cookie]["max-age"], 0)
+
+    def test_public_cached_pages_never_set_cookies(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("catalog:home"))
+        self.assertIn("public", response["Cache-Control"])
+        self.assertNotIn(self.cookie, response.cookies)
+        self.client.logout()
+        self.client.cookies[self.cookie] = "1"  # stale hint on a cached page: left alone
+        response = self.client.get(reverse("catalog:home"))
+        self.assertNotIn(self.cookie, response.cookies)
+
+    def test_member_without_hint_gets_it_on_an_account_page(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("accounts:dashboard"))
+        self.assertEqual(response.cookies[self.cookie].value, "1")
+        response = self.client.get(reverse("accounts:dashboard"))
+        self.assertNotIn(self.cookie, response.cookies)  # already in step: no rewrite
+
 
 class PasswordResetTests(AccountsTestCase):
     def test_reset_flow(self):
@@ -342,9 +399,10 @@ class MemberResultTests(AccountsTestCase):
     def test_result_page_offers_membership_to_guests_only(self):
         attempt = self.solve(self.quiz)
         url = reverse("quizzes:result", args=[attempt.public_id])
-        self.assertContains(self.client.get(url), reverse("accounts:signup"))
+        offer = "Sonucunu sakla"  # the navbar's guest menu links to sign-up for everyone
+        self.assertContains(self.client.get(url), offer)
         self.client.force_login(self.user)
-        self.assertNotContains(self.client.get(url), reverse("accounts:signup"))
+        self.assertNotContains(self.client.get(url), offer)
 
     def test_history_lists_and_deletes_own_results_only(self):
         self.client.force_login(self.user)

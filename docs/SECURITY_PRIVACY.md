@@ -51,6 +51,7 @@
 |---|---|---|---|---|
 | Oturum çerezi (session ID) | Misafir | Test sonucunun sahibini tanımak, kota | 14 gün | Evet (çevrim içi tanımlayıcı) |
 | CSRF çerezi | Herkes | Güvenlik | Oturum | Teknik |
+| Üye işaret çerezi (`bk_member=1`) | Üye | Önbellekli sayfalarda navbar'da üye menüsünü göstermek; kimlik içermez, yetki vermez | Oturumla aynı (14 gün), çıkışta silinir | Hayır (yalnızca "1") |
 | Test cevapları + sonuç | Misafir | Sonucu göstermek | 30 gün | Kişiyle ilişkilendirilebilir olduğu ölçüde evet |
 | IP'nin HMAC özeti (günlük tuzlu) | Misafir | Kötüye kullanım/kota | 30 gün (attempt ile) | Takma adlı veri |
 | Ham IP | — | Saklanmaz (Vercel/Supabase altyapı logları hariç) | — | — |
@@ -83,7 +84,7 @@ Veri envanteri Faz 6'da (2026-12-06) kodla karşılaştırılarak doğrulandı; 
 - İçerik tüm yaşlara uygun tutulur; aşk/ilişki testlerinde cinsel içerik yok; AI sistem promptu bunu zorunlu kılar.
 
 ## 7. Çerezler
-- MVP'de yalnızca zorunlu çerezler: `sessionid`, `csrftoken` (+ admin). Bunlar için çerez politikasında bilgilendirme yeterlidir; onay bannerı **zorunlu olmayan çerez eklenene kadar** gerekmeyebilir `[HUKUK]`.
+- MVP'de yalnızca zorunlu çerezler: `sessionid`, `csrftoken`, `bk_member` (üye menüsü işareti, JS okur) (+ admin). Bunlar için çerez politikasında bilgilendirme yeterlidir; onay bannerı **zorunlu olmayan çerez eklenene kadar** gerekmeyebilir `[HUKUK]`.
 - `localStorage` test ilerlemesi için kullanılır (sunucuya gitmez); çerez politikasında belirtilir.
 - Faz 9'da analitik eklenirse (reklam kapsam dışı): kabul/ret eşit kolaylıkta, ön-işaretsiz kategori bazlı onay, onaydan önce script yüklenmez, tercihin değiştirilebilmesi.
 
