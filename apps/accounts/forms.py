@@ -41,10 +41,10 @@ class SignupForm(StyledFormMixin, UserCreationForm):
     email = forms.EmailField(
         label=_("E-posta"), max_length=254, widget=forms.EmailInput(attrs={"autocomplete": "email"})
     )
-    age_confirmed = forms.BooleanField(label=_("13 yaşından büyüğüm."))
-    terms_accepted = forms.BooleanField(
-        label=_("Kullanım Koşulları'nı okudum, kabul ediyorum; Gizlilik Politikası'nı okudum.")
-    )
+    # The Terms carry the 13+ rule (K12), so accepting them is the age statement too:
+    # Profile.age_confirmed_at and terms_accepted_at are both set from this one box.
+    # The template renders the label with a link.
+    terms_accepted = forms.BooleanField(label=_("Kullanım Koşulları'nı okudum ve kabul ediyorum."))
     # Honeypot: hidden from people with CSS; bots tend to fill every field.
     website = forms.CharField(required=False, label=_("Web sitesi"))
 

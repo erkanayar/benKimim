@@ -1,9 +1,9 @@
 {% extends "accounts/_narrow.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block page_title %}{% translate "Üye ol" %}{% endblock %}
 {% block intro %}<p class="mt-3 text-ink-600">{% translate "Üyelik ücretsiz. Sonuçların hesabında saklanır, favori testlerini kaydedebilirsin." %}</p>{% endblock %}
 {% block card %}
-<form method="post" class="flex flex-col gap-5" novalidate>
+<form method="post" class="flex flex-col gap-5" novalidate data-signup-form>
   {% csrf_token %}
   {% include "accounts/_form_errors.html" with form=form only %}
   {% include "components/form_field.html" with field=form.username only %}
@@ -11,10 +11,16 @@
   {% include "components/form_field.html" with field=form.password1 only %}
   {% include "components/form_field.html" with field=form.password2 only %}
   <div hidden aria-hidden="true">{{ form.website }}</div>
-  {% include "components/form_field.html" with field=form.age_confirmed only %}
-  {% include "components/form_field.html" with field=form.terms_accepted only %}
-  <p class="text-links text-sm text-ink-600"><a href="{% url 'pages:terms' %}">{% translate "Kullanım Koşulları" %}</a> · <a href="{% url 'pages:privacy' %}">{% translate "Gizlilik Politikası" %}</a> · <a href="{% url 'pages:kvkk' %}">{% translate "KVKK Aydınlatma Metni" %}</a></p>
-  <button type="submit" class="btn btn-primary w-full">{% translate "Üye ol" %}</button>
+  {% comment %}Only the Terms are accepted (they carry the 13+ rule, K12). Privacy/KVKK are information
+  to be given, not agreed to, so they are linked below the box. Links open in a new tab so the form stays.{% endcomment %}
+  {% url 'pages:terms' as terms_url %}{% url 'pages:privacy' as privacy_url %}{% url 'pages:kvkk' as kvkk_url %}
+  <div class="flex flex-col gap-1">
+    <label for="{{ form.terms_accepted.id_for_label }}" class="text-links flex items-start gap-3 font-semibold text-ink-900">{{ form.terms_accepted }}<span>{% blocktranslate trimmed %}<a href="{{ terms_url }}" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı okudum ve kabul ediyorum.{% endblocktranslate %}</span></label>
+    {% if form.terms_accepted.errors %}<p id="{{ form.terms_accepted.auto_id }}_error" class="text-sm font-semibold text-pink-700">{{ form.terms_accepted.errors|join:" " }}</p>{% endif %}
+  </div>
+  <p class="text-links text-sm text-ink-600">{% blocktranslate trimmed %}Kişisel verilerinin nasıl işlendiğini <a href="{{ privacy_url }}" target="_blank" rel="noopener">Gizlilik Politikası</a> ve <a href="{{ kvkk_url }}" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'nde anlatıyoruz.{% endblocktranslate %}</p>
+  <button type="submit" class="btn btn-primary w-full" data-signup-submit>{% translate "Üye ol" %}</button>
 </form>
 {% endblock %}
 {% block after %}<p class="text-links mt-6 text-center text-ink-600">{% translate "Zaten hesabın var mı?" %} <a href="{% url 'accounts:login' %}">{% translate "Giriş yap" %}</a></p>{% endblock %}
+{% block scripts %}<script src="{% static 'js/signup.js' %}" defer></script>{% endblock %}

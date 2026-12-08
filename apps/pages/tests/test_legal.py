@@ -218,8 +218,60 @@ class LegalPageTests(TestCase):
         "terms": [('"Hesap ayarları" sayfasından istediğin', '"Hesabım" sayfasından istediğin')],
     }
 
-    def _pre_0011(self, kind):
+    # pages.0012 (one signup box; the age statement is made by accepting the Terms).
+    AGE_0012 = {
+        "kvkk": [
+            (
+                "Kullanım Koşulları'nın (13 yaş şartı dahil) kabul zamanı",
+                '"13 yaşından büyüğüm" beyanının ve koşulların kabul zamanı',
+            )
+        ],
+        "privacy": [
+            (
+                "Kullanım Koşulları'nı (13 yaş şartı dahil) kabul ettiğin zaman",
+                '"13 yaşından büyüğüm" beyanını ve koşulları kabul ettiğin zaman',
+            ),
+            (
+                "üye olurken Kullanım Koşulları'nı kabul ederek bunu beyan edersin.",
+                "üye olurken bunu beyan edersin.",
+            ),
+        ],
+        "terms": [
+            (
+                "13 yaşından büyük olman gerekir; kayıt sırasında bu koşulları kabul ederek "
+                "bunu beyan etmiş olursun.",
+                "13 yaşından büyük olman gerekir.",
+            )
+        ],
+    }
+
+    def _pre_0012(self, kind):
         body = LegalPage.objects.get(kind=kind).body
+        for new, old in self.AGE_0012.get(kind, []):
+            self.assertIn(new, body)
+            body = body.replace(new, old)
+        return body
+
+    def test_age_statement_migration_replaces_only_the_previous_drafts(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("apps.pages.migrations.0012_age_statement_in_terms")
+        current = {kind: LegalPage.objects.get(kind=kind).body for kind in self.AGE_0012}
+        for kind in self.AGE_0012:
+            old = self._pre_0012(kind)
+            self.assertEqual(migration._sha(old), migration.PREVIOUS[kind])
+            LegalPage.objects.filter(kind=kind).update(body=old)
+        LegalPage.objects.filter(kind="kvkk").update(body="Admin'de düzenlendi.")
+        migration.update(apps, None)
+        for kind in ("privacy", "terms"):
+            self.assertEqual(LegalPage.objects.get(kind=kind).body, current[kind])
+            self.assertNotIn('"13 yaşından büyüğüm"', current[kind])
+        self.assertEqual(LegalPage.objects.get(kind="kvkk").body, "Admin'de düzenlendi.")
+
+    def _pre_0011(self, kind):
+        body = self._pre_0012(kind)
         for new, old in self.ACCOUNT_0011.get(kind, []):
             self.assertIn(new, body)
             body = body.replace(new, old)

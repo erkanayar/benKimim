@@ -9,7 +9,7 @@ benkimim?, kendini keşfetmeyi eğlenceli hale getiren, tamamen ücretsiz bir on
 
 ## Üyelik
 - Üyelik tamamen isteğe bağlıdır: testleri çözmek, sonucunu görmek ve paylaşmak için üye olman ya da e-posta adresi vermen gerekmez. Üyelikle ilgili hükümler yalnızca üye olmayı seçenler için uygulanır.
-- Üyelik isteğe bağlı ve ücretsizdir. Üye olmak için 13 yaşından büyük olman gerekir.
+- Üyelik isteğe bağlı ve ücretsizdir. Üye olmak için 13 yaşından büyük olman gerekir; kayıt sırasında bu koşulları kabul ederek bunu beyan etmiş olursun.
 - Kayıtta doğru bir e-posta adresi vermeli ve adresini doğrulamalısın. E-postası 7 gün içinde doğrulanmayan kayıtlar silinir.
 - Hesabının ve parolanın güvenliğinden sen sorumlusun; parolanı kimseyle paylaşma.
 - Başkasının adını taşıyan, yanıltıcı veya rahatsız edici kullanıcı adları kullanılamaz.

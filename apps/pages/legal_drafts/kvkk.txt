@@ -6,7 +6,7 @@ Erkan Ayar (gerçek kişi). İletişim: support.erasoft@gmail.com
 ## İşlenen kişisel veriler
 - İşlem güvenliği verileri: tarayıcına yerleştirilen oturum kimliği, IP adresinden her gün değişen bir anahtarla üretilen tek yönlü kod (IP adresinin kendisi saklanmaz), barındırma sağlayıcılarının teknik kayıtları.
 - Test verileri: bir testte seçtiğin cevaplar, hesaplanan sonuç, istersen sana özel hazırlanan yorum, sonuç sayfasında verdiğin "Bu sonuç sana uydu mu?" cevabı ve bir arkadaşınla karşılaştırma yaptıysan iki sonuç arasındaki bağ.
-- Üye olursan kimlik ve iletişim verileri: kullanıcı adı, e-posta adresi, isteğe bağlı görünen ad; müşteri işlem verileri: kaydedilen sonuçlar, favori testler, "13 yaşından büyüğüm" beyanının ve koşulların kabul zamanı, e-posta doğrulama zamanı; işlem güvenliği verileri: şifrelenmiş parola (geri döndürülemez), hatalı giriş denemelerinde kullanıcı adı, IP adresi, tarayıcı bilgisi ve istenen sayfa adresi.
+- Üye olursan kimlik ve iletişim verileri: kullanıcı adı, e-posta adresi, isteğe bağlı görünen ad; müşteri işlem verileri: kaydedilen sonuçlar, favori testler, Kullanım Koşulları'nın (13 yaş şartı dahil) kabul zamanı, e-posta doğrulama zamanı; işlem güvenliği verileri: şifrelenmiş parola (geri döndürülemez), hatalı giriş denemelerinde kullanıcı adı, IP adresi, tarayıcı bilgisi ve istenen sayfa adresi.
 Üye olmadan kullanımda ad, soyad, e-posta, telefon, yaş veya konum gibi kimlik ya da iletişim bilgisi toplanmaz. Üyelikte de doğum tarihi, telefon veya konum istenmez. Üyelik tamamen isteğe bağlıdır: testleri çözmek, sonucunu görmek ve paylaşmak için üye olman ya da e-posta adresi vermen gerekmez. Üyelikle ilgili hükümler yalnızca üye olmayı seçenler için uygulanır.
 
 ## İşleme amaçları

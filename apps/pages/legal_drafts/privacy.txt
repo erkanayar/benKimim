@@ -11,7 +11,7 @@ Veri sorumlusu Erkan Ayar'dır (gerçek kişi). Bize support.erasoft@gmail.com a
 - IP adresinden türetilmiş günlük kod: IP adresini saklamayız. Kötüye kullanımı önlemek ve sınırları uygulamak için IP adresin, her gün değişen gizli bir anahtarla tek yönlü olarak şifrelenir (HMAC). Bu kod günler arasında eşleştirilemez.
 - "Sana özel yorum" istersen: Yalnızca butona bastığında, testin adı, sonucun, özellik puanların ve seçtiğin cevapların metni yorumu hazırlaması için OpenAI'a gönderilir. Kimliğin, IP adresin veya oturum bilgin gönderilmez. İstek, yanıtın OpenAI'da saklanmaması seçeneğiyle yapılır; OpenAI kendi politikası gereği kötüye kullanım denetimi için verileri sınırlı bir süre tutabilir.
 - Teknik kayıtlar: Barındırma sağlayıcılarımız (Vercel, Supabase), sitenin çalışması ve güvenliği için IP adresi, tarayıcı bilgisi ve istenen sayfa gibi kısa süreli teknik kayıtlar tutabilir.
-- Üye olursan: kullanıcı adın, e-posta adresin, parolanın geri döndürülemez şekilde şifrelenmiş hâli (parolanı biz de göremeyiz), isteğe bağlı görünen adın, "13 yaşından büyüğüm" beyanını ve koşulları kabul ettiğin zaman, e-postanı doğruladığın zaman, kaydettiğin sonuçlar ve favori testlerin. Doğum tarihi istemeyiz.
+- Üye olursan: kullanıcı adın, e-posta adresin, parolanın geri döndürülemez şekilde şifrelenmiş hâli (parolanı biz de göremeyiz), isteğe bağlı görünen adın, Kullanım Koşulları'nı (13 yaş şartı dahil) kabul ettiğin zaman, e-postanı doğruladığın zaman, kaydettiğin sonuçlar ve favori testlerin. Doğum tarihi istemeyiz.
 - Hesap e-postaları: Üyelik doğrulama, parola sıfırlama ve e-posta değişikliği için e-posta adresine yalnızca işlemle ilgili e-postalar göndeririz. Pazarlama e-postası göndermeyiz.
 - Giriş güvenliği: Hatalı giriş denemelerinde, hesabını korumak için deneme yapılan kullanıcı adı, IP adresi, tarayıcı bilgisi (user agent) ve istenen sayfa adresi kaydedilir. Parolan bu kayda yazılmaz. Kayıt, bir saatlik kilit süresi dolduktan sonra her gün çalışan otomatik temizlikte silinir.
 - Tarayıcında kalan bilgi: Test yarıda kalırsa kaldığın yer tarayıcının yerel depolamasında (localStorage) tutulur. Bu bilgi bize gönderilmez.
@@ -45,7 +45,7 @@ Bu sağlayıcılardan bazıları yurt dışında bulunduğu veya yurt dışı me
 Yalnızca sitenin çalışması için zorunlu çerezler kullanılır. Ayrıntılar Çerez Politikası sayfasındadır.
 
 ## Çocuklar
-Testleri çözmek için yaş, ad veya iletişim bilgisi istemeyiz. İçerikler genel kitleye uygun hazırlanır. Üyelik 13 yaşından büyükler içindir; üye olurken bunu beyan edersin. 13 yaşından küçük birinin üye olduğunu fark edersen bize yaz, hesabı sileriz.
+Testleri çözmek için yaş, ad veya iletişim bilgisi istemeyiz. İçerikler genel kitleye uygun hazırlanır. Üyelik 13 yaşından büyükler içindir; üye olurken Kullanım Koşulları'nı kabul ederek bunu beyan edersin. 13 yaşından küçük birinin üye olduğunu fark edersen bize yaz, hesabı sileriz.
 
 ## Hakların
 KVKK m.11 ve GDPR kapsamında; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, işlemeye itiraz etme ve şikâyet hakların vardır. Başvuru yolu KVKK Aydınlatma Metni'nde anlatılır. Üyeysen sonuçlarını ve favorilerini "Sonuçlarım" ve "Favorilerim" sayfalarında görebilir; "Hesap ayarları" sayfasında e-posta adresini ve görünen adını değiştirebilir, hesabını silebilirsin. Üye değilsen sonuç kayıtların kimliğinle eşleşmediği için başvuruda sonuç sayfanın bağlantısını paylaşman, ilgili kaydı bulmamızı kolaylaştırır.

@@ -30,7 +30,6 @@ def signup_data(**overrides):
         "email": "Ayse@Example.com",
         "password1": PASSWORD,
         "password2": PASSWORD,
-        "age_confirmed": "on",
         "terms_accepted": "on",
         "website": "",
     }
@@ -94,13 +93,23 @@ class SignupTests(AccountsTestCase):
         self.assertIn("/kayit/dogrula/", mail.outbox[0].body)
         self.assertIn("http://localhost:8000/kayit/dogrula/", mail.outbox[0].body)  # SITE_URL
 
-    def test_age_and_terms_are_required(self):
+    def test_terms_box_is_required(self):
         data = signup_data()
-        del data["age_confirmed"], data["terms_accepted"]
+        del data["terms_accepted"]
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, 200)
         self.assertFalse(User.objects.exists())
-        self.assertContains(response, "aria-invalid", count=2)
+        self.assertContains(response, "aria-invalid", count=1)
+
+    def test_single_terms_box_and_legal_links(self):
+        response = self.client.get(self.url)
+        self.assertNotContains(response, 'name="age_confirmed"')
+        self.assertNotContains(response, "13 yaşından")  # the age rule lives in the Terms
+        self.assertContains(response, 'type="checkbox"', count=1)
+        self.assertContains(response, "'nı okudum ve kabul ediyorum.")
+        for name in ("pages:terms", "pages:privacy", "pages:kvkk"):
+            self.assertContains(response, f'href="{reverse(name)}" target="_blank" rel="noopener"')
+        self.assertContains(response, "js/signup.js")
 
     def test_weak_password_is_rejected_with_plain_help_text(self):
         response = self.client.post(self.url, signup_data(password1="123", password2="123"))
