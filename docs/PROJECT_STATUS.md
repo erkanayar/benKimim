@@ -70,6 +70,11 @@
   - Testler **418 geçti / 0 başarısız** (4 yeni: `apps/core/tests/test_admin_dashboard.py`); `ruff check`, `ruff format --check`, `makemigrations --check` temiz.
   - Yerel tarayıcı (8010, yerel SQLite, `localadmin`): giriş, ana sayfa, test listesi, test düzenleme, soru/şık puanları, ön izleme + deneme puanlama, AI kullanımı; 375 px'te yatay taşma yok. Düzeltilenler: Django'nun ID'li alt çizgi kuralı, `dashboard.css`'in 600 px genişliği, sıralı satırlarda başlık kayması, mobilde başlığın içeriğe binmesi.
   - **Doğrulanmadı:** canlıda giriş sonrası ekranlar (canlı parolayı kullanıcı girer); 2FA açıkken giriş sayfası yalnızca testlerle denendi (2FA şu an kapalı).
+- [x] Eşleşme yüzdesi tutarlılığı (2026-12-08, kullanıcı: "sence tutarlı bir sistem mi"). Canlıdaki 16 test salt-okunur tarandı (her testte 20.000 rastgele cevap + 32 gerçek çözüm).
+  - Sorun: `outcome_match`'te her sonucun yüzdesi kendi maksimumuna bölünüyordu; kazanan, altındaki sonuçtan düşük yüzde gösterebiliyordu ("Arkadaş grubunda hangi rolsün?" %6,3, "Stres anında nasıl birisin?" %2,8 kombinasyonda; gerçek çözümlerde görülmedi).
+  - Düzeltme: üç yüzde de kazananın mümkün maksimum skoruna bölünüyor (ortak payda). Kazananın yüzdesi değişmedi, yalnızca alttakiler; sıralamayla çelişki imkânsız. `ENGINE_VERSION` 1 → 2 (eski sonuçların `score_data`'sı yeniden hesaplanmaz). Karşılaştırma (`compare.py`) `outcome_scores` kullandığı için etkilenmedi.
+  - Testler **431 geçti / 0 başarısız** (1 yeni: yüzde sıralamayı izler); `ruff` temiz. Yeni kodla yeniden tarama: 16 testin hepsinde ters yüzde %0.
+  - Açık gözlemler (değiştirilmedi): `outcome_match`'te kazanan yüzdesi ortalama %43–50 (düşük görünebilir); `trait_profile`'da kazanan ortalama %86–88 ve 1.–2. fark ortalama 6–7 puan (yüzdeler sıkışık); "Sabah" testinde "Esnek saatli" rastgele cevapların %77'si, "Pratik karar verici" %8. "Uydu mu?" verisi henüz 1 cevap; gerçek dağılım izlenecek.
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):

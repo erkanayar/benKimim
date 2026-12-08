@@ -229,6 +229,28 @@ class OutcomeMatchStrategyTests(SimpleTestCase):
             ],
         )
 
+    def test_percentages_follow_ranking(self):
+        # A: 2 of a possible 4, B: 1 of a possible 1. Per-outcome maxima would show
+        # A 50% under B 100%; the shared denominator shows A 50%, B 25%.
+        snapshot = QuizSnapshot(
+            "outcome_match",
+            (
+                q(
+                    1,
+                    OptionData(11, outcome_weights={1: 2}),
+                    OptionData(12, outcome_weights={1: 4}),
+                ),
+                q(2, OptionData(21, outcome_weights={2: 1}), OptionData(22)),
+            ),
+            (OutcomeData(1, "A", 0), OutcomeData(2, "B", 1)),
+        )
+        result = engine.score(snapshot, {1: 11, 2: 21})
+        self.assertEqual(result.outcome_id, 1)
+        self.assertEqual(
+            result.match_percentages,
+            [{"outcome_id": 1, "percent": 50}, {"outcome_id": 2, "percent": 25}],
+        )
+
     def test_percentages_clamped_and_top_three(self):
         outcomes = tuple(OutcomeData(i, str(i), i) for i in range(1, 6))
         snapshot = QuizSnapshot(

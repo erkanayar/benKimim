@@ -7,7 +7,7 @@ The engine is pure: it takes a ``QuizSnapshot`` (plain data built from the DB by
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass, field
 
-ENGINE_VERSION = 1
+ENGINE_VERSION = 2  # 2: outcome_match percentages share the winner's denominator
 
 
 class ScoringError(Exception):

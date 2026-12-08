@@ -119,9 +119,12 @@ class OutcomeMatchStrategy(BaseStrategy):
             raise ScoringError("quiz has no outcomes")
 
         ranked = sorted(snapshot.outcomes, key=lambda o: (-scores[o.id], *tie_break_key(o)))
+        # One shared denominator (the winner's highest reachable score) keeps the shown
+        # percentages in the same order as the ranking; per-outcome maxima could invert it.
+        winner_id = ranked[0].id
+        best = _max_possible(snapshot, lambda o: o.outcome_weights.get(winner_id, 0))
         matches = []
         for outcome in ranked[:TOP_MATCHES]:
-            best = _max_possible(snapshot, lambda o, oid=outcome.id: o.outcome_weights.get(oid, 0))
             percent = round_half_up(100 * scores[outcome.id] / best) if best > 0 else 0
             matches.append({"outcome_id": outcome.id, "percent": max(0, min(100, percent))})
         return ScoreResult(
