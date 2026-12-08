@@ -275,11 +275,25 @@ class LoginTests(AccountsTestCase):
         )
         self.assertRedirects(response, reverse("accounts:dashboard"))
 
-    def test_logout_is_post_only(self):
+    def test_logout_get_only_confirms(self):
         self.client.force_login(self.user)
-        self.assertEqual(self.client.get(reverse("accounts:logout")).status_code, 405)
+        response = self.client.get(reverse("accounts:logout"))
+        self.assertContains(response, "emin misin")
+        self.assertContains(response, "csrfmiddlewaretoken")
+        self.assertIn("_auth_user_id", self.client.session)
         self.client.post(reverse("accounts:logout"))
         self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_logout_get_when_logged_out_goes_home(self):
+        response = self.client.get(reverse("accounts:logout"))
+        self.assertRedirects(response, reverse("catalog:home"), fetch_redirect_response=False)
+
+    def test_navbar_profile_menu_lists_account_links(self):
+        response = self.client.get(reverse("catalog:home"))
+        self.assertContains(response, "data-nav-menu")
+        for name in ("accounts:history", "accounts:favorites", "accounts:logout"):
+            self.assertContains(response, f'href="{reverse(name)}"')
+        self.assertNotContains(response, "csrfmiddlewaretoken")
 
 
 class PasswordResetTests(AccountsTestCase):

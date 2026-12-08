@@ -1,0 +1,8 @@
+{% extends "accounts/_narrow.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Çıkış yap" %}{% endblock %}
+{% block card %}
+<p>{% translate "Hesabından çıkmak istediğine emin misin?" %}</p>
+<form method="post">{% csrf_token %}<button type="submit" class="btn btn-primary w-full">{% translate "Çıkış yap" %}</button></form>
+{% endblock %}
+{% block after %}<p class="text-links mt-6 text-center"><a href="{% url 'accounts:dashboard' %}">{% translate "Hesabıma dön" %}</a></p>{% endblock %}

@@ -174,7 +174,15 @@ class LoginView(auth_views.LoginView):
 
 @method_decorator(never_cache, name="dispatch")
 class LogoutView(auth_views.LogoutView):
-    """POST only (Django's LogoutView)."""
+    """POST logs out (Django's LogoutView). GET shows a confirm form: the navbar
+    lives on CDN-cached pages, so it can only link here, without a CSRF token."""
+
+    http_method_names = ["get", "head", "post", "options"]
+
+    def get(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return redirect(settings.LOGOUT_REDIRECT_URL)
+        return render(request, "accounts/logout.html", {"meta": _meta(request, _("Çıkış yap"))})
 
 
 @method_decorator(accounts_open, name="dispatch")

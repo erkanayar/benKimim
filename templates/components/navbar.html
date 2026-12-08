@@ -9,7 +9,18 @@
       <li class="hidden sm:block"><a href="{% url 'catalog:quiz_list' %}#kategoriler" class="btn btn-ghost min-h-11 px-3">{% translate "Kategoriler" %}</a></li>
       <li><a href="{% url 'catalog:search' %}" class="btn btn-ghost size-11 p-0 {% if active == 'search' %}bg-brand-100{% endif %}" aria-label="{% translate 'Ara' %}"{% if active == "search" %} aria-current="page"{% endif %}>{% include "components/icon.html" with name="search" only %}</a></li>
       {% comment %}Same link for everyone: public pages are CDN-cached, so no login state here.{% endcomment %}
-      {% if accounts_enabled %}<li><a href="{% url 'accounts:dashboard' %}" class="btn btn-ghost size-11 p-0" aria-label="{% translate 'Hesabım' %}">{% include "components/icon.html" with name="user" only %}</a></li>{% endif %}
+      {% if accounts_enabled %}<li>
+        <details class="group relative" data-nav-menu>
+          <summary class="btn btn-ghost size-11 cursor-pointer list-none p-0 group-open:bg-brand-100 [&::-webkit-details-marker]:hidden" aria-label="{% translate 'Hesabım' %}">{% include "components/icon.html" with name="user" only %}</summary>
+          <ul class="card absolute right-0 top-full z-40 mt-2 flex w-56 flex-col p-2 text-base">
+            <li><a href="{% url 'accounts:dashboard' %}" class="nav-menu-item">{% translate "Hesabım" %}</a></li>
+            <li><a href="{% url 'accounts:history' %}" class="nav-menu-item">{% translate "Sonuçlarım" %}</a></li>
+            <li><a href="{% url 'accounts:favorites' %}" class="nav-menu-item">{% translate "Favorilerim" %}</a></li>
+            <li><a href="{% url 'accounts:dashboard' %}#hesap-ayarlari" class="nav-menu-item">{% translate "Hesap ayarları" %}</a></li>
+            <li class="mt-1 border-t-2 border-ink-900 pt-1"><a href="{% url 'accounts:logout' %}" class="nav-menu-item">{% translate "Çıkış yap" %}</a></li>
+          </ul>
+        </details>
+      </li>{% endif %}
     </ul>
   </nav>
 </header>

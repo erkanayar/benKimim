@@ -104,6 +104,9 @@
   .card {
     @apply rounded-card border-2 border-ink-900 bg-surface shadow-soft;
   }
+  .nav-menu-item {
+    @apply flex min-h-11 items-center rounded-xl px-3 font-bold text-ink-900 hover:bg-brand-100 focus-visible:bg-brand-100;
+  }
   /* Links inside plain-text page bodies (legal pages; added by the urlize filter). */
   .text-links a {
     @apply font-semibold break-words text-brand-700 underline underline-offset-4 hover:text-brand-800;
