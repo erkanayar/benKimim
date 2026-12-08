@@ -110,6 +110,18 @@ class PanelTests(AITestCase):
         self.openai.responses.parse.assert_not_called()
         self.assertFalse(AIResult.objects.exists())
 
+    def test_panel_comes_right_after_the_result_before_explanation_and_sharing(self):
+        attempt = self.complete()
+        html = self.client.get(reverse("quizzes:result", args=[attempt.public_id])).content
+        html = html.decode()
+        hero = html.index(attempt.outcome_snapshot["outcome"]["title"])
+        panel = html.index("data-ai-panel")
+        share = html.index("Sonucunu paylaş")
+        self.assertLess(hero, panel)
+        self.assertLess(panel, share)
+        if "Bu sonuç ne anlatıyor?" in html:
+            self.assertLess(panel, html.index("Bu sonuç ne anlatıyor?"))
+
     def test_panel_hidden_when_disabled_or_quiz_not_enriched(self):
         attempt = self.complete()
         url = reverse("quizzes:result", args=[attempt.public_id])
