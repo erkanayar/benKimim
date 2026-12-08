@@ -6,6 +6,7 @@ Yalnızca sitenin çalışması ve güvenliği için zorunlu çerezler kullanır
 ## Kullandığımız çerezler
 - csrftoken: Formların başka bir site tarafından senin adına gönderilmesini engeller (güvenlik). Test çözme, giriş, üyelik ve hesap sayfaları açıldığında yerleştirilir, yaklaşık 1 yıl saklanır.
 - sessionid: Bir testi bitirdiğinde veya giriş yaptığında yerleştirilir. Sonuç sayfanın yalnızca sana açılmasını, üyeysen oturumunun açık kalmasını ve "Sana özel yorum" için günlük sınırların uygulanmasını sağlar. 14 gün saklanır; çıkış yaptığında silinir.
+- bk_member: Giriş yaptığında yerleştirilir ve yalnızca "1" değerini taşır; kim olduğunu göstermez, hiçbir şeye erişim izni vermez. Sayfanın üst menüsünde giriş yapmışsan hesap bağlantılarını, yapmamışsan giriş ve üyelik bağlantılarını göstermek için kullanılır. Oturumunla aynı süre (14 gün) saklanır; çıkış yaptığında silinir.
 - messages: Bir işlemden sonra (ör. "Bilgilerin kaydedildi") tek seferlik bilgi mesajını göstermek için kısa süreli yerleştirilebilir; mesaj gösterilince silinir.
 Bu çerezler yalnızca benkimim? tarafından okunur ve başka bir siteyle paylaşılmaz.
 

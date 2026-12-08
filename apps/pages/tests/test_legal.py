@@ -24,7 +24,7 @@ class LegalPageTests(TestCase):
                 res = self.client.get(url)
                 self.assertContains(res, f"<title>{page.title} – benkimim?</title>", html=False)
                 self.assertContains(res, "<h1", count=1)
-                day = "8" if kind in ("privacy", "kvkk", "terms") else "7"
+                day = "7" if kind == "contact" else "8"
                 self.assertContains(res, f"Son güncelleme: {day} Aralık 2026")
                 if kind != "cookies":  # every other page names the contact address
                     self.assertContains(res, 'href="mailto:support.erasoft@gmail.com"')
@@ -246,6 +246,20 @@ class LegalPageTests(TestCase):
 
     def _privacy_without_comparison(self):
         return self._privacy_without(self.FEEDBACK, self.COMPARE)
+
+    MEMBER_HINT = "- bk_member: Giriş yaptığında yerleştirilir"
+
+    def test_cookie_policy_lists_every_cookie_the_site_sets(self):
+        cookies = LegalPage.objects.get(kind="cookies").body
+        for name in ("csrftoken", "sessionid", "messages", "bk_member"):
+            self.assertIn(f"- {name}:", cookies)
+
+    def test_member_hint_migration_replaces_only_the_previous_draft(self):
+        cookies = LegalPage.objects.get(kind="cookies").body
+        line = next(line for line in cookies.splitlines() if line.startswith(self.MEMBER_HINT))
+        old = cookies.replace(f"{line}\n", "")
+        self._run("0010_member_hint_cookie", "cookies", old, "privacy")
+        self.assertEqual(str(LegalPage.objects.get(kind="cookies").last_updated), "2026-12-08")
 
     def test_feedback_migration_replaces_only_the_previous_draft(self):
         old = self._privacy_without(self.FEEDBACK)
