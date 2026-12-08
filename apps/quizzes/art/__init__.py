@@ -169,19 +169,104 @@ ART = {
             "balik": m.balik_stars,
         },
     ),
+    # Faz 9, second content round (2026-12-09)
+    "insanlar-seni-ilk-bakista-nasil-goruyor": (
+        m.hand_mirror,
+        {
+            "sicak-ve-samimi": m.mug_heart,
+            "gizemli": m.eye_mask,
+            "kendinden-emin": m.crown,
+            "enerjik-ve-eglenceli": m.firework,
+        },
+    ),
+    "zihinsel-yasin-kac": (
+        m.birthday_cake,
+        {
+            "genc-ruh": m.balloons,
+            "tam-kivaminda": m.yin_yang,
+            "bilge-ruh": m.reading_glasses,
+        },
+    ),
+    "sevgini-nasil-gosteriyorsun": (
+        m.love_letter,
+        {
+            "guzel-sozler": m.speech_heart,
+            "birlikte-zaman": m.tea_glasses,
+            "kucuk-surprizler": m.gift_box,
+            "yardim-eli": m.toolbox,
+            "sicak-dokunus": m.hug,
+        },
+    ),
+    "duygulari-ne-kadar-iyi-okuyorsun": (
+        m.mood_faces,
+        {
+            "duygu-ustasi": m.rainbow,
+            "ic-gozlemci": m.diary,
+            "duygu-radari": m.radar,
+            "akisina-birakan": m.paper_boat,
+        },
+    ),
+    "hangi-is-alani-sana-uyar": (
+        m.briefcase,
+        {
+            "yaratici": m.paintbrush,
+            "insan-odakli": m.life_buoy,
+            "analitik": m.laptop,
+            "girisimci": m.rocket,
+        },
+    ),
+    "parayla-aran-nasil": (
+        m.wallet,
+        {
+            "tutumlu": m.piggy_bank,
+            "ani-yasayan": m.shopping_bag,
+            "planli": m.calculator,
+            "comert": m.coin_heart,
+        },
+    ),
+    "hangi-sehir-sana-gore": (
+        m.map_pin,
+        {
+            "istanbul": m.galata_tower,
+            "izmir": m.palm_tree,
+            "eskisehir": m.tram,
+            "kas": m.sailboat,
+        },
+    ),
+    "ruh-hayvanin-hangisi": (
+        m.paw_print,
+        {
+            "kedi": m.cat_face,
+            "kopek": m.dog_face,
+            "baykus": m.owl,
+            "tilki": m.fox_face,
+        },
+    ),
+    "hangi-renk-seni-anlatiyor": (
+        m.palette,
+        {
+            "kirmizi": m.splash_red,
+            "mavi": m.splash_blue,
+            "sari": m.splash_yellow,
+            "yesil": m.splash_green,
+            "mor": m.splash_violet,
+        },
+    ),
 }
 
 # Orb centers around the cover hero, relative to the image center (1920×1080 pixels).
 ORB_LAYOUTS = {
     3: ((-560, -170), (-470, 230), (540, 30)),
     4: ((-560, -170), (-470, 230), (560, -170), (470, 230)),
+    # Three on the left, two on the right (2026-12-09).
+    5: ((-540, -250), (-780, 20), (-540, 290), (560, -170), (470, 230)),
     # A ring around the hero, clockwise from the top (smaller orbs, see ORB_RADIUS).
     12: tuple(
         (round(640 * math.sin(math.radians(a))), round(-410 * math.cos(math.radians(a))))
         for a in range(0, 360, 30)
     ),
 }
-ORB_RADIUS = {12: 84}  # pixels at 1920 wide; default 125
+ORB_RADIUS = {5: 112, 12: 84}  # pixels at 1920 wide; default 125
 
 
 def _random(*parts: str) -> random.Random:

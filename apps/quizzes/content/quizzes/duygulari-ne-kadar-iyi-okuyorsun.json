@@ -1,0 +1,208 @@
+{
+  "slug": "duygulari-ne-kadar-iyi-okuyorsun",
+  "category": "zihin-ve-aliskanliklar",
+  "title": "Duyguları ne kadar iyi okuyorsun?",
+  "short_description": "Kendi duygularını ne kadar çabuk fark ediyorsun, başkalarının hislerini ne kadar iyi seziyorsun? 8 soruda duygu profilini keşfet.",
+  "description": "Gün içinde modumuz düşer, bir arkadaşımızın sesi farklı gelir, kalabalık bir odada havanın gerildiğini hissederiz. Kimimiz bu işaretleri anında yakalar, kimimiz ancak biri söyleyince fark eder. Duyguları okumanın iki yüzü vardır: kendi içimizde olanı fark edip adını koyabilmek ve çevremizdekilerin ne hissettiğini sezebilmek. Bu test, gündelik durumlara verdiğin cevaplardan bu iki eksende bir duygu profili çıkarır.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; sana en yakın seçeneği işaretlemen yeterli. Sonuçta dört duygu okuma tarzından sana en yakın olanı, iki eksendeki yerini ve diğer tarzlara ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir duygusal zekâ ölçümü değildir ve kimseyi puanlamaz; yalnızca kendini gözlemlemen için eğlenceli bir başlangıç noktasıdır. Duyguları fark etmek, zamanla ve dikkatle gelişen bir alışkanlıktır. Sonucunu yakınlarınla paylaşıp onların seni nasıl gördüğünü sormak da keyifli bir sohbet açabilir.",
+  "strategy": "trait_profile",
+  "result_layout": "profile",
+  "ai_mode": "enrich",
+  "content_type": "self_reflection",
+  "estimated_minutes": 3,
+  "is_featured": false,
+  "seo_title": "Duyguları ne kadar iyi okuyorsun? Duygu farkındalığı testi",
+  "seo_description": "Kendi duygularını ve başkalarının hislerini ne kadar iyi fark ediyorsun? 8 soruluk ücretsiz testle duygu profilini keşfet.",
+  "traits": [
+    {
+      "key": "icgoru",
+      "name": "Kendi duygularını fark etme",
+      "description": "İçinde olanı ne kadar çabuk fark edip adını koyabildiğin."
+    },
+    {
+      "key": "empati",
+      "name": "Başkalarının duygularını okuma",
+      "description": "Çevrendekilerin ne hissettiğini söylemeden ne kadar sezebildiğin."
+    }
+  ],
+  "cover_alt": "Biri gülen biri düşünceli iki yuvarlak yüz ve çevresinde gökkuşağı, günlük, radar ve kâğıt gemi simgeleri",
+  "outcomes": [
+    {
+      "key": "duygu-ustasi",
+      "title": "Duygu ustası",
+      "image_alt": "Mavi, sarı, pembe ve yeşil kuşaklı, iki ucunda beyaz bulutlar olan bir gökkuşağı çizimi",
+      "short_description": "Hem kendi içinde olanı hem de çevrendekilerin hissettiklerini kolayca fark ediyorsun. İnsanlar seninle konuşunca anlaşıldığını hissediyor.",
+      "long_description": "Duyguları iki yönden de okuyabiliyorsun. Canın sıkıldığında nedenini çabucak buluyor, aynı anda bir arkadaşının sesindeki küçük bir değişikliği de fark ediyorsun. Bu yüzden zor konuşmalarda doğru kelimeyi bulmak sana kolay geliyor ve insanlar sana açılmakta rahat ediyor. Bu güçlü bir yetenek; yalnız herkesin duygusunu bu kadar yakından hissetmek zaman zaman seni yorabilir. Kendi enerjini korumak için sınır koymak da duygu ustalığının bir parçası.",
+      "strengths": [
+        "Kendi duygularına kolayca ad koyarsın.",
+        "Söylenmeyeni sezersin.",
+        "Zor konuşmalarda doğru dili bulursun."
+      ],
+      "improvements": [
+        "Başkalarının duygularını fazla üstlenebilirsin.",
+        "Duygusal olarak yorulmanı geç fark edebilirsin."
+      ],
+      "suggestions": [
+        "Yoğun bir günün sonunda kendine sessiz bir yarım saat ayır.",
+        "Bir arkadaşını dinlerken çözüm bulma sorumluluğunu bırakmayı dene."
+      ],
+      "target_profile": {
+        "icgoru": 65,
+        "empati": 70
+      }
+    },
+    {
+      "key": "ic-gozlemci",
+      "title": "İç gözlemci",
+      "image_alt": "Kapağında kalp olan, sayfa ayracı sarkan mor bir günlük defter çizimi",
+      "short_description": "Kendi iç dünyanı çok iyi tanıyorsun. Ne hissettiğini ve nedenini bilmek sana güç veriyor; başkalarının duygularını ise biraz daha geç fark ediyorsun.",
+      "long_description": "Kendi duygularını okumakta ustasın. Modun değiştiğinde fark ediyor, neyin seni üzdüğünü ya da sevindirdiğini kolayca söyleyebiliyorsun. Bu farkındalık sana kararlarında ve ilişkilerinde netlik kazandırıyor. Başkalarının hislerini ise genellikle onlar söylediğinde anlıyorsun; ipuçlarını yakalamak için biraz daha dikkat gerekebiliyor. Kendine gösterdiğin bu ilgiyi çevrene de yönelttiğinde ilişkilerin daha da derinleşir.",
+      "strengths": [
+        "Ne hissettiğini net bir şekilde bilirsin.",
+        "Duygularını sağlıklı bir şekilde ifade edersin.",
+        "İç dünyanla barışıksın."
+      ],
+      "improvements": [
+        "Başkalarının söylemediği duyguları gözden kaçırabilirsin.",
+        "Kendi hâline odaklanırken çevreni unutabilirsin."
+      ],
+      "suggestions": [
+        "Bugün konuştuğun birine \"Sen nasıl hissediyorsun?\" diye sor ve cevabı dinle.",
+        "Bir sohbette karşındakinin ses tonuna ve yüz ifadesine dikkat etmeyi dene."
+      ],
+      "target_profile": {
+        "icgoru": 65,
+        "empati": 15
+      }
+    },
+    {
+      "key": "duygu-radari",
+      "title": "Duygu radarı",
+      "image_alt": "Mavi bir çanaktan yayılan üç kavisli sinyal dalgası olan bir radar anteni çizimi",
+      "short_description": "Bir odaya girdiğin anda havayı hissediyorsun. Başkalarının duygularını çok iyi okuyorsun ama kendi içinde olanı bazen en son sen fark ediyorsun.",
+      "long_description": "Başkalarının duygularını sezmekte çok iyisin. Bir arkadaşının \"İyiyim\" derken iyi olmadığını, iki kişi arasındaki gerginliği ya da birinin dışlanmış hissettiğini hemen fark ediyorsun. Bu duyarlılık seni çok iyi bir dost ve arabulucu yapıyor. Yalnız dikkatin hep dışarıda olunca kendi duygularını ihmal edebiliyorsun; yorgun ya da kırgın olduğunu bazen ancak günler sonra anlıyorsun. Kendine de aynı özeni göstermek, radarının daha uzun süre güçlü kalmasını sağlar.",
+      "strengths": [
+        "Söylenmeyen duyguları hemen sezersin.",
+        "İnsanlara anlaşıldıklarını hissettirirsin.",
+        "Gergin ortamları yumuşatırsın."
+      ],
+      "improvements": [
+        "Kendi duygularını geri plana atabilirsin.",
+        "Başkalarının modundan fazla etkilenebilirsin."
+      ],
+      "suggestions": [
+        "Günde bir kez durup \"Şu an ne hissediyorum?\" diye kendine sor.",
+        "Akşamları gününü üç kelimeyle not al."
+      ],
+      "target_profile": {
+        "icgoru": 15,
+        "empati": 70
+      }
+    },
+    {
+      "key": "akisina-birakan",
+      "title": "Akışına bırakan",
+      "image_alt": "Mavi dalgaların üzerinde yüzen beyaz bir kâğıt gemi çizimi",
+      "short_description": "Duyguları fazla kurcalamıyor, hayatı akışında yaşıyorsun. Bu sana hafiflik veriyor; yalnız bazı duygular fark edilmeyi bekliyor olabilir.",
+      "long_description": "Duygular üzerine uzun uzun düşünmek senin tarzın değil. Canın sıkıldığında başka bir işe geçiyor, gergin ortamlarda kendi işine bakıyor, olayları büyütmeden yoluna devam ediyorsun. Bu yaklaşım seni pek çok dramdan uzak tutuyor ve zor zamanlarda sakin kalmanı sağlıyor. Yalnız bazen fark edilmeyen duygular birikebiliyor ya da bir arkadaşının desteğe ihtiyacı olduğunu kaçırabiliyorsun. Küçük farkındalık alışkanlıkları, bu rahatlığını bozmadan ilişkilerini güçlendirir.",
+      "strengths": [
+        "Olayları büyütmeden yoluna devam edersin.",
+        "Zor anlarda telaşa kapılmazsın.",
+        "Çevrene hafiflik ve rahatlık katarsın."
+      ],
+      "improvements": [
+        "Fark edilmeyen duygular zamanla birikebilir.",
+        "Yakınlarının destek ihtiyacını kaçırabilirsin."
+      ],
+      "suggestions": [
+        "Haftada bir kez sana iyi ve kötü gelen bir anı düşün.",
+        "Yakın bir arkadaşına ara sıra \"Gerçekten nasılsın?\" diye sor."
+      ],
+      "target_profile": {
+        "icgoru": 15,
+        "empati": 15
+      }
+    }
+  ],
+  "questions": [
+    {
+      "text": "Gün içinde bir anda modun düştü. Ne olur?",
+      "options": [
+        ["Durup bunun nereden geldiğini düşünürüm", {"icgoru": 2}],
+        ["Çoğu zaman fark etmem, biri sorunca anlarım", {"icgoru": -1}],
+        ["Birine anlatınca neyin canımı sıktığını çözerim", {"icgoru": 1, "empati": 1}],
+        ["Hemen başka bir işe geçer, üzerinde durmam", {"icgoru": -1, "empati": -1}],
+        ["Yürüyüşe çıkar ya da yazarak kafamı toparlarım", {"icgoru": 1}]
+      ]
+    },
+    {
+      "text": "Bir arkadaşın \"İyiyim\" dedi ama sesi farklı geliyor. Ne yaparsın?",
+      "options": [
+        ["Hemen anlarım ve nazikçe üstelerim", {"empati": 2}],
+        ["\"İyiyim\" dediyse iyidir, üstelemem", {"empati": -1}],
+        ["Fark ederim ama anlatmak isterse dinlerim", {"empati": 1}],
+        ["\"Ben de bugün pek iyi değilim\" deyip kendi hâlimi anlatırım", {"icgoru": 1, "empati": -1}],
+        ["Biraz sonra mesaj atıp hâlini sorarım", {"empati": 1, "icgoru": 1}]
+      ]
+    },
+    {
+      "text": "Bir film seni ağlattığında ne olur?",
+      "options": [
+        ["Hangi sahnenin bana neden dokunduğunu bilirim", {"icgoru": 2}],
+        ["Karakterin hissettiklerini içimde yaşarım", {"empati": 2}],
+        ["Pek ağlamam, filmler beni çok etkilemez", {"icgoru": -1, "empati": -1}],
+        ["Ağlarım ama nedenini pek düşünmem", {"icgoru": -1, "empati": 1}],
+        ["Yanımdakinin de etkilenip etkilenmediğine bakarım", {"empati": 1}]
+      ]
+    },
+    {
+      "text": "Kalabalık bir ortama girdiğinde ilk neyi fark edersin?",
+      "options": [
+        ["Kimin keyifli, kimin gergin olduğunu", {"empati": 2}],
+        ["Kendi enerjimin nasıl değiştiğini", {"icgoru": 2}],
+        ["Müziği, yemeği ve mekânı; insanların hâline pek bakmam", {"empati": -1}],
+        ["Hem ortamın havasını hem kendi hâlimi", {"icgoru": 1, "empati": 1}],
+        ["Tanıdık birini bulup ona yönelirim, gerisine dikkat etmem", {"icgoru": -1}]
+      ]
+    },
+    {
+      "text": "Sinirlendiğinde genelde ne olur?",
+      "options": [
+        ["Sinirlendiğimi, patlamadan önce fark ederim", {"icgoru": 2}],
+        ["Ancak patladıktan sonra anlarım", {"icgoru": -1}],
+        ["Karşımdakinin neden gerildiğini düşünmeye başlarım", {"empati": 2}],
+        ["Biraz susar, sakinleşince konuşurum", {"icgoru": 1}],
+        ["Kimseye belli etmem, geçmesini beklerim", {}]
+      ]
+    },
+    {
+      "text": "Kötü bir gün geçirirken bir arkadaşın sana sevinçli bir haber verdi. Ne olur?",
+      "options": [
+        ["Kendi hâlimi bir kenara koyup onunla gerçekten sevinirim", {"empati": 2}],
+        ["Sevinirim ama içimdeki burukluğun da farkındayım", {"icgoru": 1, "empati": 1}],
+        ["Tebrik eder, konuyu kısa keserim", {"empati": -1}],
+        ["Ona önce kendi kötü günümü anlatırım", {"empati": -1, "icgoru": 1}],
+        ["Onun haberiyle benim de keyfim yerine gelir", {"empati": 1}]
+      ]
+    },
+    {
+      "text": "Biri sana \"Şu an ne hissediyorsun?\" diye sorsa ne dersin?",
+      "options": [
+        ["Birkaç kelimeyle net bir şekilde anlatırım", {"icgoru": 2}],
+        ["\"Bilmem, normal\" derim", {"icgoru": -1}],
+        ["Önce neden sorduğunu merak ederim, bir şey mi fark etti?", {"empati": 1}],
+        ["Biraz düşünür, anlatmaya çalışırım", {"icgoru": 1}],
+        ["Konuyu ona çeviririm: \"Asıl sen nasılsın?\"", {"empati": 1}]
+      ]
+    },
+    {
+      "text": "İki arkadaşının arasında gerginlik var. Sen ne fark edersin?",
+      "options": [
+        ["Kimsenin dile getirmediği kırgınlığı ilk ben görürüm", {"empati": 2}],
+        ["Ortam gerildikçe benim de canımın sıkıldığını", {"icgoru": 1}],
+        ["Biri söyleyene kadar pek fark etmem", {"empati": -1}],
+        ["İkisinin de neden haklı hissettiğini anlarım", {"empati": 1, "icgoru": 1}],
+        ["Fark etsem de karışmam, havanın kendiliğinden düzelmesini beklerim", {}]
+      ]
+    }
+  ]
+}

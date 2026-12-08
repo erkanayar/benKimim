@@ -1,0 +1,200 @@
+{
+  "slug": "hangi-renk-seni-anlatiyor",
+  "category": "eglence",
+  "title": "Hangi renk seni anlatıyor?",
+  "short_description": "Tutkulu kırmızı mı, sakin mavi mi, neşeli sarı mı, huzurlu yeşil mi, sıra dışı mor mu? Enerjine en çok uyan rengi bul. 8 soru.",
+  "description": "Renkler gündelik hayatımızda sandığımızdan çok daha fazla yer tutar: giydiğimiz kıyafetlerde, odamızın duvarında, telefonumuzun kılıfında. Kimimiz kırmızının enerjisini, kimimiz mavinin sakinliğini, kimimiz yeşilin huzurunu ya da morun gizemini kendine yakın bulur. Renklere yüklediğimiz bu anlamlar, kendimizi anlatmanın eğlenceli bir yoludur. Bu test, ruh hâline, alışkanlıklarına ve tercihlerine bakarak seni en iyi anlatan rengi tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta beş renkten sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; renklerle kişilik arasında bir bağ kurduğunu ya da kişiliğini ölçtüğünü iddia etmez. Sonuçlar, renklere gündelik hayatta yakıştırdığımız anlamlardan ilham alır. Sonucunu arkadaşlarınla paylaş, belki arkadaş grubunuzun renk paleti ortaya çıkar.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "enrich",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Hangi renk seni anlatıyor? Eğlenceli renk testi",
+  "seo_description": "Kırmızı, mavi, sarı, yeşil ya da mor? 8 soruluk eğlenceli testle seni en iyi anlatan rengi bul, sonucunu arkadaşlarınla paylaş.",
+  "cover_alt": "Üzerinde beş renkli boya lekesi olan ahşap bir ressam paleti ve çevresinde kırmızı, mavi, sarı, yeşil ve mor boya lekeleri",
+  "outcomes": [
+    {
+      "key": "kirmizi",
+      "title": "Kırmızı",
+      "image_alt": "Kenarlarından damlalar sıçrayan, parlak kırmızı bir boya lekesi çizimi",
+      "short_description": "Tutkulu, cesur ve enerjik. Girdiğin her işe tüm kalbinle dalıyor, istediğin bir şey için sonuna kadar gidiyorsun.",
+      "long_description": "Seni anlatan renk kırmızı. İçinde hiç sönmeyen bir ateş var; bir şeye inandığında tüm enerjinle ona sarılıyorsun. Cesaretin ve kararlılığın sayesinde başkalarının tereddüt ettiği yerde ilk adımı sen atıyorsun. Duygularını saklamıyorsun; sevincin de öfken de hemen belli oluyor. Bu tutku hayatına renk katıyor ve çevrendekileri harekete geçiriyor. Yalnız bu yoğunluk bazen seni de çevreni de yorabilir; arada bir yavaşlamak enerjini daha uzun süre korur.",
+      "strengths": [
+        "Cesur ve kararlısın.",
+        "Tutkunla çevrendekileri harekete geçirirsin.",
+        "Duygularını açıkça yaşarsın."
+      ],
+      "improvements": [
+        "Sabırsız davranabilirsin.",
+        "Yoğun duyguların bazen kararlarını etkileyebilir."
+      ],
+      "suggestions": [
+        "Önemli bir karar öncesi kısa bir yürüyüşle kafanı soğut.",
+        "Enerjini harcayabileceğin düzenli bir spor ya da hareket alışkanlığı edin."
+      ]
+    },
+    {
+      "key": "mavi",
+      "title": "Mavi",
+      "image_alt": "Dalgalı kenarlı ve yanında küçük damlacıkları olan koyu mavi bir boya lekesi çizimi",
+      "short_description": "Sakin, güvenilir ve derin. İnsanlar zor anlarında sana yöneliyor çünkü fırtınanın ortasında bile dingin kalmayı biliyorsun.",
+      "long_description": "Seni anlatan renk mavi. Bir deniz gibi sakin ama derinsin. Kararlarını telaşsız veriyor, sözünü tutuyor ve çevrendekilere güven veriyorsun. Kalabalık ve gürültü yerine sessiz bir sabahı, derin bir sohbeti ya da sahilde uzun bir yürüyüşü tercih ediyorsun. Arkadaşların zor bir anlarında ilk seni arıyor çünkü onları sakinleştirmeyi biliyorsun. Yalnız bu sakinlik bazen duygularını içinde tutmana yol açabilir; hissettiklerini paylaşmak seni daha da hafifletir.",
+      "strengths": [
+        "Zor anlarda sakin kalırsın.",
+        "Güvenilir ve tutarlısın.",
+        "İyi bir dinleyicisin."
+      ],
+      "improvements": [
+        "Duygularını içinde tutabilirsin.",
+        "Değişime karşı temkinli davranabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir duygunu yakın bir arkadaşınla paylaş.",
+        "Rutinine küçük bir yenilik ekle: yeni bir rota, yeni bir tat."
+      ]
+    },
+    {
+      "key": "sari",
+      "title": "Sarı",
+      "image_alt": "Etrafına küçük ışık çizgileri saçan, parlak sarı bir boya lekesi çizimi",
+      "short_description": "Neşeli, iyimser ve güneş gibi. Girdiğin ortamı aydınlatıyor, en kötü günde bile gülümsemek için bir sebep buluyorsun.",
+      "long_description": "Seni anlatan renk sarı. Bir güneş gibi çevrene ışık saçıyorsun. İyimserliğin bulaşıcı; arkadaşların moralleri bozuk olduğunda seninle konuşunca kendilerini daha iyi hissediyor. Merakın, esprilerin ve enerjin sayesinde sıradan bir günü bile keyifli bir anıya çeviriyorsun. Yeni insanlarla tanışmak ve yeni şeyler denemek sana heyecan veriyor. Yalnız her zaman güler yüzlü olmaya çalışmak bazen yorucu olabilir; üzgün olduğunda bunu göstermek de çok doğal.",
+      "strengths": [
+        "İyimser ve neşelisin.",
+        "Çevrendekilerin moralini yükseltirsin.",
+        "Yeniliklere açık ve meraklısın."
+      ],
+      "improvements": [
+        "Üzüntünü gizlemeye çalışabilirsin.",
+        "Dikkatin çabuk dağılabilir."
+      ],
+      "suggestions": [
+        "Kötü bir gününde bunu bir arkadaşınla paylaşmaktan çekinme.",
+        "Başladığın işleri takip etmek için küçük bir liste tut."
+      ]
+    },
+    {
+      "key": "yesil",
+      "title": "Yeşil",
+      "image_alt": "Tepesinden iki küçük yaprak filizlenen, yuvarlak yeşil bir boya lekesi çizimi",
+      "short_description": "Dengeli, huzurlu ve doğal. Herkesi uzlaştırmayı, büyümeyi ve doğanın ritmine uygun yaşamayı seviyorsun.",
+      "long_description": "Seni anlatan renk yeşil. Doğa gibi dengeli ve huzur verici birisin. Gergin bir ortamda herkesi uzlaştıran, tartışmalarda orta yolu bulan kişi genellikle sen oluyorsun. Bir ağacın gölgesi, yağmurdan sonraki serinlik ya da ormanda bir yürüyüş seni yeniliyor. Hem kendinin hem de çevrendekilerin büyümesine önem veriyorsun. Yalnız herkesi memnun etmeye çalışırken kendi isteklerini geri plana atabilirsin; bazen kendi tarafını seçmek de dengenin bir parçası.",
+      "strengths": [
+        "Dengeli ve uzlaştırıcısın.",
+        "Çevrene huzur verirsin.",
+        "Sabırlı ve büyümeye açıksın."
+      ],
+      "improvements": [
+        "Kendi isteklerini geri planda bırakabilirsin.",
+        "Çatışmalardan fazla kaçınabilirsin."
+      ],
+      "suggestions": [
+        "Bir konuda kendi fikrini açıkça söylemeyi dene.",
+        "Haftada en az bir kez doğada vakit geçir."
+      ]
+    },
+    {
+      "key": "mor",
+      "title": "Mor",
+      "image_alt": "Ortasında küçük bir yıldız parlayan, dalgalı kenarlı mor bir boya lekesi çizimi",
+      "short_description": "Yaratıcı, sıra dışı ve biraz gizemli. Dünyaya başkalarının görmediği bir açıdan bakıyor, hayal gücünle fark yaratıyorsun.",
+      "long_description": "Seni anlatan renk mor. Hayal gücün geniş, bakış açın sıra dışı. Herkesin aynı yoldan gittiği yerde sen bambaşka bir yol görüyorsun. Sanat, müzik, az bilinen hikâyeler ve farklı kültürler ilgini çekiyor. İnsanlar seni biraz gizemli buluyor ama tanıdıkça ne kadar derin ve ilham verici olduğunu fark ediyorlar. Yalnız hayallerin bazen gerçeklerin önüne geçebilir; fikirlerini küçük ve somut adımlara dönüştürmek, onları hayata geçirmeni kolaylaştırır.",
+      "strengths": [
+        "Yaratıcı ve hayal gücü geniş birisin.",
+        "Farklı bakış açıları getirirsin.",
+        "İlham veren bir yanın var."
+      ],
+      "improvements": [
+        "Hayallerinde fazla kaybolabilirsin.",
+        "Anlaşılmadığını hissedebilirsin."
+      ],
+      "suggestions": [
+        "Bir fikrini bu hafta küçük bir adımla hayata geçir.",
+        "Seni anlayan insanlarla düzenli olarak fikir alışverişi yap."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Sabahları enerjin nasıldır?",
+      "options": [
+        ["Gözümü açar açmaz harekete geçerim", {"kirmizi": 2}],
+        ["Sessizce kahvemi içerek güne başlarım", {"mavi": 2}],
+        ["Şarkı söyleyerek uyanırım", {"sari": 2}],
+        ["Pencereyi açıp derin bir nefes alırım", {"yesil": 3}],
+        ["Gördüğüm rüyayı düşünerek, yavaş yavaş kalkarım", {"mor": 2}]
+      ]
+    },
+    {
+      "text": "Arkadaşların seni nasıl anlatır?",
+      "options": [
+        ["Tutkulu", {"kirmizi": 2}],
+        ["Güvenilir", {"mavi": 2}],
+        ["Neşeli", {"sari": 2}],
+        ["Huzurlu", {"yesil": 2}],
+        ["Sıra dışı", {"mor": 3}]
+      ]
+    },
+    {
+      "text": "Bir tatil seçmen gerekse hangisini seçersin?",
+      "options": [
+        ["Adrenalin dolu bir macera", {"kirmizi": 2}],
+        ["Sessiz bir sahil", {"mavi": 3}],
+        ["Festival ve konserler", {"sari": 2}],
+        ["Ormanda bir dağ evi", {"yesil": 2}],
+        ["Sanat dolu, eski bir şehir", {"mor": 2}]
+      ]
+    },
+    {
+      "text": "Bir sorunla karşılaştığında ne yaparsın?",
+      "options": [
+        ["Hemen üstüne giderim", {"kirmizi": 2}],
+        ["Mantıklı ve sakin düşünürüm", {"mavi": 2}],
+        ["İyi tarafından bakarım", {"sari": 3}],
+        ["Herkes için dengeli bir yol ararım", {"yesil": 2}],
+        ["Soruna bambaşka bir açıdan bakarım", {"mor": 2}]
+      ]
+    },
+    {
+      "text": "Hangi müzik seni anlatır?",
+      "options": [
+        ["Ritmi yüksek, enerjik şarkılar", {"kirmizi": 3}],
+        ["Sakin, akustik ezgiler", {"mavi": 2}],
+        ["Dans ettiren pop şarkılar", {"sari": 2}],
+        ["Doğa sesleri ve hafif melodiler", {"yesil": 2}],
+        ["Az bilinen, farklı tarzlar", {"mor": 2}]
+      ]
+    },
+    {
+      "text": "Günün en sevdiğin zamanı hangisi?",
+      "options": [
+        ["Gün ortasının en hareketli saatleri", {"kirmizi": 2}],
+        ["Sabahın ilk, sessiz saatleri", {"mavi": 2}],
+        ["Güneşli bir öğleden sonra", {"sari": 2}],
+        ["Yağmurdan sonraki serinlik", {"yesil": 3}],
+        ["Alacakaranlık, gün ile gecenin arası", {"mor": 2}]
+      ]
+    },
+    {
+      "text": "Bir grupta genelde hangi roldesin?",
+      "options": [
+        ["Yönü belirleyen", {"kirmizi": 2}],
+        ["Ortamı sakinleştiren", {"mavi": 2}],
+        ["Herkesi güldüren", {"sari": 2}],
+        ["Herkesi uzlaştıran", {"yesil": 2}],
+        ["Sıra dışı fikirler getiren", {"mor": 3}]
+      ]
+    },
+    {
+      "text": "Bir süper güç seçebilseydin hangisi olurdu?",
+      "options": [
+        ["Durdurulamaz bir güç", {"kirmizi": 2}],
+        ["Zamanı durdurabilmek", {"mavi": 2}],
+        ["Etrafa ışık saçabilmek", {"sari": 3}],
+        ["Bitkilerle konuşabilmek", {"yesil": 2}],
+        ["Hayal ettiğini gerçeğe dönüştürebilmek", {"mor": 2}]
+      ]
+    }
+  ]
+}

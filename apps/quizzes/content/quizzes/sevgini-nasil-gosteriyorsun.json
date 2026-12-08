@@ -1,0 +1,200 @@
+{
+  "slug": "sevgini-nasil-gosteriyorsun",
+  "category": "iliskiler-ve-iletisim",
+  "title": "Sevgini nasıl gösteriyorsun?",
+  "short_description": "Güzel sözler mi, birlikte geçen zaman mı, küçük sürprizler mi, yardım eli mi, sıcak bir sarılma mı? Sevgi dilini keşfet. 8 soru.",
+  "description": "Hepimiz sevdiklerimize değer veririz ama bunu gösterme biçimimiz birbirinden çok farklıdır. Kimimiz içten bir mesajla, kimimiz telefonu kenara bırakıp saatlerce sohbet ederek, kimimiz özenle seçilmiş küçük bir hediyeyle, kimimiz bir işi üstlenerek, kimimiz de sımsıkı bir sarılmayla sevgisini anlatır. Aynı şekilde, kendimizi sevilmiş hissetmemiz için de farklı şeylere ihtiyaç duyarız. Bu test, ilişkilerde ve dostluklarda sevgini en çok hangi yolla gösterdiğini ve hangi jestlerin sana en çok dokunduğunu keşfetmeni sağlar.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta beş sevgi dilinden sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test kendini tanıma ve eğlence amaçlıdır; ilişkini ya da kimseyi değerlendirmez. Çoğu insan sevgisini birkaç farklı yolla gösterir. Sonucunu sevdiklerinle paylaşmak, birbirinizin sevgi dilini konuşmanın keyifli bir başlangıcı olabilir.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "enrich",
+  "content_type": "self_reflection",
+  "estimated_minutes": 3,
+  "is_featured": false,
+  "seo_title": "Sevgini nasıl gösteriyorsun? Sevgi dili testi",
+  "seo_description": "Sözler, zaman, sürprizler, yardım ya da dokunuş: 8 soruluk ücretsiz testle sevgi dilini keşfet, sevdiklerinle karşılaştır.",
+  "cover_alt": "Kalp mühürlü pembe bir mektup zarfı ve çevresinde konuşma balonu, çay bardakları, hediye kutusu, alet çantası ve sarılan iki kişi simgeleri",
+  "outcomes": [
+    {
+      "key": "guzel-sozler",
+      "title": "Güzel sözler",
+      "image_alt": "İçinde pembe bir kalp olan beyaz bir konuşma balonu çizimi",
+      "short_description": "Sevgin kelimelerinde saklı. İçten bir \"İyi ki varsın\", senin için en değerli hediye; sen de sevdiklerine bunu söylemekten hiç çekinmiyorsun.",
+      "long_description": "Senin sevgi dilin sözler. Sevdiklerine ne kadar değerli olduklarını söylemek, onları övmek, uzun mesajlar ya da kartlar yazmak sana doğal geliyor. Aynı şekilde, emeğinin fark edilip dile getirilmesi de seni derinden mutlu ediyor. Bir teşekkür, bir takdir cümlesi gününü güzelleştirmeye yetiyor. Bu yüzden kırıcı sözler sende başkalarından daha derin iz bırakabilir. Sevgini sözle anlatmayan insanların da onu başka yollarla gösterdiğini hatırlamak, ilişkilerini kolaylaştırır.",
+      "strengths": [
+        "Duygularını açıkça ifade edersin.",
+        "Sevdiklerine kendilerini değerli hissettirirsin.",
+        "Takdir etmeyi ve teşekkür etmeyi bilirsin."
+      ],
+      "improvements": [
+        "Kırıcı sözler seni uzun süre etkileyebilir.",
+        "Sevgisini sözle göstermeyenleri yanlış anlayabilirsin."
+      ],
+      "suggestions": [
+        "Sevdiğin birine bu hafta sebepsiz bir takdir mesajı gönder.",
+        "Sözle değil davranışla gösterilen sevgiyi de not etmeye çalış."
+      ]
+    },
+    {
+      "key": "birlikte-zaman",
+      "title": "Birlikte geçen zaman",
+      "image_alt": "Tabakları üzerinde duran, buharı tüten iki ince belli çay bardağı çizimi",
+      "short_description": "Senin için sevgi, telefonların kenara bırakıldığı, sadece birbirinize odaklandığınız anlarda. Birlikte geçen zaman en güzel hediye.",
+      "long_description": "Senin sevgi dilin birlikte geçen kaliteli zaman. Sevdiklerinle uzun sohbetler, birlikte yürüyüşler, aynı masada geçirilen saatler sana en çok iyi gelen şeyler. Sen de sevgini, sevdiğin kişiye zamanını ve tüm dikkatini vererek gösteriyorsun. Bu yüzden birlikteyken telefona bakılması ya da sık sık ertelenen buluşmalar seni üzebilir. Yoğun dönemlerde kısa ama dikkatli bir sohbetin de sevgi olduğunu hatırlamak, beklentilerini dengeler.",
+      "strengths": [
+        "Sevdiklerine gerçekten dikkatini verirsin.",
+        "Birlikte güzel anılar biriktirirsin.",
+        "İyi bir dinleyicisin."
+      ],
+      "improvements": [
+        "Ertelenen buluşmaları kişisel algılayabilirsin.",
+        "Yoğun dönemlerde kendini ihmal edilmiş hissedebilirsin."
+      ],
+      "suggestions": [
+        "Sevdiğin biriyle haftada bir telefonsuz bir saat planla.",
+        "Yoğun günlerde kısa bir sesli mesajın da yakınlık kurduğunu unutma."
+      ]
+    },
+    {
+      "key": "kucuk-surprizler",
+      "title": "Küçük sürprizler",
+      "image_alt": "Üstünde büyük bir fiyonk olan, puantiyeli pembe bir hediye kutusu çizimi",
+      "short_description": "Sevgini \"Seni düşündüm\" diyen küçük jestlerle gösteriyorsun. Önemli olan hediyenin değeri değil, arkasındaki düşünce.",
+      "long_description": "Senin sevgi dilin anlamlı küçük sürprizler. Bir vitrinde sevdiğin birinin seveceği bir şey görünce hemen alıyor, yolculuktan dönerken küçük bir hatıra getiriyor, özel günleri hiç unutmuyorsun. Senin için bu jestler \"Seni düşündüm\" demenin en güzel yolu. Aynı şekilde, biri seni düşünerek bir şey seçtiğinde kendini çok değerli hissediyorsun. Yalnız herkesin özel günleri senin kadar hatırlamadığını bilmek, kırgınlıkların önüne geçer.",
+      "strengths": [
+        "Sevdiklerinin zevklerini çok iyi bilirsin.",
+        "Özel günleri unutmazsın.",
+        "Küçük jestlerle büyük mutluluk yaratırsın."
+      ],
+      "improvements": [
+        "Unutulan özel günler seni fazlasıyla kırabilir.",
+        "Sevgiyi jestlerle ölçmeye başlayabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay bir arkadaşına sebepsiz, küçük bir not ya da hediye bırak.",
+        "Özel günlerini sevdiklerine nazikçe hatırlatmaktan çekinme."
+      ]
+    },
+    {
+      "key": "yardim-eli",
+      "title": "Yardım eli",
+      "image_alt": "İçinden bir tornavida ve bir anahtar görünen kırmızı bir alet çantası çizimi",
+      "short_description": "Sevgin davranışlarında görünüyor. Sevdiğin birinin yükünü hafifletmek, onun için bir işi üstlenmek senin \"Seni seviyorum\" deme şeklin.",
+      "long_description": "Senin sevgi dilin yardım etmek. Bir arkadaşın taşınırken ilk sen geliyor, yorgun birinin işini sessizce hallediyor, ihtiyaç olmadan önce ihtiyacı görüyorsun. Senin için sevgi, sözden çok davranışla gösterilir. Aynı şekilde, sen yorulduğunda biri bir işini üstlendiğinde kendini gerçekten sevilmiş hissediyorsun. Yalnız herkesin yükünü taşımaya çalışmak seni yorabilir; zaman zaman yardım istemek de sevginin bir parçası.",
+      "strengths": [
+        "İhtiyaçları söylenmeden fark edersin.",
+        "Zor anlarda en güvenilir kişisin.",
+        "Sevgini somut davranışlarla gösterirsin."
+      ],
+      "improvements": [
+        "Başkalarının yükünü taşırken kendini ihmal edebilirsin.",
+        "Yardım istemekte zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta küçük bir iş için sen de birinden yardım iste.",
+        "Yardım etmeden önce karşındakine neye ihtiyacı olduğunu sor."
+      ]
+    },
+    {
+      "key": "sicak-dokunus",
+      "title": "Sıcak dokunuş",
+      "image_alt": "Birbirine sarılan iki yuvarlak kafalı figür ve üstlerinde küçük bir kalp çizimi",
+      "short_description": "Senin için bir sarılma, bin kelimeden fazlasını anlatıyor. Sevgini yakınlıkla, sıcaklıkla ve bir omza dokunarak gösteriyorsun.",
+      "long_description": "Senin sevgi dilin fiziksel yakınlık ve sıcaklık. Sevdiklerine sarılmak, zor bir anda birinin elini tutmak, yanına oturup omzuna dokunmak sana doğal geliyor. Bu küçük dokunuşlar sana güven ve huzur veriyor; uzun bir ayrılıktan sonraki ilk sarılma senin için her şeyi anlatıyor. Yalnız herkes yakınlığı aynı şekilde sevmez; sevdiklerinin sınırlarını sormak ve onların dilini de tanımak, bağlarını güçlendirir.",
+      "strengths": [
+        "Sevgini sıcak ve doğal bir şekilde gösterirsin.",
+        "Zor anlarda insanlara güven verirsin.",
+        "Sözlere gerek kalmadan yakınlık kurarsın."
+      ],
+      "improvements": [
+        "Mesafeli davranışları soğukluk olarak algılayabilirsin.",
+        "Uzak ilişkilerde kendini yalnız hissedebilirsin."
+      ],
+      "suggestions": [
+        "Yakınlığı sevmeyen biriyle sevgini sözle ya da zamanla göstermeyi dene.",
+        "Uzaktaki sevdiklerinle görüntülü konuşmaları ritüel hâline getir."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Sevdiğin birinin doğum günü. İçinden ilk ne yapmak gelir?",
+      "options": [
+        ["Uzun, içten bir mesaj ya da kart yazmak", {"guzel-sozler": 2}],
+        ["Bütün günü onunla geçirmek", {"birlikte-zaman": 2}],
+        ["Aylardır istediği şeyi bulup almak", {"kucuk-surprizler": 2}],
+        ["Günün tüm hazırlığını üstlenmek", {"yardim-eli": 2}],
+        ["Sımsıkı, uzun uzun sarılmak", {"sicak-dokunus": 3}]
+      ]
+    },
+    {
+      "text": "Kendini en çok sevilmiş hissettiğin an hangisi?",
+      "options": [
+        ["Biri benimle gurur duyduğunu söylediğinde", {"guzel-sozler": 2}],
+        ["Telefonlar bir kenara bırakılıp sadece sohbet ettiğimizde", {"birlikte-zaman": 2}],
+        ["Beklemediğim bir anda küçük bir hediye geldiğinde", {"kucuk-surprizler": 2}],
+        ["Ben yorgunken biri işimi hallettiğinde", {"yardim-eli": 3}],
+        ["Zor bir günde biri elimi tuttuğunda", {"sicak-dokunus": 2}]
+      ]
+    },
+    {
+      "text": "Bir arkadaşın zor bir dönemden geçiyor. Ne yaparsın?",
+      "options": [
+        ["Ona ne kadar değerli olduğunu yazarım", {"guzel-sozler": 2}],
+        ["Yanına gider, saatlerce dinlerim", {"birlikte-zaman": 2}],
+        ["Sevdiği tatlıyı alıp kapısına bırakırım", {"kucuk-surprizler": 3}],
+        ["Alışveriş, yemek, ne gerekiyorsa hallederim", {"yardim-eli": 2}],
+        ["Gidip sarılırım, söze gerek yok", {"sicak-dokunus": 2}]
+      ]
+    },
+    {
+      "text": "Seni en çok ne kırar?",
+      "options": [
+        ["Emeğimin hiç dile getirilmemesi", {"guzel-sozler": 2}],
+        ["Birlikteyken sürekli telefona bakılması", {"birlikte-zaman": 3}],
+        ["Özel günlerin unutulması", {"kucuk-surprizler": 2}],
+        ["Yardım istediğimde yalnız bırakılmak", {"yardim-eli": 2}],
+        ["Soğuk ve mesafeli davranılması", {"sicak-dokunus": 2}]
+      ]
+    },
+    {
+      "text": "Hangi hafta sonu sürprizi seni en çok mutlu eder?",
+      "options": [
+        ["Sabah yastığımın yanında bulduğum bir not", {"guzel-sozler": 3}],
+        ["Birlikte geçirilecek plansız bir gün", {"birlikte-zaman": 2}],
+        ["Küçük bir kutuda anlamlı bir hediye", {"kucuk-surprizler": 2}],
+        ["Ben uyurken hazırlanmış bir kahvaltı", {"yardim-eli": 2}],
+        ["Battaniye altında sarılarak izlenen bir film", {"sicak-dokunus": 2}]
+      ]
+    },
+    {
+      "text": "Bir dostlukta ya da ilişkide en çok neye önem verirsin?",
+      "options": [
+        ["Takdir edildiğimi duymaya", {"guzel-sozler": 2}],
+        ["Birlikte anılar biriktirmeye", {"birlikte-zaman": 2}],
+        ["Düşünüldüğümü gösteren jestlere", {"kucuk-surprizler": 2}],
+        ["Zor anda yanımda olunmasına", {"yardim-eli": 2}],
+        ["Yakınlığa ve sıcaklığa", {"sicak-dokunus": 3}]
+      ]
+    },
+    {
+      "text": "Uzaktaki birini özlediğinde ne yaparsın?",
+      "options": [
+        ["Uzun bir sesli mesaj ya da mektup gönderirim", {"guzel-sozler": 2}],
+        ["Görüntülü arayıp saatlerce konuşurum", {"birlikte-zaman": 2}],
+        ["Kargoyla küçük bir paket gönderirim", {"kucuk-surprizler": 2}],
+        ["Bir ihtiyacı var mı diye sorar, hallederim", {"yardim-eli": 3}],
+        ["Kavuşup sarılacağımız günü sayarım", {"sicak-dokunus": 2}]
+      ]
+    },
+    {
+      "text": "Biri sana teşekkür etmek istese en çok hangisi seni mutlu eder?",
+      "options": [
+        ["İçten bir \"İyi ki varsın\"", {"guzel-sozler": 2}],
+        ["Birlikte içilecek bir kahve", {"birlikte-zaman": 2}],
+        ["Küçük ama özenle seçilmiş bir hediye", {"kucuk-surprizler": 3}],
+        ["Benim için bir işi üstlenmesi", {"yardim-eli": 2}],
+        ["Kocaman bir sarılma", {"sicak-dokunus": 2}]
+      ]
+    }
+  ]
+}

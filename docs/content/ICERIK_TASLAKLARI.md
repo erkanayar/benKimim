@@ -1949,3 +1949,25 @@ Aynı yöntemle üretildi (`manage.py build_content_images --quiz <slug>`); tak�
 | Oğlak | Mor gökyüzünde üçgene benzeyen bir yıldız dizisiyle Oğlak takımyıldızı çizimi |
 | Kova | Mor gökyüzünde zikzak çizen dalgaları andıran yıldızlarla Kova takımyıldızı çizimi |
 | Balık | Mor gökyüzünde bir V çizgisiyle birbirine bağlanan iki yıldız kümesiyle Balık takımyıldızı çizimi |
+
+---
+
+# Faz 9 ikinci içerik turu: 9 test (2026-12-09)
+
+> Kullanıcı isteği: "insanların en çok kendisini merak ettiği konularda 9 test". Tam metinler (açıklama, sorular, sonuçlar, alt metinler) yalnızca `apps/quizzes/content/quizzes/<slug>.json` içinde; bu bölüm özet ve gerekçe. Hepsi 8 soru, 5 şık, AI yorumu isteğe bağlı (`enrich`).
+
+| # | Test | Kategori | Strateji | Sonuçlar | Neden ilgi çeker |
+|---|---|---|---|---|---|
+| 17 | İnsanlar seni ilk bakışta nasıl görüyor? | Kişilik | Eşleştirme | Sıcak ve samimi, Gizemli ve sakin, Kendinden emin, Enerjik ve eğlenceli | Dışarıdan nasıl göründüğümüz en sık merak edilen konu |
+| 18 | Zihinsel yaşın kaç? | Eğlence | Klasik puan (0–16) | Genç ruh (0–6), Tam kıvamında (7–9), Bilge ruh (10–16) | Paylaşılan, karşılaştırılan klasik |
+| 19 | Sevgini nasıl gösteriyorsun? | İlişkiler | Eşleştirme (5 sonuç) | Güzel sözler, Birlikte geçen zaman, Küçük sürprizler, Yardım eli, Sıcak dokunuş | "Sevgi dili" merakı |
+| 20 | Duyguları ne kadar iyi okuyorsun? | Zihin | Özellik profili (kendi duyguları × başkalarınınki) | Duygu ustası, İç gözlemci, Duygu radarı, Akışına bırakan | Duygusal farkındalık merakı; ölçüm olmadığı açıkça yazılı |
+| 21 | Hangi iş alanı sana daha çok uyar? | Kariyer | Eşleştirme | Yaratıcı, İnsanlarla iç içe, Analitik ve teknik, Girişimci ve yönetici | "Ne yapmalıyım?" sorusu; danışmanlık olmadığı yazılı |
+| 22 | Parayla aran nasıl? | Yaşam Tarzı | Eşleştirme | Tutumlu biriktirici, Anı yaşayan, Planlı hesapçı, Cömert gönül | Para alışkanlıkları; finansal tavsiye olmadığı yazılı |
+| 23 | Hangi şehir sana göre? | Yaşam Tarzı | Eşleştirme | İstanbul, İzmir, Eskişehir, Kaş | Yerel, paylaşılabilir |
+| 24 | Ruh hayvanın hangisi? | Eğlence | Eşleştirme | Kedi, Köpek, Baykuş, Tilki | En çok paylaşılan eğlence testi türü |
+| 25 | Hangi renk seni anlatıyor? | Eğlence | Eşleştirme (5 sonuç) | Kırmızı, Mavi, Sarı, Yeşil, Mor | Hafif, görsel, paylaşılabilir |
+
+**Puanlama dengesi** (20.000 rastgele cevap; gerçek kullanıcı dağılımı farklı olacaktır): eşleştirme testlerinde her sonuç %18–31 arasında. Her soruda 4 "saf" şık +2 (sorudan soruya dönüşümlü biri +3, beraberlik ilk sonuca gitmesin diye) ve bir karma şık (iki sonuca +1); karma şıklar sonuçlar arasında eşit dağıtıldı. Zihinsel yaş: %30 / %46 / %24 (aralıklar ortadaki sonuç baskın olmasın diye 0–6 / 7–9 / 10–16). Duygu testinde hedef profiller rastgele cevapların ortalamasına göre (kendi duyguları 15/65, başkalarınınki 15/70) seçildi: %31 / %23 / %26 / %20.
+
+**Görseller:** 9 kapak + 37 sonuç (yeni motifler `apps/quizzes/art/motifs.py` sonunda; "Birlikte geçen zaman" mevcut `tea_glasses`'ı kullanır). 5 sonuçlu kapaklar için `ORB_LAYOUTS[5]` (solda üç, sağda iki). Yalnızca çizimde kullanılan yeni renkler: `red`, `violet`, `violet2`. Alt metinler çizimlerle tek tek karşılaştırıldı.

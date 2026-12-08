@@ -35,6 +35,10 @@ COLORS = {
     # illustration-only tones (coffee, wood)
     "coffee": "#5a3826",
     "coffee2": "#8a5a3c",
+    # illustration-only tones for the second Faz 9 content round (2026-12-09)
+    "red": "#e8343f",
+    "violet": "#8b5cf6",
+    "violet2": "#6a3fd8",
 }
 # category color -> (soft tone, main tone); the main tone is the flat background.
 TONES = {

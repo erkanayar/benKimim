@@ -1,0 +1,180 @@
+{
+  "slug": "hangi-sehir-sana-gore",
+  "category": "yasam-tarzi",
+  "title": "Hangi şehir sana göre?",
+  "short_description": "Kalabalık ve hızlı İstanbul mu, rahat ve sosyal İzmir mi, genç ve canlı Eskişehir mi, huzurlu Kaş mı? Ruhuna uyan şehri bul. 8 soru.",
+  "description": "Bazı şehirler insana ilk gördüğü anda \"Burası benim yerim\" dedirtir. Kimimiz kalabalığın, gece yarısı açık kalan kafelerin ve her gün yeni bir şey sunan caddelerin enerjisini sever; kimimiz denize bakan sakin bir sokakta, herkesin birbirini tanıdığı bir kasabada huzur bulur. Yaşam temposu, sabah rutinimiz, akşam planlarımız ve ulaşım tercihimiz, hangi şehirde kendimizi evimizde hissedeceğimiz hakkında çok şey söyler. Bu test, gündelik tercihlerinden yola çıkarak ruhuna en çok uyan şehri tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta dört şehirden sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; bir taşınma önerisi ya da şehirler hakkında bir değerlendirme değildir. Her şehrin kendine has güzellikleri var ve aslında hepimizin içinde biraz İstanbul, biraz da Kaş saklı. Sonucunu arkadaşlarınla paylaş, belki bir sonraki tatil rotanız da belli olur.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "enrich",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Hangi şehir sana göre? Eğlenceli şehir testi",
+  "seo_description": "İstanbul, İzmir, Eskişehir ya da Kaş? 8 soruluk eğlenceli testle ruhuna uyan şehri bul, sonucunu arkadaşlarınla paylaş.",
+  "cover_alt": "Ortasında beyaz bir delik olan kırmızı bir harita iğnesi ve çevresinde kule, palmiye, tramvay ve yelkenli simgeleri",
+  "outcomes": [
+    {
+      "key": "istanbul",
+      "title": "İstanbul",
+      "image_alt": "Konik kırmızı çatılı, kemer pencereli, taş görünümlü yüksek bir kule çizimi",
+      "short_description": "Hızlı, kalabalık ve hiç uyumayan bir şehir senin ritmine uyuyor. Her gün yeni bir semt, yeni bir mekân ve yeni bir fırsat seni bekliyor.",
+      "long_description": "Senin ruhun İstanbul gibi: hareketli, meraklı ve hırslı. Kalabalıktan yorulmuyor, aksine ondan enerji alıyorsun. Bir sabah vapurda simit, öğlen yoğun bir iş toplantısı, akşam da yeni açılan bir mekânda konser; bu tempo sana göre. Farklı insanlarla tanışmak, her gün yeni bir şey keşfetmek ve fırsatların peşinden koşmak seni canlı tutuyor. Yalnız bu hızda arada bir durup nefes almak, bir sahilde sessizce denizi izlemek de sana iyi gelir.",
+      "strengths": [
+        "Hızlı tempoya kolayca ayak uydurursun.",
+        "Yeni insanlara ve fikirlere açıksın.",
+        "Fırsatları yakalamayı bilirsin."
+      ],
+      "improvements": [
+        "Yavaşlamayı ve dinlenmeyi unutabilirsin.",
+        "Sakin ortamlar sana kısa sürede sıkıcı gelebilir."
+      ],
+      "suggestions": [
+        "Haftada bir saatini telefonsuz bir sahil yürüyüşüne ayır.",
+        "Yaşadığın şehirde hiç gitmediğin bir semti keşfet."
+      ]
+    },
+    {
+      "key": "izmir",
+      "title": "İzmir",
+      "image_alt": "Uzun gövdeli, yeşil yapraklı bir palmiye ağacı ve arkasında mavi deniz dalgaları çizimi",
+      "short_description": "Rahat, güler yüzlü ve sosyal bir şehir sana göre. Sahilde gün batımı, uzun sohbetler ve özgür bir hava senin vazgeçilmezlerin.",
+      "long_description": "Senin ruhun İzmir gibi: rahat, sosyal ve özgür. Hayatı fazla ciddiye almadan, ama keyfini de kaçırmadan yaşıyorsun. Akşamüstü sahilde bir yürüyüş, arkadaşlarla uzun bir sohbet ve gün batımında denize karşı bir çay senin için ideal bir gün demek. Açık fikirli ve güler yüzlü tavrınla insanları kolayca kendine çekiyorsun. Yalnız bu rahatlık bazen işleri ertelemene yol açabilir; küçük bir düzen, keyfini daha da artırır.",
+      "strengths": [
+        "Hayatın tadını çıkarmayı bilirsin.",
+        "Açık fikirli ve sosyalsin.",
+        "Çevrene rahatlık ve neşe katarsın."
+      ],
+      "improvements": [
+        "İşleri ertelemeye meyilli olabilirsin.",
+        "Sıkı kurallar ve yoğun tempo seni bunaltabilir."
+      ],
+      "suggestions": [
+        "Gün batımını izleyebileceğin bir yürüyüşü haftalık rutinine ekle.",
+        "Ertelediğin bir işi bu hafta küçük parçalara bölüp bitir."
+      ]
+    },
+    {
+      "key": "eskisehir",
+      "title": "Eskişehir",
+      "image_alt": "Sarı ve beyaz renkli, mavi kapılı, üstündeki tele bağlı bir tramvay çizimi",
+      "short_description": "Genç, canlı ve her şeye yakın bir şehir sana göre. Öğrenci kafeleri, nehir kenarı ve tramvayla her yere ulaşabildiğin pratik bir hayat.",
+      "long_description": "Senin ruhun Eskişehir gibi: genç, meraklı ve pratik. Büyük şehirlerin karmaşasını sevmiyorsun ama hareketsiz bir hayat da sana göre değil. Nehir kenarında yürüyüş, bir öğrenci kafesinde masa oyunları, akşam bir konser ya da müze; hepsi birbirine yakın olsun istiyorsun. Yeni insanlarla tanışmaya ve yeni şeyler öğrenmeye her zaman açıksın. Bu dengeli enerji seni hem eğlenceli hem güvenilir biri yapıyor.",
+      "strengths": [
+        "Meraklı ve öğrenmeye açıksın.",
+        "Hem eğlenceyi hem düzeni seversin.",
+        "Kolayca arkadaş edinirsin."
+      ],
+      "improvements": [
+        "Çok seçenek arasında karar vermekte zorlanabilirsin.",
+        "Rutin bir hayat zamanla sana dar gelebilir."
+      ],
+      "suggestions": [
+        "Yeni bir kursa ya da topluluk etkinliğine katıl.",
+        "Bisikletle ya da yürüyerek şehrinde yeni bir rota keşfet."
+      ]
+    },
+    {
+      "key": "kas",
+      "title": "Kaş",
+      "image_alt": "Mavi dalgalar üzerinde, beyaz ve pembe yelkenleri olan ahşap bir yelkenli tekne çizimi",
+      "short_description": "Masmavi bir koy, begonvilli sokaklar ve saatin anlamını yitirdiği günler. Huzurlu, yavaş ve doğayla iç içe bir hayat sana göre.",
+      "long_description": "Senin ruhun Kaş gibi: huzurlu, doğal ve özgür. Kalabalık ve gürültü seni yoruyor; sabah denize girmek, gün boyu acele etmeden yaşamak ve akşam yıldızların altında sakin bir yemek sana iyi geliyor. Herkesin birbirini tanıdığı, selam vermeden geçilmeyen küçük bir yer senin için ideal. Bu sakinlik seni zor zamanlarda dengeli tutuyor ve çevrendekilere de huzur veriyor. Yalnız fazla sakin bir hayat bazen yeni fırsatları kaçırmana neden olabilir.",
+      "strengths": [
+        "İç huzurunu korumayı bilirsin.",
+        "Doğayla ve sade bir hayatla mutlu olursun.",
+        "Çevrendekilere sakinlik verirsin."
+      ],
+      "improvements": [
+        "Hızlı tempolu ortamlarda çabuk yorulabilirsin.",
+        "Yeni fırsatlara karşı fazla kayıtsız kalabilirsin."
+      ],
+      "suggestions": [
+        "Hafta sonlarını doğada geçirmek için küçük kaçamaklar planla.",
+        "Yaşadığın yerde sana huzur veren bir köşe bul ve sık sık git."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Sabah uyandığında pencereden ne görmek istersin?",
+      "options": [
+        ["Uzakta deniz, önümde kalabalık bir cadde", {"istanbul": 3}],
+        ["Palmiyeler ve sahile inen bir yol", {"izmir": 2}],
+        ["Nehir kenarında bisiklet süren insanlar", {"eskisehir": 2}],
+        ["Masmavi bir koy ve begonviller", {"kas": 2}],
+        ["Martılar ve deniz, ama sakin bir sokak", {"izmir": 1, "kas": 1}]
+      ]
+    },
+    {
+      "text": "Akşam için ideal plan hangisi?",
+      "options": [
+        ["Bir konser ya da yeni açılan bir mekân", {"istanbul": 2}],
+        ["Sahilde gün batımı ve uzun bir sohbet", {"izmir": 3}],
+        ["Bir öğrenci kafesinde masa oyunları", {"eskisehir": 2}],
+        ["Küçük bir balıkçıda, deniz kenarında yemek", {"kas": 2}],
+        ["Kısa bir yürüyüş, sonra sevdiğim bir kafe", {"izmir": 1, "eskisehir": 1}]
+      ]
+    },
+    {
+      "text": "Hangi yaşam temposu sana göre?",
+      "options": [
+        ["Hızlı; her gün yeni bir şey olsun", {"istanbul": 2}],
+        ["Rahat ama sosyal", {"izmir": 2}],
+        ["Genç, canlı ve her şey elimin altında", {"eskisehir": 3}],
+        ["Yavaş; saat kavramı olmasın", {"kas": 2}],
+        ["Hafta içi hızlı, hafta sonu yavaş", {"istanbul": 1, "kas": 1}]
+      ]
+    },
+    {
+      "text": "Şehir içinde nasıl dolaşmayı seversin?",
+      "options": [
+        ["Vapur, metro, otobüs; ne varsa", {"istanbul": 2}],
+        ["Sahil boyunca bisikletle", {"izmir": 2}],
+        ["Tramvayla ya da yürüyerek", {"eskisehir": 2}],
+        ["Tekneyle koydan koya", {"kas": 3}],
+        ["Her yerin yürüme mesafesinde olduğu küçük bir düzende", {"eskisehir": 1, "kas": 1}]
+      ]
+    },
+    {
+      "text": "Komşuların nasıl olsun?",
+      "options": [
+        ["Herkes kendi hâlinde, ama şehir hep canlı", {"istanbul": 2}],
+        ["Rahat, açık fikirli ve güler yüzlü", {"izmir": 2}],
+        ["Genç, öğrenci dolu ve hareketli", {"eskisehir": 2}],
+        ["Herkes birbirini tanısın, selamsız geçilmesin", {"kas": 3}],
+        ["Büyük bir şehir ama mahalle sıcaklığı da olsun", {"istanbul": 1, "izmir": 1}]
+      ]
+    },
+    {
+      "text": "Hafta sonu kahvaltısı nerede olsun?",
+      "options": [
+        ["Deniz kıyısında, kalabalık bir serpme kahvaltı", {"istanbul": 2}],
+        ["Sahilde boyoz ve gevrekle", {"izmir": 3}],
+        ["Arkadaşlarla çibörek ve çayla", {"eskisehir": 2}],
+        ["Bahçede, deniz manzarasıyla, hiç acele etmeden", {"kas": 2}],
+        ["Nerede olursa, yeter ki uzun sürsün", {"izmir": 1, "kas": 1}]
+      ]
+    },
+    {
+      "text": "Bir hafta sonu kaçamağında ne yaparsın?",
+      "options": [
+        ["Bir sergi, bir pazar ve yeni bir semt keşfi", {"istanbul": 2}],
+        ["Yakındaki bir sahil kasabasına giderim", {"izmir": 2}],
+        ["Bir müze gezer, sonra nehirde tekne turuna çıkarım", {"eskisehir": 3}],
+        ["Dalışa giderim ya da bir antik kente yürürüm", {"kas": 2}],
+        ["Yeni bir kafe ve uzun bir yürüyüş yeter", {"eskisehir": 1, "istanbul": 1}]
+      ]
+    },
+    {
+      "text": "Seni en iyi hangi kelime anlatır?",
+      "options": [
+        ["Hırslı", {"istanbul": 2}],
+        ["Özgür", {"izmir": 2}],
+        ["Meraklı", {"eskisehir": 2}],
+        ["Huzurlu", {"kas": 3}],
+        ["Hareketli", {"istanbul": 1, "eskisehir": 1}]
+      ]
+    }
+  ]
+}

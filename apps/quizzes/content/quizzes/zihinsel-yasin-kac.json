@@ -1,0 +1,166 @@
+{
+  "slug": "zihinsel-yasin-kac",
+  "category": "eglence",
+  "title": "Zihinsel yaşın kaç?",
+  "short_description": "Kimliğindeki yaş bir şey söylüyor ama ruhun ne diyor? Gündelik tercihlerinden zihinsel yaşını tahmin edelim. 8 soru.",
+  "description": "Bazı insanlar yirmili yaşlarında olgun bir bilge gibi konuşur, bazıları altmışında bile ilk partiye gidiyormuş gibi heyecanlanır. Kimliğimizdeki yaş takvimden gelir ama nasıl eğlendiğimiz, neye güldüğümüz, uykumuzu ne kadar ciddiye aldığımız ve sorunlara nasıl baktığımız bambaşka bir yaşı anlatabilir. Bu test, gündelik tercihlerinden yola çıkarak ruhunun hangi yaşlarda dolaştığını eğlenceli bir şekilde tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretlemen yeterli; doğru ya da yanlış cevap yoktur. Sonuçta üç zihinsel yaş grubundan birini görürsün: genç ruh, tam kıvamında ya da bilge ruh. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; olgunluğu, zekâyı ya da kişiliği ölçmez. Hiçbir sonuç diğerinden daha iyi değildir: genç ruhun neşesi de bilge ruhun sakinliği de kendi içinde güzeldir. Sonucunu arkadaşlarınla paylaş ve aranızdaki zihinsel yaş farkına birlikte gülün.",
+  "strategy": "range",
+  "result_layout": "card",
+  "ai_mode": "enrich",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Zihinsel yaşın kaç? Eğlenceli ruh yaşı testi",
+  "seo_description": "Genç ruh mu, tam kıvamında mı, bilge ruh mu? 8 soruluk eğlenceli testle zihinsel yaşını öğren, arkadaşlarınla karşılaştır.",
+  "cover_alt": "Üzerinde üç mum yanan, kremalı katlı bir doğum günü pastası ve çevresinde balon, denge sembolü ve gözlük simgeleri",
+  "outcomes": [
+    {
+      "key": "genc-ruh",
+      "title": "Genç ruh",
+      "image_alt": "İplerinin ucu birbirine bağlı pembe, mavi ve sarı üç balon çizimi",
+      "short_description": "Ruhun yirmilerin başında! Merakın, heyecanın ve \"Neden olmasın?\" deme hızın, kimlikteki yaşın ne olursa olsun seni hep genç tutuyor.",
+      "long_description": "Zihinsel yaşın yirmilerin başında dolaşıyor. Yeni şeyler denemekten çekinmiyor, son dakika planlarına hemen \"Evet!\" diyor, gece uzadıkça daha da açılıyorsun. Akımları takip ediyor, yeni kelimeleri ilk kullananlardan oluyor ve hayatı fazla ciddiye almadan yaşıyorsun. Bu enerji çevrendekilere de bulaşıyor; seninle vakit geçirmek hiç sıkıcı olmuyor. Yalnız arada bir yavaşlayıp dinlenmek, bu enerjiyi uzun süre korumanın sırrı.",
+      "strengths": [
+        "Yeniliklere hızla uyum sağlarsın.",
+        "Merakın ve heyecanın hiç tükenmez.",
+        "Hayatın küçük anlarından keyif almayı bilirsin."
+      ],
+      "improvements": [
+        "Dinlenmeyi ve uykuyu ihmal edebilirsin.",
+        "Uzun vadeli planlar sana sıkıcı gelebilir."
+      ],
+      "suggestions": [
+        "Haftada bir akşamı tamamen dinlenmeye ayır.",
+        "Heyecanla başladığın bir işi bitirmek için kendine küçük bir hedef koy."
+      ],
+      "min_score": 0,
+      "max_score": 6
+    },
+    {
+      "key": "tam-kivaminda",
+      "title": "Tam kıvamında",
+      "image_alt": "Yarısı mavi yarısı sarı, içinde zıt renkte iki nokta olan bir denge sembolü çizimi",
+      "short_description": "Ruhun otuzlu yaşlarda: eğlenmeyi de dinlenmeyi de biliyorsun. Hem çılgın bir plana katılırsın hem de ertesi günü düşünürsün.",
+      "long_description": "Zihinsel yaşın otuzlarda, tam dengede. Bir akşam arkadaşlarla uzun bir sohbete dalarken ertesi sabahki işini de aklında tutuyorsun. Yeni akımlara açıksın ama hepsinin peşinden koşmuyorsun; neyin sana iyi geldiğini biliyorsun. Bu denge, hem genç hem olgun arkadaşlarınla kolayca anlaşmanı sağlıyor. Yalnız bazen bu kadar dengeli olmak, kendini bir şeye tamamen bırakmanı zorlaştırabilir; arada bir kontrolü bırakmak da iyi gelir.",
+      "strengths": [
+        "Eğlence ile sorumluluk arasında dengeyi kurarsın.",
+        "Farklı yaşlardan insanlarla kolayca anlaşırsın.",
+        "Ne zaman durman gerektiğini bilirsin."
+      ],
+      "improvements": [
+        "Plansız anlara kendini bırakmakta zorlanabilirsin.",
+        "Bazen fazla temkinli davranabilirsin."
+      ],
+      "suggestions": [
+        "Ayda bir gün tamamen plansız bir şey yap.",
+        "Hep ertelediğin küçük bir maceraya bu hafta evet de."
+      ],
+      "min_score": 7,
+      "max_score": 9
+    },
+    {
+      "key": "bilge-ruh",
+      "title": "Bilge ruh",
+      "image_alt": "Açık bir kitabın üzerinde duran yuvarlak camlı okuma gözlüğü çizimi",
+      "short_description": "Ruhun ellilerde dolaşıyor: sakinsin, düzenini seviyorsun ve telaşın kimseye bir şey kazandırmadığını çoktan öğrendin.",
+      "long_description": "Zihinsel yaşın ellilerde, bilge ve huzurlu. Kalabalık partiler yerine güzel bir sohbeti, sabaha kadar uyanık kalmak yerine düzenli bir uykuyu tercih ediyorsun. Sorunlar karşısında telaşlanmıyor, daha önce yaşadıklarından ders çıkarıyorsun. Bu sakinlik çevrendekilere güven veriyor; arkadaşların zor anlarında senin fikrini almak istiyor. Yalnız arada bir yeni bir akımı denemek ya da plansız bir akşama katılmak, ruhuna taze bir rüzgâr katabilir.",
+      "strengths": [
+        "Zor anlarda sakin kalırsın.",
+        "Deneyimlerinden ders çıkarmayı bilirsin.",
+        "Düzenin ve alışkanlıkların sana huzur verir."
+      ],
+      "improvements": [
+        "Yenilikleri denemekte acele etmezsin, bazı fırsatları kaçırabilirsin.",
+        "Rutinin dışına çıkmak seni zorlayabilir."
+      ],
+      "suggestions": [
+        "Ayda bir hiç denemediğin bir şeyi dene: bir yemek, bir şarkı, bir yer.",
+        "Daha genç bir arkadaşından ona ilginç gelen bir şeyi öğrenmeye çalış."
+      ],
+      "min_score": 10,
+      "max_score": 16
+    }
+  ],
+  "questions": [
+    {
+      "text": "Cuma akşamı için ideal plan hangisi?",
+      "options": [
+        ["Sabaha kadar dans, sonra kahvaltıya geçmek", 0],
+        ["Arkadaşlarla bir kafede uzun bir sohbet", 1],
+        ["Evde battaniye, film ve erken yatmak", 2],
+        ["Son dakika ne çıkarsa ona katılmak", 0],
+        ["Güzel bir akşam yemeği, gece yarısından önce evde olmak", 1]
+      ]
+    },
+    {
+      "text": "Telefonunda en çok vaktini ne alıyor?",
+      "options": [
+        ["Bitmeyen kısa videolar ve komik paylaşımlar", 0],
+        ["Mesajlaşma ve fotoğraflar", 1],
+        ["Haberler, hava durumu ve takvim", 2],
+        ["Oyunlar ve yeni çıkan uygulamalar", 0],
+        ["Notlar, listeler ve hatırlatıcılar", 2]
+      ]
+    },
+    {
+      "text": "Yeni çıkan bir akım ya da deyim duyunca ne yaparsın?",
+      "options": [
+        ["Hemen kullanmaya başlarım", 0],
+        ["Ne demek olduğunu araştırırım", 1],
+        ["\"Bizim zamanımızda böyle şeyler yoktu\" derim", 2],
+        ["Gençlerden öğrenip arada denerim", 1],
+        ["Akımları takip etmem, pek ilgimi çekmez", 2]
+      ]
+    },
+    {
+      "text": "Bir düğünde seni nerede buluruz?",
+      "options": [
+        ["Pistin tam ortasında", 0],
+        ["Masalar arasında, sohbet ederken", 1],
+        ["Masamda, yemeğin ve müziğin tadını çıkarırken", 2],
+        ["Halayın başında, mendil elimde", 0],
+        ["Bir köşede, eski tanıdıklarla anı tazelerken", 2]
+      ]
+    },
+    {
+      "text": "Uyku düzenin nasıl?",
+      "options": [
+        ["Gece geç yatar, öğlene doğru kalkarım", 0],
+        ["Hafta içi düzenli, hafta sonu dağınık", 1],
+        ["Erken yatar, erken kalkarım; düzen şart", 2],
+        ["Ne zaman uykum gelirse o zaman", 0],
+        ["Öğleden sonra kısa bir şekerleme olmazsa olmaz", 2]
+      ]
+    },
+    {
+      "text": "Bir sorunla karşılaştığında aklından ilk ne geçer?",
+      "options": [
+        ["Boş ver, bir şekilde hallolur", 0],
+        ["Biraz düşünüp bir yol bulurum", 1],
+        ["Daha önce yaşadıklarımdan ne öğrendiğimi hatırlarım", 2],
+        ["Hemen arkadaş grubuna yazarım", 0],
+        ["Sakin olmalıyım, telaş işe yaramaz", 2]
+      ]
+    },
+    {
+      "text": "Hangi söz sana daha yakın?",
+      "options": [
+        ["Hayat kısa, şimdi yaşa!", 0],
+        ["Her şeyin bir zamanı var.", 2],
+        ["Denemeden bilemezsin.", 0],
+        ["Az olsun, öz olsun.", 2],
+        ["Dengeyi bulan kazanır.", 1]
+      ]
+    },
+    {
+      "text": "Doğum gününde en çok ne istersin?",
+      "options": [
+        ["Sürpriz bir parti ve kalabalık", 0],
+        ["Yakın arkadaşlarla güzel bir yemek", 1],
+        ["Sessiz bir gün ve güzel bir kitap", 2],
+        ["Daha önce hiç yapmadığım çılgın bir deneyim", 0],
+        ["Ailemle sakin bir kutlama", 1]
+      ]
+    }
+  ]
+}

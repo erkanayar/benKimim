@@ -15,7 +15,7 @@ from apps.quizzes.models import Outcome
 from apps.quizzes.services import build_snapshot, validate_quiz
 
 BANNED = ("bilimsel", "psikolog", "teşhis", "kanıtlanmış", "garanti")
-QUIZ_COUNT = 16  # 8 launch quizzes (Faz 7) + 8 from the growth pool (Faz 9)
+QUIZ_COUNT = 25  # 8 launch quizzes (Faz 7) + 17 from the growth pool (Faz 9)
 
 
 def score_with(quiz: Quiz, pick) -> Outcome:

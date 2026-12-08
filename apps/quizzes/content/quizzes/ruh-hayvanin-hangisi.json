@@ -1,0 +1,180 @@
+{
+  "slug": "ruh-hayvanin-hangisi",
+  "category": "eglence",
+  "title": "Ruh hayvanın hangisi?",
+  "short_description": "Bağımsız bir kedi mi, sadık bir köpek mi, bilge bir baykuş mu, meraklı bir tilki mi? Karakterine en çok benzeyen hayvanı keşfet. 8 soru.",
+  "description": "Hepimizin tanıdığı insanlar arasında kedi gibi bağımsız olanlar, köpek gibi herkese kucak açanlar, baykuş gibi geceleri düşünmeyi sevenler ya da tilki gibi her işin kestirmesini bulanlar vardır. Hayvanlara yakıştırdığımız bu özellikler, kendimizi anlatmanın en eğlenceli yollarından biridir. Bu test, sosyal hayatına, gündelik alışkanlıklarına ve sorunlara yaklaşımına bakarak karakterine en çok benzeyen hayvanı tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta dört hayvandan sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez ve hayvanlarla ilgili bilgi vermez. Sonuçtaki özellikler, bu hayvanlara gündelik hayatta yakıştırdığımız hâllerden ilham alır. Sonucunu arkadaşlarınla paylaş, bakalım arkadaş grubunuz nasıl bir hayvanat bahçesi çıkacak.",
+  "strategy": "outcome_match",
+  "result_layout": "match_list",
+  "ai_mode": "enrich",
+  "content_type": "entertainment",
+  "estimated_minutes": 2,
+  "is_featured": false,
+  "seo_title": "Ruh hayvanın hangisi? Eğlenceli karakter testi",
+  "seo_description": "Kedi, köpek, baykuş ya da tilki? 8 soruluk eğlenceli testle karakterine en çok benzeyen hayvanı keşfet, arkadaşlarınla karşılaştır.",
+  "cover_alt": "Dört yuvarlak parmak izi ve büyük bir taban yastığından oluşan mor bir pati izi ve çevresinde kedi, köpek, baykuş ve tilki simgeleri",
+  "outcomes": [
+    {
+      "key": "kedi",
+      "title": "Kedi",
+      "image_alt": "Sivri kulaklı, yeşil gözlü, pembe burunlu ve bıyıklı turuncu bir kedi yüzü çizimi",
+      "short_description": "Bağımsız, seçici ve zarif. Kendi kurallarınla yaşıyorsun; sevdiklerinle paylaştığın sıcaklık ise herkese açılmadığı için çok değerli.",
+      "long_description": "Senin ruh hayvanın kedi. Kendi başına vakit geçirmekten keyif alıyor, kimsenin onayına ihtiyaç duymadan kendi yolunu çiziyorsun. Yeni insanlara hemen açılmıyorsun ama bir kez güvendiğinde çok sadık ve sevecen oluyorsun. Rahatına düşkünsün; güneş alan bir köşe, sevdiğin bir battaniye ve sessiz bir öğleden sonra seni mutlu etmeye yetiyor. Yalnız bu bağımsızlık bazen mesafeli görünmene yol açabilir; sevdiklerine ilgini daha sık göstermek bağlarını güçlendirir.",
+      "strengths": [
+        "Bağımsızsın ve kendi kararlarını verirsin.",
+        "Sınırlarını korumayı bilirsin.",
+        "Sevdiklerine derin bir sadakatle bağlısın."
+      ],
+      "improvements": [
+        "Mesafeli ya da ilgisiz görünebilirsin.",
+        "Yardım istemekte zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Sevdiğin birine bu hafta beklemediği bir anda mesaj at.",
+        "Yeni bir ortamda bir kişiyle tanışmak için kendine küçük bir hedef koy."
+      ]
+    },
+    {
+      "key": "kopek",
+      "title": "Köpek",
+      "image_alt": "Sarkık kahverengi kulaklı, dili dışarıda, mutlu bakan bej bir köpek yüzü çizimi",
+      "short_description": "Sadık, neşeli ve herkese kucak açan biri. Sevdiklerin için her şeyi yaparsın ve girdiğin her ortamı biraz daha sıcak hâle getirirsin.",
+      "long_description": "Senin ruh hayvanın köpek. İnsanları seviyor, onlarla vakit geçirmekten enerji alıyorsun. Arkadaşların zor bir anda ilk seni arıyor çünkü her koşulda yanlarında olacağını biliyorlar. Neşen bulaşıcı; bir parka, bir pikniğe ya da kalabalık bir sofraya katıldığında ortam şenleniyor. Sadakat senin için çok önemli ve sözünü her zaman tutuyorsun. Yalnız yalnız kalmak seni zorlayabilir ve herkesi memnun etmeye çalışırken kendi ihtiyaçlarını unutabilirsin.",
+      "strengths": [
+        "Sadık ve güvenilir bir dostsun.",
+        "Neşen ve enerjin çevrene yayılır.",
+        "İnsanlarla kolayca bağ kurarsın."
+      ],
+      "improvements": [
+        "Yalnız kalmak sana zor gelebilir.",
+        "Herkesi memnun etmeye çalışabilirsin."
+      ],
+      "suggestions": [
+        "Kendine ayda bir gün tek başına keyif alacağın bir plan yap.",
+        "Bir isteğe hayır demen gerektiğinde bunu nazikçe denemeyi göze al."
+      ]
+    },
+    {
+      "key": "baykus",
+      "title": "Baykuş",
+      "image_alt": "Kocaman yuvarlak gözlü, kulak tüylü, bir dalın üzerinde duran kahverengi bir baykuş çizimi",
+      "short_description": "Gözlemci, düşünceli ve bilge. Konuşmadan önce dinliyor, karar vermeden önce düşünüyorsun; gece sessizliği en verimli saatlerin.",
+      "long_description": "Senin ruh hayvanın baykuş. Kalabalıkta bile bir adım geriden ortamı izliyor, insanların söylediklerinden çok söylemediklerini fark ediyorsun. Bilgiye ve anlamlı sohbetlere değer veriyorsun; bir kitap, bir belgesel ya da gece yarısına uzanan derin bir konuşma seni mutlu ediyor. Arkadaşların akıllıca tavsiyelerin için sana geliyor. Yalnız fazla düşünmek bazen harekete geçmeni geciktirebilir; her kararın kusursuz olması gerekmediğini hatırlamak işini kolaylaştırır.",
+      "strengths": [
+        "Dikkatli bir gözlemcisin.",
+        "Düşünerek ve sakin karar verirsin.",
+        "Akıllıca tavsiyeler verirsin."
+      ],
+      "improvements": [
+        "Fazla düşünüp harekete geçmeyi geciktirebilirsin.",
+        "Kalabalık ortamlarda geri planda kalabilirsin."
+      ],
+      "suggestions": [
+        "Küçük kararlarda kendine kısa bir süre tanı ve o süre bitince karar ver.",
+        "Bildiğin ilginç bir konuyu arkadaşlarınla paylaşmaktan çekinme."
+      ]
+    },
+    {
+      "key": "tilki",
+      "title": "Tilki",
+      "image_alt": "Sivri kulaklı, beyaz yanaklı, kurnaz bakışlı turuncu bir tilki yüzü çizimi",
+      "short_description": "Meraklı, zeki ve maceracı. Her sorunun yaratıcı bir çıkış yolunu buluyor, sıradan bir günü bile küçük bir maceraya çeviriyorsun.",
+      "long_description": "Senin ruh hayvanın tilki. Merakın hiç bitmiyor; yeni yerleri, gizli köşeleri ve kimsenin denemediği yolları keşfetmeyi seviyorsun. Bir sorunla karşılaştığında herkes uzun yolu düşünürken sen bir kestirme buluyorsun. Esprili ve oyunbaz tavrın insanları eğlendiriyor. Sıkıcı ve tekrar eden işler ise sana göre değil. Yalnız bu hareketlilik bazen işleri yarım bırakmana yol açabilir; başladığın maceraları sonuna kadar götürmek seni daha da güçlü kılar.",
+      "strengths": [
+        "Yaratıcı çözümler bulursun.",
+        "Merakın seni hep yeni yerlere taşır.",
+        "Esprili ve eğlenceli bir arkadaşsın."
+      ],
+      "improvements": [
+        "Rutin işlerde çabuk sıkılabilirsin.",
+        "Başladığın işleri yarım bırakabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay başladığın bir işi bitirmeyi kendine küçük bir macera olarak gör.",
+        "Merakını bir hobiye dönüştür ve düzenli olarak zaman ayır."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "text": "Bir partide genelde nasılsındır?",
+      "options": [
+        ["Sevdiğim birkaç kişiyle bir köşedeyim", {"kedi": 2}],
+        ["Herkesle tanışır, herkesle kucaklaşırım", {"kopek": 3}],
+        ["Ortamı izler, ilginç bir sohbet ararım", {"baykus": 2}],
+        ["Bir oyun ya da çılgın bir fikir başlatırım", {"tilki": 2}],
+        ["Gece ilerledikçe açılırım", {"kedi": 1, "baykus": 1}]
+      ]
+    },
+    {
+      "text": "Pazar günü için ideal plan hangisi?",
+      "options": [
+        ["Güneş alan bir koltukta uzun bir şekerleme", {"kedi": 2}],
+        ["Arkadaşlarla parkta piknik", {"kopek": 2}],
+        ["Kitap, belgesel ve bol kahve", {"baykus": 3}],
+        ["Hiç gitmediğim bir semti keşfetmek", {"tilki": 2}],
+        ["Sabah yürüyüş, öğleden sonra tembellik", {"kopek": 1, "kedi": 1}]
+      ]
+    },
+    {
+      "text": "Arkadaşların sana en çok ne için gelir?",
+      "options": [
+        ["Dürüst ve net fikrim için", {"kedi": 2}],
+        ["Her koşulda yanlarında olduğum için", {"kopek": 2}],
+        ["Akıllıca tavsiyelerim için", {"baykus": 2}],
+        ["Sorunlara yaratıcı bir çıkış yolu bulduğum için", {"tilki": 3}],
+        ["Onları güldürdüğüm için", {"kopek": 1, "tilki": 1}]
+      ]
+    },
+    {
+      "text": "Yeni bir eve taşındın. İlk ne yaparsın?",
+      "options": [
+        ["Evi kendi düzenime göre yerleştiririm", {"kedi": 3}],
+        ["Komşularla tanışırım", {"kopek": 2}],
+        ["Mahallenin tarihini ve özelliklerini araştırırım", {"baykus": 2}],
+        ["Sokak sokak gezip gizli köşeleri bulurum", {"tilki": 2}],
+        ["Yakınlarda bir kafe bulup orayı mekânım yaparım", {"kedi": 1, "tilki": 1}]
+      ]
+    },
+    {
+      "text": "Seni en çok ne sinirlendirir?",
+      "options": [
+        ["Habersiz gelen misafir", {"kedi": 2}],
+        ["Sevdiklerimin beni dışarıda bırakması", {"kopek": 2}],
+        ["Düşünmeden konuşan insanlar", {"baykus": 2}],
+        ["Sıkıcı, hep aynı tekrar eden işler", {"tilki": 2}],
+        ["Verilen sözün tutulmaması", {"kopek": 1, "baykus": 1}]
+      ]
+    },
+    {
+      "text": "Günün hangi saatleri senin?",
+      "options": [
+        ["Öğleden sonra, tembel tembel", {"kedi": 2}],
+        ["Sabah erken, enerjiyle", {"kopek": 2}],
+        ["Gece, herkes uyurken", {"baykus": 3}],
+        ["Akşamüstü, macera vakti", {"tilki": 2}],
+        ["Saat fark etmez, yeter ki keyfim yerinde olsun", {"baykus": 1, "tilki": 1}]
+      ]
+    },
+    {
+      "text": "Bir sorun çıktığında ne yaparsın?",
+      "options": [
+        ["Kendi başıma, kendi yöntemimle çözerim", {"kedi": 2}],
+        ["Ekibi toplar, birlikte çözeriz", {"kopek": 3}],
+        ["Önce sakin sakin düşünürüm", {"baykus": 2}],
+        ["Kimsenin aklına gelmeyen bir kestirme bulurum", {"tilki": 2}],
+        ["Biraz düşünür, sonra hızla harekete geçerim", {"baykus": 1, "tilki": 1}]
+      ]
+    },
+    {
+      "text": "Hangi iltifat sana daha çok yakışır?",
+      "options": [
+        ["\"Çok zarif ve bağımsızsın.\"", {"kedi": 2}],
+        ["\"Senin gibi sadık bir dost yok.\"", {"kopek": 2}],
+        ["\"Çok bilgesin.\"", {"baykus": 2}],
+        ["\"Hep bir adım öndesin.\"", {"tilki": 3}],
+        ["\"Seninle her şey daha güzel.\"", {"kopek": 1, "kedi": 1}]
+      ]
+    }
+  ]
+}
