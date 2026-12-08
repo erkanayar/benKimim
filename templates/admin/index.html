@@ -1,0 +1,153 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+{% comment %}Admin home: figures from apps/core/admin_dashboard.py, then the usual model list.{% endcomment %}
+
+{% block coltype %}colM{% endblock %}
+
+{% block content %}
+{% with d=dashboard %}
+<div id="content-main" class="bk-dash">
+
+  <section class="bk-stats" aria-label="{% translate 'Özet' %}">
+    <a class="bk-stat bk-yellow" href="{% url 'admin:catalog_quiz_changelist' %}?status__exact=published">
+      <span class="bk-stat-label">{% translate "Yayındaki testler" %}</span>
+      <strong class="bk-stat-value">{{ d.quizzes.published }}</strong>
+      <span class="bk-stat-note">{% blocktranslate trimmed with draft=d.quizzes.draft archived=d.quizzes.archived %}{{ draft }} taslak · {{ archived }} arşivde{% endblocktranslate %}</span>
+    </a>
+    <a class="bk-stat bk-mint" href="{% url 'admin:quizzes_quizattempt_changelist' %}">
+      <span class="bk-stat-label">{% translate "Bugünkü sonuçlar" %}</span>
+      <strong class="bk-stat-value">{{ d.results.today }}</strong>
+      <span class="bk-stat-note">{% blocktranslate trimmed with week=d.results.week %}son 7 günde {{ week }}{% endblocktranslate %}</span>
+    </a>
+    <a class="bk-stat bk-sky" href="{% url 'admin:ai_aiusage_changelist' %}">
+      <span class="bk-stat-label">{% translate "AI maliyeti (bu ay)" %}</span>
+      <strong class="bk-stat-value">${{ d.ai.cost|floatformat:2 }}</strong>
+      <span class="bk-stat-note">{% if d.ai.enabled %}{% blocktranslate trimmed with calls=d.ai.calls today=d.ai.today %}{{ calls }} yorum · bugün {{ today }}{% endblocktranslate %}{% else %}{% translate "AI kapalı" %}{% endif %}</span>
+    </a>
+    <a class="bk-stat bk-pink" href="{% url 'admin:catalog_quiz_changelist' %}">
+      <span class="bk-stat-label">{% translate "“Uydu mu?” oranı" %}</span>
+      <strong class="bk-stat-value">{% if d.fit.percent is not None %}%{{ d.fit.percent }}{% else %}–{% endif %}</strong>
+      <span class="bk-stat-note">{% blocktranslate trimmed count total=d.fit.total %}{{ total }} cevap{% plural %}{{ total }} cevap{% endblocktranslate %}</span>
+    </a>
+  </section>
+
+  <section class="bk-actions" aria-label="{% translate 'Hızlı işler' %}">
+    <a class="bk-btn bk-btn-primary" href="{% url 'admin:catalog_quiz_add' %}">+ {% translate "Yeni test" %}</a>
+    <a class="bk-btn" href="{% url 'admin:catalog_quiz_changelist' %}?status__exact=draft">{% translate "Taslaklar" %} <span class="bk-count">{{ d.quizzes.draft }}</span></a>
+    <a class="bk-btn" href="{% url 'admin:catalog_quiz_changelist' %}">{% translate "Tüm testler" %}</a>
+    <a class="bk-btn" href="{% url 'admin:quizzes_quizattempt_changelist' %}">{% translate "Sonuçlar" %}</a>
+    <a class="bk-btn" href="{% url 'admin:ai_aiusage_changelist' %}">{% translate "AI kullanımı" %}</a>
+    <a class="bk-btn" href="{% url 'admin:catalog_category_changelist' %}">{% translate "Kategoriler" %}</a>
+    <a class="bk-btn" href="{% url 'admin:pages_legalpage_changelist' %}">{% translate "Yasal sayfalar" %}</a>
+  </section>
+
+  <div class="bk-grid">
+    <section class="bk-card bk-span-2">
+      <header class="bk-card-head">
+        <h2>{% translate "Son sonuçlar" %}</h2>
+        <a href="{% url 'admin:quizzes_quizattempt_changelist' %}">{% translate "Tümü" %} →</a>
+      </header>
+      {% if d.recent_results %}
+      <table class="bk-table">
+        <thead><tr><th scope="col">{% translate "Test" %}</th><th scope="col">{% translate "Sonuç" %}</th><th scope="col">{% translate "Uydu mu?" %}</th><th scope="col">{% translate "Zaman" %}</th></tr></thead>
+        <tbody>
+        {% for attempt in d.recent_results %}
+          <tr>
+            <td>{{ attempt.quiz.title }}</td>
+            <td>{{ attempt.outcome.title|default:"–" }}</td>
+            <td>{% if attempt.fit is True %}<span class="bk-tag bk-tag-yes">{% translate "Uydu" %}</span>{% elif attempt.fit is False %}<span class="bk-tag bk-tag-no">{% translate "Uymadı" %}</span>{% else %}<span class="bk-muted">–</span>{% endif %}</td>
+            <td class="bk-muted">{% blocktranslate trimmed with since=attempt.created_at|timesince %}{{ since }} önce{% endblocktranslate %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="bk-empty">{% translate "Henüz sonuç yok. Biri test çözünce burada görünür." %}</p>
+      {% endif %}
+    </section>
+
+    <section class="bk-card">
+      <header class="bk-card-head"><h2>{% translate "AI durumu" %}</h2></header>
+      <dl class="bk-dl">
+        <div><dt>{% translate "Durum" %}</dt><dd>{% if d.ai.enabled %}<span class="bk-tag bk-tag-yes">{% translate "Açık" %}</span>{% else %}<span class="bk-tag bk-tag-no">{% translate "Kapalı" %}</span>{% endif %}</dd></div>
+        <div><dt>{% translate "Bu ayki yorum" %}</dt><dd>{{ d.ai.calls }}{% if d.ai.failed %} <span class="bk-muted">({% blocktranslate trimmed with n=d.ai.failed %}{{ n }} hatalı{% endblocktranslate %})</span>{% endif %}</dd></div>
+        <div><dt>{% translate "Anahtar" %}</dt><dd>{% if d.ai.key_days_left is None %}<span class="bk-muted">{% translate "bitiş tarihi girilmemiş" %}</span>{% elif d.ai.key_days_left < 0 %}<span class="bk-tag bk-tag-no">{% translate "süresi doldu" %}</span>{% else %}{% blocktranslate trimmed count days=d.ai.key_days_left %}{{ days }} gün kaldı{% plural %}{{ days }} gün kaldı{% endblocktranslate %}{% endif %}</dd></div>
+      </dl>
+      {% if d.ai.budget %}
+      <p class="bk-meter-label">{% blocktranslate trimmed with cost=d.ai.cost|floatformat:2 budget=d.ai.budget|floatformat:2 %}Aylık bütçe: ${{ cost }} / ${{ budget }}{% endblocktranslate %}</p>
+      <meter class="bk-meter" min="0" max="100" low="60" high="85" optimum="0" value="{{ d.ai.budget_percent }}">%{{ d.ai.budget_percent }}</meter>
+      {% endif %}
+    </section>
+
+    <section class="bk-card bk-span-2">
+      <header class="bk-card-head">
+        <h2>{% translate "En çok çözülen testler" %}</h2>
+        <a href="{% url 'admin:catalog_quiz_changelist' %}?o=-6">{% translate "Tümü" %} →</a>
+      </header>
+      {% if d.top_quizzes %}
+      <table class="bk-table">
+        <thead><tr><th scope="col">{% translate "Test" %}</th><th scope="col" class="bk-num">{% translate "Çözülme" %}</th><th scope="col">{% translate "Uydu mu?" %}</th></tr></thead>
+        <tbody>
+        {% for quiz in d.top_quizzes %}
+          <tr>
+            <td><a href="{% url 'admin:catalog_quiz_change' quiz.pk %}">{{ quiz.title }}</a></td>
+            <td class="bk-num">{{ quiz.completion_count }}</td>
+            <td>{% include "admin/components/fit_meter.html" with fit=quiz.fit %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="bk-empty">{% translate "Yayında test yok." %}</p>
+      {% endif %}
+    </section>
+
+    <section class="bk-card">
+      <header class="bk-card-head"><h2>{% translate "En az uyan sonuçlar" %}</h2></header>
+      <p class="bk-hint">{% blocktranslate trimmed %}“Pek uymadı” cevabı en çok gelen sonuç tipleri (en az 3 cevap). Metni yeniden yazmaya aday.{% endblocktranslate %}</p>
+      {% if d.weak_outcomes %}
+      <ul class="bk-list">
+        {% for outcome in d.weak_outcomes %}
+          <li>
+            <a href="{% url 'admin:catalog_quiz_change' outcome.quiz_id %}"><strong>{{ outcome.title }}</strong></a>
+            <span class="bk-muted">{{ outcome.quiz__title }}</span>
+            {% include "admin/components/fit_meter.html" with fit=outcome.fit %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="bk-empty">{% translate "Henüz yeterli cevap yok." %}</p>
+      {% endif %}
+    </section>
+
+    {% if d.drafts %}
+    <section class="bk-card bk-span-3">
+      <header class="bk-card-head">
+        <h2>{% translate "Taslaktaki testler" %}</h2>
+        <a href="{% url 'admin:catalog_quiz_changelist' %}?status__exact=draft">{% translate "Tümü" %} →</a>
+      </header>
+      <ul class="bk-list bk-list-row">
+        {% for quiz in d.drafts %}
+          <li>
+            <strong>{{ quiz.title }}</strong>
+            <span class="bk-muted">{% blocktranslate trimmed count n=quiz.question_count %}{{ n }} soru{% plural %}{{ n }} soru{% endblocktranslate %}</span>
+            <span class="bk-row-links">
+              <a href="{% url 'admin:catalog_quiz_change' quiz.pk %}">{% translate "Düzenle" %}</a>
+              <a href="{% url 'admin:catalog_quiz_preview' quiz.pk %}">{% translate "Ön izle / yayınla" %}</a>
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <h2 class="bk-section-title">{% translate "Tüm bölümler" %}</h2>
+  <div class="app-list bk-app-list">
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+  </div>
+</div>
+{% endwith %}
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

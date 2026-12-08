@@ -3,7 +3,8 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Sum
 from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
-from django.urls import path
+from django.urls import path, reverse
+from django.utils.html import format_html
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, ngettext
 
@@ -53,19 +54,25 @@ class QuestionInline(admin.TabularInline):
     fields = ["order", "text"]
     extra = 0
     show_change_link = True
-    verbose_name_plural = gettext_lazy("sorular (seçenekler için “Değiştir” bağlantısını kullanın)")
+    verbose_name_plural = gettext_lazy(
+        "Sorular · şıkları ve puanları düzenlemek için sorunun yanındaki “Değiştir”e tıkla"
+    )
 
 
 class TraitInline(admin.TabularInline):
     model = Trait
     fields = ["order", "key", "name", "description"]
     extra = 0
+    verbose_name_plural = gettext_lazy(
+        "Özellikler · profilin eksenleri (ör. içe dönük ↔ dışa dönük); anahtar kısa ve sabit kalsın"
+    )
 
 
 class OutcomeInline(admin.StackedInline):
     model = Outcome
     form = OutcomeAdminForm
     extra = 0
+    verbose_name_plural = gettext_lazy("Sonuç tipleri · çözen kişinin göreceği sonuçlar")
     readonly_fields = ["feedback_summary"]
 
     outcome_fields = [
@@ -109,6 +116,42 @@ class QuizAdminForm(SafeImageModelForm):
     class Meta:
         model = Quiz
         fields = "__all__"
+        # Admin-only guidance; kept off the model so no migration is needed.
+        help_texts = {
+            "category": gettext_lazy("Test listesinde ve menüde hangi rafta görüneceği."),
+            "title": gettext_lazy("Soru gibi ve kısa: “Hangi mevsimsin?”. En fazla 120 karakter."),
+            "short_description": gettext_lazy(
+                "Kartta başlığın altında görünür. Tek cümle, en fazla 200 karakter."
+            ),
+            "description": gettext_lazy("Test sayfasında “Teste başla”nın altında görünür."),
+            "cover_image": gettext_lazy(
+                "Kare ya da 4:3, en az 1440 px genişlik önerilir. Küçük kopyalar otomatik üretilir."
+            ),
+            "cover_alt": gettext_lazy(
+                "Görseli göremeyenler için kısa betimleme. Kapak varsa zorunlu."
+            ),
+            "og_image": gettext_lazy("Paylaşımda çıkan görsel (1200×630). Boşsa kapak kullanılır."),
+            "scoring_strategy": gettext_lazy(
+                "Kategori eşleştirme: her şık sonuç tiplerine puan verir, en yüksek kazanır. "
+                "Özellik profili: şıklar eksenlere puan verir, en yakın profil kazanır. "
+                "Klasik: şık puanları toplanır, puan aralığına düşen sonuç çıkar."
+            ),
+            "result_layout": gettext_lazy(
+                "Sonuç sayfasındaki ek bölüm: kart, profil çubukları "
+                "ya da eşleşme yüzdeleri listesi."
+            ),
+            "ai_mode": gettext_lazy(
+                "Açıksa sonuç sayfasında “Sana özel yorumu göster” düğmesi çıkar; "
+                "yorum yalnızca düğmeye basılınca üretilir."
+            ),
+            "content_type_note": gettext_lazy("Test sayfasındaki “Bu test hakkında” notunu seçer."),
+            "is_featured": gettext_lazy("Ana sayfada büyük kartla öne çıkar."),
+            "estimated_minutes": gettext_lazy("Kartta “3 dk” gibi görünür."),
+            "seo_title": gettext_lazy("Boşsa test başlığı kullanılır. En fazla 70 karakter."),
+            "seo_description": gettext_lazy(
+                "Google sonuçlarında görünen açıklama. Boşsa kısa açıklama kullanılır."
+            ),
+        }
 
 
 @admin.register(Quiz)
@@ -118,7 +161,7 @@ class QuizAdmin(admin.ModelAdmin):
     list_display = [
         "title",
         "category",
-        "status",
+        "status_badge",
         "scoring_strategy",
         "question_count",
         "completion_count",
@@ -126,6 +169,7 @@ class QuizAdmin(admin.ModelAdmin):
         "fit_rate",
         "is_featured",
         "published_at",
+        "preview_link",
     ]
     list_filter = ["status", "category", "scoring_strategy", "ai_mode", "is_featured"]
     list_select_related = ["category"]
@@ -134,28 +178,55 @@ class QuizAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ["title"]}
     actions = ["validate_selected", "publish_selected", "unpublish_selected"]
     fieldsets = [
-        (None, {"fields": ["category", "title", "slug", "short_description", "description"]}),
-        (gettext_lazy("Görseller"), {"fields": ["cover_image", "cover_alt", "og_image"]}),
         (
-            gettext_lazy("Puanlama ve sonuç"),
-            {"fields": ["scoring_strategy", "result_layout", "ai_mode", "content_type_note"]},
-        ),
-        (
-            gettext_lazy("Yayın"),
+            gettext_lazy("1 · Temel bilgiler"),
             {
-                "fields": [
-                    "status",
-                    "published_at",
-                    "is_featured",
-                    "estimated_minutes",
-                    "version",
-                    "question_count",
-                    "completion_count",
-                ]
+                "fields": ["category", "title", "slug", "short_description", "description"],
+                "description": gettext_lazy(
+                    "Ziyaretçinin kartta ve test sayfasında gördüğü metinler."
+                ),
             },
         ),
         (
-            gettext_lazy("SEO"),
+            gettext_lazy("2 · Görseller"),
+            {
+                "fields": [("cover_image", "cover_alt"), "og_image"],
+                "description": gettext_lazy(
+                    "Yüklenen görseller güvenlik için yeniden kodlanır; WebP kopyaları otomatik."
+                ),
+            },
+        ),
+        (
+            gettext_lazy("3 · Puanlama ve sonuç"),
+            {
+                "fields": [
+                    "scoring_strategy",
+                    ("result_layout", "content_type_note"),
+                    "ai_mode",
+                ],
+                "description": gettext_lazy(
+                    "Strateji kaydedildikten sonra sayfanın altında ona göre alanlar açılır "
+                    "(özellikler, sonuç tiplerinin hedefleri ya da puan aralıkları). "
+                    "Yayındaki bir testte stratejiyi değiştirme."
+                ),
+            },
+        ),
+        (
+            gettext_lazy("4 · Yayın ve görünürlük"),
+            {
+                "fields": [
+                    ("is_featured", "estimated_minutes"),
+                    ("status", "published_at"),
+                    ("version", "question_count", "completion_count"),
+                ],
+                "description": gettext_lazy(
+                    "Durum buradan değişmez: yukarıdaki “Ön izle / doğrula / yayınla” "
+                    "düğmesiyle testi dene, hataları gör ve yayınla."
+                ),
+            },
+        ),
+        (
+            gettext_lazy("5 · Arama motorları (isteğe bağlı)"),
             {"fields": ["seo_title", "seo_description"], "classes": ["collapse"]},
         ),
     ]
@@ -170,6 +241,17 @@ class QuizAdmin(admin.ModelAdmin):
     @admin.display(description=gettext_lazy("uydu mu?"))
     def fit_rate(self, obj):
         return feedback.summary(obj.fit_yes_total, obj.fit_no_total)
+
+    @admin.display(description=gettext_lazy("durum"), ordering="status")
+    def status_badge(self, obj):
+        return format_html(
+            '<span class="bk-tag bk-status-{}">{}</span>', obj.status, obj.get_status_display()
+        )
+
+    @admin.display(description="")
+    def preview_link(self, obj):
+        url = reverse(f"admin:{self.opts.app_label}_{self.opts.model_name}_preview", args=[obj.pk])
+        return format_html('<a href="{}">{}</a>', url, _("Ön izle"))
 
     def get_inlines(self, request, obj):
         if obj is None:
@@ -329,6 +411,10 @@ class OptionInline(admin.TabularInline):
     model = Option
     form = OptionAdminForm
     extra = 2
+    verbose_name_plural = gettext_lazy(
+        "Şıklar · “→” sütunları o şıkkın hangi sonuca/özelliğe kaç puan verdiği "
+        "(boş ya da 0 = puan yok, eksi değer de olur)"
+    )
 
     def _targets(self, question):
         """(field name, label, kind, id) for each weight column of this question's quiz."""
@@ -377,7 +463,7 @@ class QuestionAdmin(admin.ModelAdmin):
     list_select_related = ["quiz"]
     search_fields = ["text", "quiz__title"]
     autocomplete_fields = ["quiz"]
-    fields = ["quiz", "order", "text", "image", "image_alt"]
+    fields = ["quiz", "order", "text", ("image", "image_alt")]
 
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(option_total=Count("options"))

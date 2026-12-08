@@ -2,83 +2,114 @@
 {% load i18n admin_urls %}
 
 {% block breadcrumbs %}
-<div class="breadcrumbs">
-  <a href="{% url 'admin:index' %}">{% translate "Home" %}</a>
-  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
-  &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
-  &rsaquo; <a href="{% url opts|admin_urlname:'change' quiz.pk|admin_urlquote %}">{{ quiz }}</a>
-  &rsaquo; {% translate "Ön izleme" %}
-</div>
+<ol class="breadcrumbs">
+  <li><a href="{% url 'admin:index' %}">{% translate "Home" %}</a></li>
+  <li><a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a></li>
+  <li><a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a></li>
+  <li><a href="{% url opts|admin_urlname:'change' quiz.pk|admin_urlquote %}">{{ quiz }}</a></li>
+  <li aria-current="page">{% translate "Ön izleme" %}</li>
+</ol>
+{% endblock %}
+
+{% block object-tools %}
+<ul class="object-tools">
+  <li><a href="{% url opts|admin_urlname:'change' quiz.pk|admin_urlquote %}">{% translate "Testi düzenle" %}</a></li>
+  {% if quiz.is_published %}<li><a href="{{ quiz.get_absolute_url }}" target="_blank" rel="noopener">{% translate "Sitede gör" %} ↗</a></li>{% endif %}
+</ul>
 {% endblock %}
 
 {% block content %}
-<div id="content-main">
-  <p>
-    {% translate "Durum" %}: <strong>{{ quiz.get_status_display }}</strong> ·
-    {% translate "Strateji" %}: {{ quiz.get_scoring_strategy_display }} ·
-    {% translate "Sürüm" %}: {{ quiz.version }} ·
-    {% translate "Soru sayısı" %}: {{ quiz.question_count }}
-  </p>
-
-  <h2>{% translate "Yayın doğrulaması" %}</h2>
-  {% if report.is_valid %}
-    <p>✅ {% translate "Hata yok, test yayına hazır." %}</p>
-  {% else %}
-    <ul class="errorlist">{% for error in report.errors %}<li>{{ error }}</li>{% endfor %}</ul>
-  {% endif %}
-  {% if report.warnings %}
-    <ul>{% for warning in report.warnings %}<li>⚠️ {{ warning }}</li>{% endfor %}</ul>
-  {% endif %}
-
-  {% if can_change %}
-    <form method="post">
-      {% csrf_token %}
-      {% if quiz.is_published %}
-        <button type="submit" name="action" value="unpublish" class="button">{% translate "Yayından kaldır (arşivle)" %}</button>
-      {% else %}
-        <button type="submit" name="action" value="publish" class="button default" {% if not report.is_valid %}disabled{% endif %}>{% translate "Yayınla" %}</button>
-      {% endif %}
-    </form>
-  {% endif %}
-
-  {% if result %}
-    <h2>{% translate "Deneme sonucu" %}</h2>
-    <p><strong>{{ result.outcome.title }}</strong> — {{ result.outcome.short_description }}</p>
-    {% if result.score.total_points is not None %}<p>{% translate "Toplam puan" %}: {{ result.score.total_points }}</p>{% endif %}
-    {% if result.outcome_scores %}
-      <p>{% translate "Sonuç puanları" %}:</p>
-      <ul>{% for title, value in result.outcome_scores %}<li>{{ title }}: {{ value }}</li>{% endfor %}</ul>
-    {% endif %}
-    {% if result.score.trait_scores %}
-      <p>{% translate "Özellik profili (0–100)" %}:</p>
-      <ul>{% for key, value in result.score.trait_scores.items %}<li>{{ key }}: {{ value }}</li>{% endfor %}</ul>
-    {% endif %}
-    {% if result.matches %}
-      <p>{% translate "Eşleşme yüzdeleri" %}:</p>
-      <ul>{% for title, percent in result.matches %}<li>{{ title }}: %{{ percent }}</li>{% endfor %}</ul>
-    {% endif %}
-  {% endif %}
-
-  <h2>{% translate "Testi dene" %}</h2>
-  {% if form.fields %}
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_div }}
-      <button type="submit" name="action" value="score" class="button">{% translate "Puanla" %}</button>
-    </form>
-  {% else %}
-    <p>{% translate "Henüz soru yok." %}</p>
-  {% endif %}
-
-  <h2>{% translate "Sonuç tipleri" %}</h2>
-  <ul>
-    {% for outcome in outcomes %}
-      <li><strong>{{ outcome.title }}</strong> — {{ outcome.short_description }}
-        {% if quiz.scoring_strategy == "range" %}({{ outcome.min_score }}–{{ outcome.max_score }}){% endif %}
-      </li>
-    {% empty %}
-      <li>{% translate "Henüz sonuç tipi yok." %}</li>
-    {% endfor %}
+<div id="content-main" class="bk-preview">
+  <ul class="bk-facts">
+    <li>{% translate "Durum" %}: <strong>{{ quiz.get_status_display }}</strong></li>
+    <li>{% translate "Strateji" %}: <strong>{{ quiz.get_scoring_strategy_display }}</strong></li>
+    <li>{% translate "Sürüm" %}: <strong>{{ quiz.version }}</strong></li>
+    <li>{% translate "Soru sayısı" %}: <strong>{{ quiz.question_count }}</strong></li>
   </ul>
+
+  <div class="bk-grid">
+    <section class="bk-card bk-span-2">
+      <header class="bk-card-head"><h2>{% translate "Yayın doğrulaması" %}</h2></header>
+      <div class="bk-card-body">
+        {% if report.is_valid %}
+          <p class="bk-ok">✓ {% translate "Hata yok, test yayına hazır." %}</p>
+        {% else %}
+          <div class="bk-bad"><ul>{% for error in report.errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        {% if report.warnings %}
+          <div class="bk-warn"><ul>{% for warning in report.warnings %}<li>{{ warning }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        {% if can_change %}
+          <form method="post">
+            {% csrf_token %}
+            {% if quiz.is_published %}
+              <button type="submit" name="action" value="unpublish" class="button">{% translate "Yayından kaldır (arşivle)" %}</button>
+            {% else %}
+              <button type="submit" name="action" value="publish" class="button default" {% if not report.is_valid %}disabled{% endif %}>{% translate "Yayınla" %}</button>
+            {% endif %}
+          </form>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="bk-card">
+      <header class="bk-card-head"><h2>{% translate "Sonuç tipleri" %}</h2></header>
+      <ul class="bk-list">
+        {% for outcome in outcomes %}
+          <li><strong>{{ outcome.title }}</strong>
+            {% if quiz.scoring_strategy == "range" %}<span class="bk-muted">({{ outcome.min_score }}–{{ outcome.max_score }})</span>{% endif %}
+            <span class="bk-muted">{{ outcome.short_description }}</span>
+          </li>
+        {% empty %}
+          <li class="bk-muted">{% translate "Henüz sonuç tipi yok." %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% if result %}
+    <section class="bk-card bk-span-3">
+      <header class="bk-card-head"><h2>{% translate "Deneme sonucu" %}</h2></header>
+      <div class="bk-card-body">
+        <p class="bk-result-title">{{ result.outcome.title }}</p>
+        <p class="bk-muted">{{ result.outcome.short_description }}</p>
+        {% if result.score.total_points is not None %}<p>{% translate "Toplam puan" %}: <strong>{{ result.score.total_points }}</strong></p>{% endif %}
+        {% if result.outcome_scores %}
+          <p><strong>{% translate "Sonuç puanları" %}</strong></p>
+          <ul>{% for title, value in result.outcome_scores %}<li>{{ title }}: {{ value }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if result.score.trait_scores %}
+          <p><strong>{% translate "Özellik profili (0–100)" %}</strong></p>
+          <ul>{% for key, value in result.score.trait_scores.items %}<li>{{ key }}: {{ value }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if result.matches %}
+          <p><strong>{% translate "Eşleşme yüzdeleri" %}</strong></p>
+          <ul>{% for title, percent in result.matches %}<li>{{ title }}: %{{ percent }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="bk-card bk-span-3">
+      <header class="bk-card-head"><h2>{% translate "Testi dene" %}</h2></header>
+      <div class="bk-card-body">
+        <p class="bk-hint">{% translate "Her soruda bir şık seç ve “Puanla”ya bas: hangi sonucun çıktığını ve puanları görürsün. Hiçbir şey kaydedilmez." %}</p>
+        {% if form.fields %}
+          <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="bk-question">
+                {{ field.errors }}
+                {{ field.label_tag }}
+                {{ field }}
+              </div>
+            {% endfor %}
+            <button type="submit" name="action" value="score" class="button default">{% translate "Puanla" %}</button>
+          </form>
+        {% else %}
+          <p>{% translate "Henüz soru yok." %}</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
 </div>
 {% endblock %}

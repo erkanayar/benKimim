@@ -1,3 +1,40 @@
 {% extends "admin/base_site.html" %}
-{% load ai_admin %}
+{% load i18n static ai_admin %}
+{% comment %}
+Admin look: "cesur bloklar" (docs/DESIGN_SYSTEM.md §11). Styles only from static/css/admin.css;
+no inline style or script (CSP). Light theme only: the site has no dark theme.
+{% endcomment %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="preload" href="{% static 'fonts/bricolage-latin-tr.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+{% endblock %}
+
+{# Last stylesheet on the page, so it wins over Django's page CSS (dashboard, forms, responsive). #}
+{% block responsive %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="bk-brand">
+    <img src="{% static 'img/logo.svg' %}" alt="benkimim?" width="150" height="32">
+    <span class="bk-brand-tag">{% translate "yönetim" %}</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block welcome-msg %}<span class="bk-welcome">{% translate "Merhaba" %}, <strong>{% firstof user.get_short_name user.get_username %}</strong></span>{% endblock %}
+
+{% block userlinks %}
+  {% if site_url %}<a href="{{ site_url }}" class="bk-pill">{% translate "Siteyi aç" %} ↗</a>{% endif %}
+  {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate "Parola" %}</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit">{% translate "Çıkış" %}</button>
+  </form>
+{% endblock %}
+
 {% block messages %}{% ai_key_warning %}{{ block.super }}{% endblock messages %}

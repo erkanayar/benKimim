@@ -1,9 +1,9 @@
 {% extends "admin/change_list.html" %}
 {% load i18n %}
 {% block result_list %}
-<div class="module">
+<div class="module bk-ai-summary">
   <h2>{% translate "Özet" %} · {% if ai_enabled %}{% translate "AI açık" %}{% else %}{% translate "AI kapalı" %}{% endif %}</h2>
-  <table>
+  <div class="bk-scroll"><table>
     <thead><tr>
       <th>{% translate "Dönem" %}</th><th>{% translate "API çağrısı" %}</th><th>{% translate "Hatalı" %}</th>
       <th>{% translate "Hazır yorum" %}</th><th>{% translate "Önbellekten" %}</th><th>{% translate "Kota dolu" %}</th>
@@ -15,7 +15,7 @@
       <td>{{ row.avg_in|default_if_none:"–" }} / {{ row.avg_out|default_if_none:"–" }}</td>
       <td>{{ row.cost|floatformat:4 }}</td><td>{% if row.avg_cost is not None %}{{ row.avg_cost|floatformat:6 }}{% else %}–{% endif %}</td>
     </tr>{% endfor %}</tbody>
-  </table>
+  </table></div>
   <p class="help">{% translate "Maliyet env'deki birim fiyatlarla tahmin edilir; gerçek fatura OpenAI panelindedir." %}</p>
   <p class="help">{% if key_days_left is None %}{% translate "OpenAI anahtarının bitiş tarihi ayarlı değil (OPENAI_KEY_EXPIRES_AT)." %}{% elif key_days_left < 0 %}{% translate "OpenAI anahtarının süresi doldu." %}{% else %}{% blocktranslate count days=key_days_left %}OpenAI anahtarının bitmesine {{ days }} gün var.{% plural %}OpenAI anahtarının bitmesine {{ days }} gün var.{% endblocktranslate %}{% endif %}</p>
 </div>

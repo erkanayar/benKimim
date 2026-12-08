@@ -60,11 +60,31 @@ class AdminOTPLoginForm(OTPAdminAuthenticationForm):
         """django-otp re-renders the password into the page after a failed code; we don't."""
 
 
+# Admin sections in order of daily use; anything not listed follows alphabetically.
+APP_ORDER = ["catalog", "quizzes", "ai", "pages", "accounts", "auth"]
+
+
 class BenkimimAdminSite(OTPAdminSite):
     """``admin.site``; the 2FA login is used only while ``ADMIN_OTP_REQUIRED`` is on."""
 
+    site_header = _("benkimim? yönetim")
+    site_title = _("benkimim? yönetim")
+    index_title = _("Genel bakış")
+
     def __init__(self, name="admin"):
         super().__init__(name)
+
+    def get_app_list(self, request, app_label=None):
+        apps = super().get_app_list(request, app_label)
+        rank = {label: i for i, label in enumerate(APP_ORDER)}
+        return sorted(apps, key=lambda app: rank.get(app["app_label"], len(APP_ORDER)))
+
+    def index(self, request, extra_context=None):
+        """Home page with live figures above the usual model list (admin/index.html)."""
+        from . import admin_dashboard  # imports models of other apps; load lazily
+
+        context = {"dashboard": admin_dashboard.build(), **(extra_context or {})}
+        return super().index(request, extra_context=context)
 
     @property
     def login_form(self):

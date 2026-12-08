@@ -2,7 +2,7 @@
 {% load i18n admin_urls %}
 {% block object-tools-items %}
   {% if original.pk %}
-    <li><a href="{% url opts|admin_urlname:'preview' original.pk|admin_urlquote %}">{% translate "Ön izle / doğrula / yayınla" %}</a></li>
+    <li><a class="bk-tool-primary" href="{% url opts|admin_urlname:'preview' original.pk|admin_urlquote %}">{% translate "Ön izle / doğrula / yayınla" %}</a></li>
   {% endif %}
   {{ block.super }}
 {% endblock %}
