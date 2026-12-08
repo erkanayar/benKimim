@@ -63,13 +63,13 @@
   - AI kota kontrolü ve ayırma tek işlemde, satır kilidiyle (`quota.reserve` limit adını döner); paralel istekler limiti aşamaz.
   - `q²` gibi alan adları 500 yerine yok sayılıyor (`parse_answers`).
   - Admin: AI açık ama `AI_PRICE_*` boşsa uyarı (maliyet 0 sayılır, aylık bütçe sınırı çalışmaz).
-- [x] Admin paneli yeni görünüm (2026-12-08, kullanıcı: "admin panelinin tasarımını beğenmedim çok düz duruyor"). Üç yön önizlemesi (A cesur bloklar / B sade panel / C koyu kenar çubuğu), kullanıcı **A**'yı seçti. Ayrıntı `docs/DESIGN_SYSTEM.md` §11. Henüz commit yok.
+- [x] Admin paneli yeni görünüm (2026-12-08, kullanıcı: "admin panelinin tasarımını beğenmedim çok düz duruyor"). Üç yön önizlemesi (A cesur bloklar / B sade panel / C koyu kenar çubuğu), kullanıcı **A**'yı seçti. Ayrıntı `docs/DESIGN_SYSTEM.md` §11. Commit `e6dbe36`, canlıda (Vercel deploy başarılı; canlı giriş sayfası yeni görünümle açılıyor, `admin.css` hash'li adla yükleniyor, konsol hatası yok). Giriş butonundaki büyük harf ayrı commit'le düzeltildi.
   - Yeni paket yok; Django admin'i düz CSS ile stillendirildi (`static/css/admin.css`, git'te, derleme adımı yok). Yalnızca açık tema; satır içi stil/script yok (CSP aynen).
   - Yeni ana sayfa (`templates/admin/index.html` + `apps/core/admin_dashboard.py`): yayındaki/taslak test sayısı, bugünkü/7 günlük sonuç, bu ayki AI maliyeti ve bütçe çubuğu, AI anahtarının kalan günü, genel ve test başına "uydu mu?" oranı, en az uyan sonuç tipleri, son sonuçlar, taslaklar, hızlı işler. Sayfa sabit 11 sorgu.
   - Test düzenleme ekranı numaralı bölümlere ayrıldı, bölüm açıklamaları ve alan yardım metinleri eklendi (admin formunda; migration yok); test listesinde durum rozeti ve "Ön izle" bağlantısı; ön izleme sayfası kartlara bölündü. AI anahtar/fiyat uyarısı ve test ön izlemesi korundu.
   - Testler **418 geçti / 0 başarısız** (4 yeni: `apps/core/tests/test_admin_dashboard.py`); `ruff check`, `ruff format --check`, `makemigrations --check` temiz.
   - Yerel tarayıcı (8010, yerel SQLite, `localadmin`): giriş, ana sayfa, test listesi, test düzenleme, soru/şık puanları, ön izleme + deneme puanlama, AI kullanımı; 375 px'te yatay taşma yok. Düzeltilenler: Django'nun ID'li alt çizgi kuralı, `dashboard.css`'in 600 px genişliği, sıralı satırlarda başlık kayması, mobilde başlığın içeriğe binmesi.
-  - **Doğrulanmadı:** canlıda (Vercel, Manifest storage) görünüm; 2FA açıkken giriş sayfası yalnızca testlerle denendi (2FA şu an kapalı).
+  - **Doğrulanmadı:** canlıda giriş sonrası ekranlar (canlı parolayı kullanıcı girer); 2FA açıkken giriş sayfası yalnızca testlerle denendi (2FA şu an kapalı).
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
