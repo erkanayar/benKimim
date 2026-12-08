@@ -41,9 +41,6 @@ def personalization(**overrides):
     data = {
         "headline": "Meraklı bir kaşif",
         "summary": SUMMARY,
-        "strengths": ["Hızlı karar verirsin", "Yeniliklere açıksın"],
-        "growth_areas": ["Bazen biraz yavaşlamak iyi gelir"],
-        "tips": ["Haftaya yeni bir rota dene", "Bir fikrini not al"],
     }
     return AIPersonalization(**(data | overrides))
 
@@ -416,16 +413,17 @@ class AccessTests(AITestCase):
         self.ask(self.complete())
         kwargs = self.openai.responses.parse.call_args.kwargs
         self.assertEqual(kwargs["reasoning"], {"effort": "minimal"})
-        self.assertEqual(kwargs["max_output_tokens"], 450)
+        self.assertEqual(kwargs["max_output_tokens"], 350)
 
 
 class ContentRuleTests(TestCase):
     def test_limits_and_forbidden_words(self):
-        self.assertEqual(clean_content(personalization())["tips"][0], "Haftaya yeni bir rota dene")
+        self.assertEqual(
+            clean_content(personalization()), {"headline": "Meraklı bir kaşif", "summary": SUMMARY}
+        )
         cases = {
             "headline": personalization(headline="x" * 91),
-            "strengths": personalization(strengths=[]),
-            "tips": personalization(tips=["a" * 141, "b"]),
+            "summary": personalization(summary="Kısa."),
             "forbidden": personalization(summary=SUMMARY + " Bu bir teşhis değildir."),
         }
         for code, parsed in cases.items():

@@ -29,10 +29,10 @@ hakkında varsayım yapma.
 aynen kopyalamadan kendi sözlerinle değin ve bu cevapların birlikte ne anlattığını yorumla. \
 Birbirine zıt görünen cevapları da fark et ve olumlu bir dille bağla. Genel, herkese uyacak \
 cümlelerden kaçın.
-- strengths, growth_areas ve tips de cevaplara dayansın; cevaplarda olmayan bir şey uydurma.
+- Sonucun genel güçlü yönleri, gelişim alanları ve önerileri sayfada zaten yazıyor; \
+onları tekrar etme, yalnızca cevaplarından çıkan kişisel noktalara odaklan.
 Biçim: Yalnızca istenen JSON alanlarını doldur. headline en fazla 70 karakter; summary \
-250-600 karakter; strengths 2-3 madde; growth_areas 1-2 madde, yapıcı dille; tips 2 \
-uygulanabilir öneri. Her madde en fazla 100 karakter."""
+250-600 karakter."""
 
 DEFAULT_USER_TEMPLATE = """Test: {quiz_title}
 Sonuç tipi: {outcome_title}
@@ -54,7 +54,7 @@ class Template:
 
 
 # version goes into the AI cache key: bump it whenever the built-in prompt changes.
-DEFAULT_TEMPLATE = Template(DEFAULT_SYSTEM_PROMPT, DEFAULT_USER_TEMPLATE, 450, version=1)
+DEFAULT_TEMPLATE = Template(DEFAULT_SYSTEM_PROMPT, DEFAULT_USER_TEMPLATE, 350, version=2)
 
 
 def validate_template(text: str) -> None:

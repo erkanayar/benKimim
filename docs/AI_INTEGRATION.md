@@ -27,7 +27,7 @@ apps/ai/
 4. **Önbellek:** `AICacheEntry` içinde aynı `cache_key` (test + sürüm + prompt sürümü + model + `answers_hash`) varsa içerik kopyalanır (`source="cache"`), API çağrılmaz, kotaya sayılmaz. Aynı cevap setine aynı yorumun verilmesi kabul edilmiştir. Yeni üretilen her başarılı yorum önbelleğe yazılır.
 5. **Kota:** global günlük istek, global aylık maliyet, istemci (client_key) günlük, oturum günlük limitlerini kontrol et. Aşılırsa `skipped_quota` → temel sonuç + nazik mesaj.
 6. Prompt'u oluştur (yalnızca izinli veriler, §4).
-7. OpenAI çağrısı: `timeout=AI_TIMEOUT_SECONDS` (varsayılan 25), `max_retries=1`, `max_output_tokens` şablondan (varsayılan 450).
+7. OpenAI çağrısı: `timeout=AI_TIMEOUT_SECONDS` (varsayılan 25), `max_retries=1`, `max_output_tokens` şablondan (yerleşik prompt 350).
 8. Yanıtı işle: refusal → `failed(refusal)`; eksik/kesik yanıt → `failed(incomplete)`; Pydantic doğrulaması + iş kuralları (uzunluk, liste eleman sayısı, yasaklı ifade kontrolü) → geçmezse `failed(validation)`.
 9. `AIUsage` kaydı (token, tahmini maliyet, gecikme) ve kota sayaçlarını artır.
 10. `done` + içerik → JSON yanıt. Her hata yolunda kullanıcıya temel sonuç kalır.
@@ -42,10 +42,8 @@ Yanıt `Cache-Control: no-store`.
 AIPersonalization:
   headline: str            # ≤ 70 karakter, kişiselleştirilmiş alt başlık
   summary: str             # 250–600 karakter, sonuç yorumu
-  strengths: list[str]     # 2–3 madde, her biri ≤ 100 karakter
-  growth_areas: list[str]  # 1–2 madde, yapıcı dil, ≤ 100 karakter
-  tips: list[str]          # 2 uygulanabilir öneri, ≤ 100 karakter
 ```
+Güçlü yön / gelişim / öneri listeleri 2026-12-08'de şemadan çıkarıldı: sonuç sayfası bunları sonucun kendi içeriğinden zaten gösteriyor, AI tekrarı yalnızca maliyet ve kalabalık ekliyordu. AI'ın işi cevaplara değinen kişisel başlık ve paragraf. Eski önbellek kayıtlarındaki fazla alanlar yok sayılır.
 Uzunluklar maliyet hedefi (§6.2) için bilerek kısa tutuldu; kalite yetersiz kalırsa Faz 5'te ölçülerek artırılır.
 Uzunluklar şemada `Field(max_length=...)` ile de, serbest kontrolle de doğrulanır. Şablon, her alanı otomatik escape ile düz metin olarak basar (Markdown/HTML yorumlanmaz).
 
@@ -82,7 +80,7 @@ Platform ücretsiz olduğu ve gelir üretmediği için OpenAI maliyeti doğrudan
 |---|---|---|
 | 6 | **Küçük model:** "nano"/"mini" sınıfı. Bu iş (verilen sonucu sıcak bir dille yorumlamak) üst seviye model gerektirmez. Faz 5'te en ucuz iki model 10 örnekle karşılaştırılır; kalite yeterliyse en ucuzu seçilir. | `OPENAI_MODEL` env; model değişimi kod değişikliği gerektirmez |
 | 7 | **Kısa girdi:** Yalnızca gerekli veri (sonuç başlığı, kısa açıklama, trait profili, cevap metinleri). Uzun açıklamalar, örnekler, tekrar eden talimatlar gönderilmez. Hedef girdi ≤ 600 token `[VARSAYIM]`. | `prompts.py` girdi uzunluğunu ölçer ve kırpar |
-| 8 | **Kısa ve sınırlı çıktı:** Şemadaki karakter limitleri + `max_output_tokens` (hedef ≤ 450). Çıktı tokenı girdiden çok daha pahalı olduğu için en etkili kalem budur. | Şema §3 |
+| 8 | **Kısa ve sınırlı çıktı:** Şemadaki karakter limitleri + `max_output_tokens` (yerleşik prompt 350). Çıktı tokenı girdiden çok daha pahalı olduğu için en etkili kalem budur. | Şema §3 |
 | 9 | **Akıl yürütme (reasoning) en düşük seviyede:** Seçilen model reasoning destekliyorsa `reasoning.effort` en düşük değere ayarlanır; gizli düşünme tokenları da ücretlendirilir. | `[DOĞRULA]` Faz 5'te seçilen modelin desteklediği değerler |
 | 10 | **Prompt caching'e güvenilmez:** OpenAI'ın otomatik önbelleği yaklaşık 1024 tokendan uzun öneklerde devreye giriyor; bizim promptlarımız bilerek daha kısa tutulduğu için zaten ucuz. Yine de sabit sistem talimatı her zaman başta, değişken veri sonda tutulur. Yeni model ailelerinde önbelleğe yazmanın ek ücretli olabileceği belirtiliyor; seçilen modelde kontrol edilir `[DOĞRULA]`. | Prompt yapısı kuralı |
 | 11 | **Batch API kullanılmaz:** Yarı fiyatlı ama 24 saate kadar gecikmeli; anlık sonuç deneyimine uygun değil. İleride popüler kombinasyonları önceden üretmek için değerlendirilebilir; 2026-12-08'de trafik ve tekrar eden cevap seti olmadığı için ertelendi (`PROJECT_STATUS.md` karar kaydı). | — |
@@ -142,6 +140,7 @@ Limit dolduğunda kullanıcıya gösterilen metin örneği: "Bugünlük kişisel
 
 ## 10. Cevap odaklı yorum (Faz 9, 2026-12-08)
 - Yerleşik prompt (`prompts.DEFAULT_TEMPLATE`, sürüm 1): summary'de en az üç cevaba kendi sözleriyle değinmesi, cevapların birlikte ne anlattığını ve zıt görünen cevapları yorumlaması, strengths/growth_areas/tips'in cevaplara dayanması istenir. Şema ve uzunluklar aynı (çıktı maliyeti değişmedi).
+- Yerleşik prompt sürüm 2 (2026-12-08): listeler kaldırıldı; AI'dan sayfadaki genel güçlü yön/öneri içeriğini tekrar etmemesi, yalnızca cevaplardan çıkan kişisel noktalara odaklanması istenir. `max_output_tokens` 450 → 350; sürüm önbellek anahtarında olduğu için yeni yorumlar yeniden üretilir.
 - Sürüm önbellek anahtarına girer; yerleşik prompt her değiştiğinde sürüm artırılmalıdır (eski önbellekli yorumlar yeni prompt yerine kullanılmasın diye).
 - En kötü durum maliyeti: günde 60 yeni yorum × ~0,00024 USD ≈ ayda 0,45 USD; aylık 1 USD tavanı ve OpenAI panelindeki limit aynen geçerli.
 - Canlı deneme (Hangi mevsimsin?): yorum 8 cevabın 6'sına doğrudan değindi, yeni eklenen ara şıklar da dahil; 5,7 s, 0,000237 USD.

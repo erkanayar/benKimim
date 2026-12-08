@@ -32,16 +32,8 @@
   function render(data) {
     panel.querySelector('[data-ai-field="headline"]').textContent = data.headline;
     panel.querySelector('[data-ai-field="summary"]').textContent = data.summary;
-    ["strengths", "growth_areas", "tips"].forEach(function (key) {
-      var list = panel.querySelector('[data-ai-field="' + key + '"]');
-      list.textContent = "";
-      (data[key] || []).forEach(function (item) {
-        var li = document.createElement("li");
-        li.textContent = item;
-        list.appendChild(li);
-      });
-    });
     show(loading, false);
+    status.textContent = "";
     intro.classList.add("hidden");
     show(content, true);
   }
@@ -73,7 +65,7 @@
   button.addEventListener("click", function () {
     button.disabled = true;
     button.setAttribute("aria-disabled", "true");
-    status.textContent = "";
+    status.textContent = panel.dataset.textLoading;
     show(loading, true);
     polls = 0;
     request();
