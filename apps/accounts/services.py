@@ -46,13 +46,30 @@ def email_in_use(email: str) -> bool:
 # --- Sign-up and verification ---------------------------------------------------------
 
 
+def _never_verified(email: str):
+    """Sign-ups for this address that nobody has confirmed (no click on the e-mail link)."""
+    return User.objects.filter(
+        email__iexact=email,
+        is_active=False,
+        is_staff=False,
+        last_login__isnull=True,
+        profile__isnull=False,
+        profile__email_verified_at__isnull=True,
+    )
+
+
 def register(form) -> User | None:
     """Create an inactive member from a valid SignupForm and send the verification link.
 
     Returns None when the address already has an account: that owner gets a notice
     instead, and the visitor sees the same page either way (no account enumeration).
+
+    A never-verified sign-up for the same address is replaced: whoever made it never
+    proved they own the mailbox, and keeping it would let a stranger pick the password
+    of an account the real owner later verifies (account pre-hijacking).
     """
     email = form.cleaned_data["email"]
+    _never_verified(email).delete()
     if email_in_use(email):
         _send("existing", email, {"login_url": _absolute(reverse("accounts:login"))})
         return None

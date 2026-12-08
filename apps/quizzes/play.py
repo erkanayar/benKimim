@@ -73,14 +73,15 @@ def parse_answers(data) -> dict[int, int]:
     """Read ``q<question_id>=<option_id>`` fields; anything else is ignored."""
     answers = {}
     for name, value in data.items():
-        if not name.startswith("q") or not name[1:].isdigit():
+        digits = name[1:]
+        # ASCII 0-9 only: str.isdigit() also accepts "²", which int() rejects.
+        if not name.startswith("q") or not (digits.isascii() and digits.isdecimal()):
             continue
+        question_id = int(digits)
         try:
-            answers[int(name[1:])] = int(value)
+            answers[question_id] = int(value)
         except TypeError, ValueError:
-            raise SubmissionError(
-                "invalid", _("Cevaplardan biri geçersiz."), int(name[1:])
-            ) from None
+            raise SubmissionError("invalid", _("Cevaplardan biri geçersiz."), question_id) from None
     return answers
 
 

@@ -184,10 +184,9 @@ def generate_for_attempt(
     if cache.get(AUTH_PAUSE_CACHE_KEY):  # key was just rejected: do not call OpenAI again
         return _finish(result, AIResult.Status.FAILED, error_code="auth_paused", **meta)
 
-    limit = quota.exceeded(client_key, session_key, user_id)
+    limit = quota.reserve(client_key, session_key, user_id)
     if limit:
         return _finish(result, AIResult.Status.SKIPPED_QUOTA, error_code=limit, **meta)
-    quota.reserve(client_key, session_key, user_id)
 
     data = prompts.prompt_data(attempt.quiz.title, attempt.outcome_snapshot, attempt.answers)
     call = call_model(template, data, model)

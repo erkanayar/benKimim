@@ -9,6 +9,7 @@ import hashlib
 from decimal import Decimal
 
 from django.conf import settings
+from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
 
@@ -44,10 +45,13 @@ PERSONAL_LIMITS = {
 
 
 def exceeded(client_key: str, session_key: str | None, user_id: int | None = None) -> str | None:
-    """Name of the first limit that is used up, or None."""
+    """Name of the first limit that is used up, or None (read only)."""
     names = scopes(client_key, session_key, user_id)
     rows = {row.scope: row for row in AIQuotaCounter.objects.filter(scope__in=names.values())}
+    return _first_exceeded(names, rows)
 
+
+def _first_exceeded(names: dict[str, str], rows: dict[str, AIQuotaCounter]) -> str | None:
     def count(name):
         row = rows.get(names[name])
         return row.count if row else 0
@@ -72,9 +76,22 @@ def _bump(scope: str, count: int = 0, cost: Decimal = Decimal(0)) -> None:
     )
 
 
-def reserve(client_key: str, session_key: str | None, user_id: int | None = None) -> None:
-    for scope in scopes(client_key, session_key, user_id).values():
-        _bump(scope, count=1)
+def reserve(client_key: str, session_key: str | None, user_id: int | None = None) -> str | None:
+    """Take one slot in every scope, or none: the name of the used-up limit, else None.
+
+    Check and increment happen under row locks in one transaction, so parallel requests
+    cannot all pass the check and overshoot the daily limits or the monthly budget.
+    """
+    names = scopes(client_key, session_key, user_id)
+    with transaction.atomic():
+        for scope in names.values():
+            AIQuotaCounter.objects.get_or_create(scope=scope)
+        locked = AIQuotaCounter.objects.select_for_update().filter(scope__in=names.values())
+        rows = {row.scope: row for row in locked.order_by("scope")}  # fixed lock order
+        limit = _first_exceeded(names, rows)
+        if limit is None:
+            AIQuotaCounter.objects.filter(scope__in=names.values()).update(count=F("count") + 1)
+    return limit
 
 
 def release(client_key: str, session_key: str | None, user_id: int | None = None) -> None:

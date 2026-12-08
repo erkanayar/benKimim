@@ -57,6 +57,12 @@
   - Bileşenler: buton, kart, çip, rozet, arama, seçenek kartları, ilerleme çubuğu, sonuç kahramanı, AI paneli, uyarı ve paylaşım kartı (canvas) yeni stilde. "AI destekli" rozeti ve parıltı ikonu kaldırıldı (artık her testte AI var; ikon kullanılmıyor). Ana sayfa hero'su sola hizalı büyük başlık + test sayısı + öne çıkan testlerden eğik kart yığını (yalnızca masaüstü, dekoratif); test sayısı kategori sayımlarından gelir, ek sorgu yok.
   - Çizimler: düz kategori rengi zemin + seyrek nokta ızgarası, motifler siyah dış çizgili "çıkartma" ve sert gölgeli; konfeti, bulanık ışık ve parıltı yok. 85 görsel yeniden üretildi (kaynak klasör 2,6 → 4,6 MB; en büyük kapak 164 KB, bütçe 200 KB).
   - Testler **407 geçti / 0 başarısız** (1 yeni: hero test sayısı); `ruff` temiz. Yerel tarayıcı: ana sayfa, liste, test detay, soru, sonuç, giriş, paylaşım kartı; 375 px'te yatay taşma yok.
+- [x] Güvenlik ve doğruluk incelemesi (2026-12-08; npm audit, pip-audit, bandit, ruff + elle inceleme). Düzeltilenler (henüz commit yok):
+  - Yeniden yayınlanan test eski önbellekle puanlanıyordu (arşivle → düzenle → yayınla; sürüm artmıyordu, ziyaretçi yanlış sonuç alabiliyordu). `publish_quiz` artık yayında olmayan testi yayına alırken `version`'ı artırıyor.
+  - Hesabın önceden ele geçirilmesi: aynı e-postayla hiç doğrulanmamış bir kayıt, yeni kayıtta silinip yerine yenisi açılıyor (`register`).
+  - AI kota kontrolü ve ayırma tek işlemde, satır kilidiyle (`quota.reserve` limit adını döner); paralel istekler limiti aşamaz.
+  - `q²` gibi alan adları 500 yerine yok sayılıyor (`parse_answers`).
+  - Admin: AI açık ama `AI_PRICE_*` boşsa uyarı (maliyet 0 sayılır, aylık bütçe sınırı çalışmaz).
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):

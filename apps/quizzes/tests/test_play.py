@@ -8,8 +8,8 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.catalog.models import Quiz
-from apps.quizzes.models import Option, Outcome, QuizAttempt
-from apps.quizzes.services import publish_quiz
+from apps.quizzes.models import Option, OptionWeight, Outcome, QuizAttempt
+from apps.quizzes.services import publish_quiz, unpublish_quiz
 from apps.quizzes.tests.factories import make_match_quiz, make_range_quiz, make_trait_quiz
 
 
@@ -152,6 +152,39 @@ class CompleteTests(PlayTestCase):
         self.assertEqual(self.complete(old).json()["error"], "stale")
         response = self.client.get(reverse("quizzes:play", args=[self.quiz.slug]))
         self.assertContains(response, "Değişti")  # version-keyed cache is fresh
+
+    def test_republished_quiz_is_scored_with_its_new_content(self):
+        """Archive → edit → publish again: version-keyed caches must not serve old scoring."""
+        self.client.get(reverse("quizzes:play", args=[self.quiz.slug]))
+        self.complete(answer_data(self.quiz))  # warms the questions and snapshot caches
+        unpublish_quiz(self.quiz)
+        fox = Outcome.objects.get(quiz=self.quiz, title="Tilki")
+        owl = Outcome.objects.get(quiz=self.quiz, title="Baykuş")
+        for weight in OptionWeight.objects.filter(option__question__quiz=self.quiz):
+            weight.outcome = fox if weight.outcome_id == owl.pk else owl  # swap the outcomes
+            weight.save()
+        old_version = self.quiz.version
+        publish_quiz(self.quiz)
+        self.quiz.refresh_from_db()
+        self.assertGreater(self.quiz.version, old_version)
+        self.assertEqual(self.complete(answer_data(self.quiz)).status_code, 200)
+        attempt = QuizAttempt.objects.order_by("-created_at").first()
+        self.assertEqual(attempt.outcome_snapshot["outcome"]["title"], "Tilki")
+
+    def test_odd_digit_field_names_are_ignored_not_a_crash(self):
+        data = answer_data(self.quiz)
+        data["q²"] = "1"  # "q²": str.isdigit() is True, int() fails
+        self.assertEqual(self.complete(data).status_code, 200)
+        bad = answer_data(self.quiz)
+        bad[next(name for name in bad if name.startswith("q"))] = "x"
+        response = self.complete(bad)
+        self.assertEqual((response.status_code, response.json()["error"]), (400, "invalid"))
+
+    def test_publishing_a_live_quiz_again_keeps_its_version(self):
+        version = self.quiz.version
+        publish_quiz(self.quiz)
+        self.quiz.refresh_from_db()
+        self.assertEqual(self.quiz.version, version)
 
     def test_csrf_is_required(self):
         client = self.client_class(enforce_csrf_checks=True)

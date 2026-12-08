@@ -134,10 +134,17 @@ def publish_quiz(quiz: Quiz) -> ValidationReport:
     report = validate_quiz(quiz)
     if not report.is_valid:
         raise PublishError(report)
+    fields = ["status", "published_at", "updated_at"]
+    if quiz.status != Quiz.Status.PUBLISHED:
+        # Edits made while the quiz was offline do not bump the version (signals only bump
+        # live quizzes), so going live gets a new one: caches keyed by version (play page,
+        # scoring snapshot, AI comments) must not serve the content from before.
+        quiz.version += 1
+        fields.append("version")
     quiz.status = Quiz.Status.PUBLISHED
     if quiz.published_at is None:
         quiz.published_at = timezone.now()
-    quiz.save(update_fields=["status", "published_at", "updated_at"])
+    quiz.save(update_fields=fields)
     return report
 
 

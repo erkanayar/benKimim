@@ -19,7 +19,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.ai import prompts, service
+from apps.ai import prompts, quota, service
 from apps.ai.admin import PromptTemplateForm
 from apps.ai.models import AICacheEntry, AIQuotaCounter, AIResult, AIUsage, PromptTemplate
 from apps.ai.schemas import AIPersonalization, ContentError, clean_content
@@ -331,6 +331,16 @@ class QuotaTests(AITestCase):
         self.assertEqual(body["reason"], "quota")
         self.assertEqual(self.openai.responses.parse.call_count, 1)
 
+    @override_settings(AI_DAILY_REQUEST_LIMIT=1)
+    def test_reserve_checks_and_takes_the_slot_in_one_step(self):
+        """A refused reservation takes nothing, so the limit is never overshot."""
+        self.assertIsNone(quota.reserve("a", "s1"))
+        self.assertEqual(quota.reserve("b", "s2"), "global_day")
+        day = f"global:day:{timezone.localdate().isoformat()}"
+        self.assertEqual(AIQuotaCounter.objects.get(scope=day).count, 1)
+        client_b = quota.scopes("b", "s2")["client_day"]
+        self.assertEqual(AIQuotaCounter.objects.get(scope=client_b).count, 0)
+
     @override_settings(AI_CLIENT_DAILY_LIMIT=0)
     def test_cache_hits_ignore_quota(self):
         with override_settings(AI_CLIENT_DAILY_LIMIT=2):
@@ -563,6 +573,21 @@ class KeyExpiryTests(TestCase):
                 created_at=timezone.now() - timedelta(hours=25)
             )
             self.assertNotContains(self.client.get(index), "reddetti")
+
+    def test_banner_when_ai_is_on_without_prices(self):
+        index = reverse("admin:index")
+        no_prices = {**AI_ON, "AI_PRICE_INPUT_PER_MTOK": 0, "AI_PRICE_OUTPUT_PER_MTOK": 0}
+        with override_settings(**no_prices, OPENAI_KEY_EXPIRES_AT=None):
+            self.assertContains(self.client.get(index), "AI_PRICE_INPUT_PER_MTOK ve")
+        with override_settings(**AI_ON, OPENAI_KEY_EXPIRES_AT=None):
+            self.assertNotContains(self.client.get(index), "AI_PRICE_INPUT_PER_MTOK ve")
+        with override_settings(
+            AI_ENABLED=False,
+            AI_PRICE_INPUT_PER_MTOK=0,
+            AI_PRICE_OUTPUT_PER_MTOK=0,
+            OPENAI_KEY_EXPIRES_AT=None,
+        ):
+            self.assertNotContains(self.client.get(index), "AI_PRICE_INPUT_PER_MTOK ve")
 
     def test_usage_page_always_shows_days_left(self):
         url = reverse("admin:ai_aiusage_changelist")

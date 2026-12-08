@@ -118,6 +118,32 @@ class SignupTests(AccountsTestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn("zaten bir hesap var", mail.outbox[0].body)
 
+    def test_never_verified_signup_is_replaced_by_a_new_one(self):
+        """A stranger's unverified sign-up with my address must not become my account."""
+        self.client.post(
+            self.url,
+            signup_data(
+                username="yabanci", password1="Baska-Parola-77", password2="Baska-Parola-77"
+            ),
+        )
+        self.assertTrue(User.objects.filter(username="yabanci").exists())
+        cache.clear()
+        response = self.client.post(self.url, signup_data(username="ayse"))
+        self.assertRedirects(response, reverse("accounts:signup_done"))
+        self.assertFalse(User.objects.filter(username="yabanci").exists())
+        user = User.objects.get(username="ayse")
+        self.assertFalse(user.is_active)
+        self.assertTrue(user.check_password(PASSWORD))
+        self.assertIn("/kayit/dogrula/", mail.outbox[-1].body)
+        stale = link_from(mail.outbox[0])
+        self.assertEqual(self.client.get(stale).status_code, 400)  # old link is dead
+
+    def test_verified_member_is_never_replaced(self):
+        make_member(email="ayse@example.com", is_active=False)  # e.g. deactivated by admin
+        self.client.post(self.url, signup_data())
+        self.assertEqual(User.objects.count(), 1)
+        self.assertIn("zaten bir hesap var", mail.outbox[0].body)
+
     def test_rate_limited(self):
         for index in range(5):
             self.client.post(self.url, signup_data(username=f"u{index}", email=f"{index}@e.com"))
