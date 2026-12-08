@@ -4,7 +4,7 @@ benkimim? hesabının e-posta adresini bu adresle değiştirmek için aşağıda
 
 {{ confirm_url }}
 
-{% translate "Bağlantı 3 gün geçerli. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin." %}
+{% translate "Bağlantı 30 dakika geçerli. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin." %}
 
 benkimim?
 {{ site_url }}

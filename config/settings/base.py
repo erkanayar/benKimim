@@ -93,7 +93,7 @@ AUTHENTICATION_BACKENDS = [
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "accounts:dashboard"
 LOGOUT_REDIRECT_URL = "catalog:home"
-PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # verification and reset links: 3 days
+PASSWORD_RESET_TIMEOUT = 60 * 30  # verification, reset and e-mail change links: 30 minutes
 # Never-verified sign-ups are removed by the daily cron after this many days.
 UNVERIFIED_ACCOUNT_DAYS = 7
 SIGNUP_RATE_LIMIT = 5  # per client per hour (also e-mail resend / password reset)
