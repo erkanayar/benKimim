@@ -107,6 +107,7 @@
     prevButton.classList.toggle("hidden", current === 0);
     nextButton.classList.toggle("hidden", last);
     submitButton.classList.toggle("hidden", !last);
+    updateSubmit();
     var done = Object.keys(answers()).length;
     counter.textContent = form.dataset.textCounter.replace("{current}", current + 1).replace("{total}", total);
     progressBar.setAttribute("aria-valuenow", String(done));
@@ -118,6 +119,14 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (legend) legend.scrollIntoView({ block: "nearest" });
     }
+  }
+
+  // "Show my result" stays inactive until the last question has an answer (the server
+  // still checks every answer). It is also off while the answers are being sent.
+  function updateSubmit() {
+    var ready = !submitting && isAnswered(total - 1);
+    submitButton.disabled = !ready;
+    submitButton.setAttribute("aria-disabled", ready ? "false" : "true");
   }
 
   function go(index) {
@@ -148,7 +157,7 @@
     }
     submitting = true;
     submitButton.setAttribute("aria-busy", "true");
-    submitButton.disabled = true;
+    updateSubmit();
     fetch(form.action, {
       method: "POST",
       body: new FormData(form),
@@ -175,8 +184,8 @@
 
   function fail(data) {
     submitting = false;
-    submitButton.disabled = false;
     submitButton.removeAttribute("aria-busy");
+    updateSubmit();
     showError(data.message || form.dataset.textNetwork);
     if (data.error === "stale") {
       clearSaved();
