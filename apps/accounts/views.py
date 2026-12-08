@@ -87,7 +87,7 @@ def _login_member(request, user):
 @accounts_open
 def signup(request):
     if request.user.is_authenticated:
-        return redirect("accounts:dashboard")
+        return redirect("accounts:history")
     form = SignupForm(request.POST or None)
     if request.method == "POST":
         if _rate_limited(request, "signup"):
@@ -147,7 +147,7 @@ def verify(request, uidb64, token):
         services.activate(user)
         _login_member(request, user)
         messages.success(request, _("E-postan doğrulandı, hoş geldin!"))
-        return redirect("accounts:dashboard")
+        return redirect("accounts:history")
     return render(request, "accounts/verify.html", {"meta": _meta(request, _("Hesabını doğrula"))})
 
 
@@ -259,32 +259,16 @@ class PasswordChangeView(auth_views.PasswordChangeView):
 @never_cache
 @require_safe
 @login_required
-def dashboard(request):
-    claimed = request.session.pop(services.CLAIMED_SESSION_KEY, 0)
-    return render(
-        request,
-        "accounts/dashboard.html",
-        {
-            "profile": _profile(request.user),
-            "claimed": claimed,
-            "attempts": services.member_attempts(request.user)[:5],
-            "favorites": services.favorite_quizzes(request.user)[:3],
-            "meta": _meta(request, _("Hesabım")),
-        },
-    )
-
-
-@never_cache
-@require_safe
-@login_required
 def history(request):
     page = Paginator(services.member_attempts(request.user), PAGE_SIZE).get_page(
         request.GET.get("sayfa")
     )
+    # Results solved as a guest and moved to the account at login/verification.
+    claimed = request.session.pop(services.CLAIMED_SESSION_KEY, 0)
     return render(
         request,
         "accounts/history.html",
-        {"page_obj": page, "meta": _meta(request, _("Sonuçlarım"))},
+        {"page_obj": page, "claimed": claimed, "meta": _meta(request, _("Sonuçlarım"))},
     )
 
 

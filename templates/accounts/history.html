@@ -2,8 +2,8 @@
 {% load i18n %}
 {% block content %}
 <div class="container-page max-w-3xl pt-8 pb-16 md:pt-12">
-  <p class="text-links text-sm"><a href="{% url 'accounts:dashboard' %}">{% translate "Hesabım" %}</a></p>
-  <h1 class="mt-2 text-[1.75rem] md:text-[2.5rem]">{% translate "Sonuçlarım" %}</h1>
+  <h1 class="text-[1.75rem] md:text-[2.5rem]">{% translate "Sonuçlarım" %}</h1>
+  {% if claimed %}<div class="mt-4">{% blocktranslate count counter=claimed asvar claimed_text %}Üye olmadan önce çözdüğün {{ counter }} sonuç hesabına eklendi.{% plural %}Üye olmadan önce çözdüğün {{ counter }} sonuç hesabına eklendi.{% endblocktranslate %}{% include "components/alert.html" with level="success" text=claimed_text only %}</div>{% endif %}
   {% if page_obj.object_list %}
   <ul class="card mt-6 divide-y divide-brand-100 px-6 md:px-8">{% for attempt in page_obj %}{% include "accounts/_result_row.html" with attempt=attempt can_delete=True only %}{% endfor %}</ul>
   {% include "components/pagination.html" with page_obj=page_obj only %}

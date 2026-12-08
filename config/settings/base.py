@@ -92,7 +92,7 @@ AUTHENTICATION_BACKENDS = [
 
 # Membership (Phase 8, apps/accounts).
 LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "accounts:dashboard"
+LOGIN_REDIRECT_URL = "accounts:history"
 LOGOUT_REDIRECT_URL = "catalog:home"
 PASSWORD_RESET_TIMEOUT = 60 * 30  # verification, reset and e-mail change links: 30 minutes
 # Never-verified sign-ups are removed by the daily cron after this many days.

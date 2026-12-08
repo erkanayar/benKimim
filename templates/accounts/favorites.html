@@ -2,8 +2,7 @@
 {% load i18n %}
 {% block content %}
 <div class="container-page pt-8 pb-16 md:pt-12">
-  <p class="text-links text-sm"><a href="{% url 'accounts:dashboard' %}">{% translate "Hesabım" %}</a></p>
-  <h1 class="mt-2 text-[1.75rem] md:text-[2.5rem]">{% translate "Favorilerim" %}</h1>
+  <h1 class="text-[1.75rem] md:text-[2.5rem]">{% translate "Favorilerim" %}</h1>
   {% if page_obj.object_list %}
   <div class="mt-6">{% include "components/quiz_grid.html" with quizzes=page_obj.object_list only %}</div>
   {% include "components/pagination.html" with page_obj=page_obj only %}

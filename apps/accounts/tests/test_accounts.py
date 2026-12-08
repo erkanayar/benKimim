@@ -183,7 +183,7 @@ class VerificationTests(AccountsTestCase):
         self.assertEqual(self.client.get(link).status_code, 200)
         self.assertFalse(User.objects.get().is_active)
         response = self.client.post(link)
-        self.assertRedirects(response, reverse("accounts:dashboard"))
+        self.assertRedirects(response, reverse("accounts:history"))
         user = User.objects.get()
         self.assertTrue(user.is_active)
         self.assertIsNotNone(user.profile.email_verified_at)
@@ -238,7 +238,7 @@ class LoginTests(AccountsTestCase):
     def test_login_with_username_or_email(self):
         for name in ("uye", "UYE@example.com"):
             response = self.client.post(self.url, {"username": name, "password": PASSWORD})
-            self.assertRedirects(response, reverse("accounts:dashboard"))
+            self.assertRedirects(response, reverse("accounts:history"))
             self.client.logout()
 
     def test_wrong_password(self):
@@ -264,16 +264,16 @@ class LoginTests(AccountsTestCase):
         attempt.refresh_from_db()
         self.assertEqual(attempt.user, self.user)
         self.assertIsNone(attempt.expires_at)
-        dashboard = self.client.get(reverse("accounts:dashboard"))
-        self.assertContains(dashboard, "1 sonuç hesabına eklendi")
-        again = self.client.get(reverse("accounts:dashboard"))
+        history = self.client.get(reverse("accounts:history"))
+        self.assertContains(history, "1 sonuç hesabına eklendi")
+        again = self.client.get(reverse("accounts:history"))
         self.assertNotContains(again, "hesabına eklendi")
 
     def test_external_next_is_ignored(self):
         response = self.client.post(
             self.url, {"username": "uye", "password": PASSWORD, "next": "https://kotu.example/"}
         )
-        self.assertRedirects(response, reverse("accounts:dashboard"))
+        self.assertRedirects(response, reverse("accounts:history"))
 
     def test_logout_get_only_confirms(self):
         self.client.force_login(self.user)
@@ -347,9 +347,9 @@ class MemberHintCookieTests(AccountsTestCase):
 
     def test_member_without_hint_gets_it_on_an_account_page(self):
         self.client.force_login(self.user)
-        response = self.client.get(reverse("accounts:dashboard"))
+        response = self.client.get(reverse("accounts:history"))
         self.assertEqual(response.cookies[self.cookie].value, "1")
-        response = self.client.get(reverse("accounts:dashboard"))
+        response = self.client.get(reverse("accounts:history"))
         self.assertNotIn(self.cookie, response.cookies)  # already in step: no rewrite
 
 
@@ -420,23 +420,27 @@ class MemberResultTests(AccountsTestCase):
         self.assertQuerySetEqual(QuizAttempt.objects.all(), [theirs])
 
     def test_member_pages_need_login(self):
-        for name in ("dashboard", "history", "favorites", "settings", "email_change", "delete"):
+        for name in ("history", "favorites", "settings", "email_change", "delete"):
             response = self.client.get(reverse(f"accounts:{name}"))
             self.assertRedirects(
                 response, f"{reverse('accounts:login')}?next={reverse(f'accounts:{name}')}"
             )
 
-    def test_dashboard_queries_do_not_grow_with_results(self):
+    def test_old_account_home_redirects_to_results(self):
+        # The "Hesabım" overview was removed; old links and bookmarks still work.
+        response = self.client.get("/hesap/")
+        self.assertRedirects(response, reverse("accounts:history"), fetch_redirect_response=False)
+
+    def test_history_queries_do_not_grow_with_results(self):
         self.client.force_login(self.user)
-        services.set_favorite(self.user, self.quiz, True)
         self.solve(self.quiz)
-        # session, user, profile, attempts (quiz joined), favorites (category joined)
-        with self.assertNumQueries(5):
-            self.client.get(reverse("accounts:dashboard"))
+        # session, user, result count, one page of results (quiz joined)
+        with self.assertNumQueries(4):
+            self.client.get(reverse("accounts:history"))
         for _ in range(3):
             self.solve(self.quiz)
-        with self.assertNumQueries(5):
-            self.client.get(reverse("accounts:dashboard"))
+        with self.assertNumQueries(4):
+            self.client.get(reverse("accounts:history"))
 
 
 class FavoriteTests(AccountsTestCase):
@@ -562,10 +566,6 @@ class EmailChangeTests(AccountsTestCase):
         post = self.client.post(reverse("accounts:settings"), {"display_name": "X"})
         self.assertEqual(post.status_code, 404)
 
-    def test_dashboard_has_no_account_settings(self):
-        response = self.client.get(reverse("accounts:dashboard"))
-        self.assertNotContains(response, reverse("accounts:password_change"))
-
 
 class DeleteAccountTests(AccountsTestCase):
     def setUp(self):
@@ -626,12 +626,20 @@ class MemberAIQuotaTests(TestCase):
 class NavigationTests(AccountsTestCase):
     def test_navbar_has_the_same_account_link_for_everyone(self):
         response = self.client.get(reverse("catalog:home"))
-        self.assertContains(response, f'href="{reverse("accounts:dashboard")}"')
+        self.assertContains(response, f'href="{reverse("accounts:history")}"')
+        self.assertNotContains(response, "Hesabım<")
+
+    def test_logout_asks_in_a_pop_up_without_a_token_on_cached_pages(self):
+        response = self.client.get(reverse("catalog:home"))
+        self.assertContains(response, "data-logout-dialog")
+        self.assertContains(response, f'href="{reverse("accounts:logout")}"')
+        self.assertNotContains(response, "csrfmiddlewaretoken")
 
     @override_settings(ACCOUNTS_ENABLED=False)
     def test_no_account_links_while_closed(self):
         response = self.client.get(reverse("catalog:home"))
-        self.assertNotContains(response, reverse("accounts:dashboard"))
+        self.assertNotContains(response, reverse("accounts:history"))
+        self.assertNotContains(response, "data-logout-dialog")
 
     def test_robots_disallows_member_area(self):
         with override_settings(SEO_NOINDEX=False):

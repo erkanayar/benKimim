@@ -13,7 +13,7 @@ benkimim?, kendini keşfetmeyi eğlenceli hale getiren, tamamen ücretsiz bir on
 - Kayıtta doğru bir e-posta adresi vermeli ve adresini doğrulamalısın. E-postası 7 gün içinde doğrulanmayan kayıtlar silinir.
 - Hesabının ve parolanın güvenliğinden sen sorumlusun; parolanı kimseyle paylaşma.
 - Başkasının adını taşıyan, yanıltıcı veya rahatsız edici kullanıcı adları kullanılamaz.
-- Hesabını "Hesabım" sayfasından istediğin an silebilirsin. Bu koşullara aykırı kullanımda hesap askıya alınabilir veya silinebilir.
+- Hesabını "Hesap ayarları" sayfasından istediğin an silebilirsin. Bu koşullara aykırı kullanımda hesap askıya alınabilir veya silinebilir.
 
 ## Yapay zekâ ile hazırlanan yorumlar
 "Sana özel yorum" isteğe bağlıdır ve yapay zekâ (OpenAI) tarafından otomatik hazırlanır. Yorum, testin hesapladığı sonucu değiştirmez. Otomatik üretildiği için hatalı, eksik veya beklenmedik ifadeler içerebilir; yorumu bir uzman görüşü olarak değerlendirme. Yorum hizmeti günlük sınırlara bağlıdır ve her zaman kullanılamayabilir.
@@ -29,7 +29,7 @@ Sitedeki testler, metinler, görseller ve tasarım benkimim?'e veya lisans veren
 Hizmet "olduğu gibi" sunulur. Kesintisiz veya hatasız çalışacağını garanti etmeyiz. Yürürlükteki hukukun izin verdiği ölçüde, test sonuçlarına veya yapay zekâ yorumlarına dayanarak alınan kararlardan doğan zararlardan sorumlu değiliz. Kast ve ağır ihmalden doğan sorumluluğumuz saklıdır.
 
 ## Değişiklikler
-Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi her zaman bu sayfadadır. Değişiklikler yayımlandıkları tarihten sonraki kullanımlara uygulanır; geriye dönük uygulanmaz. Üyeysen ve yeni koşulları kabul etmiyorsan hesabını "Hesabım" sayfasından istediğin an silebilirsin.
+Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi her zaman bu sayfadadır. Değişiklikler yayımlandıkları tarihten sonraki kullanımlara uygulanır; geriye dönük uygulanmaz. Üyeysen ve yeni koşulları kabul etmiyorsan hesabını "Hesap ayarları" sayfasından istediğin an silebilirsin.
 
 ## Uygulanacak hukuk
 Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. 6502 sayılı Tüketicinin Korunması Hakkında Kanun'dan doğan hakların saklıdır.

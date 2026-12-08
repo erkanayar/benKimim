@@ -2,8 +2,7 @@
 {% load i18n %}
 {% block content %}
 <div class="container-page max-w-3xl pt-8 pb-16 md:pt-12">
-  <p class="text-links text-sm"><a href="{% url 'accounts:dashboard' %}">{% translate "Hesabım" %}</a></p>
-  <h1 class="mt-2 text-[1.75rem] md:text-[2.5rem]">{% translate "Hesap ayarları" %}</h1>
+  <h1 class="text-[1.75rem] md:text-[2.5rem]">{% translate "Hesap ayarları" %}</h1>
 
   {% if form %}
   <section class="card mt-6 p-6 md:p-8" aria-labelledby="name-title">

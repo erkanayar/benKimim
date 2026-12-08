@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import RedirectView
 
 from . import views
 
@@ -22,7 +23,8 @@ urlpatterns = [
         views.PasswordResetConfirmView.as_view(),
         name="password_reset_confirm",
     ),
-    path("hesap/", views.dashboard, name="dashboard"),
+    # The old "Hesabım" overview was removed; old links land on the results list.
+    path("hesap/", RedirectView.as_view(pattern_name="accounts:history")),
     path("hesap/sonuclarim/", views.history, name="history"),
     path("hesap/sonuclarim/<uuid:public_id>/sil/", views.delete_result, name="delete_result"),
     path("hesap/favoriler/", views.favorites, name="favorites"),

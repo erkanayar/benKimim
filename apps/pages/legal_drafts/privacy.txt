@@ -25,7 +25,7 @@ Veri sorumlusu Erkan Ayar'dır (gerçek kişi). Bize support.erasoft@gmail.com a
 
 ## Ne kadar saklıyoruz?
 - Üye değilsen test cevapları, sonuç ve varsa kişisel yorum: 30 gün, sonra otomatik silinir.
-- Üyeysen hesabın, sonuçların (kişisel yorumlarıyla) ve favorilerin: hesabını silene kadar. Hesabını "Hesabım" sayfasından istediğin an silebilirsin; silme anında tüm bu veriler kalıcı olarak silinir. Tek bir sonucu da ayrıca silebilirsin.
+- Üyeysen hesabın, sonuçların (kişisel yorumlarıyla) ve favorilerin: hesabını silene kadar. Hesabını "Hesap ayarları" sayfasından istediğin an silebilirsin; silme anında tüm bu veriler kalıcı olarak silinir. Tek bir sonucu da ayrıca silebilirsin.
 - E-postası doğrulanmayan üyelik kayıtları: 7 gün sonra otomatik silinir.
 - Hatalı giriş denemesi kayıtları: bir saatlik kilit süresi dolduktan sonraki ilk günlük temizlikte (en geç yaklaşık bir gün içinde) silinir.
 - Oturum kaydı: en fazla 14 gün.
@@ -48,7 +48,7 @@ Yalnızca sitenin çalışması için zorunlu çerezler kullanılır. Ayrıntıl
 Testleri çözmek için yaş, ad veya iletişim bilgisi istemeyiz. İçerikler genel kitleye uygun hazırlanır. Üyelik 13 yaşından büyükler içindir; üye olurken bunu beyan edersin. 13 yaşından küçük birinin üye olduğunu fark edersen bize yaz, hesabı sileriz.
 
 ## Hakların
-KVKK m.11 ve GDPR kapsamında; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, işlemeye itiraz etme ve şikâyet hakların vardır. Başvuru yolu KVKK Aydınlatma Metni'nde anlatılır. Üyeysen hesabındaki verileri "Hesabım" sayfasında görebilir, e-posta adresini ve görünen adını değiştirebilir, hesabını silebilirsin. Üye değilsen sonuç kayıtların kimliğinle eşleşmediği için başvuruda sonuç sayfanın bağlantısını paylaşman, ilgili kaydı bulmamızı kolaylaştırır.
+KVKK m.11 ve GDPR kapsamında; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, işlemeye itiraz etme ve şikâyet hakların vardır. Başvuru yolu KVKK Aydınlatma Metni'nde anlatılır. Üyeysen sonuçlarını ve favorilerini "Sonuçlarım" ve "Favorilerim" sayfalarında görebilir; "Hesap ayarları" sayfasında e-posta adresini ve görünen adını değiştirebilir, hesabını silebilirsin. Üye değilsen sonuç kayıtların kimliğinle eşleşmediği için başvuruda sonuç sayfanın bağlantısını paylaşman, ilgili kaydı bulmamızı kolaylaştırır.
 
 ## Değişiklikler
 Bu politikayı güncelleyebiliriz. Güncel metin ve son güncelleme tarihi her zaman bu sayfadadır.

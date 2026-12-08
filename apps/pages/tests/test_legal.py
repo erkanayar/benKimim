@@ -24,7 +24,7 @@ class LegalPageTests(TestCase):
                 res = self.client.get(url)
                 self.assertContains(res, f"<title>{page.title} – benkimim?</title>", html=False)
                 self.assertContains(res, "<h1", count=1)
-                day = "7" if kind == "contact" else "8"
+                day = "8" if kind == "cookies" else "9"
                 self.assertContains(res, f"Son güncelleme: {day} Aralık 2026")
                 if kind != "cookies":  # every other page names the contact address
                     self.assertContains(res, 'href="mailto:support.erasoft@gmail.com"')
@@ -43,7 +43,7 @@ class LegalPageTests(TestCase):
     def test_drafts_cover_membership(self):
         # Must match apps/accounts: retention, deletion, e-mail processor, age statement.
         pages = {page.kind: page.body for page in LegalPage.objects.all()}
-        for fact in ("7 gün", "Gmail", "13 yaşından büyü", "Hesabım", "Pazarlama e-postası"):
+        for fact in ("7 gün", "Gmail", "13 yaşından büyü", "Hesap ayarları", "Pazarlama e-postası"):
             self.assertIn(fact, pages["privacy"])
         for fact in ("Gmail", "kullanıcı adı", "hesap silinene kadar"):
             self.assertIn(fact, pages["kvkk"])
@@ -203,8 +203,49 @@ class LegalPageTests(TestCase):
         ],
     }
 
-    def _pre_0009(self, kind):
+    # pages.0011 (no "Hesabım" page any more): text after → text as of pages.0010.
+    ACCOUNT_0011 = {
+        "contact": [('"Hesap ayarları" sayfasından kendin', '"Hesabım" sayfasından kendin')],
+        "kvkk": [('"Hesap ayarları" sayfasından istediğin', '"Hesabım" sayfasından istediğin')],
+        "privacy": [
+            ('"Hesap ayarları" sayfasından istediğin', '"Hesabım" sayfasından istediğin'),
+            (
+                'sonuçlarını ve favorilerini "Sonuçlarım" ve "Favorilerim" sayfalarında '
+                'görebilir; "Hesap ayarları" sayfasında e-posta',
+                'hesabındaki verileri "Hesabım" sayfasında görebilir, e-posta',
+            ),
+        ],
+        "terms": [('"Hesap ayarları" sayfasından istediğin', '"Hesabım" sayfasından istediğin')],
+    }
+
+    def _pre_0011(self, kind):
         body = LegalPage.objects.get(kind=kind).body
+        for new, old in self.ACCOUNT_0011.get(kind, []):
+            self.assertIn(new, body)
+            body = body.replace(new, old)
+        return body
+
+    def test_account_page_migration_replaces_only_the_previous_drafts(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("apps.pages.migrations.0011_account_page_names")
+        current = {kind: LegalPage.objects.get(kind=kind).body for kind in self.ACCOUNT_0011}
+        for kind in self.ACCOUNT_0011:
+            old = self._pre_0011(kind)
+            self.assertNotIn("Hesap ayarları", old)
+            self.assertEqual(migration._sha(old), migration.PREVIOUS[kind])
+            LegalPage.objects.filter(kind=kind).update(body=old)
+        LegalPage.objects.filter(kind="terms").update(body="Admin'de düzenlendi.")
+        migration.update(apps, None)
+        for kind in ("contact", "kvkk", "privacy"):
+            self.assertEqual(LegalPage.objects.get(kind=kind).body, current[kind])
+            self.assertNotIn('"Hesabım"', current[kind])
+        self.assertEqual(LegalPage.objects.get(kind="terms").body, "Admin'de düzenlendi.")
+
+    def _pre_0009(self, kind):
+        body = self._pre_0011(kind)
         for new, old in self.WEBGUARD_0009[kind]:
             self.assertIn(new, body)
             body = body.replace(new, old)
@@ -264,7 +305,8 @@ class LegalPageTests(TestCase):
     def test_feedback_migration_replaces_only_the_previous_draft(self):
         old = self._privacy_without(self.FEEDBACK)
         self._run("0008_result_feedback_notice", "privacy", old, "kvkk")
-        self.assertEqual(str(LegalPage.objects.get(kind="privacy").last_updated), "2026-12-08")
+        # 0008 dates it 8 Dec at least; the later 0011 date (9 Dec) is kept.
+        self.assertEqual(str(LegalPage.objects.get(kind="privacy").last_updated), "2026-12-09")
 
     def test_comparison_migration_replaces_only_the_previous_draft(self):
         old = self._privacy_without_comparison()

@@ -18,14 +18,23 @@
             <li><a href="{% url 'accounts:signup' %}" class="nav-menu-item">{% translate "Üye ol" %}</a></li>
           </ul>
           <ul class="card absolute right-0 top-full z-40 mt-2 flex w-56 flex-col p-2 text-base" data-nav-member hidden>
-            <li><a href="{% url 'accounts:dashboard' %}" class="nav-menu-item">{% translate "Hesabım" %}</a></li>
             <li><a href="{% url 'accounts:history' %}" class="nav-menu-item">{% translate "Sonuçlarım" %}</a></li>
             <li><a href="{% url 'accounts:favorites' %}" class="nav-menu-item">{% translate "Favorilerim" %}</a></li>
             <li><a href="{% url 'accounts:settings' %}" class="nav-menu-item">{% translate "Hesap ayarları" %}</a></li>
-            <li class="mt-1 border-t-2 border-ink-900 pt-1"><a href="{% url 'accounts:logout' %}" class="nav-menu-item">{% translate "Çıkış yap" %}</a></li>
+            <li><a href="{% url 'accounts:logout' %}" class="nav-menu-item text-danger hover:bg-pink-100 focus-visible:bg-pink-100" data-logout>{% translate "Çıkış yap" %}</a></li>
           </ul>
         </details>
       </li>{% endif %}
     </ul>
   </nav>
+  {% if accounts_enabled %}{% comment %}Logout confirm as a pop-up (nav.js). No CSRF token here (cached page):
+  nav.js posts with the csrftoken cookie, or opens the /cikis/ page when it is missing or JS is off.{% endcomment %}
+  <dialog class="card m-auto w-[min(24rem,calc(100%-2rem))] p-6 backdrop:bg-ink-900/40" aria-labelledby="logout-title" data-logout-dialog>
+    <h2 id="logout-title" class="text-xl">{% translate "Çıkış yapmak istiyor musun?" %}</h2>
+    <p class="mt-2 text-ink-600">{% translate "Sonuçların ve favorilerin hesabında kalır." %}</p>
+    <div class="mt-6 flex flex-wrap justify-end gap-3">
+      <button type="button" class="btn btn-secondary" data-logout-cancel>{% translate "Vazgeç" %}</button>
+      <button type="button" class="btn btn-danger" data-logout-confirm>{% translate "Çıkış yap" %}</button>
+    </div>
+  </dialog>{% endif %}
 </header>
