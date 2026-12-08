@@ -5,35 +5,15 @@
   {% translate "Senin sonucun" as kicker %}
   {% include "components/result_hero.html" with title=result.outcome.title text=result.outcome.short_description image_url=result.outcome.image.url image_alt=result.outcome.image.alt kicker=kicker only %}
 
-  {# Read first, act after: the personal comment and the explanation come before share/compare. #}
-  {% if ai or result.outcome.long_description %}<div class="mt-6 flex flex-col gap-6">
-    {% if ai %}{% include "components/ai_panel.html" with ai=ai attempt=attempt csrf_token=csrf_token only %}{% endif %}
+  {# Order: understand the result → see the details → personal comment → react → act (compare/share/save) → next steps. #}
+  <div class="mt-6 flex flex-col gap-6">
     {% if result.outcome.long_description %}<section aria-labelledby="aciklama" class="card p-6 md:p-8">
       <h2 id="aciklama" class="text-xl md:text-2xl">{% translate "Bu sonuç ne anlatıyor?" %}</h2>
       <div class="mt-3 flex flex-col gap-3">{{ result.outcome.long_description|linebreaks }}</div>
     </section>{% endif %}
-  </div>{% endif %}
 
-  {% if compare.friend or compare.invited_but_gone %}<div class="mt-6">{% include "components/compare_result.html" with compare=compare only %}</div>{% endif %}
+    {% if compare.friend or compare.invited_but_gone %}{% include "components/compare_result.html" with compare=compare only %}{% endif %}
 
-  <div class="mt-6">
-    {% blocktranslate with outcome=result.outcome.title asvar share_text %}{{ outcome }} çıktım! Sen hangisisin?{% endblocktranslate %}
-    {% include "components/share_panel.html" with share_url=share_url share_text=share_text card=card only %}
-  </div>
-
-  <div class="mt-6">{% include "components/compare_panel.html" with compare=compare quiz=quiz only %}</div>
-
-  {% if accounts_enabled and not user.is_authenticated %}
-  <aside class="card mt-6 flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between" aria-label="{% translate 'Sonucunu sakla' %}">
-    <p class="text-ink-900">{% translate "Sonucun 30 gün sonra silinir. Üye olursan ya da giriş yaparsan hesabında saklanır." %}</p>
-    <div class="flex shrink-0 gap-2">
-      <a href="{% url 'accounts:signup' %}" class="btn btn-primary px-5">{% translate "Üye ol" %}</a>
-      <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn btn-secondary px-5">{% translate "Giriş yap" %}</a>
-    </div>
-  </aside>
-  {% endif %}
-
-  <div class="mt-6 flex flex-col gap-6">
     {% if quiz.result_layout == "profile" %}
       {% include "components/result_traits.html" with traits=result.traits only %}
       {% include "components/result_matches.html" with matches=result.matches only %}
@@ -48,7 +28,26 @@
       {% translate "Önerilerimiz" as t3 %}{% include "components/result_list.html" with title=t3 items=result.outcome.suggestions id="oneriler" only %}
     </div>
 
+    {% if ai %}{% include "components/ai_panel.html" with ai=ai attempt=attempt csrf_token=csrf_token only %}{% endif %}
+
     {% include "components/result_feedback.html" with attempt=attempt csrf_token=csrf_token only %}
+
+    {% include "components/compare_panel.html" with compare=compare quiz=quiz only %}
+
+    <div>
+      {% blocktranslate with outcome=result.outcome.title asvar share_text %}{{ outcome }} çıktım! Sen hangisisin?{% endblocktranslate %}
+      {% include "components/share_panel.html" with share_url=share_url share_text=share_text card=card only %}
+    </div>
+
+    {% if accounts_enabled and not user.is_authenticated %}
+    <aside class="card flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between" aria-label="{% translate 'Sonucunu sakla' %}">
+      <p class="text-ink-900">{% translate "Sonucun 30 gün sonra silinir. Üye olursan ya da giriş yaparsan hesabında saklanır." %}</p>
+      <div class="flex shrink-0 gap-2">
+        <a href="{% url 'accounts:signup' %}" class="btn btn-primary px-5">{% translate "Üye ol" %}</a>
+        <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn btn-secondary px-5">{% translate "Giriş yap" %}</a>
+      </div>
+    </aside>
+    {% endif %}
 
     {% include "components/disclaimer.html" with kind=quiz.content_type_note only %}
 
