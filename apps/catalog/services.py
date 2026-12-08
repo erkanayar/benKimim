@@ -23,6 +23,8 @@ FEATURED_SIZE = 4
 SIMILAR_SIZE = 3
 SEARCH_MAX_LENGTH = 100
 SEARCH_MAX_TERMS = 5
+SUGGEST_MIN_LENGTH = 2
+SUGGEST_SIZE = 6
 
 
 class Sort:
@@ -136,6 +138,32 @@ def search_page(query: str, page_number):
     for term in terms:
         queryset = queryset.filter(search_text__contains=term)
     return paginate(queryset.order_by(*Sort.ORDERING[Sort.POPULAR]), page_number)
+
+
+def search_suggestions(query: str) -> list[dict]:
+    """Search-as-you-type: the top published matches as plain display data (one query).
+
+    Same matching as ``search_page``; only what the dropdown shows leaves the server
+    (no scores or result data). Queries under SUGGEST_MIN_LENGTH characters return nothing.
+    """
+    query = query.strip()[:SEARCH_MAX_LENGTH]
+    terms = search_terms(query)
+    if len(query) < SUGGEST_MIN_LENGTH or not terms:
+        return []
+    queryset = published_quizzes()
+    for term in terms:
+        queryset = queryset.filter(search_text__contains=term)
+    quizzes = queryset.order_by(*Sort.ORDERING[Sort.POPULAR])[:SUGGEST_SIZE]
+    return [
+        {
+            "title": quiz.title,
+            "url": quiz.get_absolute_url(),
+            "category": quiz.category.name,
+            "color": quiz.category.color,
+            "image": quiz.cover_src,
+        }
+        for quiz in quizzes
+    ]
 
 
 @dataclass

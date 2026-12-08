@@ -1,9 +1,10 @@
 """Public catalog pages. Queries and caching live in services.py; views stay thin."""
 
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_safe
 
 from apps.core.http import public_cache
@@ -97,6 +98,14 @@ def search(request):
         "meta": meta,
     }
     return render(request, "catalog/search.html", context)
+
+
+@require_safe
+@cache_control(public=True, max_age=60, s_maxage=60, stale_while_revalidate=300)
+def search_suggestions(request):
+    """JSON for the search box dropdown (static/js/search-suggest.js)."""
+    results = services.search_suggestions(request.GET.get("q", ""))
+    return JsonResponse({"results": results})
 
 
 @require_safe

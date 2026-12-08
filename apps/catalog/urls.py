@@ -9,5 +9,6 @@ urlpatterns = [
     path("testler/", views.quiz_list, name="quiz_list"),
     path("kategori/<slug:slug>/", views.category_detail, name="category"),
     path("ara/", views.search, name="search"),
+    path("ara/oneriler/", views.search_suggestions, name="search_suggestions"),
     path("test/<slug:slug>/", views.quiz_detail, name="quiz_detail"),
 ]

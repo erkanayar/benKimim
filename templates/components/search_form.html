@@ -1,7 +1,29 @@
-{% load i18n %}{% comment %}Params: size (lg|sm), value, id.{% endcomment %}
-<form action="{% url 'catalog:search' %}" method="get" role="search" class="relative w-full">
-  <label for="{{ id|default:'q' }}" class="sr-only">{% translate "Test ara" %}</label>
-  <input id="{{ id|default:'q' }}" type="search" name="q" value="{{ value|default:'' }}" maxlength="100" autocomplete="off" placeholder="{% translate 'Hangi testi arıyorsun?' %}"
+{% load i18n %}{% comment %}Params: size (lg|sm), value, id.
+Search-as-you-type: static/js/search-suggest.js fills the panel below the box from
+catalog:search_suggestions. Without JS the form submits to the search page as before.{% endcomment %}{% with input_id=id|default:"q" %}
+<form action="{% url 'catalog:search' %}" method="get" role="search" class="relative w-full" data-search-suggest data-suggest-url="{% url 'catalog:search_suggestions' %}"
+  data-text-found="{% translate '{count} test bulundu' %}" data-text-empty="{% translate 'Sonuç yok' %}">
+  <label for="{{ input_id }}" class="sr-only">{% translate "Test ara" %}</label>
+  <input id="{{ input_id }}" type="search" name="q" value="{{ value|default:'' }}" maxlength="100" autocomplete="off" placeholder="{% translate 'Hangi testi arıyorsun?' %}" data-suggest-input
     class="w-full rounded-full border-2 border-ink-900 bg-surface pr-14 text-ink-900 shadow-soft placeholder:text-ink-600 focus:shadow-lift focus:outline-none {% if size == 'lg' %}min-h-14 pl-5 text-lg{% else %}min-h-12 pl-4{% endif %}">
   <button type="submit" class="absolute top-1/2 right-1.5 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink-900 text-white hover:bg-brand-700" aria-label="{% translate 'Ara' %}">{% include "components/icon.html" with name="search" only %}</button>
-</form>
+  <div class="card absolute inset-x-0 top-full z-30 mt-2 overflow-hidden p-2 text-left" data-suggest-panel hidden>
+    <ul id="{{ input_id }}-oneriler" role="listbox" aria-label="{% translate 'Önerilen testler' %}" class="flex flex-col gap-1" data-suggest-list></ul>
+    <p class="px-3 py-3 font-semibold text-ink-600" data-suggest-empty hidden>{% translate "Sonuç yok. Başka bir kelime dene." %}</p>
+    <a href="{% url 'catalog:search' %}" class="mt-1 flex min-h-11 items-center justify-center gap-2 rounded-xl border-t-2 border-ink-900/10 px-3 font-bold text-brand-700 hover:bg-brand-100" data-suggest-all hidden>{% translate "Tüm sonuçları gör" %}</a>
+  </div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-suggest-status></p>
+  <template data-suggest-template>
+    <li role="option" aria-selected="false" class="rounded-xl aria-selected:bg-brand-100 hover:bg-brand-100">
+      <a href="" tabindex="-1" class="flex min-h-14 items-center gap-3 rounded-xl px-2 py-1.5 text-ink-900" data-suggest-link>
+        <span class="bg-tone-soft flex aspect-video w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border-2 border-ink-900 font-extrabold" data-suggest-thumb>
+          <img alt="" width="64" height="36" decoding="async" class="size-full object-cover" data-suggest-img hidden><span aria-hidden="true" data-suggest-mark>?</span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate font-bold" data-suggest-title></span>
+          <span class="bg-tone mt-1 inline-block rounded-full border-2 border-ink-900 px-2 text-xs font-bold" data-suggest-category></span>
+        </span>
+      </a>
+    </li>
+  </template>
+</form>{% endwith %}
