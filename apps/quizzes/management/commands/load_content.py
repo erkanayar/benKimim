@@ -38,6 +38,18 @@ class Command(BaseCommand):
             ),
         )
 
+        parser.add_argument(
+            "--rebuild",
+            action="append",
+            default=[],
+            metavar="SLUG",
+            help=(
+                "Rebuild this existing quiz from its JSON: fields, outcomes (matched by key; "
+                "missing keys are deleted), questions and images. Past results keep their "
+                "snapshots. Repeat for more quizzes."
+            ),
+        )
+
     def handle(self, *args, **options):
         try:
             result = load_content(
@@ -46,6 +58,7 @@ class Command(BaseCommand):
                 fill_images=options["fill_images"],
                 sync_questions=options["sync_questions"],
                 replace_images=options["replace_images"],
+                rebuild=options["rebuild"],
             )
         except ContentError as exc:
             raise CommandError(f"Nothing was written. {exc}") from exc
@@ -61,6 +74,8 @@ class Command(BaseCommand):
             )
         for slug in result.quizzes_synced:
             self.stdout.write(self.style.SUCCESS(f"{prefix}synced: {slug}"))
+        for slug in result.quizzes_rebuilt:
+            self.stdout.write(self.style.SUCCESS(f"{prefix}rebuilt: {slug}"))
         for slug in result.quizzes_skipped:
             self.stdout.write(f"exists, skipped: {slug}")
         self.stdout.write(f"{prefix}images: {len(result.images_added)} added")

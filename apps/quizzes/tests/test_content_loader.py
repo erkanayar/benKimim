@@ -236,6 +236,140 @@ class SyncQuestionsTests(TestCase):
         self.assertIn("synced: hangi-kahve-tursun", out.getvalue())
 
 
+class RebuildTests(TestCase):
+    """--rebuild widens a live quiz (more outcomes and questions) from its JSON."""
+
+    slug = "hangi-kahve-tursun"
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+        shutil.copytree(CONTENT_DIR, self.dir, dirs_exist_ok=True)
+        load_content(self.dir)
+        self.quiz = Quiz.objects.get(slug=self.slug)
+
+    def widen(self, spec):
+        """Drop "soguk-demleme", add "mocha" and one more question, retitle."""
+        images = self.dir / "images" / self.slug
+        (images / "soguk-demleme.webp").rename(images / "mocha.webp")
+        spec["title"] = "Hangi kahve türüsün? (yeni)"
+        gone = next(o for o in spec["outcomes"] if o["key"] == "soguk-demleme")
+        spec["outcomes"].remove(gone)
+        spec["outcomes"].append(
+            gone | {"key": "mocha", "title": "Mocha", "image_alt": "Kremalı bir mocha çizimi"}
+        )
+        for question in spec["questions"]:
+            for option in question["options"]:
+                weights = option[1]
+                if "soguk-demleme" in weights:
+                    weights["mocha"] = weights.pop("soguk-demleme")
+        spec["questions"].append(
+            {
+                "text": "Yeni eklenen soru?",
+                "options": [["Birinci", {"mocha": 2}], ["İkinci", {"latte": 2}]],
+            }
+        )
+
+    def edit(self, change):
+        path = self.dir / "quizzes" / f"{self.slug}.json"
+        spec = json.loads(path.read_text("utf-8"))
+        change(spec)
+        path.write_text(json.dumps(spec, ensure_ascii=False), "utf-8")
+
+    def attempt(self, pick):
+        from django.test import Client
+        from django.urls import reverse
+
+        from apps.quizzes.models import QuizAttempt
+        from apps.quizzes.tests.test_play import answer_data
+
+        client = Client()
+        self.quiz.refresh_from_db()
+        client.post(reverse("quizzes:complete", args=[self.slug]), answer_data(self.quiz, pick))
+        return client, QuizAttempt.objects.latest("created_at")
+
+    def test_widens_a_live_quiz(self):
+        from django.urls import reverse
+
+        latte = self.quiz.outcomes.get(slug="latte")
+        Outcome.objects.filter(pk=latte.pk).update(fit_yes=3)
+        gone = self.quiz.outcomes.get(slug="soguk-demleme")
+        client, attempt = self.attempt(pick=3)
+        Outcome.objects.filter(pk=gone.pk).update(fit_yes=1)
+        attempt.outcome = gone
+        attempt.save(update_fields=["outcome"])
+        snapshot, answers = attempt.outcome_snapshot, attempt.answers
+        version, questions = self.quiz.version, self.quiz.question_count
+
+        self.edit(self.widen)
+        result = load_content(self.dir, rebuild=[self.slug])
+
+        self.assertEqual(result.quizzes_rebuilt, [self.slug])
+        self.assertNotIn(self.slug, result.quizzes_skipped)
+        self.quiz.refresh_from_db()
+        self.assertEqual(self.quiz.title, "Hangi kahve türüsün? (yeni)")
+        self.assertEqual(self.quiz.question_count, questions + 1)
+        self.assertGreater(self.quiz.version, version)
+        self.assertTrue(self.quiz.is_published)
+        self.assertTrue(validate_quiz(self.quiz).is_valid)
+        self.assertEqual(
+            list(self.quiz.outcomes.order_by("tie_break_order").values_list("slug", flat=True)),
+            ["espresso", "turk-kahvesi", "latte", "mocha"],
+        )
+        kept = self.quiz.outcomes.get(slug="latte")
+        self.assertEqual((kept.pk, kept.fit_yes), (latte.pk, 3))
+        self.assertEqual(self.quiz.outcomes.get(slug="mocha").image_alt, "Kremalı bir mocha çizimi")
+        self.assertIn(f"{self.slug}/mocha", result.images_added)
+        self.assertIn(f"{self.slug}/cover", result.images_added)
+        # The past result keeps its own answers and outcome; only the link is gone.
+        attempt.refresh_from_db()
+        self.assertIsNone(attempt.outcome)
+        self.assertEqual((attempt.outcome_snapshot, attempt.answers), (snapshot, answers))
+        response = client.get(reverse("quizzes:result", args=[attempt.public_id]))
+        self.assertEqual(response.status_code, 200)
+        # The rebuilt quiz scores: every outcome is reachable.
+        self.assertEqual(score_with(self.quiz, lambda options: options[-1]).slug, "latte")
+
+    def test_unchanged_quiz_is_left_alone_without_the_flag(self):
+        self.edit(self.widen)
+        result = load_content(self.dir)
+        self.assertIn(self.slug, result.quizzes_skipped)
+        self.assertTrue(self.quiz.outcomes.filter(slug="soguk-demleme").exists())
+
+    def test_dry_run_rolls_back(self):
+        self.edit(self.widen)
+        load_content(self.dir, rebuild=[self.slug], dry_run=True)
+        self.quiz.refresh_from_db()
+        self.assertNotEqual(self.quiz.title, "Hangi kahve türüsün? (yeni)")
+        self.assertTrue(self.quiz.outcomes.filter(slug="soguk-demleme").exists())
+
+    def test_invalid_result_rolls_back(self):
+        def break_it(spec):
+            self.widen(spec)
+            spec["questions"][0]["options"] = spec["questions"][0]["options"][:1]
+
+        before = self.quiz.question_count
+        self.edit(break_it)
+        with self.assertRaises(ContentError):
+            load_content(self.dir, rebuild=[self.slug])
+        self.quiz.refresh_from_db()
+        self.assertEqual(self.quiz.question_count, before)
+        self.assertTrue(self.quiz.outcomes.filter(slug="soguk-demleme").exists())
+
+    def test_unknown_slug(self):
+        with self.assertRaisesMessage(ContentError, "no such quiz in the content: yok"):
+            load_content(self.dir, rebuild=["yok"])
+
+    def test_command_flag(self):
+        self.edit(self.widen)
+        out = StringIO()
+        with mock.patch("apps.quizzes.management.commands.load_content.load_content") as load:
+            load.return_value = load_content(self.dir, rebuild=[self.slug])
+            call_command("load_content", "--rebuild", self.slug, stdout=out)
+        self.assertEqual(load.call_args.kwargs["rebuild"], [self.slug])
+        self.assertIn(f"rebuilt: {self.slug}", out.getvalue())
+
+
 class BrokenContentTests(TestCase):
     """A bad file must roll back the whole load."""
 

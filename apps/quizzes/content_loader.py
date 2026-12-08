@@ -10,12 +10,15 @@ Images live in ``content/images/<quiz slug>/``: ``cover.webp`` and one
 alt texts are ``cover_alt`` / ``image_alt`` in the quiz JSON. Every file and alt text
 is checked before anything is written. With ``fill_images`` an existing quiz gets the
 images it is missing; an image already set (e.g. uploaded in the admin) is never
-replaced. Storage uploads are not transactional: a failure after the checks can leave
-unused files in the bucket, but no database rows.
+replaced. ``rebuild`` names existing quizzes whose questions and outcomes are rebuilt
+from the JSON (more outcomes or questions than ``sync_questions`` can change); past
+results keep their own snapshots. Storage uploads are not transactional: a failure after
+the checks can leave unused files in the bucket, but no database rows.
 """
 
 import json
 import uuid
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -74,6 +77,7 @@ class LoadResult:
     quizzes_created: list[Quiz] = field(default_factory=list)
     quizzes_skipped: list[str] = field(default_factory=list)
     quizzes_synced: list[str] = field(default_factory=list)
+    quizzes_rebuilt: list[str] = field(default_factory=list)
     images_added: list[str] = field(default_factory=list)
     warnings: dict[str, list[str]] = field(default_factory=dict)
 
@@ -152,8 +156,12 @@ def load_content(
     fill_images: bool = False,
     sync_questions: bool = False,
     replace_images: bool = False,
+    rebuild: Collection[str] = (),
 ) -> LoadResult:
     categories, quizzes = read_content(content_dir)
+    unknown = sorted(set(rebuild) - {spec["slug"] for spec in quizzes})
+    if unknown:
+        raise ContentError(f"cannot rebuild, no such quiz in the content: {', '.join(unknown)}")
     images = {spec["slug"]: collect_images(spec, content_dir) for spec in quizzes}
     result = LoadResult()
     # A dry run checks the image files but uploads nothing (storage is not transactional).
@@ -172,6 +180,7 @@ def load_content(
                     fill_images=fill_images,
                     sync_questions=sync_questions,
                     replace_images=replace_images,
+                    rebuild=spec["slug"] in rebuild,
                 )
             if dry_run:
                 raise _DryRun
@@ -201,9 +210,13 @@ def _load_quiz(
     fill_images: bool,
     sync_questions: bool = False,
     replace_images: bool = False,
+    rebuild: bool = False,
 ) -> None:
     slug = spec["slug"]
     existing = Quiz.objects.filter(slug=slug).first()
+    if existing is not None and rebuild:
+        _rebuild_quiz(existing, spec, categories, images, result, upload=upload)
+        return
     if existing is not None:
         if sync_questions and _sync_questions(existing, spec):
             result.quizzes_synced.append(slug)
@@ -228,35 +241,17 @@ def _load_quiz(
         **{field: spec[key] for key, field in QUIZ_FIELDS.items() if key in spec},
         **cover,
     )
-    traits = {
-        item["key"]: Trait.objects.create(
-            quiz=quiz,
-            key=item["key"],
-            name=item["name"],
-            description=item.get("description", ""),
-            order=order,
-        )
-        for order, item in enumerate(spec.get("traits", []), start=1)
-    }
+    traits = _create_traits(quiz, spec)
     outcomes = {
         item["key"]: Outcome.objects.create(
             quiz=quiz,
             slug=item["key"],
-            title=item["title"],
-            tie_break_order=order,
-            min_score=item.get("min_score"),
-            max_score=item.get("max_score"),
-            target_profile=item.get("target_profile", {}),
-            **{name: item.get(name, "") for name in OUTCOME_TEXT_FIELDS},
-            **{name: item.get(name, []) for name in OUTCOME_LIST_FIELDS},
+            **_outcome_values(item, order),
             **_outcome_image(slug, item["key"], images, result, upload=upload),
         )
         for order, item in enumerate(spec["outcomes"], start=1)
     }
-    for q_order, item in enumerate(spec["questions"], start=1):
-        question = Question.objects.create(quiz=quiz, text=item["text"], order=q_order)
-        for o_order, (text, payload) in enumerate(item["options"], start=1):
-            _create_option(quiz, question, o_order, text, payload, outcomes, traits)
+    _create_questions(quiz, spec, outcomes, traits)
 
     report = validate_quiz(quiz)
     if report.warnings:
@@ -269,6 +264,95 @@ def _load_quiz(
     elif not report.is_valid:
         raise ContentError(f"{slug}: {'; '.join(report.errors)}")
     result.quizzes_created.append(quiz)
+
+
+def _create_traits(quiz: Quiz, spec: dict) -> dict:
+    return {
+        item["key"]: Trait.objects.create(
+            quiz=quiz,
+            key=item["key"],
+            name=item["name"],
+            description=item.get("description", ""),
+            order=order,
+        )
+        for order, item in enumerate(spec.get("traits", []), start=1)
+    }
+
+
+def _outcome_values(item: dict, order: int) -> dict:
+    return {
+        "title": item["title"],
+        "tie_break_order": order,
+        "min_score": item.get("min_score"),
+        "max_score": item.get("max_score"),
+        "target_profile": item.get("target_profile", {}),
+        **{name: item.get(name, "") for name in OUTCOME_TEXT_FIELDS},
+        **{name: item.get(name, []) for name in OUTCOME_LIST_FIELDS},
+    }
+
+
+def _create_questions(quiz: Quiz, spec: dict, outcomes: dict, traits: dict) -> None:
+    for q_order, item in enumerate(spec["questions"], start=1):
+        question = Question.objects.create(quiz=quiz, text=item["text"], order=q_order)
+        for o_order, (text, payload) in enumerate(item["options"], start=1):
+            _create_option(quiz, question, o_order, text, payload, outcomes, traits)
+
+
+def _rebuild_quiz(
+    quiz: Quiz, spec: dict, categories: dict, images: QuizImages, result: LoadResult, *, upload
+) -> None:
+    """Make an existing quiz match its JSON: quiz fields, outcomes, traits, questions and
+    images. For widening a live quiz (more outcomes, more questions), which
+    ``_sync_questions`` cannot do.
+
+    Outcomes are matched by key: a kept key keeps its row (and its "did it fit?" totals),
+    a new key is created, a key no longer in the JSON is deleted. Questions, options and
+    traits are recreated. Past results keep their answer and outcome snapshots; one whose
+    outcome was deleted loses only the link (SET_NULL). The quiz keeps its status and gets
+    a new version, so old progress and cached AI comments no longer apply.
+    """
+    if spec["category"] not in categories:
+        raise ContentError(f"{quiz.slug}: unknown category {spec['category']!r}")
+    for key, model_field in QUIZ_FIELDS.items():
+        if key in spec:
+            setattr(quiz, model_field, spec[key])
+    quiz.category = categories[spec["category"]]
+    if images.cover:
+        path, quiz.cover_alt = images.cover
+        result.images_added.append(f"{quiz.slug}/{COVER_NAME}")
+        if upload:
+            quiz.cover_image = _image_upload(path, quiz.slug)
+    quiz.save()  # a new cover also gets its 480/960/1440 px copies
+
+    quiz.questions.all().delete()  # options and weights go with them
+    quiz.traits.all().delete()
+    traits = _create_traits(quiz, spec)
+    kept = {outcome.slug: outcome for outcome in quiz.outcomes.all()}
+    wanted = {item["key"] for item in spec["outcomes"]}
+    for slug, outcome in kept.items():
+        if slug not in wanted:
+            outcome.delete()
+    outcomes = {}
+    for order, item in enumerate(spec["outcomes"], start=1):
+        outcome = kept.get(item["key"]) or Outcome(quiz=quiz, slug=item["key"])
+        for name, value in _outcome_values(item, order).items():
+            setattr(outcome, name, value)
+        # Always the content file's image: a kept outcome's old file stays in storage
+        # for the past results that point at it.
+        image = _outcome_image(quiz.slug, item["key"], images, result, upload=upload)
+        for name, value in image.items():
+            setattr(outcome, name, value)
+        outcome.save()
+        outcomes[item["key"]] = outcome
+    _create_questions(quiz, spec, outcomes, traits)
+
+    report = validate_quiz(quiz)
+    if not report.is_valid:
+        raise ContentError(f"{quiz.slug}: {'; '.join(report.errors)}")
+    if report.warnings:
+        result.warnings[quiz.slug] = report.warnings
+    quiz.bump_version_if_published()
+    result.quizzes_rebuilt.append(quiz.slug)
 
 
 def _sync_questions(quiz: Quiz, spec: dict) -> bool:

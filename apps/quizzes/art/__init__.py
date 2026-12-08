@@ -228,9 +228,17 @@ ART = {
         m.map_pin,
         {
             "istanbul": m.galata_tower,
+            "ankara": m.atakule,
             "izmir": m.palm_tree,
+            "antalya": m.orange_branch,
             "eskisehir": m.tram,
+            "bursa": m.cable_car,
+            "trabzon": m.anchovy,
+            "mardin": m.stone_house,
+            "kapadokya": m.hot_air_balloon,
             "kas": m.sailboat,
+            "bozcaada": m.windmill,
+            "safranbolu": m.wooden_mansion,
         },
     ),
     "ruh-hayvanin-hangisi": (
