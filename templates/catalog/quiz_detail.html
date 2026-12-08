@@ -18,13 +18,12 @@
     <div>
       <div class="flex flex-wrap gap-2">
         {% if quiz.is_new %}{% translate "Yeni" as new_label %}{% include "components/badge.html" with text=new_label tone="pink" only %}{% endif %}
-        {% if quiz.ai_mode == "enrich" %}{% translate "AI destekli" as ai_label %}{% include "components/badge.html" with text=ai_label icon="sparkles" only %}{% endif %}
       </div>
-      <h1 class="mt-3 text-[1.75rem] md:text-[2.5rem]">{{ quiz.title }}</h1>
+      <h1 class="mt-3 text-[2rem] md:text-[3rem]">{{ quiz.title }}</h1>
       <p class="mt-3 text-lg text-ink-600">{{ quiz.short_description }}</p>
       <div class="mt-4">{% include "components/quiz_meta.html" with quiz=quiz only %}</div>
       {% if accounts_enabled %}<a href="{% url 'accounts:favorite' quiz.slug %}" class="btn btn-ghost mt-3 -ml-3 px-3">{% include "components/icon.html" with name="heart" only %}{% translate "Favorilere ekle" %}</a>{% endif %}
-      <div class="fixed inset-x-0 bottom-0 z-20 border-t border-brand-100 bg-surface/95 p-3 backdrop-blur md:static md:mt-6 md:border-0 md:bg-transparent md:p-0">
+      <div class="fixed inset-x-0 bottom-0 z-20 border-t-2 border-ink-900 bg-brand-50 p-3 md:static md:mt-6 md:border-0 md:bg-transparent md:p-0">
         <a href="{% url 'quizzes:play' quiz.slug %}" class="btn btn-primary w-full md:w-auto">{% include "components/icon.html" with name="play" only %}{% translate "Teste başla" %}</a>
       </div>
     </div>
@@ -35,7 +34,7 @@
       <h2 id="aciklama" class="text-xl md:text-2xl">{% translate "Açıklama" %}</h2>
       <div class="mt-3 flex flex-col gap-3 text-ink-900">{{ quiz.description|linebreaks }}</div>
     </section>{% endif %}
-    <aside aria-labelledby="hakkinda" class="rounded-card bg-brand-100 p-6">
+    <aside aria-labelledby="hakkinda" class="rounded-card border-2 border-ink-900 bg-brand-200 p-6">
       <h2 id="hakkinda" class="flex items-center gap-2 text-lg">{% include "components/icon.html" with name="info" only %}{% translate "Bu test hakkında" %}</h2>
       <ul class="mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-ink-900">
         <li>{% if quiz.content_type_note == "self_reflection" %}{% translate "Kendini keşfetmen için hazırlandı; bilimsel bir ölçüm veya tanı aracı değildir." %}{% else %}{% translate "Eğlence amaçlıdır; sonuçları bir oyun gibi düşün." %}{% endif %}</li>

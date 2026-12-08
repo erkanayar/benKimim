@@ -2,6 +2,6 @@
 <form action="{% url 'catalog:search' %}" method="get" role="search" class="relative w-full">
   <label for="{{ id|default:'q' }}" class="sr-only">{% translate "Test ara" %}</label>
   <input id="{{ id|default:'q' }}" type="search" name="q" value="{{ value|default:'' }}" maxlength="100" autocomplete="off" placeholder="{% translate 'Hangi testi arıyorsun?' %}"
-    class="w-full rounded-2xl border-0 bg-surface pr-14 text-ink-900 shadow-soft ring-2 ring-brand-200 placeholder:text-ink-600 focus:ring-brand-600 focus:outline-none {% if size == 'lg' %}min-h-14 pl-5 text-lg{% else %}min-h-12 pl-4{% endif %}">
-  <button type="submit" class="absolute top-1/2 right-1.5 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-xl bg-brand-600 text-white hover:bg-brand-700" aria-label="{% translate 'Ara' %}">{% include "components/icon.html" with name="search" only %}</button>
+    class="w-full rounded-full border-2 border-ink-900 bg-surface pr-14 text-ink-900 shadow-soft placeholder:text-ink-600 focus:shadow-lift focus:outline-none {% if size == 'lg' %}min-h-14 pl-5 text-lg{% else %}min-h-12 pl-4{% endif %}">
+  <button type="submit" class="absolute top-1/2 right-1.5 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink-900 text-white hover:bg-brand-700" aria-label="{% translate 'Ara' %}">{% include "components/icon.html" with name="search" only %}</button>
 </form>

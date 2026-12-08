@@ -55,6 +55,11 @@ class HomeTests(CatalogTestCase):
         self.assertNotContains(response, "Işık mısın gölge mi?")
         self.assertContains(response, "Testler çok yakında burada")
 
+    def test_hero_counts_only_published_quizzes(self):
+        published = Quiz.objects.filter(status=Quiz.Status.PUBLISHED).count()
+        response = self.client.get(reverse("catalog:home"))
+        self.assertContains(response, f"{published} test · tamamen ücretsiz")
+
     def test_query_count_cold_and_cached(self):
         # featured, popular, newest, categories; then everything comes from the cache.
         with self.assertNumQueries(4):

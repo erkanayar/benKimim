@@ -77,18 +77,22 @@ class HomeBlocks:
     popular: list
     newest: list
     categories: list
+    quiz_count: int = 0
 
 
 def home_blocks() -> HomeBlocks:
     def build():
         quizzes = published_quizzes()
+        categories = list(visible_categories())
         return HomeBlocks(
             featured=list(
                 quizzes.filter(is_featured=True).order_by("-published_at")[:FEATURED_SIZE]
             ),
             popular=list(quizzes.order_by(*Sort.ORDERING[Sort.POPULAR])[:HOME_BLOCK_SIZE]),
             newest=list(quizzes.order_by(*Sort.ORDERING[Sort.NEW])[:HOME_BLOCK_SIZE]),
-            categories=list(visible_categories()),
+            categories=categories,
+            # Same filter as published_quizzes(), so no extra COUNT query.
+            quiz_count=sum(category.published_count for category in categories),
         )
 
     return _cached("home", build)

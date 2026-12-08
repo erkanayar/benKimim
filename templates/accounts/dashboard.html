@@ -11,7 +11,7 @@
       {% if attempts %}<a href="{% url 'accounts:history' %}" class="btn btn-ghost min-h-11 px-4">{% translate "Tümü" %}</a>{% endif %}
     </div>
     {% if attempts %}
-    <ul class="mt-2 divide-y divide-brand-100">{% for attempt in attempts %}{% include "accounts/_result_row.html" with attempt=attempt only %}{% endfor %}</ul>
+    <ul class="mt-2 divide-y divide-ink-900">{% for attempt in attempts %}{% include "accounts/_result_row.html" with attempt=attempt only %}{% endfor %}</ul>
     {% else %}
     <p class="mt-3 text-ink-600">{% translate "Henüz sonucun yok. Bir test çöz; sonucun burada saklanır." %}</p>
     <a href="{% url 'catalog:quiz_list' %}" class="btn btn-primary mt-4">{% translate "Testlere göz at" %}</a>
@@ -24,7 +24,7 @@
       {% if favorites %}<a href="{% url 'accounts:favorites' %}" class="btn btn-ghost min-h-11 px-4">{% translate "Tümü" %}</a>{% endif %}
     </div>
     {% if favorites %}
-    <ul class="mt-2 divide-y divide-brand-100">{% for quiz in favorites %}<li class="py-3"><a href="{% url 'catalog:quiz_detail' quiz.slug %}" class="font-bold text-brand-700 underline underline-offset-4">{{ quiz.title }}</a></li>{% endfor %}</ul>
+    <ul class="mt-2 divide-y divide-ink-900">{% for quiz in favorites %}<li class="py-3"><a href="{% url 'catalog:quiz_detail' quiz.slug %}" class="font-bold text-brand-700 underline underline-offset-4">{{ quiz.title }}</a></li>{% endfor %}</ul>
     {% else %}
     <p class="mt-3 text-ink-600">{% translate "Bir testin sayfasında “Favorilere ekle”ye bastığında burada görünür." %}</p>
     {% endif %}

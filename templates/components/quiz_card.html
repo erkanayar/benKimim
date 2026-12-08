@@ -1,12 +1,10 @@
 {% load i18n %}{% comment %}Params: quiz, size (sm|lg), eager. Whole card is one link (stretched title link).{% endcomment %}
-<article class="card tone-{{ quiz.category.color }} group relative flex h-full flex-col overflow-hidden transition duration-200 ease-out hover:-translate-y-1 hover:shadow-lift">
-  <div class="bg-tone h-1.5" aria-hidden="true"></div>
-  {% if size == "lg" %}{% include "components/quiz_cover.html" with quiz=quiz eager=eager sizes="(min-width: 1152px) 542px, (min-width: 640px) 50vw, 100vw" only %}{% else %}{% include "components/quiz_cover.html" with quiz=quiz eager=eager sizes="(min-width: 1152px) 355px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" only %}{% endif %}
+<article class="card tone-{{ quiz.category.color }} group relative flex h-full flex-col overflow-hidden transition duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-lift">
+  <div class="border-b-2 border-ink-900">  {% if size == "lg" %}{% include "components/quiz_cover.html" with quiz=quiz eager=eager sizes="(min-width: 1152px) 542px, (min-width: 640px) 50vw, 100vw" only %}{% else %}{% include "components/quiz_cover.html" with quiz=quiz eager=eager sizes="(min-width: 1152px) 355px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" only %}{% endif %}</div>
   <div class="flex flex-1 flex-col gap-3 {% if size == 'lg' %}p-6{% else %}p-5{% endif %}">
     <div class="flex flex-wrap items-center gap-2">
-      <span class="bg-tone-soft rounded-full px-2.5 py-0.5 text-xs font-bold text-ink-900">{{ quiz.category.name }}</span>
+      <span class="bg-tone rounded-full border-2 border-ink-900 px-2.5 py-0.5 text-xs font-bold text-ink-900">{{ quiz.category.name }}</span>
       {% if quiz.is_new %}{% translate "Yeni" as new_label %}{% include "components/badge.html" with text=new_label tone="pink" only %}{% endif %}
-      {% if quiz.ai_mode == "enrich" %}{% translate "AI destekli" as ai_label %}{% include "components/badge.html" with text=ai_label icon="sparkles" only %}{% endif %}
     </div>
     <h3 class="{% if size == 'lg' %}text-xl md:text-2xl{% else %}text-lg{% endif %}">
       <a href="{% url 'catalog:quiz_detail' quiz.slug %}" class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{{ quiz.title }}</a>

@@ -12,32 +12,33 @@ from contextlib import contextmanager
 from PIL import Image, ImageDraw, ImageFilter
 
 COLORS = {
-    # docs/DESIGN_SYSTEM.md §3 tokens
-    "b50": "#faf5ff",
-    "b100": "#f5e8ff",
-    "b200": "#e9d5ff",
-    "b500": "#a855f7",
-    "b600": "#7c3aed",
-    "b700": "#6d28d9",
-    "b800": "#5b21b6",
-    "p100": "#fce7f3",
-    "p400": "#f472b6",
-    "p700": "#be185d",
-    "s100": "#e0f2fe",
-    "s300": "#7dd3fc",
-    "m100": "#d1fae5",
-    "m300": "#6ee7b7",
-    "e100": "#ffedd5",
-    "e300": "#fdba74",
-    "ink": "#1e1b2e",
+    # docs/DESIGN_SYSTEM.md §3 tokens ("bold blocks", 2026-12-08): b* = sun yellows and
+    # cobalt blues, p/s/m/e = pink, sky, mint, peach.
+    "b50": "#fffbf0",
+    "b100": "#fff0bf",
+    "b200": "#ffe07a",
+    "b500": "#ffd23f",
+    "b600": "#2b54e8",
+    "b700": "#1d3fc4",
+    "b800": "#142c8c",
+    "p100": "#ffd9de",
+    "p400": "#ff6b81",
+    "p700": "#b01e3a",
+    "s100": "#dce6ff",
+    "s300": "#7ea2ff",
+    "m100": "#c8f1e4",
+    "m300": "#3bceac",
+    "e100": "#ffe0c2",
+    "e300": "#ff9f43",
+    "ink": "#111111",
     "white": "#ffffff",
     # illustration-only tones (coffee, wood)
     "coffee": "#5a3826",
     "coffee2": "#8a5a3c",
 }
-# category color -> (soft background, main tone)
+# category color -> (soft tone, main tone); the main tone is the flat background.
 TONES = {
-    "brand": ("b100", "b200"),
+    "brand": ("b200", "b500"),
     "pink": ("p100", "p400"),
     "sky": ("s100", "s300"),
     "mint": ("m100", "m300"),
@@ -93,20 +94,28 @@ class Canvas:
             layer.putalpha(layer.getchannel("A").point(lambda v: round(v * alpha)))
         self.target.alpha_composite(layer)
 
-    def figure(self, draw, shadow=0.28, drop=0.07, blur=0.09):
-        """Draw a motif on its own layer with a soft brand-colored shadow under it."""
+    def figure(self, draw, outline=0.05, drop=0.08):
+        """Draw a motif as a sticker: thick ink outline around its silhouette and a hard,
+        unblurred ink shadow offset down-right (sizes in local units)."""
         with self.layer():
             draw(self)
         layer = self.last_layer
-        if shadow:
-            mask = layer.getchannel("A").filter(ImageFilter.GaussianBlur(self._len(blur)))
-            mask = mask.point(lambda v: round(v * shadow))
-            shade = Image.new("RGBA", layer.size, rgba("b600", 0))
-            shade.putalpha(mask)
-            dy = round(self._len(drop))
-            moved = Image.new("RGBA", layer.size, rgba("b600", 0))
-            moved.paste(shade, (0, dy))
-            self.target.alpha_composite(moved)
+        alpha = layer.getchannel("A")
+        if outline:
+            # Dilate the silhouette: box blur, then keep every touched pixel.
+            radius = max(1, round(self._len(outline)))
+            alpha = alpha.filter(ImageFilter.BoxBlur(radius)).point(lambda v: 255 if v > 6 else 0)
+        ink = Image.new("RGBA", layer.size, rgba("ink"))
+        if drop:
+            offset = round(self._len(drop))
+            shadow = Image.new("L", layer.size, 0)
+            shadow.paste(alpha, (offset, offset))
+            self.target.alpha_composite(
+                Image.composite(ink, Image.new("RGBA", layer.size, CLEAR), shadow)
+            )
+        self.target.alpha_composite(
+            Image.composite(ink, Image.new("RGBA", layer.size, CLEAR), alpha)
+        )
         self.target.alpha_composite(layer)
 
     def rotated(self, angle, cx, cy, draw, tint="white"):
@@ -214,36 +223,19 @@ class Canvas:
 
     # --- output ----------------------------------------------------------------------
     def background(self, tone, rnd: random.Random):
-        """Category-tinted backdrop with large blurred color blobs."""
-        soft, main = TONES[tone]
-        base = Image.new("RGB", self.image.size, rgba(soft)[:3])
-        draw = ImageDraw.Draw(base, "RGBA")
-        longest = max(self.width, self.height)
-        for color, alpha in ((main, 150), ("p100", 200), ("b200", 140), ("s100", 160)):
-            r = rnd.uniform(0.25, 0.4) * longest * self.ss
-            x, y = rnd.uniform(0, self.width) * self.ss, rnd.uniform(0, self.height) * self.ss
-            draw.ellipse([x - r, y - r, x + r, y + r], fill=rgba(color, alpha))
-        base = base.filter(ImageFilter.GaussianBlur(longest * 0.08 * self.ss))
-        self.image.paste(base)
-
-    def confetti(self, rnd: random.Random, count, colors, keep_out=(), margin=60):
-        """Scatter small stars, dots and rings, away from the ``keep_out`` circles."""
-        scale = self.width / 1920 if self.width > 1000 else self.width / 640 * 0.55
-        placed = tries = 0
-        while placed < count and tries < count * 40:
-            tries += 1
-            x = rnd.uniform(margin, self.width - margin)
-            y = rnd.uniform(margin, self.height - margin)
-            if any((x - kx) ** 2 + (y - ky) ** 2 < kr**2 for kx, ky, kr in keep_out):
-                continue
-            color, kind, size = rnd.choice(colors), rnd.random(), rnd.uniform(0.6, 1.4) * scale
-            if kind < 0.4:
-                self.star(x, y, 22 * size, color)
-            elif kind < 0.75:
-                self.circle(x, y, 9 * size, color)
-            else:
-                self.circle(x, y, 14 * size, None, outline=color, width=5 * scale)
-            placed += 1
+        """Flat category-colored backdrop with a faint dot grid (``rnd`` kept for the API)."""
+        main = TONES[tone][1]
+        self.image.paste(Image.new("RGBA", self.image.size, rgba(main)))
+        draw = ImageDraw.Draw(self.image, "RGBA")
+        step = max(self.width, self.height) / 18 * self.ss
+        r = step * 0.045
+        y = step / 2
+        while y < self.image.height:
+            x = step / 2
+            while x < self.image.width:
+                draw.ellipse([x - r, y - r, x + r, y + r], fill=rgba("ink", 46))
+                x += step
+            y += step
 
     def to_image(self) -> Image.Image:
         return self.image.convert("RGB").resize((self.width, self.height), Image.LANCZOS)

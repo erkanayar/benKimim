@@ -4,49 +4,54 @@
 @source "../../apps";
 @source "../../static/js";
 
-/* Self-hosted Nunito, variable weight 200–1000, Latin + Turkish subset (static/fonts/README.md). */
+/* Self-hosted Bricolage Grotesque: weight 400–800 and optical size axes, width pinned to 100,
+   Latin + Turkish subset (docs/DESIGN_SYSTEM.md §4). */
 @font-face {
-  font-family: "Nunito";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 200 1000;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("../fonts/nunito-latin-tr.woff2") format("woff2");
+  src: url("../fonts/bricolage-latin-tr.woff2") format("woff2");
 }
 
-/* Design tokens: docs/DESIGN_SYSTEM.md §3–5. Contrast ratios are listed there (§3). */
+/* Design tokens: docs/DESIGN_SYSTEM.md §3–5 ("bold blocks", 2026-12-08). Token names kept from
+   the first design so templates stay stable: brand-50 is the paper background, brand-100/200/500
+   are the sun yellows, brand-600/700/800 the cobalt blues. Contrast ratios are in §3. */
 @theme {
-  --color-brand-50: #faf5ff;
-  --color-brand-100: #f5e8ff;
-  --color-brand-200: #e9d5ff;
-  --color-brand-500: #a855f7;
-  --color-brand-600: #7c3aed;
-  --color-brand-700: #6d28d9;
-  --color-brand-800: #5b21b6;
-  --color-pink-100: #fce7f3;
-  --color-pink-400: #f472b6;
-  --color-pink-700: #be185d;
-  --color-sky-100: #e0f2fe;
-  --color-sky-300: #7dd3fc;
-  --color-mint-100: #d1fae5;
-  --color-mint-300: #6ee7b7;
-  --color-peach-100: #ffedd5;
-  --color-peach-300: #fdba74;
-  --color-ink-900: #1e1b2e;
-  --color-ink-600: #57536b;
+  --color-brand-50: #fffbf0;
+  --color-brand-100: #fff0bf;
+  --color-brand-200: #ffe07a;
+  --color-brand-500: #ffd23f;
+  --color-brand-600: #2b54e8;
+  --color-brand-700: #1d3fc4;
+  --color-brand-800: #142c8c;
+  --color-pink-100: #ffd9de;
+  --color-pink-400: #ff6b81;
+  --color-pink-700: #b01e3a;
+  --color-sky-100: #dce6ff;
+  --color-sky-300: #7ea2ff;
+  --color-mint-100: #c8f1e4;
+  --color-mint-300: #3bceac;
+  --color-peach-100: #ffe0c2;
+  --color-peach-300: #ff9f43;
+  --color-ink-900: #111111;
+  --color-ink-600: #4a4a4a;
   --color-surface: #ffffff;
-  --color-danger: #e11d48;
+  --color-danger: #d92d20;
 
-  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale, mobile first (md: breakpoint steps up in templates). */
-  --text-display: 2.25rem;
-  --text-display--line-height: 1.15;
-  --text-display-lg: 3.5rem;
-  --text-display-lg--line-height: 1.1;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.02;
+  --text-display-lg: 4.5rem;
+  --text-display-lg--line-height: 0.98;
 
-  --radius-card: 1.5rem;
-  --shadow-soft: 0 8px 24px rgb(124 58 237 / 0.12);
-  --shadow-lift: 0 14px 32px rgb(124 58 237 / 0.18);
+  --radius-card: 1rem;
+  /* Hard offset shadows instead of soft glows. */
+  --shadow-soft: 4px 4px 0 var(--color-ink-900);
+  --shadow-lift: 7px 7px 0 var(--color-ink-900);
+  --shadow-press: 2px 2px 0 var(--color-ink-900);
 }
 
 @layer base {
@@ -57,8 +62,9 @@
   h1,
   h2,
   h3 {
-    @apply font-extrabold tracking-tight text-ink-900;
-    line-height: 1.2;
+    @apply font-extrabold text-ink-900;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
   }
   :focus-visible {
     @apply outline-3 outline-offset-2 outline-brand-600;
@@ -71,45 +77,45 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-bold transition duration-200 ease-out;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-bold transition duration-150 ease-out;
+  }
+  .btn-primary,
+  .btn-secondary {
+    @apply border-2 border-ink-900 text-ink-900 shadow-soft hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-lift active:translate-x-0.5 active:translate-y-0.5 active:shadow-press;
   }
   .btn-primary {
-    @apply bg-brand-600 text-white shadow-soft hover:bg-brand-700;
+    @apply bg-brand-500;
   }
   .btn-secondary {
-    @apply bg-surface text-brand-700 ring-2 ring-brand-200 hover:ring-brand-500;
+    @apply bg-surface;
   }
   .btn-ghost {
-    @apply text-brand-700 hover:bg-brand-100;
+    @apply text-ink-900 hover:bg-brand-100;
   }
   .btn[aria-disabled="true"] {
-    @apply cursor-not-allowed bg-brand-200 text-brand-800 shadow-none hover:bg-brand-200;
+    @apply translate-0 cursor-not-allowed border-2 border-ink-600 bg-brand-100 text-ink-600 shadow-none hover:bg-brand-100;
   }
   .form-input {
-    @apply min-h-12 w-full rounded-2xl border-0 bg-surface px-4 text-ink-900 ring-2 ring-brand-200 placeholder:text-ink-600 focus:ring-brand-600 focus:outline-none aria-invalid:ring-pink-600;
+    @apply min-h-12 w-full rounded-xl border-2 border-ink-900 bg-surface px-4 text-ink-900 placeholder:text-ink-600 focus:shadow-soft focus:outline-none aria-invalid:border-danger;
   }
   .form-check {
-    @apply mt-0.5 size-5 shrink-0 accent-brand-600;
+    @apply mt-0.5 size-5 shrink-0 accent-ink-900;
   }
   .card {
-    @apply rounded-card bg-surface shadow-soft;
+    @apply rounded-card border-2 border-ink-900 bg-surface shadow-soft;
   }
   /* Links inside plain-text page bodies (legal pages; added by the urlize filter). */
   .text-links a {
     @apply font-semibold break-words text-brand-700 underline underline-offset-4 hover:text-brand-800;
   }
+  /* Flat sun-yellow band (the name is kept from the gradient it replaced). */
   .hero-gradient {
-    background-image: linear-gradient(
-      120deg,
-      var(--color-brand-100),
-      var(--color-pink-100) 55%,
-      var(--color-sky-100)
-    );
+    @apply border-b-2 border-ink-900 bg-brand-500;
   }
   /* Category color accents (fixed map, see templates/components/category_chip.html). */
   .tone-brand {
-    --tone: var(--color-brand-200);
-    --tone-soft: var(--color-brand-100);
+    --tone: var(--color-brand-500);
+    --tone-soft: var(--color-brand-200);
   }
   .tone-pink {
     --tone: var(--color-pink-400);
@@ -135,12 +141,12 @@
   }
   /* Result bars: <meter> keeps the value accessible without inline styles (CSP). */
   .result-meter {
-    @apply block h-3 w-full overflow-hidden rounded-full;
+    @apply block h-4 w-full overflow-hidden rounded-full border-2 border-ink-900;
     appearance: none;
-    background: var(--color-brand-100);
+    background: var(--color-surface);
   }
   .result-meter::-webkit-meter-bar {
-    background: var(--color-brand-100);
+    background: var(--color-surface);
     border: 0;
     border-radius: 9999px;
     height: 0.75rem;

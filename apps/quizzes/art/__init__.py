@@ -182,7 +182,6 @@ ORB_LAYOUTS = {
     ),
 }
 ORB_RADIUS = {12: 84}  # pixels at 1920 wide; default 125
-CONFETTI = ["b500", "p400", "white", "s300", "b200"]
 
 
 def _random(*parts: str) -> random.Random:
@@ -198,9 +197,8 @@ def render_outcome(
     rnd = _random(quiz_slug, outcome_key)
     c.background(tone, rnd)
     half = size / 2
-    c.confetti(rnd, 9, CONFETTI[:3], keep_out=[(half, half, size * 0.37)], margin=size * 0.1)
     with c.frame(half, half + size * 0.015, size * 0.3):
-        c.figure(motif)
+        c.figure(motif, outline=0.06, drop=0.09)
     return c.to_image()
 
 
@@ -214,26 +212,19 @@ def render_cover(quiz_slug: str, tone: str, width: int = 1920) -> Image.Image:
     cx, cy = width / 2, height / 2
     orbs = [(cx + dx * scale, cy + dy * scale) for dx, dy in ORB_LAYOUTS[len(outcomes)]]
     orb_r = ORB_RADIUS.get(len(outcomes), 125) * scale
-    keep_out = [(cx, cy, 380 * scale), *((x, y, orb_r * 1.3) for x, y in orbs)]
-    c.confetti(rnd, 26, CONFETTI, keep_out=keep_out)
-
-    for x, y in orbs:
-        c.line([(cx, cy), (x, y)], "white", 10 * scale)
-    with c.layer():
-        c.circle(cx, cy, 350 * scale, "white")
-    c.composite(c.last_layer, blur=12 * scale, alpha=0.6)
+    with c.frame(cx, cy, 380 * scale):
+        c.figure(lambda c: c.circle(0, 0, 0.92, "white"), outline=0.025, drop=0.04)
     with c.frame(cx, cy, 255 * scale):
-        c.figure(hero)
+        c.figure(hero, outline=0.05, drop=0)
 
     soft = TONES[tone][0]
     for (x, y), motif in zip(orbs, outcomes.values(), strict=True):
         with c.frame(x, y, orb_r):
 
             def orb(c, motif=motif):
-                c.circle(0, 0, 1.0, "white")
-                c.circle(0, 0, 0.88, soft)
+                c.circle(0, 0, 1.0, soft)
                 with c.frame(0, 0.02, 0.55):
                     motif(c)
 
-            c.figure(orb, shadow=0.22, drop=0.08, blur=0.12)
+            c.figure(orb, outline=0.07, drop=0.1)
     return c.to_image()

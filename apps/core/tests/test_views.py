@@ -13,7 +13,7 @@ class HomeViewTests(TestCase):
         response = self.client.get(reverse("catalog:home"))
         self.assertContains(
             response,
-            '<link rel="preload" href="/static/fonts/nunito-latin-tr.woff2" as="font" '
+            '<link rel="preload" href="/static/fonts/bricolage-latin-tr.woff2" as="font" '
             'type="font/woff2" crossorigin>',
             html=False,
         )

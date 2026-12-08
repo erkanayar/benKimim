@@ -4,12 +4,12 @@
   {% if compare.friend %}
   <div class="mt-5 grid grid-cols-2 gap-4 text-center">
     <div class="flex flex-col items-center gap-2">
-      {% if compare.mine.image.url %}<img src="{{ compare.mine.image.url }}" alt="{{ compare.mine.image.alt }}" width="160" height="160" loading="lazy" decoding="async" class="size-24 rounded-full object-cover md:size-32">{% endif %}
+      {% if compare.mine.image.url %}<img src="{{ compare.mine.image.url }}" alt="{{ compare.mine.image.alt }}" width="160" height="160" loading="lazy" decoding="async" class="size-24 rounded-2xl border-2 border-ink-900 object-cover md:size-32">{% endif %}
       <span class="text-sm font-bold text-ink-600">{% translate "Sen" %}</span>
       <span class="text-lg font-extrabold">{{ compare.mine.title }}</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      {% if compare.friend.outcome.image.url %}<img src="{{ compare.friend.outcome.image.url }}" alt="{{ compare.friend.outcome.image.alt }}" width="160" height="160" loading="lazy" decoding="async" class="size-24 rounded-full object-cover md:size-32">{% endif %}
+      {% if compare.friend.outcome.image.url %}<img src="{{ compare.friend.outcome.image.url }}" alt="{{ compare.friend.outcome.image.alt }}" width="160" height="160" loading="lazy" decoding="async" class="size-24 rounded-2xl border-2 border-ink-900 object-cover md:size-32">{% endif %}
       <span class="text-sm font-bold text-ink-600">{% translate "Arkadaşın" %}</span>
       <span class="text-lg font-extrabold">{{ compare.friend.outcome.title }}</span>
     </div>

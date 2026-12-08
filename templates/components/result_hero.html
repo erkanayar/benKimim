@@ -1,7 +1,7 @@
 {% load i18n %}{% comment %}Params: outcome (dict or Outcome-like: title, short_description, image.url/alt), quiz, kicker.{% endcomment %}
-<section class="hero-gradient overflow-hidden rounded-card px-6 py-8 text-center md:px-12 md:py-12">
-  {% if kicker %}<p class="text-sm font-bold text-brand-800">{{ kicker }}</p>{% endif %}
-  {% if image_url %}<img src="{{ image_url }}" alt="{{ image_alt }}" width="320" height="320" fetchpriority="high" class="mx-auto mt-4 size-40 rounded-full object-cover shadow-soft ring-4 ring-surface md:size-48">{% endif %}
-  <h1 class="mt-4 text-[1.75rem] md:text-[2.5rem]">{{ title }}</h1>
+<section class="hero-gradient overflow-hidden rounded-card border-2 px-6 py-8 text-center shadow-soft md:px-12 md:py-12">
+  {% if kicker %}<p class="inline-flex rounded-full border-2 border-ink-900 bg-surface px-3 py-1 text-sm font-bold text-ink-900">{{ kicker }}</p>{% endif %}
+  {% if image_url %}<img src="{{ image_url }}" alt="{{ image_alt }}" width="320" height="320" fetchpriority="high" class="mx-auto mt-5 size-40 rounded-2xl border-2 border-ink-900 object-cover shadow-soft md:size-52">{% endif %}
+  <h1 class="mt-5 text-[2rem] md:text-[3rem]">{{ title }}</h1>
   <p class="mx-auto mt-3 max-w-xl text-lg text-ink-900">{{ text }}</p>
 </section>

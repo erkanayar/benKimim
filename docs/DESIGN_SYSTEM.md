@@ -1,62 +1,48 @@
 # DESIGN_SYSTEM.md — Arayüz ve tasarım sistemi
 
-## 1. Marka referansı
-Kullanıcının paylaştığı başlangıç görseli: küçük harfli **"benkimim?"** kelime logosu, canlı mor (yaklaşık `#7C3AED`), çok açık lila zemin (yaklaşık `#F5E8FF`), altında koyu mor slogan "Kendini keşfetmenin en eğlenceli yolu." Yumuşak köşeli (büyük radius) kart. Bu, tasarım sisteminin çıkış noktasıdır; kesin değerler Faz 3'te ekran üzerinde kontrast testiyle sabitlenir `[VARSAYIM]`.
+## 1. Marka ve yön: "cesur bloklar" (2026-12-08)
+İlk tasarım (mor `#7C3AED`, lila→pembe gradyanlar, pastel haplar, Nunito, yumuşak renkli gölgeler, parıltı ikonları) kullanıcıya göre "yapay zeka havası" veriyordu. Kullanıcı 2026-12-08'de üç yön arasından **B · cesur bloklar**'ı seçti: kalın siyah kenarlıklar, sert (bulanıksız) gölgeler, düz canlı renk blokları, gradyan ve parıltı yok.
 
-**Logo kuralları:** Her zaman küçük harf ve soru işaretiyle "benkimim?". Soru işareti ileride vurgulu renkle (pembe) ayrılabilir. Logo SVG olarak üretilir (fonttan bağımsız).
-
-**Uygulama (Faz 3):** `static/img/logo.svg` — yuvarlak uçlu tek kalınlıkta çizgilerden (stroke 9) çizilmiş özgün yazı logosu, harfler `brand-600`, "?" `pink-400`; font gerekmez. `favicon.svg` (+ `favicon-32.png`, `apple-touch-icon.png` 180 px): `brand-600` yuvarlatılmış kare üzerinde beyaz "?". `og-default.png` (1200×630, ~65 KB): lila→pembe→gök gradyan, logo, slogan. Hepsi aynı geometriden tek seferlik bir betikle üretildi; logo sonradan değiştirilebilir.
+**Logo:** küçük harfli "benkimim" + sarı, siyah kenarlıklı, sert gölgeli kare içinde "?". `static/img/logo.svg` Bricolage Grotesque ExtraBold harf konturlarından üretildi (çalışma zamanında font gerekmez). `favicon.svg` / `favicon-32.png` / `apple-touch-icon.png` (180 px, tam kare): sarı kare + siyah "?". `og-default.png` (1200×630): sarı noktalı zemin, siyah kenarlıklı beyaz kart, logo, slogan. Üretim betikleri tek seferlikti (fontTools + Pillow); logo değişirse aynı yöntemle yeniden üretilir.
 
 ## 2. İlkeler
-Mobil öncelikli · eğlenceli ama düzenli · pastel ve canlı, göz yormayan · bol boşluk · büyük dokunma alanları (≥ 44 px) · tutarlı bileşenler · animasyon ölçülü ve `prefers-reduced-motion`'a saygılı · kurumsal dashboard görünümünden uzak · her ekranda tek ana eylem.
+Mobil öncelikli · eğlenceli ve cesur ama düzenli · düz renk, gradyan yok · her kutu 2 px siyah kenarlık · gölgeler sert ve kayık (`4px 4px 0`) · büyük, sıkı satır aralıklı başlıklar · büyük dokunma alanları (≥ 44 px) · hover'da hafif kalkma, basınca gölgeye "basma" · animasyon ölçülü ve `prefers-reduced-motion`'a saygılı · her ekranda tek ana eylem · "AI" parıltı ikonları ve rozetleri kullanılmaz (AI yorumu sonuç sayfasında sade bir panel).
 
-## 3. Renk token'ları (başlangıç önerisi)
+## 3. Renk token'ları
+Şablonlar değişmesin diye token adları korundu; anlamları değişti: `brand-50` kâğıt zemin, `brand-100/200/500` sarılar, `brand-600/700/800` kobalt maviler.
 | Token | Değer | Kullanım |
 |---|---|---|
-| `brand-50` | `#FAF5FF` | sayfa zemini alternatifi |
-| `brand-100` | `#F5E8FF` | hero/kart zemini (görseldeki lila) |
-| `brand-200` | `#E9D5FF` | seçili seçenek zemini |
-| `brand-500` | `#A855F7` | ikincil vurgular |
-| `brand-600` | `#7C3AED` | logo, ana buton, ilerleme çubuğu |
-| `brand-800` | `#5B21B6` | metin üstünde mor (slogan), hover |
-| `pink-400` | `#F472B6` | vurgu, rozet, "?" |
-| `sky-300` | `#7DD3FC` | kategori rengi |
-| `mint-300` | `#6EE7B7` | kategori rengi, başarı |
-| `peach-300` | `#FDBA74` | kategori rengi |
-| `ink-900` | `#1E1B2E` | ana metin |
-| `ink-600` | `#57536B` | ikincil metin |
+| `brand-50` | `#FFFBF0` | sayfa zemini (krem kâğıt) |
+| `brand-100` | `#FFF0BF` | aktif menü, hover zemini |
+| `brand-200` | `#FFE07A` | "Bu test hakkında" kutusu, iskelet yükleyici |
+| `brand-500` | `#FFD23F` | ana buton, hero bandı, seçili seçenek, "brand" kategorisi |
+| `brand-600` | `#2B54E8` | odak halkası, sonuç çubukları |
+| `brand-700` | `#1D3FC4` | link metni |
+| `brand-800` | `#142C8C` | durum mesajları |
+| `pink-100/400/700` | `#FFD9DE` / `#FF6B81` / `#B01E3A` | kategori, "Yeni" rozeti, hata |
+| `sky-100/300` | `#DCE6FF` / `#7EA2FF` | kategori |
+| `mint-100/300` | `#C8F1E4` / `#3BCEAC` | kategori, başarı |
+| `peach-100/300` | `#FFE0C2` / `#FF9F43` | kategori |
+| `ink-900` | `#111111` | metin, tüm kenarlıklar ve gölgeler |
+| `ink-600` | `#4A4A4A` | ikincil metin |
 | `surface` | `#FFFFFF` | kart |
-| `danger` | `#E11D48` | hata |
+| `danger` | `#D92D20` | hatalı alan kenarlığı |
 
-- Her kategori bir pastel renk alır (kart üst şeridi, ikon zemini); renkler metin taşımaz, metin her zaman `ink-900` veya beyaz-üstünde-`brand-600`.
-- Kontrast: gövde metni ≥ 4.5:1, büyük başlık ≥ 3:1. `brand-600` beyaz üzerinde ve beyaz `brand-600` üzerinde AA geçmeli `[DOĞRULA]`.
-- Gradyanlar yalnızca hero ve sonuç kartında: `brand-100 → pink-100 → sky-100`.
+- Kategori kartlarında ve çiplerde ana ton (`--tone`, 300/400/500) düz zemin olur, metin her zaman `ink-900`.
 - Koyu tema MVP dışı.
 
-**Kontrast ölçümü (Faz 3, WCAG 2.x, `apps/core/tests/test_design.py` her test çalıştırmasında doğrular):**
-| Metin / zemin | Oran | Sonuç |
-|---|---|---|
-| `brand-600` / beyaz | 5.70 | AA ✔ (beyaz / `brand-600` de aynı) |
-| `brand-600` / `brand-100` | 4.85 | AA ✔ |
-| `brand-700` (`#6D28D9`) / beyaz, `brand-50`, `brand-100` | ≥ 6 | AA ✔ — link ve ikincil buton metni |
-| `brand-800` / `brand-100` | 7.64 | AA ✔ |
-| `ink-600` / `brand-50` · beyaz · `brand-100` | 6.85 · 7.36 · 6.26 | AA ✔ |
-| `pink-700` (`#BE185D`) / `pink-100` | ≥ 4.5 | AA ✔ — "Yeni" rozeti |
-| `ink-900` / tüm pastel (100 ve 300 tonları) | ≥ 9.9 | AA ✔ |
-| `pink-400` / beyaz | 2.65 | ✘ → **yalnızca dekoratif** (logodaki "?", kategori şeridi); metinde kullanılmaz |
-| `brand-500` / beyaz | 3.96 | ✘ normal metin → yalnızca dekoratif |
-
-Faz 3'te eklenen token'lar: `brand-700`, `pink-100`, `pink-700`, `sky-100`, `mint-100`, `peach-100` (gradyan ve kategori yumuşak zeminleri), `shadow-lift`. Pasif buton: `brand-200` zemin + `brand-800` metin (6.60), opaklık kullanılmaz.
+**Kontrast (WCAG 2.x, `apps/core/tests/test_design.py` her test çalıştırmasında doğrular):** `ink-900` sarı/pastel/ana tonlar üzerinde ≥ 6.9; `ink-600` kâğıt/beyaz/`brand-100`/`brand-200` üzerinde ≥ 6.8; `brand-700` beyaz/kâğıt/`brand-100` üzerinde ≥ 7.2; beyaz `brand-600` üzerinde 5.94; `pink-700` / `pink-100` 5.25. `pink-400` beyaz üzerinde 2.74 → **yalnızca zemin** (üstünde `ink-900` metin, 6.9).
 
 ## 4. Tipografi
-- Font: **Nunito** (karar 2026-12-04). Kaynak `google/fonts` → `ofl/nunito/Nunito[wght].ttf`; lisans SIL OFL 1.1 (`static/fonts/OFL-Nunito.txt`). Değişken ağırlık 200–1000, `fontTools.subset` 4.60.1 ile Latin + Latin Extended alt kümesi (tüm Türkçe harfler ve ₺), WOFF2, 54 KB → `static/fonts/nunito-latin-tr.woff2`. `base.html`'de preload edilir; `@font-face` `assets/css/input.css` içinde. **Self-host** (`static/fonts/`, WOFF2, `font-display: swap`, yalnızca latin + latin-ext alt kümesi). Google Fonts CDN kullanılmaz (performans + 3. tarafa IP aktarımı).
-- Ölçek (mobil → masaüstü): `display` 36→56, `h1` 28→40, `h2` 22→28, `h3` 18→20, `body` 16, `small` 14. Satır yüksekliği gövdede 1.6.
-- Başlıklar 700–800 ağırlık, gövde 400–500.
+- Font: **Bricolage Grotesque** (karar 2026-12-08; Nunito'nun yerine). Kaynak `google/fonts` → `ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf`; lisans SIL OFL 1.1 (`static/fonts/OFL-BricolageGrotesque.txt`). fontTools 4.60.1 ile genişlik ekseni 100'e sabitlendi, ağırlık 400–800 ve optik boyut ekseni korundu (büyük başlıklar otomatik daha sıkı çizilir); Latin + Latin Extended alt kümesi (tüm Türkçe harfler, ₺, €), WOFF2, 72 KB → `static/fonts/bricolage-latin-tr.woff2`. `base.html`'de preload; `@font-face` `assets/css/input.css`'te; `font-display: swap`. Self-host; Google Fonts CDN kullanılmaz.
+- Ölçek: ana sayfa başlığı `display` 40→72 px (satır yüksekliği ~1), `h1` 32→48, `h2` 22→28, `h3` 18→20, gövde 16. Başlıklar 800 ağırlık, `letter-spacing: -0.025em`.
 
 ## 5. Şekil, gölge, hareket
-- Radius: kart `rounded-3xl` (24 px), buton `rounded-full`, input `rounded-2xl`.
-- Gölge: yumuşak, renkli gölge (`0 8px 24px rgb(124 58 237 / 0.12)`); düz siyah gölge yok.
-- Hareket: 150–250 ms ease-out; kart hover'da hafif yükselme; soru geçişinde kayma + solma; sonuç açılışında tek seferlik konfeti/parıltı (azaltılmış harekette kapalı).
+- Kenarlık: kart, buton, giriş alanı, çip, rozet, seçenek: `border-2 border-ink-900`.
+- Radius: kart `rounded-card` (16 px), buton/çip/arama `rounded-full`, giriş alanı ve seçenek `rounded-xl`.
+- Gölge: `shadow-soft` = `4px 4px 0 #111`, `shadow-lift` = `7px 7px 0`, `shadow-press` = `2px 2px 0`. Bulanık veya renkli gölge yok.
+- Hareket: 150 ms ease-out; hover'da kart/buton sola-yukarı 2 px kalkar ve gölge büyür; basınca gölge küçülür. Seçili seçenek sarı zemin + gölge.
+- Çizimler (`apps/quizzes/art/`): düz kategori renginde zemin + seyrek siyah nokta ızgarası; motifler "çıkartma" gibi: siyah dış çizgi + sert siyah gölge; kapakta ortada beyaz daire, çevresinde sonuç motifli daireler. Parıltı, konfeti, bulanık ışık yok.
 
 ## 6. Tailwind CSS v4 yapılandırması
 - Paketler: `tailwindcss` + `@tailwindcss/cli` (npm, `package.json`'da sabit sürüm). v4'te `tailwind.config.js` yoktur; tema `assets/css/input.css` içinde `@theme` ile tanımlanır.
@@ -67,11 +53,11 @@ Faz 3'te eklenen token'lar: `brand-700`, `pink-100`, `pink-700`, `sky-100`, `min
   @source "../../apps";          /* app içi şablonlar varsa */
   @source "../../static/js";
   @theme {
-    --color-brand-100: #F5E8FF;
-    --color-brand-600: #7C3AED;
+    --color-brand-100: #FFF0BF;
+    --color-brand-600: #2B54E8;
     /* ... tüm token'lar ... */
-    --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-    --radius-card: 1.5rem;
+    --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 1rem;
   }
   @layer components { /* .btn, .card gibi sınırlı sayıda ortak sınıf */ }
   ```
@@ -85,15 +71,15 @@ Faz 3'te eklenen token'lar: `brand-700`, `pink-100`, `pink-700`, `sky-100`, `min
 |---|---|---|
 | `navbar.html` | aktif menü | Logo, Kategoriler, Testler, arama ikonu; mobilde sade |
 | `footer.html` | — | yasal linkler, "eğlence amaçlıdır" notu, sosyal |
-| `quiz_card.html` | quiz, size (`sm`/`lg`) | kapak (lazy), kategori rozeti, başlık, süre, soru sayısı, çözülme sayısı, AI rozeti |
+| `quiz_card.html` | quiz, size (`sm`/`lg`) | kapak (lazy), kategori rozeti, başlık, süre, soru sayısı, çözülme sayısı (AI rozeti 2026-12-08'de kaldırıldı: artık her testte var) |
 | `category_chip.html` | category | renkli hap buton |
 | `button.html` | variant (`primary`/`secondary`/`ghost`), href/type, icon | |
-| `badge.html` | text, tone | "AI destekli", "Yeni", "Popüler" |
+| `badge.html` | text, tone | "Yeni", "Popüler" |
 | `section_header.html` | title, link | "Popüler testler → Tümü" |
 | `search_form.html` | size | hero ve /ara/ |
 | `progress_bar.html` | — | JS ile güncellenir; ARIA |
 | `answer_option.html` | option | büyük, seçilebilir kart; görselli varyant |
-| `result_*` | outcome, attempt | `result_hero`, `result_traits`, `result_matches`, `result_list` (güçlü yönler vb.), `ai_panel` ("✨ Sana özel yorumu göster" butonu → iskelet yükleyici → yorum), `share_panel`, `disclaimer` |
+| `result_*` | outcome, attempt | `result_hero`, `result_traits`, `result_matches`, `result_list` (güçlü yönler vb.), `ai_panel` ("Sana özel yorumu göster" butonu → iskelet yükleyici → yorum), `share_panel`, `disclaimer` |
 | `alert.html` / `toast` | level, text | Django messages ile |
 | `pagination.html` | page_obj | |
 | `empty_state.html` | text, cta | |
@@ -111,7 +97,7 @@ Kural: Bir HTML parçası ikinci kez yazılacaksa bileşene dönüştürülür.
 - **Sonuç:** Hero (sonuç görseli + başlık + kısa açıklama) → paylaş butonları (ekranın üstünde) → AI paneli/uzun açıklama → özellikler/eşleşmeler → güçlü/geliştirilebilir yönler → öneriler → uyarı notu → "Tekrar çöz" + benzer testler.
 
 ## 9. Paylaşım kartı tasarımı
-1080×1350 (4:5), lila→pembe gradyan zemin, üstte logo, ortada sonuç görseli (yuvarlatılmış), sonuç başlığı (büyük), kısa açıklama (en fazla 3 satır, taşarsa kesilir), test adı, altta site adresi. Kişisel AI metni veya cevaplar yoktur. Canvas'ta self-host font yüklendikten sonra (`document.fonts.ready`) çizilir.
+1080×1350 (4:5), düz sarı zemin, siyah kenarlıklı ve sert gölgeli beyaz kart, üstte logo, ortada sonuç görseli (yuvarlatılmış kare, kenarlıklı), sonuç başlığı (büyük), kısa açıklama (en fazla 3 satır, taşarsa kesilir), test adı, altta site adresi. Kişisel AI metni veya cevaplar yoktur. Canvas'ta self-host font yüklendikten sonra (`document.fonts.ready`) çizilir.
 
 ## 10. Erişilebilirlik kontrol listesi
 Semantik HTML (header/nav/main/footer), tek H1, görsellerde anlamlı `alt` (dekoratiflerde boş), klavyeyle tüm akış, görünür odak halkası (`focus-visible`), form etiketleri, renk dışında da durum gösterimi (seçili seçenekte ikon), `lang="tr"`, dinamik içerikte `aria-live="polite"` (AI paneli), azaltılmış hareket desteği.

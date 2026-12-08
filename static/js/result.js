@@ -98,77 +98,82 @@
     canvas.height = H;
     var ctx = canvas.getContext("2d");
 
-    var gradient = ctx.createLinearGradient(0, 0, W, H);
-    gradient.addColorStop(0, "#f5e8ff");
-    gradient.addColorStop(0.55, "#fce7f3");
-    gradient.addColorStop(1, "#e0f2fe");
-    ctx.fillStyle = gradient;
+    // Same "bold blocks" look as the site: flat sun-yellow, ink outlines, hard shadows.
+    var INK = "#111111";
+    var FONT = '"Bricolage Grotesque", sans-serif';
+    ctx.fillStyle = "#ffd23f";
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowColor = "rgba(124, 58, 237, 0.18)";
-    ctx.shadowBlur = 48;
-    ctx.shadowOffsetY = 16;
-    roundRect(ctx, 70, 200, W - 140, H - 330, 56);
+    roundRect(ctx, 86, 216, W - 160, H - 340, 40);
+    ctx.fillStyle = INK;
     ctx.fill();
-    ctx.shadowColor = "transparent";
+    roundRect(ctx, 70, 200, W - 160, H - 340, 40);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
 
-    if (logo) ctx.drawImage(logo, (W - 400) / 2, 80, 400, 80);
+    if (logo) ctx.drawImage(logo, (W - 376) / 2, 80, 376, 80);
 
-    var y = 280;
+    var y = 290;
     ctx.textAlign = "center";
-    ctx.fillStyle = "#5b21b6";
-    ctx.font = "700 38px Nunito, sans-serif";
-    wrap(ctx, data.cardQuiz, W - 260, 2).forEach(function (line) {
-      ctx.fillText(line, W / 2, y);
+    ctx.fillStyle = "#4a4a4a";
+    ctx.font = "700 38px " + FONT;
+    wrap(ctx, data.cardQuiz, W - 280, 2).forEach(function (line) {
+      ctx.fillText(line, W / 2 - 10, y);
       y += 50;
     });
 
-    var size = 360;
+    var size = 340;
+    var left = W / 2 - 10 - size / 2;
     var top = y + 20;
+    roundRect(ctx, left + 12, top + 12, size, size, 36);
+    ctx.fillStyle = INK;
+    ctx.fill();
+    ctx.save();
+    roundRect(ctx, left, top, size, size, 36);
+    ctx.clip();
     if (!picture) {
-      // Same placeholder as the site's cards: a lilac circle with a question mark.
-      ctx.fillStyle = "#e9d5ff";
-      ctx.beginPath();
-      ctx.arc(W / 2, top + size / 2, size / 2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#7c3aed";
-      ctx.font = "900 220px Nunito, sans-serif";
+      // Same placeholder as the site's cards: a yellow block with a question mark.
+      ctx.fillStyle = "#ffd23f";
+      ctx.fillRect(left, top, size, size);
+      ctx.fillStyle = INK;
+      ctx.font = "800 220px " + FONT;
       ctx.textBaseline = "middle";
-      ctx.fillText("?", W / 2, top + size / 2 + 8);
+      ctx.fillText("?", W / 2 - 10, top + size / 2 + 8);
       ctx.textBaseline = "alphabetic";
-      y = top + size + 90;
     } else {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(W / 2, top + size / 2, size / 2, 0, Math.PI * 2);
-      ctx.clip();
       var scale = Math.max(size / picture.width, size / picture.height);
       var w = picture.width * scale;
       var h = picture.height * scale;
-      ctx.drawImage(picture, W / 2 - w / 2, top + size / 2 - h / 2, w, h);
-      ctx.restore();
-      y = top + size + 90;
+      ctx.drawImage(picture, left + size / 2 - w / 2, top + size / 2 - h / 2, w, h);
     }
+    ctx.restore();
+    roundRect(ctx, left, top, size, size, 36);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    y = top + size + 100;
 
-    ctx.fillStyle = "#1e1b2e";
-    ctx.font = "900 76px Nunito, sans-serif";
-    wrap(ctx, data.cardTitle, W - 260, 2).forEach(function (line) {
-      ctx.fillText(line, W / 2, y);
-      y += 88;
+    ctx.fillStyle = INK;
+    ctx.font = "800 76px " + FONT;
+    wrap(ctx, data.cardTitle, W - 280, 2).forEach(function (line) {
+      ctx.fillText(line, W / 2 - 10, y);
+      y += 84;
     });
 
-    ctx.fillStyle = "#57536b";
-    ctx.font = "600 40px Nunito, sans-serif";
-    y += 10;
-    wrap(ctx, data.cardText, W - 280, 3).forEach(function (line) {
-      ctx.fillText(line, W / 2, y);
-      y += 56;
+    ctx.fillStyle = "#4a4a4a";
+    ctx.font = "500 38px " + FONT;
+    y += 6;
+    wrap(ctx, data.cardText, W - 300, 3).forEach(function (line) {
+      ctx.fillText(line, W / 2 - 10, y);
+      y += 54;
     });
 
-    ctx.fillStyle = "#6d28d9";
-    ctx.font = "800 40px Nunito, sans-serif";
-    ctx.fillText(data.cardSite, W / 2, H - 60);
+    ctx.fillStyle = INK;
+    ctx.font = "800 40px " + FONT;
+    ctx.fillText(data.cardSite, W / 2, H - 56);
     return canvas;
   }
 
@@ -203,8 +208,8 @@
       cardButton.setAttribute("aria-busy", "true");
       var fonts = document.fonts
         ? Promise.all([
-            document.fonts.load("900 76px Nunito"),
-            document.fonts.load("600 40px Nunito"),
+            document.fonts.load("800 76px \"Bricolage Grotesque\""),
+            document.fonts.load("500 38px \"Bricolage Grotesque\""),
           ]).catch(function () {})
         : Promise.resolve();
       fonts
