@@ -79,6 +79,7 @@
   - Testler **437 geçti / 0 başarısız** (6 yeni; sonuç sayfası üyelik testi, navbar'da artık herkese `/kayit/` linki olduğu için "Sonucunu sakla" kutusuna bakacak şekilde güncellendi); `ruff` temiz. Yerel tarayıcı (8012): misafir menüsü görünüyor; üye menüsü çerez sayfada taklit edilerek doğrulandı.
   - **Doğrulanmadı:** gerçek üye girişiyle tarayıcıda uçtan uca (yerel test hesabı oluşturma izni verilmedi; giriş/çıkışta çerez testlerle doğrulandı).
   - Çerez Politikası'na `bk_member` maddesi eklendi (`pages.0010`, yalnızca önceki taslağı birebir taşıyan sayfayı değiştirir; tarih 8 Aralık). Prod: yedek `prod-2026-12-08-before-cookie-notice.json` (1740 nesne) → `pages.0010` uygulandı. Testler **439 geçti / 0 başarısız**.
+- [x] `.env.example` koruma testi (2026-12-08, kullanıcı: "yanlışlıkla buraya veri girilmesi gibi bir şey söz konusu olur mu"). `apps/core/tests/test_env_example.py`: dosyada yalnızca `NAME=değer` satırları olabilir; değeri olabilecek ayarlar ve beklenen değerleri listede sabit (ör. `EMAIL_PORT=587`), diğer her ayar boş olmalı. Hata mesajı değeri değil yalnızca satır numarasını ve ayar adını yazar. Sahte anahtar eklenerek testin başarısız olduğu doğrulandı, sonra dosya geri yüklendi. Yeni bir zararsız varsayılan eklenirse listeye bilerek eklenmeli. Testler **441 geçti / 0 başarısız**; `ruff` temiz.
 
 ## Faz 8 görevleri
 Plan (kullanıcı onayı 2026-12-07, tam kapsam; K6 Brevo, K12 13+ beyanı):
