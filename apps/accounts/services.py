@@ -10,15 +10,22 @@ from django.db import IntegrityError, transaction
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
 from apps.catalog.models import Quiz
+from apps.pages.models import LegalPage
 from apps.quizzes import play
 from apps.quizzes.models import QuizAttempt
 
 from .models import Favorite, Profile
-from .tokens import email_change_token, read_email_change_token, verification_token
+from .tokens import (
+    email_change_digest,
+    email_change_token,
+    read_email_change_token,
+    verification_token,
+)
 
 User = get_user_model()
 logger = logging.getLogger(__name__)
@@ -58,6 +65,15 @@ def _never_verified(email: str):
     )
 
 
+def _terms_version():
+    """The "son güncelleme" date of the Kullanım Koşulları the member is accepting."""
+    return (
+        LegalPage.objects.filter(kind=LegalPage.Kind.TERMS)
+        .values_list("last_updated", flat=True)
+        .first()
+    )
+
+
 def register(form) -> User | None:
     """Create an inactive member from a valid SignupForm and send the verification link.
 
@@ -80,7 +96,12 @@ def register(form) -> User | None:
             user.email = email
             user.is_active = False
             user.save()
-            Profile.objects.create(user=user, age_confirmed_at=now, terms_accepted_at=now)
+            Profile.objects.create(
+                user=user,
+                age_confirmed_at=now,
+                terms_accepted_at=now,
+                terms_version=_terms_version(),
+            )
     except IntegrityError:  # same address registered at the same moment
         return None
     send_verification(user)
@@ -207,22 +228,33 @@ def set_favorite(user, quiz, on: bool) -> None:
 
 
 def request_email_change(user, new_email: str) -> None:
-    """Link goes to the new address; if it is taken, nothing is sent (same response)."""
+    """Link goes to the new address; if it is taken, nothing is sent (same response).
+
+    The new address waits on the profile; the link only proves who asked for which change.
+    """
     if email_in_use(new_email):
         return
+    Profile.objects.filter(user=user).update(pending_email=new_email)
     url = _absolute(reverse("accounts:email_confirm", args=[email_change_token(user, new_email)]))
     _send("email_change", new_email, {"user": user, "confirm_url": url})
 
 
 def confirm_email_change(user, token: str) -> bool:
     data = read_email_change_token(token)
-    if not data or data["u"] != user.pk or data["old"] != user.email:
+    if not data or data["u"] != user.pk:
         return False
-    if email_in_use(data["new"]):
+    new = Profile.objects.filter(user=user).values_list("pending_email", flat=True).first()
+    if not new or not constant_time_compare(
+        data["d"], email_change_digest(user.pk, user.email, new)
+    ):
         return False
-    user.email = data["new"]
+    if email_in_use(new):
+        return False
+    user.email = new
     try:
-        user.save(update_fields=["email"])
+        with transaction.atomic():
+            user.save(update_fields=["email"])
+            Profile.objects.filter(user=user).update(pending_email="")
     except IntegrityError:
         return False
     return True

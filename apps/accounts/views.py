@@ -355,6 +355,8 @@ def settings_view(request):
 @never_cache
 @login_required
 def email_change(request):
+    if _profile(request.user) is None:  # the new address waits on the profile
+        raise Http404
     form = EmailChangeForm(request.user, request.POST or None)
     if request.method == "POST":
         if _rate_limited(request, "email"):

@@ -1,4 +1,4 @@
-benkimim? sitesini kullanarak aşağıdaki koşulları kabul etmiş olursun. Lütfen dikkatle oku.
+Bu koşullar, benkimim? sitesini kullanırken geçerli olan kuralları anlatır. Üye olursan bu koşulları kayıt sırasında ayrıca kabul edersin. Lütfen dikkatle oku.
 
 ## Hizmet
 benkimim?, kendini keşfetmeyi eğlenceli hale getiren, tamamen ücretsiz bir online test platformudur. Testleri çözmek için üye olman gerekmez.
@@ -26,13 +26,13 @@ benkimim?, kendini keşfetmeyi eğlenceli hale getiren, tamamen ücretsiz bir on
 Sitedeki testler, metinler, görseller ve tasarım benkimim?'e veya lisans verenlerine aittir. Sonucunu paylaşım bağlantısı ve sonuç kartıyla kişisel olarak paylaşabilirsin; içerikleri izinsiz toplu olarak kopyalamak veya ticari amaçla kullanmak yasaktır.
 
 ## Sorumluluğun sınırı
-Hizmet "olduğu gibi" sunulur. Kesintisiz veya hatasız çalışacağını garanti etmeyiz. Yürürlükteki hukukun izin verdiği ölçüde, test sonuçlarına veya yapay zekâ yorumlarına dayanarak alınan kararlardan doğan zararlardan sorumlu değiliz.
+Hizmet "olduğu gibi" sunulur. Kesintisiz veya hatasız çalışacağını garanti etmeyiz. Yürürlükteki hukukun izin verdiği ölçüde, test sonuçlarına veya yapay zekâ yorumlarına dayanarak alınan kararlardan doğan zararlardan sorumlu değiliz. Kast ve ağır ihmalden doğan sorumluluğumuz saklıdır.
 
 ## Değişiklikler
-Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi her zaman bu sayfadadır. Güncellemeden sonra siteyi kullanmaya devam etmen, yeni koşulları kabul ettiğin anlamına gelir.
+Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi her zaman bu sayfadadır. Değişiklikler yayımlandıkları tarihten sonraki kullanımlara uygulanır; geriye dönük uygulanmaz. Üyeysen ve yeni koşulları kabul etmiyorsan hesabını "Hesabım" sayfasından istediğin an silebilirsin.
 
 ## Uygulanacak hukuk
-Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır.
+Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. 6502 sayılı Tüketicinin Korunması Hakkında Kanun'dan doğan hakların saklıdır.
 
 ## İletişim
 Sorular için: support.erasoft@gmail.com

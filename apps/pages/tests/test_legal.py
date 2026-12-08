@@ -24,7 +24,7 @@ class LegalPageTests(TestCase):
                 res = self.client.get(url)
                 self.assertContains(res, f"<title>{page.title} – benkimim?</title>", html=False)
                 self.assertContains(res, "<h1", count=1)
-                day = "8" if kind == "privacy" else "7"
+                day = "8" if kind in ("privacy", "kvkk", "terms") else "7"
                 self.assertContains(res, f"Son güncelleme: {day} Aralık 2026")
                 if kind != "cookies":  # every other page names the contact address
                     self.assertContains(res, 'href="mailto:support.erasoft@gmail.com"')
@@ -98,8 +98,147 @@ class LegalPageTests(TestCase):
     def test_privacy_explains_result_feedback(self):
         self.assertIn(self.FEEDBACK, LegalPage.objects.get(kind="privacy").body)
 
+    # pages.0009 (WebGuard): text after → text as of pages.0008, to rebuild older drafts.
+    WEBGUARD_0009 = {
+        "privacy": [
+            (
+                (
+                    "- Giriş güvenliği: Hatalı giriş denemelerinde, hesabını korumak için "
+                    "deneme yapılan kullanıcı adı, IP adresi, tarayıcı bilgisi (user "
+                    "agent) ve istenen sayfa adresi kaydedilir. Parolan bu kayda yazılmaz. "
+                    "Kayıt, bir saatlik kilit süresi dolduktan sonra her gün çalışan "
+                    "otomatik temizlikte silinir."
+                ),
+                (
+                    "- Giriş güvenliği: Hatalı giriş denemelerinde, hesabını korumak için "
+                    "deneme yapılan kullanıcı adı ve IP adresi bir saat süreyle tutulur."
+                ),
+            ),
+            (
+                (
+                    "- Hatalı giriş denemesi kayıtları: bir saatlik kilit süresi dolduktan "
+                    "sonraki ilk günlük temizlikte (en geç yaklaşık bir gün içinde) "
+                    "silinir."
+                ),
+                ("- Hatalı giriş denemesi kayıtları: 1 saat."),
+            ),
+        ],
+        "kvkk": [
+            (
+                (
+                    "- Test verileri: bir testte seçtiğin cevaplar, hesaplanan sonuç, "
+                    'istersen sana özel hazırlanan yorum, sonuç sayfasında verdiğin "Bu '
+                    'sonuç sana uydu mu?" cevabı ve bir arkadaşınla karşılaştırma '
+                    "yaptıysan iki sonuç arasındaki bağ."
+                ),
+                (
+                    "- Test verileri: bir testte seçtiğin cevaplar, hesaplanan sonuç ve "
+                    "istersen sana özel hazırlanan yorum."
+                ),
+            ),
+            (
+                (
+                    "hatalı giriş denemelerinde kullanıcı adı, IP adresi, tarayıcı bilgisi "
+                    "ve istenen sayfa adresi."
+                ),
+                ("hatalı giriş denemelerinde kullanıcı adı ve IP adresi."),
+            ),
+            (
+                (
+                    "- İstediğinde sonucuna özel yorum hazırlamak.\n- Davet bağlantısıyla "
+                    "karşılaştırma yaptığında ikinizin sonuç tipini ve benzerlik oranını "
+                    "birbirinize göstermek (cevaplar ve kimlik bilgisi paylaşılmaz).\n- "
+                    'Testleri iyileştirmek için her sonuç tipine kaç kez "uydu" ve '
+                    '"uymadı" dendiğini kimseyle eşleştirilemeyen toplam sayılar olarak '
+                    "izlemek."
+                ),
+                ("- İstediğinde sonucuna özel yorum hazırlamak."),
+            ),
+        ],
+        "terms": [
+            (
+                (
+                    "Bu koşullar, benkimim? sitesini kullanırken geçerli olan kuralları "
+                    "anlatır. Üye olursan bu koşulları kayıt sırasında ayrıca kabul "
+                    "edersin. Lütfen dikkatle oku."
+                ),
+                (
+                    "benkimim? sitesini kullanarak aşağıdaki koşulları kabul etmiş "
+                    "olursun. Lütfen dikkatle oku."
+                ),
+            ),
+            (
+                (
+                    "Yürürlükteki hukukun izin verdiği ölçüde, test sonuçlarına veya yapay "
+                    "zekâ yorumlarına dayanarak alınan kararlardan doğan zararlardan "
+                    "sorumlu değiliz. Kast ve ağır ihmalden doğan sorumluluğumuz saklıdır."
+                ),
+                (
+                    "Yürürlükteki hukukun izin verdiği ölçüde, test sonuçlarına veya yapay "
+                    "zekâ yorumlarına dayanarak alınan kararlardan doğan zararlardan "
+                    "sorumlu değiliz."
+                ),
+            ),
+            (
+                (
+                    "Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi "
+                    "her zaman bu sayfadadır. Değişiklikler yayımlandıkları tarihten "
+                    "sonraki kullanımlara uygulanır; geriye dönük uygulanmaz. Üyeysen ve "
+                    'yeni koşulları kabul etmiyorsan hesabını "Hesabım" sayfasından '
+                    "istediğin an silebilirsin."
+                ),
+                (
+                    "Bu koşulları güncelleyebiliriz. Güncel metin ve son güncelleme tarihi "
+                    "her zaman bu sayfadadır. Güncellemeden sonra siteyi kullanmaya devam "
+                    "etmen, yeni koşulları kabul ettiğin anlamına gelir."
+                ),
+            ),
+            (
+                (
+                    "Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. 6502 sayılı "
+                    "Tüketicinin Korunması Hakkında Kanun'dan doğan hakların saklıdır."
+                ),
+                ("Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır."),
+            ),
+        ],
+    }
+
+    def _pre_0009(self, kind):
+        body = LegalPage.objects.get(kind=kind).body
+        for new, old in self.WEBGUARD_0009[kind]:
+            self.assertIn(new, body)
+            body = body.replace(new, old)
+        return body
+
+    def test_webguard_migration_replaces_only_the_previous_drafts(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migration = import_module("apps.pages.migrations.0009_webguard_text_fixes")
+        current = {kind: LegalPage.objects.get(kind=kind).body for kind in self.WEBGUARD_0009}
+        for kind in self.WEBGUARD_0009:
+            old = self._pre_0009(kind)
+            self.assertEqual(migration._sha(old), migration.PREVIOUS[kind])
+            LegalPage.objects.filter(kind=kind).update(body=old)
+        LegalPage.objects.filter(kind="terms").update(body="Admin'de düzenlendi.")
+        migration.update(apps, None)
+        for kind in ("privacy", "kvkk"):
+            self.assertEqual(LegalPage.objects.get(kind=kind).body, current[kind])
+        self.assertEqual(LegalPage.objects.get(kind="terms").body, "Admin'de düzenlendi.")
+
+    def test_texts_match_login_records_and_consumer_rules(self):
+        pages = {page.kind: page.body for page in LegalPage.objects.all()}
+        self.assertIn("tarayıcı bilgisi (user agent)", pages["privacy"])
+        self.assertIn("tarayıcı bilgisi", pages["kvkk"])
+        self.assertIn("Bu sonuç sana uydu mu?", pages["kvkk"])
+        self.assertIn("karşılaştırma", pages["kvkk"])
+        self.assertNotIn("kullanarak aşağıdaki koşulları kabul", pages["terms"])
+        self.assertNotIn("kullanmaya devam etmen", pages["terms"])
+        self.assertIn("6502", pages["terms"])
+
     def _privacy_without(self, *prefixes):
-        privacy = LegalPage.objects.get(kind="privacy").body
+        privacy = self._pre_0009("privacy")
         for prefix in prefixes:
             line = next(line for line in privacy.splitlines() if line.startswith(prefix))
             privacy = privacy.replace(f"{line}\n", "")
@@ -118,12 +257,12 @@ class LegalPageTests(TestCase):
         self._run("0007_friend_comparison_notice", "privacy", old, "kvkk")
 
     def test_optional_notice_migration_replaces_only_the_closed_draft(self):
-        terms = LegalPage.objects.get(kind="terms").body
+        terms = self._pre_0009("terms")
         old = terms.replace(self.OPTIONAL, self.CLOSED)
         self._run("0006_membership_optional_notice", "terms", old, "privacy")
 
     def test_closed_notice_migration_replaces_only_the_previous_draft(self):
-        terms = LegalPage.objects.get(kind="terms").body
+        terms = self._pre_0009("terms")
         old = terms.replace(f"- {self.OPTIONAL}\n", "")
         self._run("0005_membership_closed_notice", "terms", old, "privacy")
 

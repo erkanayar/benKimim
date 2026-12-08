@@ -1,8 +1,9 @@
+import base64
 import re
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
-from django.core import mail
+from django.core import mail, signing
 from django.core.cache import cache
 from django.db import IntegrityError, transaction
 from django.test import TestCase, override_settings
@@ -14,6 +15,7 @@ from apps.accounts.models import Favorite, Profile
 from apps.ai import quota
 from apps.ai.models import AIResult
 from apps.catalog.models import Quiz
+from apps.pages.models import LegalPage
 from apps.quizzes.models import QuizAttempt
 from apps.quizzes.services import publish_quiz
 from apps.quizzes.tests.factories import make_match_quiz
@@ -85,6 +87,8 @@ class SignupTests(AccountsTestCase):
         self.assertEqual(user.email, "ayse@example.com")  # normalized
         self.assertIsNone(user.profile.email_verified_at)
         self.assertIsNotNone(user.profile.age_confirmed_at)
+        terms = LegalPage.objects.get(kind=LegalPage.Kind.TERMS)
+        self.assertEqual(user.profile.terms_version, terms.last_updated)  # accepted version
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["ayse@example.com"])
         self.assertIn("/kayit/dogrula/", mail.outbox[0].body)
@@ -431,6 +435,41 @@ class EmailChangeTests(AccountsTestCase):
         self.client.force_login(make_member("baska", "baska@example.com"))
         self.client.post(link)
         self.assertFalse(User.objects.filter(email="yeni@example.com").exists())
+
+    def test_link_carries_no_address(self):
+        self.request_change()
+        token = link_from(mail.outbox[0]).rstrip("/").rsplit("/", 1)[1]
+        payload = signing.loads(token, salt="apps.accounts.email-change")
+        self.assertEqual(set(payload), {"u", "d"})
+        decoded = base64.urlsafe_b64decode(token.split(":")[0] + "==").decode(errors="ignore")
+        self.assertNotIn("@", decoded)
+        self.assertNotIn("@", token)
+
+    def test_newer_request_voids_the_older_link(self):
+        self.request_change("ilk@example.com")
+        first = link_from(mail.outbox[0])
+        self.request_change("ikinci@example.com")
+        self.client.post(first)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "uye@example.com")
+        self.client.post(link_from(mail.outbox[1]))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "ikinci@example.com")
+        self.assertEqual(self.user.profile.pending_email, "")
+
+    def test_old_format_link_with_addresses_is_rejected(self):
+        token = signing.dumps(
+            {"u": self.user.pk, "old": "uye@example.com", "new": "yeni@example.com"},
+            salt="apps.accounts.email-change",
+        )
+        self.client.post(reverse("accounts:email_confirm", args=[token]))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "uye@example.com")
+
+    def test_user_without_profile_gets_404(self):
+        admin = User.objects.create_superuser("yonetici", "y@example.com", PASSWORD)
+        self.client.force_login(admin)
+        self.assertEqual(self.client.get(reverse("accounts:email_change")).status_code, 404)
 
 
 class DeleteAccountTests(AccountsTestCase):

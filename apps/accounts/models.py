@@ -20,7 +20,12 @@ class Profile(models.Model):
     # K12 (temporary): a "13 or older" statement, no birth date (data minimization).
     age_confirmed_at = models.DateTimeField(_("yaş beyanı"))
     terms_accepted_at = models.DateTimeField(_("koşulların kabulü"))
+    # Which Kullanım Koşulları were accepted: the page's "son güncelleme" date at sign-up.
+    # Empty for members who signed up before this was recorded (2026-12-08).
+    terms_version = models.DateField(_("kabul edilen koşul sürümü"), null=True, blank=True)
     email_verified_at = models.DateTimeField(_("e-posta doğrulandı"), null=True, blank=True)
+    # New address waiting for its confirmation link; kept here so the link carries no address.
+    pending_email = models.EmailField(_("onay bekleyen e-posta"), blank=True, default="")
 
     class Meta:
         verbose_name = _("profil")
