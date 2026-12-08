@@ -80,7 +80,8 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-bold transition duration-150 ease-out;
   }
   .btn-primary,
-  .btn-secondary {
+  .btn-secondary,
+  .btn-danger {
     @apply border-2 border-ink-900 text-ink-900 shadow-soft hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-lift active:translate-x-0.5 active:translate-y-0.5 active:shadow-press;
   }
   .btn-primary {
@@ -88,6 +89,9 @@
   }
   .btn-secondary {
     @apply bg-surface;
+  }
+  .btn-danger {
+    @apply bg-danger text-white;
   }
   .btn-ghost {
     @apply text-ink-900 hover:bg-brand-100;

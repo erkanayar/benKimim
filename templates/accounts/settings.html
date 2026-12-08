@@ -32,7 +32,7 @@
   <section class="card mt-6 p-6 md:p-8" aria-labelledby="delete-title">
     <h2 id="delete-title" class="text-xl">{% translate "Hesabı sil" %}</h2>
     <p class="mt-3 text-ink-600">{% translate "Hesabın, sonuçların, kişisel yorumların ve favorilerin kalıcı olarak silinir." %}</p>
-    <a href="{% url 'accounts:delete' %}" class="btn btn-secondary mt-5">{% translate "Hesabımı ve verilerimi sil" %}</a>
+    <a href="{% url 'accounts:delete' %}" class="btn btn-danger mt-5">{% translate "Hesabımı ve verilerimi sil" %}</a>
   </section>
 </div>
 {% endblock %}

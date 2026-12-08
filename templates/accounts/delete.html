@@ -11,7 +11,7 @@
   {% include "accounts/_form_errors.html" with form=form only %}
   {% include "components/form_field.html" with field=form.password only %}
   {% include "components/form_field.html" with field=form.confirm only %}
-  <button type="submit" class="btn w-full bg-pink-700 text-white hover:opacity-90">{% translate "Hesabımı kalıcı olarak sil" %}</button>
+  <button type="submit" class="btn btn-danger w-full">{% translate "Hesabımı kalıcı olarak sil" %}</button>
 </form>
 {% endif %}
 {% endblock %}
