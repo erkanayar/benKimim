@@ -81,7 +81,8 @@
   }
   .btn-primary,
   .btn-secondary,
-  .btn-danger {
+  .btn-danger,
+  .btn-ai {
     @apply border-2 border-ink-900 text-ink-900 shadow-soft hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-lift active:translate-x-0.5 active:translate-y-0.5 active:shadow-press;
   }
   .btn-primary {
@@ -92,6 +93,10 @@
   }
   .btn-danger {
     @apply bg-danger text-white;
+  }
+  /* AI actions: blue instead of the sun-yellow primary, so AI use is visible before the click. */
+  .btn-ai {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
   }
   .btn-ghost {
     @apply text-ink-900 hover:bg-brand-100;
@@ -170,6 +175,31 @@
   }
   .scrollbar-none {
     scrollbar-width: none;
+  }
+  /* Quiz player: category-colored stage with the same faint dot grid as the cover art. */
+  .quiz-stage {
+    background-image: radial-gradient(rgb(17 17 17 / 0.12) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+  .quiz-question:not([hidden]) {
+    animation: quiz-question-in 260ms ease-out;
+  }
+  .quiz-option:has(:checked) {
+    background-color: var(--tone);
+    animation: quiz-option-pop 220ms ease-out;
+  }
+}
+
+@keyframes quiz-question-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes quiz-option-pop {
+  50% {
+    transform: translate(-2px, -2px) scale(1.02);
   }
 }
 

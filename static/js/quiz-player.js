@@ -205,12 +205,13 @@
     render(false);
     var auto = pointerSelect;
     pointerSelect = false;
-    // Arrow keys move inside the radio group without jumping ahead; taps and digits advance.
+    // Arrow keys move inside the radio group without jumping ahead; taps and digits advance
+    // after a short pause, so the chosen option is seen highlighted first.
     if (auto && current < total - 1) {
       window.clearTimeout(advanceTimer);
       advanceTimer = window.setTimeout(function () {
         go(current + 1);
-      }, 350);
+      }, 600);
     }
   });
 
