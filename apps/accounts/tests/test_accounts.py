@@ -424,7 +424,7 @@ class EmailChangeTests(AccountsTestCase):
         )
 
     def test_change_flow(self):
-        self.assertRedirects(self.request_change("Yeni@Example.com"), reverse("accounts:dashboard"))
+        self.assertRedirects(self.request_change("Yeni@Example.com"), reverse("accounts:settings"))
         self.assertEqual(mail.outbox[0].to, ["yeni@example.com"])
         link = path_of(re.search(r"https?://\S+", mail.outbox[0].body).group(0))
         self.user.refresh_from_db()
@@ -484,6 +484,29 @@ class EmailChangeTests(AccountsTestCase):
         admin = User.objects.create_superuser("yonetici", "y@example.com", PASSWORD)
         self.client.force_login(admin)
         self.assertEqual(self.client.get(reverse("accounts:email_change")).status_code, 404)
+
+    def test_settings_page_groups_account_settings(self):
+        response = self.client.get(reverse("accounts:settings"))
+        self.assertContains(response, "Hesap ayarları")
+        self.assertContains(response, 'name="display_name"')
+        for name in ("accounts:email_change", "accounts:password_change", "accounts:delete"):
+            self.assertContains(response, f'href="{reverse(name)}"')
+        response = self.client.post(reverse("accounts:settings"), {"display_name": "Yeni Ad"})
+        self.assertRedirects(response, reverse("accounts:settings"))
+
+    def test_settings_without_profile_hides_profile_parts(self):
+        admin = User.objects.create_superuser("yonetici", "y@example.com", PASSWORD)
+        self.client.force_login(admin)
+        response = self.client.get(reverse("accounts:settings"))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'name="display_name"')
+        self.assertNotContains(response, reverse("accounts:email_change"))
+        post = self.client.post(reverse("accounts:settings"), {"display_name": "X"})
+        self.assertEqual(post.status_code, 404)
+
+    def test_dashboard_has_no_account_settings(self):
+        response = self.client.get(reverse("accounts:dashboard"))
+        self.assertNotContains(response, reverse("accounts:password_change"))
 
 
 class DeleteAccountTests(AccountsTestCase):

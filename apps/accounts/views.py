@@ -240,7 +240,7 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
 class PasswordChangeView(auth_views.PasswordChangeView):
     template_name = "accounts/password_change.html"
     form_class = StyledPasswordChangeForm
-    success_url = reverse_lazy("accounts:dashboard")
+    success_url = reverse_lazy("accounts:settings")
 
     def form_valid(self, form):
         response = super().form_valid(form)
@@ -345,14 +345,15 @@ def favorite(request, slug):
 @never_cache
 @login_required
 def settings_view(request):
-    profile = _profile(request.user)
-    if profile is None:  # e.g. a superuser made with createsuperuser
-        raise Http404
-    form = ProfileForm(request.POST or None, instance=profile)
-    if request.method == "POST" and form.is_valid():
-        form.save()
-        messages.success(request, _("Bilgilerin kaydedildi."))
-        return redirect("accounts:dashboard")
+    profile = _profile(request.user)  # None e.g. for a superuser made with createsuperuser
+    form = ProfileForm(request.POST or None, instance=profile) if profile else None
+    if request.method == "POST":
+        if form is None:
+            raise Http404
+        if form.is_valid():
+            form.save()
+            messages.success(request, _("Bilgilerin kaydedildi."))
+            return redirect("accounts:settings")
     return render(
         request,
         "accounts/settings.html",
@@ -378,7 +379,7 @@ def email_change(request):
                     "Bağlantıya tıklayana kadar e-postan değişmez."
                 ),
             )
-            return redirect("accounts:dashboard")
+            return redirect("accounts:settings")
     return render(
         request,
         "accounts/email_change.html",
@@ -394,7 +395,7 @@ def email_confirm(request, token):
             messages.success(request, _("E-posta adresin güncellendi."))
         else:
             messages.error(request, _("Bu bağlantı geçersiz ya da süresi dolmuş."))
-        return redirect("accounts:dashboard")
+        return redirect("accounts:settings")
     return render(
         request,
         "accounts/email_confirm.html",
