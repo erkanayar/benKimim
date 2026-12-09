@@ -1455,15 +1455,6 @@ def paintbrush(c):
     c.star(0.75, 0.6, 0.13, "white")
 
 
-def life_buoy(c):
-    for i in range(8):
-        color = "red" if i % 2 == 0 else "white"
-        c.poly([(0, 0), *_ring(0, 0, 0.88, i * 45 - 22.5, i * 45 + 22.5, 12)], color)
-    c.circle(0, 0, 0.44, HOLE)
-    for i in range(4):
-        c.arc(0, 0, 0.98, i * 90 + 15, i * 90 + 75, "e100", 0.07)
-
-
 def laptop(c):
     c.rect(-0.82, -0.78, 0.82, 0.38, 0.08, "b800")
     c.rect(-0.7, -0.66, 0.7, 0.26, 0.04, "b600")
@@ -1492,6 +1483,89 @@ def rocket(c):
     c.rotated(35, 0, 0, body, tint="white")
     c.star(-0.8, -0.55, 0.12, "white")
     c.star(0.85, 0.35, 0.1, "b500")
+
+
+def chalkboard(c):
+    for s in (-1, 1):
+        c.line([(0.55 * s, 0.5), (0.75 * s, 1.02)], "coffee", 0.08)
+    c.rect(-1.02, -0.82, 1.02, 0.6, 0.06, "coffee2")
+    c.rect(-0.9, -0.7, 0.9, 0.48, 0.03, "m300")
+    c.line([(-0.7, -0.45), (-0.1, -0.45)], "white", 0.05)
+    c.line([(-0.7, -0.22), (0.25, -0.22)], "white", 0.05)
+    c.line([(-0.7, 0.01), (-0.25, 0.01)], "white", 0.05)
+    c.circle(0.52, -0.2, 0.22, "red")
+    c.line([(0.52, -0.42), (0.56, -0.55)], "coffee", 0.04)
+    c.ellipse(0.56, -0.6, 0.76, -0.5, "m100")
+    c.rect(-0.55, 0.52, -0.25, 0.6, 0.03, "white")
+
+
+def stethoscope(c):
+    c.arc(0.0, -0.25, 0.55, 0, 180, "b800", 0.1)
+    for s in (-1, 1):
+        c.line([(0.55 * s, -0.25), (0.55 * s, -0.75)], "b800", 0.1)
+        c.circle(0.55 * s, -0.8, 0.08, "ink")
+    c.line([(0.0, 0.3), (0.0, 0.45), (0.25, 0.65), (0.55, 0.55)], "b800", 0.1)
+    c.circle(0.62, 0.5, 0.3, "white")
+    c.circle(0.62, 0.5, 0.2, "b600")
+    c.circle(-0.55, 0.62, 0.32, "red")
+    c.rect(-0.62, 0.43, -0.48, 0.81, 0.02, "white")
+    c.rect(-0.74, 0.55, -0.36, 0.69, 0.02, "white")
+
+
+def flask(c):
+    for x, y, r in ((0.15, -0.95, 0.07), (0.32, -0.78, 0.1), (0.05, -0.65, 0.06)):
+        c.circle(x, y, r, "m100")
+    c.rect(-0.22, -0.62, 0.22, -0.48, 0.03, "coffee2")
+    c.poly(
+        [(-0.18, -0.5), (0.18, -0.5), (0.18, -0.15), (0.85, 0.9), (-0.85, 0.9), (-0.18, -0.15)],
+        "white",
+    )
+    c.poly([(-0.48, 0.35), (0.48, 0.35), (0.85, 0.9), (-0.85, 0.9)], "violet")
+    c.circle(-0.2, 0.62, 0.08, "white")
+    c.circle(0.22, 0.5, 0.05, "white")
+    c.line([(0.3, -0.1), (0.5, 0.22)], "s100", 0.04)
+
+
+def gavel(c):
+    c.rect(-0.95, 0.66, 0.6, 0.94, 0.06, "coffee")
+    c.rect(-0.8, 0.5, 0.45, 0.68, 0.04, "coffee2")
+
+    def hammer(c):
+        c.rect(-0.12, -0.35, 0.12, 0.75, 0.06, "e300")
+        c.rect(-0.55, -0.75, 0.55, -0.3, 0.1, "coffee2")
+        c.rect(-0.62, -0.7, -0.48, -0.35, 0.04, "b500")
+        c.rect(0.48, -0.7, 0.62, -0.35, 0.04, "b500")
+
+    c.rotated(-35, 0.1, -0.1, hammer, tint="coffee2")
+    c.poly(
+        [
+            (0.55, -0.95),
+            (1.05, -0.95),
+            (1.05, -0.55),
+            (0.75, -0.55),
+            (0.62, -0.42),
+            (0.65, -0.55),
+            (0.55, -0.55),
+        ],
+        "white",
+    )
+    for x in (0.7, 0.8, 0.9):
+        c.circle(x, -0.75, 0.035, "ink")
+
+
+def potted_plant(c):
+    c.poly([(-0.55, 0.2), (0.55, 0.2), (0.42, 0.95), (-0.42, 0.95)], "e300")
+    c.rect(-0.62, 0.12, 0.62, 0.32, 0.05, "coffee2")
+    c.line([(0.0, 0.15), (0.0, -0.55)], "m300", 0.08)
+    for s, y in ((-1, -0.2), (1, -0.45), (-1, -0.7)):
+
+        def leaf(c, s=s, y=y):
+            c.ellipse(min(0, 0.6 * s), y - 0.16, max(0, 0.6 * s), y + 0.16, "m300")
+            c.line([(0.05 * s, y), (0.5 * s, y)], "m100", 0.03)
+
+        c.rotated(-25 * s, 0.0, y, leaf, tint="m300")
+    c.line([(0.7, 0.95), (0.92, 0.2)], "coffee", 0.08)
+    c.poly([(0.82, 0.22), (1.02, 0.22), (1.0, -0.2), (0.92, -0.3), (0.84, -0.2)], "b600")
 
 
 # parayla-aran-nasil
@@ -1856,19 +1930,148 @@ def fox_face(c):
     c.circle(0, 0.8, 0.11, "ink")
 
 
-# hangi-renk-seni-anlatiyor
+def dolphin(c):
+    c.wave(0, 0.88, 2.0, 0.06, 3, "b600", 0.12)
+    c.circle(0.62, 0.62, 0.05, "s300")
+    c.circle(0.78, 0.5, 0.035, "s300")
+
+    def body(c):
+        c.ellipse(-0.85, -0.38, 0.75, 0.3, "s300")
+        c.ellipse(-0.6, -0.06, 0.55, 0.28, "s100")
+        c.ellipse(-1.12, -0.12, -0.7, 0.06, "s300")
+        c.poly(
+            [(-0.1, -0.34), (0.0, -0.5), (0.14, -0.62), (0.32, -0.66), (0.2, -0.52), (0.28, -0.32)],
+            "s300",
+        )
+        c.poly([(0.0, 0.18), (0.25, 0.48), (0.28, 0.16)], "s300")
+        c.poly([(0.6, -0.1), (1.08, -0.34), (0.92, -0.04), (1.08, 0.22)], "s300")
+        c.circle(-0.55, -0.15, 0.06, "ink")
+        c.circle(-0.53, -0.17, 0.02, "white")
+        c.arc(-0.92, -0.08, 0.12, 20, 100, "b800", 0.03)
+
+    c.rotated(-20, 0, 0, body, tint="s300")
 
 
-def palette(c):
-    c.ellipse(-1.02, -0.72, 1.0, 0.78, "e100")
-    c.circle(0.58, 0.3, 0.15, HOLE)
-    for (x, y), color in zip(
-        ((-0.62, -0.05), (-0.3, -0.42), (0.15, -0.48), (0.58, -0.2), (-0.28, 0.35)),
-        ("red", "b600", "b500", "m300", "violet"),
-        strict=True,
+def wolf_face(c):
+    for s in (-1, 1):
+        c.poly([(0.82 * s, -0.2), (0.66 * s, -1.05), (0.2 * s, -0.62)], "s300")
+        c.poly([(0.66 * s, -0.42), (0.62 * s, -0.86), (0.36 * s, -0.62)], "b800")
+    c.rect(-0.8, -0.72, 0.8, -0.05, 0.34, "s300")
+    c.poly(
+        [
+            (-1.0, -0.3),
+            (-0.75, 0.25),
+            (-0.35, 0.55),
+            (0, 0.92),
+            (0.35, 0.55),
+            (0.75, 0.25),
+            (1.0, -0.3),
+        ],
+        "s300",
+    )
+    c.poly([(-0.34, 0.0), (0.34, 0.0), (0.24, 0.6), (0, 0.9), (-0.24, 0.6)], "white")
+    for s in (-1, 1):
+        c.poly([(0.98 * s, -0.28), (0.62 * s, 0.05), (0.66 * s, 0.24)], "white")
+        c.ellipse(0.38 * s - 0.13, -0.32, 0.38 * s + 0.13, -0.16, "b500")
+        c.circle(0.38 * s, -0.24, 0.05, "ink")
+    c.ellipse(-0.13, 0.66, 0.13, 0.84, "ink")
+    c.line([(0, -0.62), (0, -0.4)], "b800", 0.04)
+
+
+def panda_face(c):
+    for s in (-1, 1):
+        c.circle(0.66 * s, -0.62, 0.28, "ink")
+    c.ellipse(-0.9, -0.75, 0.9, 0.82, "white")
+    for s in (-1, 1):
+
+        def patch(c, s=s):
+            c.ellipse(0.36 * s - 0.2, -0.3, 0.36 * s + 0.2, 0.08, "ink")
+
+        c.rotated(-25 * s, 0.36 * s, -0.11, patch, tint="ink")
+        c.circle(0.36 * s, -0.12, 0.08, "white")
+        c.circle(0.36 * s, -0.12, 0.04, "ink")
+        c.ellipse(0.55 * s - 0.12, 0.18, 0.55 * s + 0.12, 0.32, "p100")
+    c.ellipse(-0.14, 0.18, 0.14, 0.34, "ink")
+    c.arc(-0.09, 0.42, 0.09, 10, 170, "ink", 0.035)
+    c.arc(0.09, 0.42, 0.09, 10, 170, "ink", 0.035)
+    c.line([(0.55, 0.62), (0.95, 0.95)], "m300", 0.08)
+    for y in (0.72, 0.84):
+        c.line([(0.62 + (y - 0.62), y), (0.82 + (y - 0.62), y - 0.12)], "m300", 0.05)
+
+
+def butterfly_violet(c):
+    for side in (-1, 1):
+        c.line([(side * 0.04, -0.6), (side * 0.32, -1.0)], "ink", 0.04)
+        c.circle(side * 0.32, -1.0, 0.07, "ink")
+
+        def wing(c, side=side):
+            c.ellipse(side * 0.5 - 0.5, -0.85, side * 0.5 + 0.5, 0.05, "violet")
+            c.circle(side * 0.58, -0.42, 0.2, "b500")
+            c.circle(side * 0.58, -0.42, 0.08, "white")
+
+        c.rotated(-side * 12, side * 0.05, -0.2, wing, tint="violet")
+
+        def lower(c, side=side):
+            c.ellipse(side * 0.36 - 0.34, 0.0, side * 0.36 + 0.34, 0.62, "p400")
+            c.circle(side * 0.4, 0.3, 0.09, "white")
+
+        c.rotated(side * 20, side * 0.05, 0.1, lower, tint="p400")
+    c.rect(-0.08, -0.5, 0.08, 0.66, 0.08, "ink")
+    c.circle(0, -0.58, 0.12, "ink")
+
+
+def lion_face(c):
+    for i in range(14):
+        a = math.radians(i * 360 / 14)
+        c.circle(0.78 * math.cos(a), 0.06 + 0.78 * math.sin(a), 0.3, "e300" if i % 2 else "coffee2")
+    c.circle(0, 0.06, 0.78, "coffee2")
+    for s in (-1, 1):
+        c.circle(0.5 * s, -0.46, 0.15, "e100")
+    c.circle(0, 0.08, 0.6, "e100")
+    for s in (-1, 1):
+        c.circle(0.24 * s, -0.08, 0.07, "ink")
+        c.circle(0.22 * s, -0.1, 0.025, "white")
+    c.ellipse(-0.22, 0.2, 0.22, 0.52, "white")
+    c.poly([(-0.12, 0.18), (0.12, 0.18), (0, 0.3)], "coffee")
+    c.line([(0, 0.3), (0, 0.4)], "coffee", 0.03)
+    c.arc(-0.08, 0.4, 0.08, 10, 170, "coffee", 0.03)
+    c.arc(0.08, 0.4, 0.08, 10, 170, "coffee", 0.03)
+
+
+def turtle(c):
+    c.rect(-1.0, 0.72, 1.0, 0.82, 0.05, "m100")
+    for x in (-0.55, -0.15, 0.25, 0.6):
+        c.rect(x - 0.1, 0.38, x + 0.1, 0.74, 0.08, "m300")
+    c.poly([(-0.9, 0.38), (-1.1, 0.5), (-0.85, 0.5)], "m300")
+    c.ellipse(0.55, -0.12, 1.08, 0.36, "m300")
+    c.circle(0.86, 0.06, 0.06, "ink")
+    c.circle(0.88, 0.04, 0.02, "white")
+    c.arc(0.92, 0.16, 0.08, 20, 120, "ink", 0.03)
+    c.ellipse(-0.95, -0.62, 0.75, 0.62, "coffee2")
+    c.rect(-0.95, 0.0, 0.75, 0.52, 0.0, "coffee2")
+    c.rect(-0.98, 0.34, 0.78, 0.5, 0.06, "e300")
+    for x, y in (
+        (-0.1, -0.25),
+        (-0.5, -0.05),
+        (0.3, -0.05),
+        (-0.1, 0.16),
+        (-0.55, 0.22),
+        (0.38, 0.22),
     ):
-        c.circle(x, y, 0.19, color)
-        c.circle(x - 0.06, y - 0.06, 0.05, "white")
+        c.poly(
+            [
+                (x - 0.17, y),
+                (x - 0.08, y - 0.15),
+                (x + 0.08, y - 0.15),
+                (x + 0.17, y),
+                (x + 0.08, y + 0.14),
+                (x - 0.08, y + 0.14),
+            ],
+            "e300",
+        )
+
+
+# hangi-renk-seni-anlatiyor
 
 
 def _splash(color, extra=None):
@@ -1918,3 +2121,41 @@ splash_blue = _splash("b600", lambda c: c.circle(-0.95, 0.62, 0.06, "b600"))
 splash_yellow = _splash("b500", _rays)
 splash_green = _splash("m300", _leaf)
 splash_violet = _splash("violet", lambda c: c.star(0.05, 0.05, 0.26, "white", points=4))
+
+
+def palette(c):
+    """Eight paint spots, one per result colour (five until 2026-12-09)."""
+    c.ellipse(-1.05, -0.78, 1.05, 0.82, "e100")
+    c.circle(0.62, 0.36, 0.15, HOLE)
+    spots = (
+        (-0.72, 0.0),
+        (-0.5, -0.42),
+        (-0.06, -0.56),
+        (0.4, -0.46),
+        (0.74, -0.1),
+        (-0.42, 0.42),
+        (-0.02, 0.5),
+        (-0.12, -0.04),
+    )
+    colors = ("red", "e300", "b500", "m300", "b600", "violet", "p400", "ink")
+    for (x, y), color in zip(spots, colors, strict=True):
+        c.circle(x, y, 0.17, color)
+        c.circle(x - 0.05, y - 0.05, 0.045, "white")
+
+
+def _swirl(c):
+    c.arc(0.0, 0.05, 0.28, 200, 520, "white", 0.06)
+
+
+def _small_heart(c):
+    c.heart(0.0, -0.05, 0.28, "white")
+
+
+def _sparkles(c):
+    c.star(0.12, 0.0, 0.3, "white", points=4)
+    c.star(-0.25, 0.3, 0.12, "white", points=4)
+
+
+splash_orange = _splash("e300", _swirl)
+splash_pink = _splash("p400", _small_heart)
+splash_black = _splash("ink", _sparkles)

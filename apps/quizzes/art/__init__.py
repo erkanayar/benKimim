@@ -209,10 +209,14 @@ ART = {
     "hangi-is-alani-sana-uyar": (
         m.briefcase,
         {
-            "yaratici": m.paintbrush,
-            "insan-odakli": m.life_buoy,
-            "analitik": m.laptop,
-            "girisimci": m.rocket,
+            "sanat-tasarim": m.paintbrush,
+            "egitim": m.chalkboard,
+            "saglik": m.stethoscope,
+            "teknoloji": m.laptop,
+            "bilim": m.flask,
+            "is-yonetim": m.rocket,
+            "hukuk-iletisim": m.gavel,
+            "doga-el-isi": m.potted_plant,
         },
     ),
     "parayla-aran-nasil": (
@@ -248,19 +252,37 @@ ART = {
             "kopek": m.dog_face,
             "baykus": m.owl,
             "tilki": m.fox_face,
+            "yunus": m.dolphin,
+            "kurt": m.wolf_face,
+            "panda": m.panda_face,
+            "kelebek": m.butterfly_violet,
+            "aslan": m.lion_face,
+            "kaplumbaga": m.turtle,
         },
     ),
     "hangi-renk-seni-anlatiyor": (
         m.palette,
         {
             "kirmizi": m.splash_red,
-            "mavi": m.splash_blue,
+            "turuncu": m.splash_orange,
             "sari": m.splash_yellow,
             "yesil": m.splash_green,
+            "mavi": m.splash_blue,
             "mor": m.splash_violet,
+            "pembe": m.splash_pink,
+            "siyah": m.splash_black,
         },
     ),
 }
+
+
+def _ring(count: int) -> tuple:
+    """Orb centers on an ellipse around the hero, clockwise from the top."""
+    return tuple(
+        (round(640 * math.sin(math.radians(a))), round(-410 * math.cos(math.radians(a))))
+        for a in (i * 360 / count for i in range(count))
+    )
+
 
 # Orb centers around the cover hero, relative to the image center (1920×1080 pixels).
 ORB_LAYOUTS = {
@@ -268,13 +290,12 @@ ORB_LAYOUTS = {
     4: ((-560, -170), (-470, 230), (560, -170), (470, 230)),
     # Three on the left, two on the right (2026-12-09).
     5: ((-540, -250), (-780, 20), (-540, 290), (560, -170), (470, 230)),
-    # A ring around the hero, clockwise from the top (smaller orbs, see ORB_RADIUS).
-    12: tuple(
-        (round(640 * math.sin(math.radians(a))), round(-410 * math.cos(math.radians(a))))
-        for a in range(0, 360, 30)
-    ),
+    # Rings around the hero (smaller orbs, see ORB_RADIUS); 8 and 10 from 2026-12-09.
+    8: _ring(8),
+    10: _ring(10),
+    12: _ring(12),
 }
-ORB_RADIUS = {5: 112, 12: 84}  # pixels at 1920 wide; default 125
+ORB_RADIUS = {5: 112, 8: 100, 10: 92, 12: 84}  # pixels at 1920 wide; default 125
 
 
 def _random(*parts: str) -> random.Random:

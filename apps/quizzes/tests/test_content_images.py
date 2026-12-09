@@ -24,7 +24,7 @@ from apps.quizzes.content_loader import (
 from apps.quizzes.models import Outcome
 
 IMAGE_DIR = CONTENT_DIR / IMAGE_DIR_NAME
-IMAGE_COUNT = 139  # 25 covers + 114 outcomes
+IMAGE_COUNT = 152  # 25 covers + 127 outcomes
 
 
 class ContentImageFilesTests(TestCase):

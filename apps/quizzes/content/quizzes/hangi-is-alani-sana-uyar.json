@@ -2,96 +2,176 @@
   "slug": "hangi-is-alani-sana-uyar",
   "category": "kariyer-ve-calisma",
   "title": "Hangi iş alanı sana daha çok uyar?",
-  "short_description": "Yaratıcı işler mi, insanlarla iç içe olmak mı, problem çözmek mi, yönetmek mi? İlgi ve alışkanlıklarından sana uyan iş alanını keşfet. 8 soru.",
-  "description": "\"Ben aslında ne yapmak istiyorum?\" sorusu hayatımızın farklı dönemlerinde karşımıza çıkar: okul seçerken, ilk işe başlarken ya da yıllar sonra yön değiştirmeyi düşünürken. Bu sorunun tek bir doğru cevabı yoktur ama ilgi alanlarımız, bizi mutlu eden işler ve boş zamanlarımızda kendiliğinden yaptıklarımız önemli ipuçları verir. Bu test, gündelik tercihlerinden yola çıkarak seni en çok hangi tür işlerin heyecanlandırdığını keşfetmene yardım eder.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta dört iş alanından sana en yakın olanı, bu alanda seni nelerin mutlu edebileceğini ve diğer alanlara ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir meslek seçimi aracı, yetenek ölçümü ya da kariyer danışmanlığı değildir. Sonucun yalnızca kendini düşünmen için bir başlangıç noktasıdır. Önemli kararlarını verirken deneyimlerini, koşullarını ve alanında çalışan insanların görüşlerini de mutlaka hesaba kat.",
+  "short_description": "Sanat mı, eğitim mi, sağlık mı, teknoloji mi, doğa mı? İlgi ve alışkanlıklarından 8 iş alanı arasından sana uyanı keşfet. 10 soru.",
+  "description": "\"Ben aslında ne yapmak istiyorum?\" sorusu hayatımızın farklı dönemlerinde karşımıza çıkar: okul seçerken, ilk işe başlarken ya da yıllar sonra yön değiştirmeyi düşünürken. Bu sorunun tek bir doğru cevabı yoktur ama ilgi alanlarımız, bizi mutlu eden işler ve boş zamanlarımızda kendiliğinden yaptıklarımız önemli ipuçları verir. Bu test iki şeye bakar: insanlara, ifadeye, sistemlere ya da keşfe mi daha çok ilgi duyduğun ve anlatarak, düşünerek mi yoksa elleriyle uygulayarak mı çalışmayı sevdiğin.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta sanat ve tasarım, eğitim, sağlık, teknoloji, bilim ve araştırma, iş ve yönetim, hukuk ve iletişim, doğa ve el işi arasından sana en yakın alanı, bu alanda seni nelerin mutlu edebileceğini ve diğer alanlara ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir meslek seçimi aracı, yetenek ölçümü ya da kariyer danışmanlığı değildir. Sonucun yalnızca kendini düşünmen için bir başlangıç noktasıdır. Önemli kararlarını verirken deneyimlerini, koşullarını ve alanında çalışan insanların görüşlerini de mutlaka hesaba kat.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 3,
   "is_featured": false,
-  "seo_title": "Hangi iş alanı sana daha çok uyar? İlgi alanı testi",
-  "seo_description": "Yaratıcı, insan odaklı, analitik ya da girişimci: 8 soruluk ücretsiz testle seni en çok heyecanlandıran iş alanını keşfet.",
-  "cover_alt": "Kahverengi kulplu sarı bir evrak çantası ve çevresinde fırça, can simidi, dizüstü bilgisayar ve roket simgeleri",
+  "seo_title": "Hangi iş alanı sana daha çok uyar? 8 alanlı ilgi testi",
+  "seo_description": "Sanat, eğitim, sağlık, teknoloji, bilim, yönetim, hukuk ya da doğa: 10 soruluk ücretsiz testle seni en çok heyecanlandıran iş alanını keşfet.",
+  "cover_alt": "Kahverengi kulplu sarı bir evrak çantası ve çevresinde dizilmiş sekiz iş alanı simgesi",
   "outcomes": [
     {
-      "key": "yaratici",
-      "title": "Yaratıcı alanlar",
+      "key": "sanat-tasarim",
+      "title": "Sanat ve tasarım",
       "image_alt": "Ucu pembe boyaya batırılmış, ahşap saplı bir boya fırçası ve boya damlaları çizimi",
-      "short_description": "Seni en çok bir şeyi sıfırdan yaratmak heyecanlandırıyor. Tasarım, yazı, müzik, görsel sanatlar ya da içerik üretimi gibi alanlar sana iyi gelebilir.",
-      "long_description": "Senin için iyi bir iş günü, ortaya daha önce olmayan bir şey koyduğun gündür. Boş bir sayfa seni korkutmuyor, aksine heyecanlandırıyor. Tasarım, yazarlık, müzik, fotoğraf, mimarlık, reklam ya da içerik üretimi gibi alanlarda hayal gücünü kullanabileceğin işler seni mutlu edebilir. Esnek bir ortam ve fikirlerine alan tanınması senin için önemli. Yalnız yaratıcı işlerde de tekrar eden ve teknik kısımlar var; bunlara tahammül etmeyi öğrenmek fikirlerini hayata geçirmeni kolaylaştırır.",
+      "short_description": "Hayal gücünü elle tutulur bir şeye dönüştürmek seni mutlu ediyor. Tasarım, müzik, yazı, fotoğraf ya da el sanatları sana göre olabilir.",
+      "long_description": "Sana en yakın alan sanat ve tasarım. Boş bir sayfa seni korkutmuyor, aksine heyecanlandırıyor. Bir afişin rengini seçmek, bir hikâye yazmak, bir mekânı düzenlemek ya da bir ürünün görünüşünü tasarlamak gibi işlerde zamanın nasıl geçtiğini anlamıyorsun. Grafik tasarım, iç mimarlık, moda, fotoğraf, müzik, animasyon ya da yazarlık bu alanın içinde. Özgün bir şey ortaya koymak seni besliyor. Yalnız beğenilme kaygısı ve teslim tarihleri seni zaman zaman zorlayabilir.",
       "strengths": [
-        "Özgün fikirler üretirsin.",
-        "Sıradan bir şeyi ilgi çekici hâle getirirsin.",
-        "Estetik bir gözün var."
+        "Hayal gücünü somut bir esere dönüştürürsün.",
+        "Estetik ve detay duygun güçlüdür.",
+        "Sıradan bir şeye farklı bir bakış getirirsin."
       ],
       "improvements": [
-        "Rutin ve tekrar eden işlerde sıkılabilirsin.",
-        "Bir fikri bitirmeden yenisine geçebilirsin."
+        "Eleştiriyi kişisel algılayabilirsin.",
+        "Teslim tarihleri ve rutin işler seni zorlayabilir."
       ],
       "suggestions": [
-        "Ürettiklerini küçük bir portfolyoda toplamaya başla.",
-        "Merak ettiğin yaratıcı alanda çalışan biriyle bir sohbet ayarla."
+        "Yaptığın işlerden küçük bir dosya ya da çevrimiçi bir sergi hazırla.",
+        "Bu ay alanında üretim yapan biriyle tanış ve nasıl başladığını sor."
       ]
     },
     {
-      "key": "insan-odakli",
-      "title": "İnsanlarla iç içe işler",
-      "image_alt": "Kırmızı ve beyaz şeritli, etrafında ip dolanan bir can simidi çizimi",
-      "short_description": "Seni en çok birinin hayatına dokunmak mutlu ediyor. Eğitim, sağlık, danışmanlık, insan kaynakları ya da sosyal hizmet gibi alanlar sana uygun olabilir.",
-      "long_description": "Senin için anlamlı bir iş, birine yardım ettiğini hissettiğin iştir. İnsanlarla konuşmak, onları dinlemek ve gelişimlerine katkı sağlamak sana enerji veriyor. Öğretmenlik, sağlık, rehberlik, insan kaynakları, müşteri ilişkileri ya da sosyal hizmet gibi alanlarda bu yanını kullanabilirsin. Ekip ruhu ve sıcak bir çalışma ortamı senin için önemli. Yalnız başkalarının sorunlarını taşımak yorucu olabilir; kendine de bakmayı işinin bir parçası saymak seni uzun süre güçlü tutar.",
+      "key": "egitim",
+      "title": "Eğitim",
+      "image_alt": "Yeşil yüzeyinde beyaz tebeşir çizgileri ve köşesinde kırmızı bir elma olan, ahşap ayaklı bir kara tahta çizimi",
+      "short_description": "Bildiğini anlatmak ve birinin gözünün parladığını görmek seni mutlu ediyor. Öğretmenlik, eğitmenlik ya da rehberlik sana göre olabilir.",
+      "long_description": "Sana en yakın alan eğitim. Bir konuyu anlaşılır hâle getirmek, karşındakinin 'Şimdi anladım!' dediği anı yaşamak sana büyük keyif veriyor. Sabırlısın, dinlemeyi biliyorsun ve insanların gelişimini izlemekten mutlu oluyorsun. Öğretmenlik, okul öncesi eğitim, kurs eğitmenliği, rehberlik, çocuk ve gençlik çalışmaları ya da şirketlerde eğitim işleri bu alanın içinde. Yalnız herkese yetişmeye çalışırken kendi enerjini korumayı unutmamalısın.",
       "strengths": [
-        "İnsanları dinlemeyi ve anlamayı bilirsin.",
-        "Güven veren bir iletişimin var.",
-        "Ekip içinde bağları güçlendirirsin."
+        "Karmaşık konuları sade anlatırsın.",
+        "Sabırlı ve cesaretlendiricisin.",
+        "İnsanların gelişiminden keyif alırsın."
       ],
       "improvements": [
-        "Başkalarının yükünü fazla üstlenebilirsin.",
-        "Tek başına çalışılan işlerde motivasyonun düşebilir."
+        "Herkese yetişmeye çalışırken yorulabilirsin.",
+        "Sonuçlar geç geldiğinde hevesin azalabilir."
       ],
       "suggestions": [
-        "Gönüllü bir projede insanlarla çalışmayı deneyimle.",
-        "İş seçerken ekip kültürünü ve insan ilişkilerini mutlaka sor."
+        "Bildiğin bir konuyu bir arkadaşına ya da çocuğa anlatmayı dene.",
+        "Gönüllü bir eğitim ya da mentorluk programına katıl."
       ]
     },
     {
-      "key": "analitik",
-      "title": "Analitik ve teknik işler",
+      "key": "saglik",
+      "title": "Sağlık",
+      "image_alt": "Lacivert kulaklıkları olan bir stetoskop, beyaz çerçeveli mavi bir göğüs parçası ve yanında beyaz artılı kırmızı bir rozet çizimi",
+      "short_description": "İnsanlara doğrudan iyi gelmek ve zor anlarında yanlarında olmak seni anlamlı kılıyor. Sağlık ve bakım alanları sana göre olabilir.",
+      "long_description": "Sana en yakın alan sağlık. Birinin acısını hafifletmek, iyileşmesine katkı vermek ya da zor bir anında sakin bir el uzatmak senin için çok anlamlı. Sorumluluk almaktan çekinmiyor, gerektiğinde hızlı ve dikkatli davranabiliyorsun. Hemşirelik, fizyoterapi, eczacılık, diyetisyenlik, ebelik, acil sağlık hizmetleri ya da veteriner hekimlik bu alanın içinde. Elleriyle ve kalbiyle çalışan bir yanın var. Yalnız başkalarına bakarken kendi sağlığını ve dinlenmeni ihmal edebilirsin.",
+      "strengths": [
+        "Zor anlarda sakin ve dikkatli kalırsın.",
+        "Şefkatini iş disiplinine dönüştürürsün.",
+        "Sorumluluk almaktan çekinmezsin."
+      ],
+      "improvements": [
+        "Kendi dinlenme ihtiyacını erteleyebilirsin.",
+        "Başkalarının sıkıntısını eve taşıyabilirsin."
+      ],
+      "suggestions": [
+        "Bir ilk yardım kursuna katıl.",
+        "Sağlık alanında çalışan biriyle bir gününü nasıl geçirdiğini konuş."
+      ]
+    },
+    {
+      "key": "teknoloji",
+      "title": "Teknoloji",
       "image_alt": "Ekranında renkli kod satırları olan açık bir dizüstü bilgisayar çizimi",
-      "short_description": "Seni en çok zor bir problemi çözmek heyecanlandırıyor. Yazılım, mühendislik, veri, finans ya da araştırma gibi alanlar sana uygun olabilir.",
-      "long_description": "Senin için tatmin edici bir iş, karmaşık bir sorunun nedenini bulup çözdüğün iştir. Verilerle, sistemlerle ve mantıkla çalışmak sana keyif veriyor; bir şeyin nasıl çalıştığını anlamadan rahat edemiyorsun. Yazılım, mühendislik, veri analizi, finans, laboratuvar ya da araştırma gibi alanlarda bu merakını kullanabilirsin. Odaklanabileceğin sakin bir ortam senin için önemli. Yalnız bulduğun çözümleri başkalarına anlaşılır şekilde anlatmak da işin bir parçası; bu beceriyi geliştirmek seni bir adım öne taşır.",
+      "short_description": "Bir şeyin nasıl çalıştığını çözmek ve daha iyisini kurmak seni heyecanlandırıyor. Yazılım, mühendislik ya da teknik işler sana göre olabilir.",
+      "long_description": "Sana en yakın alan teknoloji. Bir uygulamanın, bir makinenin ya da bir sistemin içini merak ediyor, onu kurcalayıp geliştirmekten keyif alıyorsun. Bir sorunla karşılaştığında adım adım ilerliyor, deneyip yanılarak çözüme ulaşıyorsun. Yazılım geliştirme, veri işleri, elektrik-elektronik, makine, oyun geliştirme ya da teknik destek bu alanın içinde. Somut bir şey kurup çalıştığını görmek seni tatmin ediyor. Yalnız işe dalınca insanlarla iletişimi ve molaları ihmal edebilirsin.",
       "strengths": [
-        "Problemleri sistemli bir şekilde çözersin.",
-        "Ayrıntılara ve doğruluğa önem verirsin.",
-        "Uzun süre odaklanabilirsin."
+        "Sorunları adım adım çözersin.",
+        "Yeni araçları hızla öğrenirsin.",
+        "Kurduğun şeyin çalışmasından keyif alırsın."
       ],
       "improvements": [
-        "Mükemmel çözümü ararken zaman kaybedebilirsin.",
-        "Teknik konuları anlatırken karşındakini kaybedebilirsin."
+        "İşe dalınca molaları ve iletişimi unutabilirsin.",
+        "Mükemmeli ararken işi uzatabilirsin."
       ],
       "suggestions": [
-        "Merak ettiğin bir konuda küçük bir proje ya da çevrim içi kurs dene.",
-        "Çözdüğün bir problemi teknik olmayan bir arkadaşına anlatmayı dene."
+        "Bu ay küçük bir proje seç ve baştan sona bitir.",
+        "Ücretsiz bir kodlama ya da elektronik kursunun ilk dersini dene."
       ]
     },
     {
-      "key": "girisimci",
-      "title": "Girişimci ve yönetici işler",
-      "image_alt": "Kanatlı, yuvarlak pencereli, alevler saçarak yükselen beyaz bir roket çizimi",
-      "short_description": "Seni en çok hedef koyup ona ulaşmak heyecanlandırıyor. Kendi işini kurmak, satış, proje yönetimi ya da liderlik gerektiren roller sana uygun olabilir.",
-      "long_description": "Senin için heyecan verici bir iş, büyüyen ve sonuç alınan bir iştir. Fikirleri harekete geçirmek, insanları bir hedef etrafında toplamak ve karar vermek sana enerji veriyor. Kendi işini kurmak, satış ve pazarlama, proje yönetimi ya da ekip liderliği gibi alanlarda bu yanını kullanabilirsin. Hızlı tempolu ve sorumluluk verilen ortamlarda parlıyorsun. Yalnız hızın ve hedef odaklılığın bazen ayrıntıları ya da ekibinin hızını gözden kaçırmana yol açabilir; dinlemek, liderliğini güçlendirir.",
+      "key": "bilim",
+      "title": "Bilim ve araştırma",
+      "image_alt": "Ağzı mantarla kapalı, içinde mor bir sıvı olan ve üstünden kabarcıklar yükselen bir deney şişesi çizimi",
+      "short_description": "Soru sormak, cevabı aramak ve yeni bir şey öğrenmek seni besliyor. Araştırma ve laboratuvar işleri sana göre olabilir.",
+      "long_description": "Sana en yakın alan bilim ve araştırma. 'Neden?' sorusu aklından hiç çıkmıyor; bir şeyi kabul etmeden önce kanıtına bakmak istiyorsun. Derinlemesine okumak, deney yapmak, veriler arasında bir düzen bulmak sana keyif veriyor. Biyoloji, kimya, fizik, gıda, çevre, tarih ya da sosyal bilimlerde araştırmacılık, laboratuvar işleri ve akademi bu alanın içinde. Sabırla bir konunun peşinden gidebiliyorsun. Yalnız mükemmel cevabı beklerken karar vermeyi geciktirebilirsin.",
       "strengths": [
-        "Hedef koyar ve harekete geçersin.",
-        "Risk almaktan çekinmezsin.",
-        "İnsanları bir fikrin etrafında toplarsın."
+        "Merakın ve sabrın güçlüdür.",
+        "Kanıta dayalı ve dikkatli düşünürsün.",
+        "Karmaşık konularda bir düzen bulursun."
       ],
       "improvements": [
-        "Ayrıntıları ve rutini sıkıcı bulabilirsin.",
-        "Ekibinin hızını beklemekte zorlanabilirsin."
+        "Kararı mükemmel bilgiye kadar erteleyebilirsin.",
+        "Bulduklarını sade anlatmakta zorlanabilirsin."
       ],
       "suggestions": [
-        "Küçük bir yan proje başlatıp baştan sona yönetmeyi dene.",
-        "Bir mentor bul ve önemli kararlarında fikrini al."
+        "Merak ettiğin bir soruyu seç ve bir hafta boyunca araştır.",
+        "Bir bilim merkezini, müzeyi ya da açık laboratuvar gününü ziyaret et."
+      ]
+    },
+    {
+      "key": "is-yonetim",
+      "title": "İş ve yönetim",
+      "image_alt": "Kanatlı, yuvarlak pencereli, alevler saçarak yükselen beyaz bir roket çizimi",
+      "short_description": "Hedef koymak, ekibi organize etmek ve işi büyütmek seni harekete geçiriyor. Yönetim, girişimcilik ya da satış sana göre olabilir.",
+      "long_description": "Sana en yakın alan iş ve yönetim. Bir fikri plana, planı da sonuca dönüştürmek seni heyecanlandırıyor. Kararları netleştirmeyi, insanları ortak bir hedef etrafında toplamayı ve kaynakları doğru kullanmayı biliyorsun. Proje yönetimi, girişimcilik, pazarlama, satış, insan kaynakları, finans ya da işletmecilik bu alanın içinde. Rekabet ve büyüme seni canlı tutuyor. Yalnız hız ve sonuç odaklı tavrın, bazen ekibindeki insanların ritmini gözden kaçırmana yol açabilir.",
+      "strengths": [
+        "Fikirleri plana ve sonuca dönüştürürsün.",
+        "Karar vermekten çekinmezsin.",
+        "İnsanları ortak bir hedefte toplarsın."
+      ],
+      "improvements": [
+        "Hızlı ilerlerken ekibin ritmini kaçırabilirsin.",
+        "Kontrolü devretmekte zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Küçük bir etkinlik ya da yan proje düzenle; bütçesini ve takvimini sen yap.",
+        "Bu hafta bir işi tamamen bir ekip arkadaşına devret."
+      ]
+    },
+    {
+      "key": "hukuk-iletisim",
+      "title": "Hukuk ve iletişim",
+      "image_alt": "Kahverengi bir kaide üzerinde, uçları sarı bantlı ahşap bir tokmak ve yanında üç noktalı beyaz bir konuşma balonu çizimi",
+      "short_description": "Kelimelerle ikna etmek, hakkı savunmak ve insanlara bir şey anlatmak sana göre. Hukuk, gazetecilik ya da halkla ilişkiler sana uyabilir.",
+      "long_description": "Sana en yakın alan hukuk ve iletişim. Kelimelerin gücüne inanıyorsun; doğru cümleyle bir fikri savunmak, bir haberi anlaşılır kılmak ya da insanları ikna etmek sana keyif veriyor. Adalet duygun güçlü, tartışmalardan kaçmıyor ama karşı tarafı da dinliyorsun. Avukatlık, arabuluculuk, gazetecilik, editörlük, halkla ilişkiler, reklam metin yazarlığı ya da sosyal medya yönetimi bu alanın içinde. Yalnız her tartışmayı kazanmaya çalıştığında ilişkilerin yorulabilir.",
+      "strengths": [
+        "Fikirlerini ikna edici biçimde anlatırsın.",
+        "Adalet duygun güçlüdür.",
+        "Farklı tarafları dinleyip özetlersin."
+      ],
+      "improvements": [
+        "Her tartışmayı kazanmak isteyebilirsin.",
+        "Sessiz ve yalnız çalışmak seni sıkabilir."
+      ],
+      "suggestions": [
+        "Bir münazara ya da yazı atölyesine katıl.",
+        "Önemsediğin bir konuda kısa bir yazı yaz ve paylaş."
+      ]
+    },
+    {
+      "key": "doga-el-isi",
+      "title": "Doğa ve el işi",
+      "image_alt": "Turuncu bir saksıda yeşil yapraklı bir fide ve yanında mavi uçlu ahşap saplı bir bahçe küreği çizimi",
+      "short_description": "Elleriyle somut bir şey üretmek, toprakla, malzemeyle ya da hayvanlarla çalışmak seni mutlu ediyor. Doğada ve atölyede olmak sana göre.",
+      "long_description": "Sana en yakın alan doğa ve el işi. Ekrandan çok gerçek malzemeyle çalışmayı seviyorsun: toprak, tahta, kumaş, metal ya da yemek. Bir fideyi büyütmek, bir mobilyayı onarmak ya da bir yemeği baştan sona hazırlamak sana büyük bir tatmin veriyor. Tarım, peyzaj, ormancılık, hayvan bakımı, aşçılık, marangozluk, zanaat ve tamir işleri bu alanın içinde. Sabırlı ve pratik bir yanın var. Yalnız yaptığın işin değerini anlatmayı ve görünür kılmayı ihmal edebilirsin.",
+      "strengths": [
+        "Elleriyle somut ve kalıcı şeyler üretirsin.",
+        "Pratik ve sabırlısın.",
+        "Doğayla ve malzemeyle iyi anlaşırsın."
+      ],
+      "improvements": [
+        "Emeğini görünür kılmayı ihmal edebilirsin.",
+        "Uzun masa başı işler seni bunaltabilir."
+      ],
+      "suggestions": [
+        "Balkonda ya da pencere önünde küçük bir bitki yetiştirmeye başla.",
+        "Bir el işi, ahşap ya da yemek atölyesine katıl."
       ]
     }
   ],
@@ -99,81 +179,97 @@
     {
       "text": "Okulda en çok hangi dersleri severdin?",
       "options": [
-        ["Resim, müzik ya da edebiyat", {"yaratici": 3}],
-        ["Rehberlik ya da sosyal bilgiler", {"insan-odakli": 2}],
-        ["Matematik ya da fen", {"analitik": 2}],
-        ["Ders değil; kulüpler, projeler, yarışmalar", {"girisimci": 2}],
-        ["Teknoloji ve tasarım", {"yaratici": 1, "analitik": 1}]
+        ["Biyoloji ve rehberlik saatleri", {"egitim": 2, "saglik": 3}],
+        ["Edebiyat, resim ya da müzik", {"hukuk-iletisim": 3, "sanat-tasarim": 2}],
+        ["Bilişim ve matematik", {"is-yonetim": 3, "teknoloji": 2}],
+        ["Fen deneyleri ve coğrafya", {"bilim": 3, "doga-el-isi": 2}],
+        ["Tiyatro ve drama", {"egitim": 1, "saglik": 1, "hukuk-iletisim": 1, "sanat-tasarim": 1}]
       ]
     },
     {
       "text": "Bir işte seni en çok ne mutlu eder?",
       "options": [
-        ["Ortaya özgün bir şey çıkarmak", {"yaratici": 2}],
-        ["Birinin hayatına dokunmak", {"insan-odakli": 3}],
-        ["Zor bir problemi çözmek", {"analitik": 2}],
-        ["Hedefe ulaşmak ve büyümek", {"girisimci": 2}],
-        ["Ekibimle birlikte bir şeyi başarmak", {"insan-odakli": 1, "girisimci": 1}]
+        ["Birinin hayatına dokunmak", {"egitim": 2, "saglik": 3}],
+        ["Fikrimi ya da eserimi insanlara ulaştırmak", {"hukuk-iletisim": 3, "sanat-tasarim": 2}],
+        ["Bir sistemi kurup işler hâle getirmek", {"is-yonetim": 2, "teknoloji": 3}],
+        ["Yeni bir şey keşfetmek ya da yetiştirmek", {"bilim": 3, "doga-el-isi": 2}],
+        ["Zor bir problemi çözmek", {"is-yonetim": 1, "teknoloji": 1, "bilim": 1, "doga-el-isi": 1}]
       ]
     },
     {
       "text": "Boş bir öğleden sonran var. Ne yaparsın?",
       "options": [
-        ["Çizer, yazar ya da bir şey tasarlarım", {"yaratici": 2}],
-        ["Bir arkadaşla buluşup dertleşirim", {"insan-odakli": 2}],
-        ["Merak ettiğim bir konuyu derinlemesine araştırırım", {"analitik": 3}],
-        ["Bir yan iş ya da proje fikri üzerinde çalışırım", {"girisimci": 2}],
-        ["Daha önce hiç denemediğim bir hobiye başlarım", {"yaratici": 1, "girisimci": 1}]
+        ["Bir arkadaşıma bir konuda yardım ederim", {"egitim": 3, "saglik": 2}],
+        ["Çizer, yazar ya da bir şey tasarlarım", {"hukuk-iletisim": 2, "sanat-tasarim": 3}],
+        ["Bir yan proje ya da uygulama üzerinde çalışırım", {"is-yonetim": 3, "teknoloji": 2}],
+        ["Bir belgesel izler ya da bahçeyle uğraşırım", {"bilim": 2, "doga-el-isi": 3}],
+        ["Bir topluluk etkinliği düzenlerim", {"egitim": 1, "saglik": 1, "is-yonetim": 1, "teknoloji": 1}]
       ]
     },
     {
       "text": "Bir grup projesinde hangi işi üstlenirsin?",
       "options": [
-        ["Sunumun görsel tasarımını", {"yaratici": 2}],
-        ["Ekibin uyumunu, herkesin iyi olmasını", {"insan-odakli": 2}],
-        ["Verileri ve hesapları", {"analitik": 2}],
-        ["İş bölümünü ve takvimi", {"girisimci": 3}],
-        ["Fikirleri bir hikâyeye çevirip anlatmayı", {"yaratici": 1, "insan-odakli": 1}]
-      ]
-    },
-    {
-      "text": "Hangi iltifat seni en çok sevindirir?",
-      "options": [
-        ["\"Bunu nasıl düşündün, çok yaratıcı!\"", {"yaratici": 3}],
-        ["\"Seninle konuşmak bana çok iyi geldi.\"", {"insan-odakli": 2}],
-        ["\"Bunu senden başkası çözemezdi.\"", {"analitik": 2}],
-        ["\"İyi ki bu işi sen yönetiyorsun.\"", {"girisimci": 2}],
-        ["\"Sana her konuda güvenebiliyoruz.\"", {"analitik": 1, "girisimci": 1}]
+        ["Ekibin uyumunu ve herkesin iyi olmasını", {"egitim": 2, "saglik": 3}],
+        ["Sunumu ve görsel tasarımı", {"hukuk-iletisim": 3, "sanat-tasarim": 2}],
+        ["İş bölümünü, takvimi ve araçları", {"is-yonetim": 2, "teknoloji": 3}],
+        ["Araştırmayı ve verileri", {"bilim": 2, "doga-el-isi": 3}],
+        ["Bulguları ilgi çekici bir hikâyeye çevirmeyi", {"hukuk-iletisim": 1, "sanat-tasarim": 1, "bilim": 1, "doga-el-isi": 1}]
       ]
     },
     {
       "text": "Hangi çalışma ortamı sana göre?",
       "options": [
-        ["Esnek saatli, ilham veren bir stüdyo", {"yaratici": 2}],
-        ["İnsanlarla yüz yüze olduğum bir yer", {"insan-odakli": 3}],
-        ["Sessiz, odaklanabileceğim bir masa", {"analitik": 2}],
-        ["Hızlı tempolu, kararların hemen alındığı bir ortam", {"girisimci": 2}],
-        ["Her gün farklı yerlerde, farklı insanlarla", {"insan-odakli": 1, "yaratici": 1}]
-      ]
-    },
-    {
-      "text": "Bir sorunla karşılaştığında ilk ne yaparsın?",
-      "options": [
-        ["Alışılmışın dışında bir çözüm ararım", {"yaratici": 2}],
-        ["Sorundan etkilenen kişilerle konuşurum", {"insan-odakli": 2}],
-        ["Verilere bakar, asıl nedeni bulurum", {"analitik": 3}],
-        ["Hemen karar verip harekete geçerim", {"girisimci": 2}],
-        ["Benzer bir sorunu kimin nasıl çözdüğünü araştırırım", {"analitik": 1, "insan-odakli": 1}]
+        ["İnsanlarla yüz yüze olduğum bir yer", {"egitim": 3, "saglik": 2}],
+        ["İlham veren bir stüdyo ya da sahne", {"hukuk-iletisim": 2, "sanat-tasarim": 3}],
+        ["Hızlı tempolu bir ofis ya da teknoloji ekibi", {"is-yonetim": 3, "teknoloji": 2}],
+        ["Laboratuvar, arazi ya da açık hava", {"bilim": 2, "doga-el-isi": 3}],
+        ["Doğada, insanlarla birlikte çalıştığım bir yer", {"egitim": 1, "saglik": 1, "bilim": 1, "doga-el-isi": 1}]
       ]
     },
     {
       "text": "On yıl sonra hangi cümleyi duymak isterdin?",
       "options": [
-        ["\"Yaptığın işleri herkes tanıyor.\"", {"yaratici": 2}],
-        ["\"Pek çok insanın hayatına dokundun.\"", {"insan-odakli": 2}],
-        ["\"Alanında en iyilerden birisin.\"", {"analitik": 2}],
-        ["\"Kendi işini kurdun ve büyüttün.\"", {"girisimci": 3}],
-        ["\"Hem işini sevdin hem de iz bıraktın.\"", {"analitik": 1, "girisimci": 1}]
+        ["\"Pek çok insanın hayatına dokundun.\"", {"egitim": 2, "saglik": 3}],
+        ["\"Sesin ve eserlerin herkese ulaştı.\"", {"hukuk-iletisim": 3, "sanat-tasarim": 2}],
+        ["\"Kurduğun şey birçok kişinin işini kolaylaştırıyor.\"", {"is-yonetim": 2, "teknoloji": 3}],
+        ["\"Kimsenin bilmediği bir şeyi ortaya çıkardın.\"", {"bilim": 3, "doga-el-isi": 2}],
+        ["\"Hem yaratıcısın hem de işini büyüttün.\"", {"hukuk-iletisim": 1, "sanat-tasarim": 1, "is-yonetim": 1, "teknoloji": 1}]
+      ]
+    },
+    {
+      "text": "Bir şeyi en iyi nasıl öğrenirsin?",
+      "options": [
+        ["Okuyarak, dinleyerek ve tartışarak", {"egitim": 2, "hukuk-iletisim": 2, "is-yonetim": 3, "bilim": 2}],
+        ["Önce anlayıp sonra deneyerek", {"egitim": 1, "hukuk-iletisim": 1, "is-yonetim": 1, "bilim": 1}],
+        ["Önce deneyip sonra anlayarak", {"saglik": 1, "sanat-tasarim": 1, "teknoloji": 1, "doga-el-isi": 1}],
+        ["Doğrudan elimle yaparak", {"saglik": 2, "sanat-tasarim": 3, "teknoloji": 2, "doga-el-isi": 2}]
+      ]
+    },
+    {
+      "text": "Gün sonunda seni hangisi daha çok tatmin eder?",
+      "options": [
+        ["İyi bir konuşma ya da sunum yapmak", {"egitim": 2, "hukuk-iletisim": 2, "is-yonetim": 3, "bilim": 2}],
+        ["Bir planı ya da kararı netleştirmek", {"egitim": 1, "hukuk-iletisim": 1, "is-yonetim": 1, "bilim": 1}],
+        ["Bir şeyi tamir etmek ya da düzeltmek", {"saglik": 1, "sanat-tasarim": 1, "teknoloji": 1, "doga-el-isi": 1}],
+        ["Elimle somut bir şey ortaya çıkarmak", {"saglik": 2, "sanat-tasarim": 2, "teknoloji": 3, "doga-el-isi": 2}]
+      ]
+    },
+    {
+      "text": "Hangi araçlarla çalışmak sana daha keyifli gelir?",
+      "options": [
+        ["Kelimeler, fikirler ve insanlar", {"egitim": 3, "hukuk-iletisim": 2, "is-yonetim": 2, "bilim": 2}],
+        ["Planlar, notlar ve tablolar", {"egitim": 1, "hukuk-iletisim": 1, "is-yonetim": 1, "bilim": 1}],
+        ["Cihazlar, malzemeler ve aletler", {"saglik": 1, "sanat-tasarim": 1, "teknoloji": 1, "doga-el-isi": 1}],
+        ["Toprak, kumaş, boya ya da tahta", {"saglik": 2, "sanat-tasarim": 2, "teknoloji": 2, "doga-el-isi": 3}]
+      ]
+    },
+    {
+      "text": "Masa başı iş hakkında ne düşünürsün?",
+      "options": [
+        ["Masa başında düşünmek ve konuşmak bana göre", {"egitim": 2, "hukuk-iletisim": 3, "is-yonetim": 2, "bilim": 2}],
+        ["Masa başı olur ama arada hareket de olsun", {"egitim": 1, "hukuk-iletisim": 1, "is-yonetim": 1, "bilim": 1}],
+        ["Çoğu zaman ayakta, hareket hâlinde olmalıyım", {"saglik": 1, "sanat-tasarim": 1, "teknoloji": 1, "doga-el-isi": 1}],
+        ["Masa bana göre değil; ellerimle çalışmalıyım", {"saglik": 2, "sanat-tasarim": 2, "teknoloji": 2, "doga-el-isi": 3}]
       ]
     }
   ]

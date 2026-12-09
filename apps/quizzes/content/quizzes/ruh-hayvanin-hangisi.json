@@ -2,17 +2,17 @@
   "slug": "ruh-hayvanin-hangisi",
   "category": "eglence",
   "title": "Ruh hayvanın hangisi?",
-  "short_description": "Bağımsız bir kedi mi, sadık bir köpek mi, bilge bir baykuş mu, meraklı bir tilki mi? Karakterine en çok benzeyen hayvanı keşfet. 8 soru.",
-  "description": "Hepimizin tanıdığı insanlar arasında kedi gibi bağımsız olanlar, köpek gibi herkese kucak açanlar, baykuş gibi geceleri düşünmeyi sevenler ya da tilki gibi her işin kestirmesini bulanlar vardır. Hayvanlara yakıştırdığımız bu özellikler, kendimizi anlatmanın en eğlenceli yollarından biridir. Bu test, sosyal hayatına, gündelik alışkanlıklarına ve sorunlara yaklaşımına bakarak karakterine en çok benzeyen hayvanı tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta dört hayvandan sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez ve hayvanlarla ilgili bilgi vermez. Sonuçtaki özellikler, bu hayvanlara gündelik hayatta yakıştırdığımız hâllerden ilham alır. Sonucunu arkadaşlarınla paylaş, bakalım arkadaş grubunuz nasıl bir hayvanat bahçesi çıkacak.",
+  "short_description": "Bağımsız bir kedi mi, sadık bir kurt mu, neşeli bir yunus mu, sabırlı bir kaplumbağa mı? 10 hayvan arasından sana benzeyeni keşfet. 10 soru.",
+  "description": "Hepimizin tanıdığı insanlar arasında kedi gibi bağımsız olanlar, köpek gibi herkese kucak açanlar, aslan gibi gruba yön verenler ya da kaplumbağa gibi acele etmeden ama hiç durmadan ilerleyenler vardır. Hayvanlara yakıştırdığımız bu özellikler, kendimizi anlatmanın en eğlenceli yollarından biridir. Bu test iki şeye bakar: dostluk, akıl, özgürlük, güç ya da uyumdan hangisinin seni daha iyi anlattığı ve enerjinin ne kadar hareketli ya da sakin olduğu.\n\nTest 10 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta kedi, köpek, baykuş, tilki, yunus, kurt, panda, kelebek, aslan ve kaplumbağa arasından sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez ve hayvanlarla ilgili bilgi vermez. Sonuçtaki özellikler, bu hayvanlara gündelik hayatta yakıştırdığımız hâllerden ilham alır. Sonucunu arkadaşlarınla paylaş, bakalım arkadaş grubunuz nasıl bir hayvanat bahçesi çıkacak.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": false,
-  "seo_title": "Ruh hayvanın hangisi? Eğlenceli karakter testi",
-  "seo_description": "Kedi, köpek, baykuş ya da tilki? 8 soruluk eğlenceli testle karakterine en çok benzeyen hayvanı keşfet, arkadaşlarınla karşılaştır.",
-  "cover_alt": "Dört yuvarlak parmak izi ve büyük bir taban yastığından oluşan mor bir pati izi ve çevresinde kedi, köpek, baykuş ve tilki simgeleri",
+  "seo_title": "Ruh hayvanın hangisi? 10 hayvanlı eğlenceli test",
+  "seo_description": "Kedi, kurt, yunus ya da kaplumbağa? 10 soruluk eğlenceli testle 10 hayvan arasından karakterine benzeyeni keşfet, arkadaşlarınla karşılaştır.",
+  "cover_alt": "Dört yuvarlak parmak izi ve büyük bir taban yastığından oluşan mor bir pati izi ve çevresinde dizilmiş 10 hayvan simgesi",
   "outcomes": [
     {
       "key": "kedi",
@@ -93,87 +93,223 @@
         "Bu ay başladığın bir işi bitirmeyi kendine küçük bir macera olarak gör.",
         "Merakını bir hobiye dönüştür ve düzenli olarak zaman ayır."
       ]
+    },
+    {
+      "key": "yunus",
+      "title": "Yunus",
+      "image_alt": "Mavi dalgaların üzerinden suya doğru dalan, gülümseyen açık mavi bir yunus çizimi",
+      "short_description": "Neşeli, oyunbaz ve uyumlu birisin. Hayatın akışına ayak uyduruyor, girdiğin her ortama hafiflik ve kahkaha katıyorsun.",
+      "long_description": "Senin ruh hayvanın yunus. Hayatı ağır bir yük gibi değil, keşfedilecek geniş bir deniz gibi görüyorsun. Yeni insanlarla hemen kaynaşıyor, grupla birlikte hareket etmekten keyif alıyorsun. Zor bir anda bile bir şakayla ortamı yumuşatmayı biliyorsun; bu yüzden çevrendekiler yanında kendilerini rahat hissediyor. Değişikliklere kolayca uyum sağlıyorsun. Yalnız her şeyi hafife aldığında ciddi konuları ertelediğin olabilir.",
+      "strengths": [
+        "Neşen ve esprilerinle ortamı yumuşatırsın.",
+        "Değişikliklere kolayca uyum sağlarsın.",
+        "Grupla uyum içinde çalışırsın."
+      ],
+      "improvements": [
+        "Ciddi konuları ertelemeye meyilli olabilirsin.",
+        "Herkesi memnun etmeye çalışırken kendini unutabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta ertelediğin bir konuyu bir arkadaşınla konuşup netleştir.",
+        "Su kenarında ya da yüzerek geçireceğin bir saat planla."
+      ]
+    },
+    {
+      "key": "kurt",
+      "title": "Kurt",
+      "image_alt": "Sivri kulaklı, sarı gözlü, beyaz yüz çizgileri olan açık mavi bir kurt yüzü çizimi",
+      "short_description": "Sadık, kararlı ve güçlü birisin. Az konuşur ama çok düşünürsün; sevdiklerini korumak için gerekirse tek başına öne çıkarsın.",
+      "long_description": "Senin ruh hayvanın kurt. Gürültü çıkarmadan, sessiz bir kararlılıkla ilerliyorsun. Çevren geniş olmayabilir ama yakınındaki insanlar için bir aile gibisin; onları korumak ve desteklemek senin için bir onur meselesi. Bir hedef koyduğunda sabırla planını yapıyor ve vazgeçmiyorsun. Dürüstlük ve sadakat senin için her şeyden önce geliyor. Yalnız içine kapanıp yükleri tek başına taşımaya çalıştığında yorulabilirsin.",
+      "strengths": [
+        "Sadakatin ve güvenilirliğinle tanınırsın.",
+        "Hedeflerine sabırla ve kararlılıkla ilerlersin.",
+        "Sevdiklerini korumak için öne çıkmaktan çekinmezsin."
+      ],
+      "improvements": [
+        "Yardım istemekte zorlanabilirsin.",
+        "Yeni insanlara güvenmen uzun sürebilir."
+      ],
+      "suggestions": [
+        "Bu hafta bir yükünü güvendiğin biriyle paylaş.",
+        "Yakın çevrene küçük bir buluşma düzenle."
+      ]
+    },
+    {
+      "key": "panda",
+      "title": "Panda",
+      "image_alt": "Siyah kulaklı, gözlerinin çevresi siyah lekeli, pembe yanaklı beyaz bir panda yüzü ve yanında yeşil bir bambu dalı çizimi",
+      "short_description": "Sevimli, rahat ve sıcakkanlı birisin. Sevdiklerinle sakin bir gün geçirmek, telaşlı bir maceradan çok daha değerli senin için.",
+      "long_description": "Senin ruh hayvanın panda. Hayatın keyfini küçük şeylerde buluyorsun: güzel bir yemek, rahat bir koltuk ve sevdiğin insanlarla uzun bir sohbet. Kimseyle yarışmıyor, kimseye kendini kanıtlamaya çalışmıyorsun; bu sakin hâlin çevrendekilere de huzur veriyor. Arkadaşların seninle vakit geçirmeyi çok seviyor çünkü yanında kendilerini yargılanmış hissetmiyorlar. Yalnız bu rahatlık bazen harekete geçmen gereken anları kaçırmana yol açabilir.",
+      "strengths": [
+        "Sıcak ve yargılamayan bir dostsun.",
+        "Küçük şeylerden keyif almayı bilirsin.",
+        "Sakinliğinle çevrene huzur verirsin."
+      ],
+      "improvements": [
+        "Harekete geçmen gereken anları erteleyebilirsin.",
+        "Konfor alanından çıkmakta zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta küçük ama yeni bir şey dene; daha önce gitmediğin bir yer olabilir.",
+        "Sevdiğin birini evine çay ve sohbet için çağır."
+      ]
+    },
+    {
+      "key": "kelebek",
+      "title": "Kelebek",
+      "image_alt": "Mor üst kanatlarında sarı benekler, pembe alt kanatlarında beyaz noktalar olan bir kelebek çizimi",
+      "short_description": "Özgür, renkli ve hep yolda birisin. Bir yerde uzun süre duramıyor, her gün yeni bir şey denemek istiyorsun.",
+      "long_description": "Senin ruh hayvanın kelebek. Hayatı bir yerden bir yere konarak, her anın tadını çıkararak yaşıyorsun. Kurallara ve kalıplara sıkışmak seni boğuyor; kendi rengini korumak senin için çok önemli. Yeni fikirler, yeni yerler ve yeni insanlar seni besliyor. Bu enerjinle çevrendekilere de cesaret veriyorsun. Yalnız her şeye aynı anda konmak istediğinde, başladığın işleri yarım bırakabilirsin.",
+      "strengths": [
+        "Yeniliklere ve değişime açıksın.",
+        "Kendi tarzını korumaktan çekinmezsin.",
+        "Enerjinle çevrene renk katarsın."
+      ],
+      "improvements": [
+        "Başladığın işleri yarım bırakabilirsin.",
+        "Uzun vadeli sözler vermekte zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay başladığın bir işi bitirmeyi kendine hedef koy.",
+        "Hiç denemediğin bir hobiyi bir hafta boyunca dene."
+      ]
+    },
+    {
+      "key": "aslan",
+      "title": "Aslan",
+      "image_alt": "Kahverengi ve turuncu dalgalı yelesi olan, krem rengi yüzlü, gülümseyen bir aslan yüzü çizimi",
+      "short_description": "Cesur, karizmatik ve lider ruhlu birisin. Bir grupta yön belirlemek, zor anda öne çıkmak sana doğal geliyor.",
+      "long_description": "Senin ruh hayvanın aslan. Girdiğin ortamda fark ediliyorsun; sesin, duruşun ve kararlılığın insanlara güven veriyor. Sorumluluk almaktan korkmuyor, bir işi başlatıp herkesi peşinden sürükleyebiliyorsun. Cömertsin; sevdiklerini korumak ve onlara destek olmak seni mutlu ediyor. Rekabet seni canlandırıyor. Yalnız her şeyi kontrol etmek istediğinde, başkalarına da söz hakkı bırakmayı unutabilirsin.",
+      "strengths": [
+        "Cesaretinle insanlara güven verirsin.",
+        "Sorumluluk almaktan çekinmezsin.",
+        "Sevdiklerine karşı cömert ve korumacısın."
+      ],
+      "improvements": [
+        "Kontrolü bırakmakta zorlanabilirsin.",
+        "Eleştiriyi kişisel algılayabilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki grup kararında önce herkesin fikrini dinle.",
+        "Bu hafta bir işi tamamen başkasına bırak ve sonuca güven."
+      ]
+    },
+    {
+      "key": "kaplumbaga",
+      "title": "Kaplumbağa",
+      "image_alt": "Kahverengi kabuğunda turuncu altıgen desenler olan, yeşil başlı ve bacaklı, yavaşça yürüyen bir kaplumbağa çizimi",
+      "short_description": "Sabırlı, istikrarlı ve huzurlu birisin. Acele etmeden ama hiç durmadan ilerliyor, sonunda hedefe varıyorsun.",
+      "long_description": "Senin ruh hayvanın kaplumbağa. Hayatın temposunu başkalarına göre değil, kendine göre ayarlıyorsun. Hızlı karar vermek yerine düşünmeyi, sabırla ilerlemeyi tercih ediyorsun; bu yüzden yaptığın işler sağlam ve kalıcı oluyor. Telaşlı anlarda bile sakin kalabiliyorsun ve bu hâlin çevrendekileri de rahatlatıyor. Yalnız fazla temkinli davrandığında bazı fırsatları başkalarına bırakabilirsin.",
+      "strengths": [
+        "Sabırlı ve istikrarlısın.",
+        "Zor anlarda sakin kalmayı bilirsin.",
+        "Başladığın işi sonuna kadar götürürsün."
+      ],
+      "improvements": [
+        "Fazla temkinli davranıp fırsatları kaçırabilirsin.",
+        "Hızlı değişimlere ayak uydurmakta zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta uzun süredir düşündüğün küçük bir kararı ver ve uygula.",
+        "Her gün aynı saatte kısa bir yürüyüş alışkanlığı edin."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Bir partide genelde nasılsındır?",
       "options": [
-        ["Sevdiğim birkaç kişiyle bir köşedeyim", {"kedi": 2}],
-        ["Herkesle tanışır, herkesle kucaklaşırım", {"kopek": 3}],
-        ["Ortamı izler, ilginç bir sohbet ararım", {"baykus": 2}],
-        ["Bir oyun ya da çılgın bir fikir başlatırım", {"tilki": 2}],
-        ["Gece ilerledikçe açılırım", {"kedi": 1, "baykus": 1}]
-      ]
-    },
-    {
-      "text": "Pazar günü için ideal plan hangisi?",
-      "options": [
-        ["Güneş alan bir koltukta uzun bir şekerleme", {"kedi": 2}],
-        ["Arkadaşlarla parkta piknik", {"kopek": 2}],
-        ["Kitap, belgesel ve bol kahve", {"baykus": 3}],
-        ["Hiç gitmediğim bir semti keşfetmek", {"tilki": 2}],
-        ["Sabah yürüyüş, öğleden sonra tembellik", {"kopek": 1, "kedi": 1}]
+        ["Herkesle tanışır, herkesle kucaklaşırım", {"kopek": 3, "panda": 2}],
+        ["Ortamı izler, ilginç bir sohbet ararım", {"tilki": 2, "baykus": 3}],
+        ["Canım ne isterse; bazen dans, bazen bir köşe", {"kelebek": 3, "kedi": 2}],
+        ["Farkında olmadan grubun merkezine geçerim", {"aslan": 2, "kurt": 3}],
+        ["Akışına bırakır, ortamın havasına uyarım", {"yunus": 3, "kaplumbaga": 2}]
       ]
     },
     {
       "text": "Arkadaşların sana en çok ne için gelir?",
       "options": [
-        ["Dürüst ve net fikrim için", {"kedi": 2}],
-        ["Her koşulda yanlarında olduğum için", {"kopek": 2}],
-        ["Akıllıca tavsiyelerim için", {"baykus": 2}],
-        ["Sorunlara yaratıcı bir çıkış yolu bulduğum için", {"tilki": 3}],
-        ["Onları güldürdüğüm için", {"kopek": 1, "tilki": 1}]
+        ["Her koşulda yanlarında olduğum için", {"kopek": 2, "panda": 3}],
+        ["Akıllıca tavsiyelerim için", {"tilki": 3, "baykus": 2}],
+        ["Kalıpların dışında düşündüğüm için", {"kelebek": 2, "kedi": 3}],
+        ["Zor anda öne çıkıp onları koruduğum için", {"aslan": 3, "kurt": 2}],
+        ["Yanımda rahatladıkları için", {"yunus": 2, "kaplumbaga": 3}]
       ]
     },
     {
-      "text": "Yeni bir eve taşındın. İlk ne yaparsın?",
+      "text": "Pazar günü için ideal plan hangisi?",
       "options": [
-        ["Evi kendi düzenime göre yerleştiririm", {"kedi": 3}],
-        ["Komşularla tanışırım", {"kopek": 2}],
-        ["Mahallenin tarihini ve özelliklerini araştırırım", {"baykus": 2}],
-        ["Sokak sokak gezip gizli köşeleri bulurum", {"tilki": 2}],
-        ["Yakınlarda bir kafe bulup orayı mekânım yaparım", {"kedi": 1, "tilki": 1}]
-      ]
-    },
-    {
-      "text": "Seni en çok ne sinirlendirir?",
-      "options": [
-        ["Habersiz gelen misafir", {"kedi": 2}],
-        ["Sevdiklerimin beni dışarıda bırakması", {"kopek": 2}],
-        ["Düşünmeden konuşan insanlar", {"baykus": 2}],
-        ["Sıkıcı, hep aynı tekrar eden işler", {"tilki": 2}],
-        ["Verilen sözün tutulmaması", {"kopek": 1, "baykus": 1}]
-      ]
-    },
-    {
-      "text": "Günün hangi saatleri senin?",
-      "options": [
-        ["Öğleden sonra, tembel tembel", {"kedi": 2}],
-        ["Sabah erken, enerjiyle", {"kopek": 2}],
-        ["Gece, herkes uyurken", {"baykus": 3}],
-        ["Akşamüstü, macera vakti", {"tilki": 2}],
-        ["Saat fark etmez, yeter ki keyfim yerinde olsun", {"baykus": 1, "tilki": 1}]
+        ["Sevdiklerimle uzun bir kahvaltı ve piknik", {"kopek": 3, "panda": 2}],
+        ["Kitap, belgesel, bulmaca ve bol kahve", {"tilki": 2, "baykus": 3}],
+        ["Plan yok; o an ne istersem onu yaparım", {"kelebek": 3, "kedi": 2}],
+        ["Spor, sonra bir hedefim için çalışmak", {"aslan": 2, "kurt": 3}],
+        ["Su kenarında, acele etmeden geçen bir gün", {"yunus": 3, "kaplumbaga": 2}]
       ]
     },
     {
       "text": "Bir sorun çıktığında ne yaparsın?",
       "options": [
-        ["Kendi başıma, kendi yöntemimle çözerim", {"kedi": 2}],
-        ["Ekibi toplar, birlikte çözeriz", {"kopek": 3}],
-        ["Önce sakin sakin düşünürüm", {"baykus": 2}],
-        ["Kimsenin aklına gelmeyen bir kestirme bulurum", {"tilki": 2}],
-        ["Biraz düşünür, sonra hızla harekete geçerim", {"baykus": 1, "tilki": 1}]
+        ["Sevdiklerimle konuşur, birlikte çözeriz", {"kopek": 2, "panda": 3}],
+        ["Düşünür, kimsenin aklına gelmeyen bir yol bulurum", {"tilki": 3, "baykus": 2}],
+        ["Kendi yöntemimle, kendi başıma çözerim", {"kelebek": 2, "kedi": 3}],
+        ["Sorumluluğu alır, öne geçerim", {"aslan": 3, "kurt": 2}],
+        ["Sakin kalır, zamanla çözüleceğine güvenirim", {"yunus": 2, "kaplumbaga": 3}]
       ]
     },
     {
       "text": "Hangi iltifat sana daha çok yakışır?",
       "options": [
-        ["\"Çok zarif ve bağımsızsın.\"", {"kedi": 2}],
-        ["\"Senin gibi sadık bir dost yok.\"", {"kopek": 2}],
-        ["\"Çok bilgesin.\"", {"baykus": 2}],
-        ["\"Hep bir adım öndesin.\"", {"tilki": 3}],
-        ["\"Seninle her şey daha güzel.\"", {"kopek": 1, "kedi": 1}]
+        ["\"Senin gibi dost yok.\"", {"kopek": 3, "panda": 2}],
+        ["\"Çok zekisin.\"", {"tilki": 2, "baykus": 3}],
+        ["\"Kimseye benzemiyorsun.\"", {"kelebek": 3, "kedi": 2}],
+        ["\"Tam bir lidersin.\"", {"aslan": 2, "kurt": 3}],
+        ["\"Yanında insan huzur buluyor.\"", {"yunus": 3, "kaplumbaga": 2}]
+      ]
+    },
+    {
+      "text": "Seni en çok ne sinirlendirir?",
+      "options": [
+        ["Sevdiklerimin beni dışarıda bırakması", {"kopek": 2, "panda": 3}],
+        ["Düşünmeden konuşan insanlar", {"tilki": 3, "baykus": 2}],
+        ["Bana ne yapacağımın söylenmesi", {"kelebek": 2, "kedi": 3}],
+        ["Haksızlık ve sözünü tutmayanlar", {"aslan": 3, "kurt": 2}],
+        ["Gereksiz telaş ve gerginlik", {"yunus": 2, "kaplumbaga": 3}]
+      ]
+    },
+    {
+      "text": "Enerjin gün içinde nasıldır?",
+      "options": [
+        ["Hep yüksek; yerimde duramam", {"kopek": 2, "tilki": 3, "kelebek": 2, "aslan": 2, "yunus": 2}],
+        ["Çoğu zaman canlı, arada molalarla", {"kopek": 1, "tilki": 1, "kelebek": 1, "aslan": 1, "yunus": 1}],
+        ["Genelde sakin, gerektiğinde hızlanırım", {"panda": 1, "baykus": 1, "kedi": 1, "kurt": 1, "kaplumbaga": 1}],
+        ["Ağır ve dingin; acele etmem", {"panda": 2, "baykus": 2, "kedi": 2, "kurt": 2, "kaplumbaga": 3}]
+      ]
+    },
+    {
+      "text": "Yeni bir eve taşındın. İlk ne yaparsın?",
+      "options": [
+        ["Hemen sokağa çıkıp mahalleyi keşfederim", {"kopek": 2, "tilki": 2, "kelebek": 3, "aslan": 2, "yunus": 2}],
+        ["Komşulara merhaba der, sonra yerleşirim", {"kopek": 1, "tilki": 1, "kelebek": 1, "aslan": 1, "yunus": 1}],
+        ["Önce eşyaları yerleştirir, sonra çevreye bakarım", {"panda": 1, "baykus": 1, "kedi": 1, "kurt": 1, "kaplumbaga": 1}],
+        ["Evi kendi düzenime sokup köşeme çekilirim", {"panda": 3, "baykus": 2, "kedi": 2, "kurt": 2, "kaplumbaga": 2}]
+      ]
+    },
+    {
+      "text": "Bir tatilde seni en çok ne mutlu eder?",
+      "options": [
+        ["Her gün yeni bir macera", {"kopek": 2, "tilki": 2, "kelebek": 2, "aslan": 3, "yunus": 2}],
+        ["Gündüz gezmek, akşam biraz dinlenmek", {"kopek": 1, "tilki": 1, "kelebek": 1, "aslan": 1, "yunus": 1}],
+        ["Bol dinlenmek, arada kısa bir gezinti", {"panda": 1, "baykus": 1, "kedi": 1, "kurt": 1, "kaplumbaga": 1}],
+        ["Hiçbir şey yapmadan, sadece dinlenmek", {"panda": 2, "baykus": 2, "kedi": 2, "kurt": 2, "kaplumbaga": 3}]
+      ]
+    },
+    {
+      "text": "Arkadaşların seni hangi kelimeyle anlatır?",
+      "options": [
+        ["Durdurulamaz", {"kopek": 2, "tilki": 2, "kelebek": 3, "aslan": 2, "yunus": 2}],
+        ["Canlı", {"kopek": 1, "tilki": 1, "kelebek": 1, "aslan": 1, "yunus": 1}],
+        ["Sakin", {"panda": 1, "baykus": 1, "kedi": 1, "kurt": 1, "kaplumbaga": 1}],
+        ["Ağırbaşlı", {"panda": 2, "baykus": 2, "kedi": 2, "kurt": 3, "kaplumbaga": 2}]
       ]
     }
   ]
