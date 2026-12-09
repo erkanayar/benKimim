@@ -1962,12 +1962,40 @@ Aynı yöntemle üretildi (`manage.py build_content_images --quiz <slug>`); tak�
 | 18 | Zihinsel yaşın kaç? | Eğlence | Klasik puan (0–16) | Genç ruh (0–6), Tam kıvamında (7–9), Bilge ruh (10–16) | Paylaşılan, karşılaştırılan klasik |
 | 19 | Sevgini nasıl gösteriyorsun? | İlişkiler | Eşleştirme (5 sonuç) | Güzel sözler, Birlikte geçen zaman, Küçük sürprizler, Yardım eli, Sıcak dokunuş | "Sevgi dili" merakı |
 | 20 | Duyguları ne kadar iyi okuyorsun? | Zihin | Özellik profili (kendi duyguları × başkalarınınki) | Duygu ustası, İç gözlemci, Duygu radarı, Akışına bırakan | Duygusal farkındalık merakı; ölçüm olmadığı açıkça yazılı |
-| 21 | Hangi iş alanı sana daha çok uyar? | Kariyer | Eşleştirme | Yaratıcı, İnsanlarla iç içe, Analitik ve teknik, Girişimci ve yönetici | "Ne yapmalıyım?" sorusu; danışmanlık olmadığı yazılı |
+| 21 | Hangi iş alanı sana daha çok uyar? | Kariyer | Eşleştirme (8 sonuç, 10 soru; 2026-12-09 genişletildi) | Sanat ve tasarım, Eğitim, Sağlık, Teknoloji, Bilim ve araştırma, İş ve yönetim, Hukuk ve iletişim, Doğa ve el işi | "Ne yapmalıyım?" sorusu; danışmanlık olmadığı yazılı |
 | 22 | Parayla aran nasıl? | Yaşam Tarzı | Eşleştirme | Tutumlu biriktirici, Anı yaşayan, Planlı hesapçı, Cömert gönül | Para alışkanlıkları; finansal tavsiye olmadığı yazılı |
-| 23 | Hangi şehir sana göre? | Yaşam Tarzı | Eşleştirme | İstanbul, İzmir, Eskişehir, Kaş | Yerel, paylaşılabilir |
-| 24 | Ruh hayvanın hangisi? | Eğlence | Eşleştirme | Kedi, Köpek, Baykuş, Tilki | En çok paylaşılan eğlence testi türü |
-| 25 | Hangi renk seni anlatıyor? | Eğlence | Eşleştirme (5 sonuç) | Kırmızı, Mavi, Sarı, Yeşil, Mor | Hafif, görsel, paylaşılabilir |
+| 23 | Hangi şehir sana göre? | Yaşam Tarzı | Eşleştirme (12 sonuç, 12 soru; 2026-12-09 genişletildi) | İstanbul, Ankara, İzmir, Antalya, Eskişehir, Bursa, Trabzon, Mardin, Kapadokya, Kaş, Bozcaada, Safranbolu | Yerel, paylaşılabilir |
+| 24 | Ruh hayvanın hangisi? | Eğlence | Eşleştirme (10 sonuç, 10 soru; 2026-12-09 genişletildi) | Kedi, Köpek, Baykuş, Tilki, Yunus, Kurt, Panda, Kelebek, Aslan, Kaplumbağa | En çok paylaşılan eğlence testi türü |
+| 25 | Hangi renk seni anlatıyor? | Eğlence | Eşleştirme (8 sonuç, 10 soru; 2026-12-09 genişletildi) | Kırmızı, Turuncu, Sarı, Yeşil, Mavi, Mor, Pembe, Siyah | Hafif, görsel, paylaşılabilir |
 
 **Puanlama dengesi** (20.000 rastgele cevap; gerçek kullanıcı dağılımı farklı olacaktır): eşleştirme testlerinde her sonuç %18–31 arasında. Her soruda 4 "saf" şık +2 (sorudan soruya dönüşümlü biri +3, beraberlik ilk sonuca gitmesin diye) ve bir karma şık (iki sonuca +1); karma şıklar sonuçlar arasında eşit dağıtıldı. Zihinsel yaş: %30 / %46 / %24 (aralıklar ortadaki sonuç baskın olmasın diye 0–6 / 7–9 / 10–16). Duygu testinde hedef profiller rastgele cevapların ortalamasına göre (kendi duyguları 15/65, başkalarınınki 15/70) seçildi: %31 / %23 / %26 / %20.
 
 **Görseller:** 9 kapak + 37 sonuç (yeni motifler `apps/quizzes/art/motifs.py` sonunda; "Birlikte geçen zaman" mevcut `tea_glasses`'ı kullanır). 5 sonuçlu kapaklar için `ORB_LAYOUTS[5]` (solda üç, sağda iki). Yalnızca çizimde kullanılan yeni renkler: `red`, `violet`, `violet2`. Alt metinler çizimlerle tek tek karşılaştırıldı.
+
+---
+
+## Sonuç yelpazesi genişletildi: 4 test (2026-12-09)
+
+Kullanıcı isteği: "çıkabilecek sonuç dar olmasın, gerekirse soru sayısını artıralım ki doğru sonuca ulaşalım". Sonuç yine backend'de kurallı hesaplanır (AI sonucu belirlemez; AI yorumu yalnızca butonla). Metinler ve ağırlıklar ilgili JSON dosyalarında; burada tasarım ve denge özeti var.
+
+**Yöntem (burç testindeki gibi iki eksen):** her sonuç iki eksenin bir birleşimidir. "Öz" sorularında her şık bir grubun bütün sonuçlarına +2 verir (biri +3; hangisinin +3 alacağı sorudan soruya değişir, beraberlik sonuç sırasına gitmesin diye), 5. şık iki gruba +1 veren karma şıktır. İkinci eksenin soruları 4 şıklı bir ölçektir (uç şıklar +2/+3, ara şıklar +1). +3'lerin yeri rastgele cevap simülasyonuyla en dengeli dağılıma göre seçildi.
+
+| Test | Sonuç | Soru | Eksenler | Rastgele 20.000 cevapta her sonuç (eşit pay) |
+|---|---|---|---|---|
+| Hangi şehir sana göre? | 12 | 12 (6 × 5 şık, 6 × 4 şık) | Ortam: şehir hayatı / tarih / deniz / doğa × Tempo: canlı / dengeli / sakin | %6,6–10,0 (%8,3) |
+| Ruh hayvanın hangisi? | 10 | 10 (6 × 5, 4 × 4) | Öz: dostluk / akıl / özgürlük / güç / uyum × Enerji: hareketli / sakin | %7,9–11,3 (%10) |
+| Hangi renk seni anlatıyor? | 8 | 10 (6 × 5, 4 × 4) | Öz: tutku / yaratıcılık / iyimserlik / kalp × Yön: dışa / içe dönük | %11,4–13,4 (%12,5) |
+| Hangi iş alanı sana daha çok uyar? | 8 | 10 (6 × 5, 4 × 4) | İlgi: insan / ifade / sistemler / keşif × Biçim: anlatarak-düşünerek / elleriyle-uygulayarak | %10,8–13,5 (%12,5) |
+
+Eşleşmeler:
+- **Şehir:** şehir hayatı → İstanbul (canlı), Eskişehir (dengeli), Ankara (sakin); tarih → Bursa, Mardin, Safranbolu; deniz → İzmir, Antalya, Bozcaada; doğa → Trabzon, Kaş, Kapadokya. Açıklamada "Türkiye'nin 81 ilinin hepsini kapsamaz" notu var.
+- **Hayvan:** dostluk → köpek / panda; akıl → tilki / baykuş; özgürlük → kelebek / kedi; güç → aslan / kurt; uyum → yunus / kaplumbağa (ilk hareketli, ikinci sakin).
+- **Renk:** tutku → kırmızı / siyah; yaratıcılık → turuncu / mor; iyimserlik → sarı / yeşil; kalp → pembe / mavi (ilk dışa, ikinci içe dönük).
+- **İş alanı:** insan → eğitim / sağlık; ifade → hukuk ve iletişim / sanat ve tasarım; sistemler → iş ve yönetim / teknoloji; keşif → bilim / doğa ve el işi (ilk anlatarak-düşünerek, ikinci elleriyle). Eski dört sonuç anahtarı (`yaratici`, `insan-odakli`, `analitik`, `girisimci`) kaldırıldı; çizimleri yeni karşılıklarına (sanat, teknoloji, iş ve yönetim) geçti.
+
+Eski sonuçların metinleri korundu (İstanbul, İzmir, Eskişehir; kedi, köpek, baykuş, tilki; beş renk). Kaş "doğa + dengeli" konumuna geçtiği için metni yeniden yazıldı.
+
+**Görseller:** 4 kapak + 21 yeni sonuç görseli. Yeni motifler: `atakule`, `orange_branch`, `cable_car`, `anchovy`, `stone_house`, `hot_air_balloon`, `windmill`, `wooden_mansion`; `dolphin`, `wolf_face`, `panda_face`, `butterfly_violet`, `lion_face`, `turtle`; `splash_orange`, `splash_pink`, `splash_black`, sekiz renkli `palette`; `chalkboard`, `stethoscope`, `flask`, `gavel`, `potted_plant`. Kapaklar için 8 ve 10 sonuçlu halka düzeni (`ORB_LAYOUTS[8]`, `[10]`; 12'li halka aynen). Kullanılmayan `life_buoy` ve beş renkli palet kaldırıldı. Alt metinler çizimlerle tek tek karşılaştırıldı (Bursa'nın dağı karlı ve mavi olacak şekilde düzeltildi, panda ve kurt alt metinleri çizime göre düzeltildi).
+
+**Yükleme:** `load_content --rebuild <slug>` (yeni): testin alanlarını, sonuçlarını (anahtara göre eşlenir, JSON'da olmayan silinir), sorularını ve görsellerini JSON'a göre yeniden kurar; geçmiş sonuçlar kendi anlık görüntüleriyle kalır, sürüm artar.
+
