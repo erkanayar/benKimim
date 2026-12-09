@@ -24,7 +24,7 @@ from apps.quizzes.content_loader import (
 from apps.quizzes.models import Outcome
 
 IMAGE_DIR = CONTENT_DIR / IMAGE_DIR_NAME
-IMAGE_COUNT = 191  # 25 covers + 166 outcomes
+IMAGE_COUNT = 197  # 25 covers + 172 outcomes
 
 
 class ContentImageFilesTests(TestCase):
@@ -119,6 +119,8 @@ class BuildCommandTests(TestCase):
                 "bitmeyen-soru-isareti.webp",
                 "cover.webp",
                 "dengeli-kasif.webp",
+                "hevesli-arastirmaci.webp",
+                "merakli-gozlemci.webp",
                 "secici-merakli.webp",
             ],
         )

@@ -93,7 +93,9 @@ ART = {
         m.question_badge,
         {
             "secici-merakli": m.telescope,
+            "merakli-gozlemci": m.binoculars,
             "dengeli-kasif": m.folded_map,
+            "hevesli-arastirmaci": m.microscope,
             "bitmeyen-soru-isareti": m.question_cloud,
         },
     ),
@@ -101,7 +103,9 @@ ART = {
         m.cassette,
         {
             "bugunun-insani": m.smartphone,
+            "anilara-goz-kirpan": m.vinyl_record,
             "tatli-nostaljik": m.polaroid,
+            "ani-koleksiyoncusu": m.photo_album,
             "zaman-yolcusu": m.hourglass,
         },
     ),
@@ -136,7 +140,9 @@ ART = {
         m.sun_moon,
         {
             "erken-kus": m.sunrise,
+            "sabah-tarafi": m.morning_cup,
             "esnek-saatli": m.wall_clock,
+            "aksam-tarafi": m.sunset_sea,
             "gece-kusu": m.crescent,
         },
     ),

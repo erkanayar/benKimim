@@ -1999,3 +1999,27 @@ Eski sonuçların metinleri korundu (İstanbul, İzmir, Eskişehir; kedi, köpek
 
 **Yükleme:** `load_content --rebuild <slug>` (yeni): testin alanlarını, sonuçlarını (anahtara göre eşlenir, JSON'da olmayan silinir), sorularını ve görsellerini JSON'a göre yeniden kurar; geçmiş sonuçlar kendi anlık görüntüleriyle kalır, sürüm artar.
 
+## Sonuç yelpazesi genişletildi, 2. tur: 13 test (2026-12-09)
+
+Kullanıcı isteği: "bütün testler için bu şekilde çoğalt; bazı testler için mümkün olmayabilir ama tüm mümkünler için sonuç sayısını artır". Dokunulmayanlar (kullanıcı): mevsim, element, burç, sevgi dili.
+
+| Test | Önce | Sonra | Eklenen sonuçlar |
+|---|---|---|---|
+| Zihinsel yaşın kaç? | 3 | 6 (12 soru) | 10'lar, 20'ler, 30'lar, 40'lar, 50'ler, 60+ (eski 3 tip silindi) |
+| Hangi kahve türüsün? | 4 | 8 | cappuccino, menengiç, filtre kahve, frappe |
+| Hafta sonu ruhun hangisi? | 4 | 8 | sahil sakini, kültür meraklısı, mutfak ustası, sofra kurucusu |
+| Parayla aran nasıl? | 4 | 8 | sade yaşayan, hayal biriktiricisi, fırsat avcısı, hediye ustası |
+| Arkadaş grubunda hangi rolsün? | 4 | 8 | arabulucu, anı biriktirici, koruyucu, bilgi kutusu |
+| Ekipte hangi rolü üstlenirsin? | 4 | 8 | araştırmacı, lider, motivasyon kaynağı, uygulayıcı |
+| İletişim tarzın ne? | 4 | 8 | mantıkçı, cesaretlendirici, soru soran, esprili |
+| İnsanlar seni ilk bakışta nasıl görüyor? | 4 | 8 | güven veren, sıra dışı, zarif ve özenli, zeki ve meraklı |
+| Nasıl öğreniyorsun? | 4 | 8 | yazarak, çizerek, dinleyerek, adım adım |
+| Stres anında nasıl birisin? | 4 | 8 | içine dönen, hareketle atan, mizahla hafifleten, mola ustası |
+| Ne kadar meraklısın? | 3 | 5 | meraklı gözlemci (7), hevesli araştırmacı (9) |
+| Ne kadar nostaljiksin? | 3 | 5 | anılara göz kırpan (7), anı koleksiyoncusu (9) |
+| Sabah insanı mısın, gece kuşu mu? | 3 | 5 | sabaha yakın (7), akşama yakın (9) |
+
+- 8 sonuçlu testler: 4 grup × 2 eş. 6 "grup" sorusunda dört seçenek bir grubu (+2, dönüşümlü bir üyeye +3), beşinci seçenek iki gruba +1 verir; 4 "eksen" sorusu eşleri ayırır. Tüm cevap kombinasyonları üzerinden tam dağılım: her sonuç %10,8–14,2.
+- Aralık testleri: bantlar 0–6 / 7 / 8 / 9 / 10–16; tek puanlık orta bantlar, uçlarla birlikte %16–28 arası pay alır.
+- Özellik profili testleri (çalışma, duygu, enerji, karar) genişletilmedi: rastgele cevaplarda profil merkezde toplanır; eklenecek "dengeli" tip sonuçların %50–65'ini alıyor, kenar tipleri köşe tiplere çok benziyor.
+

@@ -2,8 +2,8 @@
   "slug": "ne-kadar-nostaljiksin",
   "category": "eglence",
   "title": "Ne kadar nostaljiksin?",
-  "short_description": "Eski bir şarkı çalınca o yıllara mı dönersin, yoksa hep yeniyi mi ararsın? 8 soruda nostalji seviyeni öğren.",
-  "description": "Bazılarımız eski bir şarkının ilk notasında yıllar öncesine ışınlanır, çocukluk fotoğraflarına bakarken saatlerin nasıl geçtiğini anlamaz. Bazılarımız ise geçmişi güzel bir anı olarak bırakıp hep yeniyi, sıradakini merak eder. Bu test, anılar, eşyalar ve alışkanlıklarla ilgili küçük durumlara verdiğin cevapları puanlayarak ne kadar nostaljik olduğunu üç seviyeden biriyle gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle. Her cevabın küçük bir puanı vardır; toplam puanın hangi aralığa düşerse o sonucu görürsün. Puanlar yalnızca bu testteki cevaplarına göre hesaplanır.\n\nBu test tamamen eğlence amaçlıdır ve bir iddiası yoktur. Nostaljik olmak geçmişte yaşamak anlamına gelmez; tıpkı yeniliği sevmenin anıları önemsememek anlamına gelmediği gibi. Sonucun, o günkü ruh haline ve son zamanlarda yaşadıklarına göre değişebilir. Sonucunu eski arkadaşlarınla paylaş; belki bir “hatırlıyor musun” sohbeti başlatır.",
+  "short_description": "Eski bir şarkı çalınca o yıllara mı dönersin, yoksa hep yeniyi mi ararsın? 8 soruda beş nostalji seviyesinden hangisinde olduğunu öğren.",
+  "description": "Bazılarımız eski bir şarkının ilk notasında yıllar öncesine ışınlanır, çocukluk fotoğraflarına bakarken saatlerin nasıl geçtiğini anlamaz. Bazılarımız ise geçmişi güzel bir anı olarak bırakıp hep yeniyi, sıradakini merak eder. Bu test, anılar, eşyalar ve alışkanlıklarla ilgili küçük durumlara verdiğin cevapları puanlayarak ne kadar nostaljik olduğunu beş seviyeden biriyle gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretle. Her cevabın küçük bir puanı vardır; toplam puanın hangi aralığa düşerse o sonucu görürsün. Puanlar yalnızca bu testteki cevaplarına göre hesaplanır.\n\nBu test tamamen eğlence amaçlıdır ve bir iddiası yoktur. Nostaljik olmak geçmişte yaşamak anlamına gelmez; tıpkı yeniliği sevmenin anıları önemsememek anlamına gelmediği gibi. Sonucun, o günkü ruh haline ve son zamanlarda yaşadıklarına göre değişebilir. Sonucunu eski arkadaşlarınla paylaş; belki bir “hatırlıyor musun” sohbeti başlatır.",
   "strategy": "range",
   "result_layout": "card",
   "ai_mode": "enrich",
@@ -12,7 +12,89 @@
   "is_featured": false,
   "seo_title": "Ne kadar nostaljiksin? Eğlenceli nostalji testi",
   "seo_description": "Eski şarkılar, çocukluk fotoğrafları, saklanan mektuplar… 8 soruluk eğlenceli testle nostalji seviyeni öğren.",
-  "cover_alt": "Mor bir kaset ve çevresinde akıllı telefon, polaroid fotoğraf ve kum saati simgeleri",
+  "cover_alt": "Mor bir kaset ve çevresinde akıllı telefon, plak, polaroid fotoğraf, albüm ve kum saati simgeleri",
+  "questions": [
+    {
+      "text": "Radyoda yıllar önce sevdiğin bir şarkı çalmaya başladı.",
+      "options": [
+        ["Sesi açar, o yıllara dönerim", 2],
+        ["Keyifle dinlerim", 1],
+        ["Yeni çıkanları tercih ederim, değiştiririm", 0],
+        ["Eşlik ederim ama hemen ardından yeni şarkılara dönerim", 1],
+        ["Kimseye belli etmeden duygulanırım", 2]
+      ]
+    },
+    {
+      "text": "Çocukluk fotoğraflarına ne sıklıkla bakarsın?",
+      "options": [
+        ["Pek bakmam", 0],
+        ["Sık sık, albümleri karıştırmayı severim", 2],
+        ["Bayramlarda, aile toplanınca", 1],
+        ["Telefonumda karşıma çıktıkça", 1],
+        ["Neredeyse hiç fotoğrafım yok", 0]
+      ]
+    },
+    {
+      "text": "Dolabın dibinde eski bir oyuncağını buldun.",
+      "options": [
+        ["Gülümser, fotoğrafını çekerim", 1],
+        ["Birine hediye ederim", 0],
+        ["Saklarım, belki bir rafa koyarım", 2],
+        ["Sakladığım bir anı kutusuna koyarım", 2],
+        ["Bir süre dururum, sonra yerine bırakırım", 1]
+      ]
+    },
+    {
+      "text": "Bir diziyi ya da filmi tekrar tekrar izlemek…",
+      "options": [
+        ["En sevdiğim şey, sahneleri ezbere bilirim", 2],
+        ["Arada bir olur", 1],
+        ["Hep yeni bir şey izlemeyi tercih ederim", 0],
+        ["Zor bir günde bildiğim bir şeyi açarım", 1],
+        ["Sadece çok sevdiklerimi", 2]
+      ]
+    },
+    {
+      "text": "Arkadaş buluşmalarında “Hatırlıyor musun?” sohbetini kim başlatır?",
+      "options": [
+        ["Pek kurmayız, yeni planları konuşuruz", 0],
+        ["Başkası başlatır, ben keyifle dinlerim", 1],
+        ["Genellikle ben", 2],
+        ["Ortam güzelse ben de katılırım", 1],
+        ["Bu sohbetler bazen beni hüzünlendirir", 2]
+      ]
+    },
+    {
+      "text": "Telefonundaki eski mesajlar ne durumda?",
+      "options": [
+        ["Silemem, hepsi birer anı", 2],
+        ["Düzenli olarak temizlerim", 0],
+        ["Önemli olanları saklarım", 1],
+        ["Hiç bakmam ama silmem de", 1],
+        ["Yer açmak için arada bir silerim", 0]
+      ]
+    },
+    {
+      "text": "Çocukken gittiğin bir yere yıllar sonra gittin.",
+      "options": [
+        ["Yeni hâlini merak ederim", 0],
+        ["Duygulanırım, her köşede bir anı var", 2],
+        ["Neler değişmiş diye bakarım", 1],
+        ["Hiç öyle bir yere dönmedim", 0],
+        ["Kısa bir fotoğraf çeker, devam ederim", 1]
+      ]
+    },
+    {
+      "text": "Plak, kaset ya da elle yazılmış bir mektup… Bunlardan biri sende hâlâ var mı?",
+      "options": [
+        ["Bir kutuda duruyor", 1],
+        ["Hayır, her şeyim dijital", 0],
+        ["Evet, hatta arada kullanırım", 2],
+        ["Ailemde var, ben pek ilgilenmem", 0],
+        ["Hatıra olarak bir iki tane sakladım", 2]
+      ]
+    }
+  ],
   "outcomes": [
     {
       "key": "bugunun-insani",
@@ -37,6 +119,28 @@
       "max_score": 6
     },
     {
+      "key": "anilara-goz-kirpan",
+      "title": "Anılara göz kırpan",
+      "image_alt": "Pembe etiketli siyah bir plak, üzerinde duran pikap kolu ve yanında turuncu müzik notaları çizimi",
+      "short_description": "Gözün çoğunlukla bugünde ama arada bir eski bir şarkı seni gülümsetiyor. Anılara uğruyor, sonra yoluna devam ediyorsun.",
+      "long_description": "Geçmişe uzun uzun dalmıyorsun ama anılarını da unutmuyorsun. Radyoda eski bir şarkı çaldığında sesini açıyor, eski bir arkadaşın fotoğrafını görünce bir mesaj atıyorsun. Çoğu zaman yeni planlar ve yeni deneyimlerle meşgulsün; geçmiş senin için ara sıra uğranan sıcak bir köşe. Bu hafiflik sana hareket alanı bırakıyor. Yalnız bazı güzel anlar not edilmezse zamanla silinebilir; arada bir onları bir yere kaydetmek ileride sana çok iyi gelebilir.",
+      "strengths": [
+        "Geçmişi hafif ve sıcak bir şekilde hatırlarsın.",
+        "Yeniliklere kolayca uyum sağlarsın.",
+        "Eski dostluklarını küçük jestlerle canlı tutarsın."
+      ],
+      "improvements": [
+        "Güzel anları kaydetmeyi unutabilirsin.",
+        "Anılarını paylaşmayı erteleyebilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir eski şarkıyı bir arkadaşına gönder.",
+        "Ayın en güzel anını tek bir fotoğrafla sakla."
+      ],
+      "min_score": 7,
+      "max_score": 7
+    },
+    {
       "key": "tatli-nostaljik",
       "title": "Tatlı nostaljik",
       "image_alt": "Güneşli bir manzaranın polaroid fotoğrafı ve yanında pembe bir kalp çizimi",
@@ -55,7 +159,29 @@
         "En sevdiğin beş fotoğraftan küçük bir albüm yap.",
         "Eski bir şarkı listesini arkadaşlarınla paylaş."
       ],
-      "min_score": 7,
+      "min_score": 8,
+      "max_score": 8
+    },
+    {
+      "key": "ani-koleksiyoncusu",
+      "title": "Anı koleksiyoncusu",
+      "image_alt": "İçinden iki fotoğraf taşan pembe kapaklı bir fotoğraf albümü ve kapağında beyaz bir kalp çizimi",
+      "short_description": "Biletler, fotoğraflar, eski mesajlar… Her anıdan küçük bir parça saklıyor, onları ara sıra açıp bakmayı seviyorsun.",
+      "long_description": "Anılarına özen gösteriyorsun. Bir konser biletini, bir tatilden kalan küçük bir taşı ya da yıllar önceki bir mektubu saklamak sana doğal geliyor. Eski fotoğraflara bakmak, eski dizileri yeniden izlemek ve arkadaşlarınla eski günleri anmak seni mutlu ediyor; ama yeni anılar biriktirmeyi de ihmal etmiyorsun. Çevrendekiler önemli günleri hatırlamak için sana güveniyor. Yalnız saklanan şeyler zamanla çoğalabilir; arada bir seçip düzenlemek koleksiyonunu daha değerli kılar.",
+      "strengths": [
+        "Anılara özen gösterirsin.",
+        "Önemli günleri ve ayrıntıları hatırlarsın.",
+        "Ortak geçmişi canlı tutarsın."
+      ],
+      "improvements": [
+        "Sakladığın eşyalar zamanla çoğalabilir.",
+        "Bazen geçmişe bakmak, bugünü ertelemene yol açabilir."
+      ],
+      "suggestions": [
+        "Anı kutundan bu ay en sevdiğin beş parçayı seç ve gerisini düzenle.",
+        "Bir anıyı arkadaşlarınla birlikte yeniden yaşamak için küçük bir plan yap."
+      ],
+      "min_score": 9,
       "max_score": 9
     },
     {
@@ -79,160 +205,6 @@
       ],
       "min_score": 10,
       "max_score": 16
-    }
-  ],
-  "questions": [
-    {
-      "text": "Radyoda yıllar önce sevdiğin bir şarkı çalmaya başladı.",
-      "options": [
-        [
-          "Sesi açar, o yıllara dönerim",
-          2
-        ],
-        [
-          "Keyifle dinlerim",
-          1
-        ],
-        [
-          "Yeni çıkanları tercih ederim, değiştiririm",
-          0
-        ],
-        ["Eşlik ederim ama hemen ardından yeni şarkılara dönerim", 1],
-        ["Kimseye belli etmeden duygulanırım", 2]
-      ]
-    },
-    {
-      "text": "Çocukluk fotoğraflarına ne sıklıkla bakarsın?",
-      "options": [
-        [
-          "Pek bakmam",
-          0
-        ],
-        [
-          "Sık sık, albümleri karıştırmayı severim",
-          2
-        ],
-        [
-          "Bayramlarda, aile toplanınca",
-          1
-        ],
-        ["Telefonumda karşıma çıktıkça", 1],
-        ["Neredeyse hiç fotoğrafım yok", 0]
-      ]
-    },
-    {
-      "text": "Dolabın dibinde eski bir oyuncağını buldun.",
-      "options": [
-        [
-          "Gülümser, fotoğrafını çekerim",
-          1
-        ],
-        [
-          "Birine hediye ederim",
-          0
-        ],
-        [
-          "Saklarım, belki bir rafa koyarım",
-          2
-        ],
-        ["Sakladığım bir anı kutusuna koyarım", 2],
-        ["Bir süre dururum, sonra yerine bırakırım", 1]
-      ]
-    },
-    {
-      "text": "Bir diziyi ya da filmi tekrar tekrar izlemek…",
-      "options": [
-        [
-          "En sevdiğim şey, sahneleri ezbere bilirim",
-          2
-        ],
-        [
-          "Arada bir olur",
-          1
-        ],
-        [
-          "Hep yeni bir şey izlemeyi tercih ederim",
-          0
-        ],
-        ["Zor bir günde bildiğim bir şeyi açarım", 1],
-        ["Sadece çok sevdiklerimi", 2]
-      ]
-    },
-    {
-      "text": "Arkadaş buluşmalarında “Hatırlıyor musun?” sohbetini kim başlatır?",
-      "options": [
-        [
-          "Pek kurmayız, yeni planları konuşuruz",
-          0
-        ],
-        [
-          "Başkası başlatır, ben keyifle dinlerim",
-          1
-        ],
-        [
-          "Genellikle ben",
-          2
-        ],
-        ["Ortam güzelse ben de katılırım", 1],
-        ["Bu sohbetler bazen beni hüzünlendirir", 2]
-      ]
-    },
-    {
-      "text": "Telefonundaki eski mesajlar ne durumda?",
-      "options": [
-        [
-          "Silemem, hepsi birer anı",
-          2
-        ],
-        [
-          "Düzenli olarak temizlerim",
-          0
-        ],
-        [
-          "Önemli olanları saklarım",
-          1
-        ],
-        ["Hiç bakmam ama silmem de", 1],
-        ["Yer açmak için arada bir silerim", 0]
-      ]
-    },
-    {
-      "text": "Çocukken gittiğin bir yere yıllar sonra gittin.",
-      "options": [
-        [
-          "Yeni hâlini merak ederim",
-          0
-        ],
-        [
-          "Duygulanırım, her köşede bir anı var",
-          2
-        ],
-        [
-          "Neler değişmiş diye bakarım",
-          1
-        ],
-        ["Hiç öyle bir yere dönmedim", 0],
-        ["Kısa bir fotoğraf çeker, devam ederim", 1]
-      ]
-    },
-    {
-      "text": "Plak, kaset ya da elle yazılmış bir mektup… Bunlardan biri sende hâlâ var mı?",
-      "options": [
-        [
-          "Bir kutuda duruyor",
-          1
-        ],
-        [
-          "Hayır, her şeyim dijital",
-          0
-        ],
-        [
-          "Evet, hatta arada kullanırım",
-          2
-        ],
-        ["Ailemde var, ben pek ilgilenmem", 0],
-        ["Hatıra olarak bir iki tane sakladım", 2]
-      ]
     }
   ]
 }

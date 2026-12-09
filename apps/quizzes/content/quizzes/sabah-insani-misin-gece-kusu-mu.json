@@ -2,8 +2,8 @@
   "slug": "sabah-insani-misin-gece-kusu-mu",
   "category": "yasam-tarzi",
   "title": "Sabah insanı mısın, gece kuşu mu?",
-  "short_description": "Güneşle birlikte mi uyanıyorsun, yoksa en verimli saatlerin herkes uyurken mi başlıyor? 8 soruda gün içindeki ritmini keşfet.",
-  "description": "Kimimiz alarmdan önce gözünü açar ve sabahın sessizliğini sever; kimimiz için gün ancak öğleden sonra başlar, en iyi fikirler gece yarısına doğru gelir. Bir de ikisinin arasında, duruma göre ritmini ayarlayabilenler var. Bu test, uyku alışkanlıklarından hafta sonu tercihlerine kadar gündelik sorulara verdiğin cevaplara bakarak gün içindeki ritmini tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en uygun seçeneği işaretlemen yeterli. Sonuçta üç ritimden hangisine yakın olduğunu ve kısa bir açıklamasını görürsün.\n\nBu test eğlence amaçlıdır; uyku düzenini ya da sağlığını değerlendirmez ve tıbbi bir öneri içermez. Ritmimiz yaşa, işe, mevsime ve hayatımızdaki döneme göre değişebilir. Uykuyla ilgili sürekli bir sorun yaşıyorsan bir sağlık uzmanına danışmak en doğrusu. Sonucunu arkadaşlarınla paylaş; belki bir sonraki buluşmanın saatini de böylece daha kolay belirlersiniz.",
+  "short_description": "Güneşle birlikte mi uyanıyorsun, yoksa en verimli saatlerin herkes uyurken mi başlıyor? 8 soruda beş ritimden hangisine yakın olduğunu keşfet.",
+  "description": "Kimimiz alarmdan önce gözünü açar ve sabahın sessizliğini sever; kimimiz için gün ancak öğleden sonra başlar, en iyi fikirler gece yarısına doğru gelir. Bir de ikisinin arasında, duruma göre ritmini ayarlayabilenler var. Bu test, uyku alışkanlıklarından hafta sonu tercihlerine kadar gündelik sorulara verdiğin cevaplara bakarak gün içindeki ritmini tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en uygun seçeneği işaretlemen yeterli. Sonuçta beş ritimden hangisine yakın olduğunu ve kısa bir açıklamasını görürsün.\n\nBu test eğlence amaçlıdır; uyku düzenini ya da sağlığını değerlendirmez ve tıbbi bir öneri içermez. Ritmimiz yaşa, işe, mevsime ve hayatımızdaki döneme göre değişebilir. Uykuyla ilgili sürekli bir sorun yaşıyorsan bir sağlık uzmanına danışmak en doğrusu. Sonucunu arkadaşlarınla paylaş; belki bir sonraki buluşmanın saatini de böylece daha kolay belirlersiniz.",
   "strategy": "range",
   "result_layout": "card",
   "ai_mode": "enrich",
@@ -11,76 +11,8 @@
   "estimated_minutes": 2,
   "is_featured": false,
   "seo_title": "Sabah insanı mısın, gece kuşu mu? Eğlenceli test",
-  "seo_description": "Erken kuş mu, gece kuşu mu, yoksa esnek saatli mi? 8 soruluk eğlenceli testle gün içindeki ritmini öğren.",
-  "cover_alt": "Yarısı güneş yarısı hilal olan mor bir daire ve çevresinde doğan güneş, saat ve yıldızlı ay simgeleri",
-  "outcomes": [
-    {
-      "key": "erken-kus",
-      "title": "Erken kuş",
-      "image_alt": "Ufukta yükselen turuncu bir güneş ve önünde yumuşak tepeler çizimi",
-      "short_description": "Gün doğarken uyanıyor, herkes daha yataktayken işlerinin yarısını bitiriyorsun. Sabahın sessizliği senin en verimli zamanın.",
-      "long_description": "Senin için günün en güzel saatleri sabahın ilk saatleri. Kahveni ya da çayını sessizlik içinde içmek, şehir uyanmadan yürüyüşe çıkmak ya da güne bir listeyle başlamak sana iyi geliyor. Enerjin öğleden önce zirvede. Akşamları ise erkenden yorulman ve gece yarısına kadar süren buluşmalarda göz kapaklarının ağırlaşması çok normal. Arkadaşların seni bazen kahvaltıya, nadiren gece yarısı sohbetine davet ediyor olabilir.",
-      "strengths": [
-        "Güne erken ve planlı başlarsın.",
-        "Sabah saatlerinde odaklanman kolaydır.",
-        "Düzenli bir günlük ritmin vardır."
-      ],
-      "improvements": [
-        "Geç saatlerdeki buluşmalar seni yorabilir.",
-        "Akşam saatlerinde enerjin hızla düşebilir."
-      ],
-      "suggestions": [
-        "Önemli işlerini öğleden önceye yerleştir.",
-        "Arkadaşlarınla arada bir kahvaltı buluşması öner."
-      ],
-      "min_score": 0,
-      "max_score": 5
-    },
-    {
-      "key": "esnek-saatli",
-      "title": "Esnek saatli",
-      "image_alt": "Akrep ve yelkovanı olan, kenarında küçük yıldızlar bulunan mor bir duvar saati çizimi",
-      "short_description": "Ne tam sabahçısın ne tam gececi. Duruma göre ritmini ayarlıyor, hem kahvaltıya hem gece sohbetine yetişebiliyorsun.",
-      "long_description": "Gün içindeki ritmin oldukça esnek. Gerektiğinde erken kalkabiliyor, gerektiğinde gece geç saate kadar ayakta kalabiliyorsun. Bu uyum yeteneği, farklı programları olan insanlarla vakit geçirmeni kolaylaştırıyor. Enerjin çoğunlukla gün ortasında yüksek. Yalnız bu esneklik bazen düzensizliğe dönüşebilir; hangi saatlerde gerçekten en iyi hissettiğini fark etmek işini kolaylaştırır.",
-      "strengths": [
-        "Farklı programlara kolay uyum sağlarsın.",
-        "Hem sabah hem akşam planlarına katılabilirsin.",
-        "Değişen koşullarda dengeni korursun."
-      ],
-      "improvements": [
-        "Uyku saatlerin zamanla düzensizleşebilir.",
-        "En verimli saatlerini fark etmeyebilirsin."
-      ],
-      "suggestions": [
-        "Bir hafta boyunca enerjinin en yüksek olduğu saati not et.",
-        "Hafta içi ve hafta sonu kalkış saatlerini birbirine yakın tut."
-      ],
-      "min_score": 6,
-      "max_score": 10
-    },
-    {
-      "key": "gece-kusu",
-      "title": "Gece kuşu",
-      "image_alt": "Çevresinde parlayan yıldızlar olan mor bir hilal çizimi",
-      "short_description": "Herkes uyurken senin günün yeni başlıyor. En iyi fikirlerin, en derin sohbetlerin ve en verimli saatlerin gecenin ilerleyen saatlerinde.",
-      "long_description": "Sabah alarmı senin için küçük bir savaş olabilir ama gece olunca bambaşka birine dönüşüyorsun. Sessizlik, loş ışık ve kimsenin rahatsız etmediği saatler seni yaratıcı kılıyor. Film maratonları, uzun sohbetler ve gece yarısı fikirleri senin alanın. Yine de dünyanın büyük kısmı gündüz çalışıyor; sabah işlerin olduğunda yeterince dinlenebilmek için akşamlarına küçük bir sınır koymak iyi gelebilir.",
-      "strengths": [
-        "Gece saatlerinde yaratıcılığın artar.",
-        "Sessiz saatlerde derin odaklanabilirsin.",
-        "Gece sohbetlerinin vazgeçilmez ismisin."
-      ],
-      "improvements": [
-        "Sabah saatleri sana zor gelebilir.",
-        "Geç yatmak ertesi günü etkileyebilir."
-      ],
-      "suggestions": [
-        "Sabah işlerin olan günlerin öncesinde ekranları erken kapat.",
-        "Yaratıcı işlerini akşam saatlerine planla."
-      ],
-      "min_score": 11,
-      "max_score": 16
-    }
-  ],
+  "seo_description": "Erken kuş mu, gece kuşu mu, yoksa ikisinin arasında bir yerde mi? 8 soruluk eğlenceli testle gün içindeki ritmini öğren.",
+  "cover_alt": "Yarısı güneş yarısı hilal olan mor bir daire ve çevresinde doğan güneş, kahve, saat, gün batımı ve yıldızlı ay simgeleri",
   "questions": [
     {
       "text": "Hafta sonu alarm yok. Kendiliğinden kaçta uyanırsın?",
@@ -161,6 +93,118 @@
         ["Hafta sonuna saklarım", 1],
         ["O gece biraz geç yatıp izlerim", 2]
       ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "erken-kus",
+      "title": "Erken kuş",
+      "image_alt": "Ufukta yükselen turuncu bir güneş ve önünde yumuşak tepeler çizimi",
+      "short_description": "Gün doğarken uyanıyor, herkes daha yataktayken işlerinin yarısını bitiriyorsun. Sabahın sessizliği senin en verimli zamanın.",
+      "long_description": "Senin için günün en güzel saatleri sabahın ilk saatleri. Kahveni ya da çayını sessizlik içinde içmek, şehir uyanmadan yürüyüşe çıkmak ya da güne bir listeyle başlamak sana iyi geliyor. Enerjin öğleden önce zirvede. Akşamları ise erkenden yorulman ve gece yarısına kadar süren buluşmalarda göz kapaklarının ağırlaşması çok normal. Arkadaşların seni bazen kahvaltıya, nadiren gece yarısı sohbetine davet ediyor olabilir.",
+      "strengths": [
+        "Güne erken ve planlı başlarsın.",
+        "Sabah saatlerinde odaklanman kolaydır.",
+        "Düzenli bir günlük ritmin vardır."
+      ],
+      "improvements": [
+        "Geç saatlerdeki buluşmalar seni yorabilir.",
+        "Akşam saatlerinde enerjin hızla düşebilir."
+      ],
+      "suggestions": [
+        "Önemli işlerini öğleden önceye yerleştir.",
+        "Arkadaşlarınla arada bir kahvaltı buluşması öner."
+      ],
+      "min_score": 0,
+      "max_score": 6
+    },
+    {
+      "key": "sabah-tarafi",
+      "title": "Sabaha yakın",
+      "image_alt": "Buharı tüten beyaz bir kahve fincanı ve yanında parlayan turuncu bir güneş çizimi",
+      "short_description": "Tam bir erken kuş değilsin ama sabahları seviyorsun. Güne kahveyle ve sakin bir başlangıçla girdiğinde en iyi hâlindesin.",
+      "long_description": "Sabahın ilk saatlerinde alarmdan önce uyanmasan da güne erken başlamak sana iyi geliyor. Sabah kahveni ya da çayını acele etmeden içmek, günün planını gözden geçirmek ve öğleden önce önemli işleri bitirmek seni rahatlatıyor. Akşamları arkadaşlarınla buluşmaya da varsın, ama gece yarısını çok geçirmemeye çalışıyorsun. Bu ritim sana hem düzen hem esneklik veriyor. Yalnız hafta sonları uykuyu çok uzatmak, hafta içi sabahlarını biraz zorlaştırabilir.",
+      "strengths": [
+        "Güne sakin ve planlı başlarsın.",
+        "Öğleden önce verimlisin.",
+        "Akşam planlarına da uyum sağlarsın."
+      ],
+      "improvements": [
+        "Gece geç saatlere kalınca ertesi gün zorlanabilirsin.",
+        "Hafta sonu ritmin kayabilir."
+      ],
+      "suggestions": [
+        "Önemli işlerini sabahın ilk saatlerine yerleştir.",
+        "Hafta sonu kalkış saatini hafta içine yakın tut."
+      ],
+      "min_score": 7,
+      "max_score": 7
+    },
+    {
+      "key": "esnek-saatli",
+      "title": "Esnek saatli",
+      "image_alt": "Akrep ve yelkovanı olan, kenarında küçük yıldızlar bulunan mor bir duvar saati çizimi",
+      "short_description": "Ne tam sabahçısın ne tam gececi. Duruma göre ritmini ayarlıyor, hem kahvaltıya hem gece sohbetine yetişebiliyorsun.",
+      "long_description": "Gün içindeki ritmin oldukça esnek. Gerektiğinde erken kalkabiliyor, gerektiğinde gece geç saate kadar ayakta kalabiliyorsun. Bu uyum yeteneği, farklı programları olan insanlarla vakit geçirmeni kolaylaştırıyor. Enerjin çoğunlukla gün ortasında yüksek. Yalnız bu esneklik bazen düzensizliğe dönüşebilir; hangi saatlerde gerçekten en iyi hissettiğini fark etmek işini kolaylaştırır.",
+      "strengths": [
+        "Farklı programlara kolay uyum sağlarsın.",
+        "Hem sabah hem akşam planlarına katılabilirsin.",
+        "Değişen koşullarda dengeni korursun."
+      ],
+      "improvements": [
+        "Uyku saatlerin zamanla düzensizleşebilir.",
+        "En verimli saatlerini fark etmeyebilirsin."
+      ],
+      "suggestions": [
+        "Bir hafta boyunca enerjinin en yüksek olduğu saati not et.",
+        "Hafta içi ve hafta sonu kalkış saatlerini birbirine yakın tut."
+      ],
+      "min_score": 8,
+      "max_score": 8
+    },
+    {
+      "key": "aksam-tarafi",
+      "title": "Akşama yakın",
+      "image_alt": "Denizin üzerinde batan turuncu bir güneş ve gökyüzünde parlayan ilk yıldızlar çizimi",
+      "short_description": "Sabahları ısınman biraz zaman alıyor, ama akşamüstü enerjin yükseliyor. Günün en keyifli saatleri senin için gün batımından sonra başlıyor.",
+      "long_description": "Sabah alarmıyla aran pek iyi değil ama tam bir gece kuşu da sayılmazsın. Öğleden sonra açılıyor, akşam saatlerinde ise en canlı ve en yaratıcı hâline geliyorsun. Akşam yemekleri, gün batımı yürüyüşleri ve uzun sohbetler senin için günün en güzel kısmı. Yine de gece çok geç saatlere kalmadan dinlenmeyi biliyorsun. Bu ritim sosyal hayatına iyi geliyor. Yalnız sabah işlerinin olduğu günlerde akşamlarını biraz erken bitirmek ertesi günü kolaylaştırır.",
+      "strengths": [
+        "Akşam saatlerinde enerjin ve yaratıcılığın yüksektir.",
+        "Sosyal buluşmaların vazgeçilmezisin.",
+        "Günü keyifle kapatmayı bilirsin."
+      ],
+      "improvements": [
+        "Sabahları ısınman zaman alabilir.",
+        "Akşamlar uzadığında uyku saatin kayabilir."
+      ],
+      "suggestions": [
+        "Yaratıcı işlerini akşamüstüne planla.",
+        "Sabah işi olan günlerin öncesinde ekranları biraz erken kapat."
+      ],
+      "min_score": 9,
+      "max_score": 9
+    },
+    {
+      "key": "gece-kusu",
+      "title": "Gece kuşu",
+      "image_alt": "Çevresinde parlayan yıldızlar olan mor bir hilal çizimi",
+      "short_description": "Herkes uyurken senin günün yeni başlıyor. En iyi fikirlerin, en derin sohbetlerin ve en verimli saatlerin gecenin ilerleyen saatlerinde.",
+      "long_description": "Sabah alarmı senin için küçük bir savaş olabilir ama gece olunca bambaşka birine dönüşüyorsun. Sessizlik, loş ışık ve kimsenin rahatsız etmediği saatler seni yaratıcı kılıyor. Film maratonları, uzun sohbetler ve gece yarısı fikirleri senin alanın. Yine de dünyanın büyük kısmı gündüz çalışıyor; sabah işlerin olduğunda yeterince dinlenebilmek için akşamlarına küçük bir sınır koymak iyi gelebilir.",
+      "strengths": [
+        "Gece saatlerinde yaratıcılığın artar.",
+        "Sessiz saatlerde derin odaklanabilirsin.",
+        "Gece sohbetlerinin vazgeçilmez ismisin."
+      ],
+      "improvements": [
+        "Sabah saatleri sana zor gelebilir.",
+        "Geç yatmak ertesi günü etkileyebilir."
+      ],
+      "suggestions": [
+        "Sabah işlerin olan günlerin öncesinde ekranları erken kapat.",
+        "Yaratıcı işlerini akşam saatlerine planla."
+      ],
+      "min_score": 10,
+      "max_score": 16
     }
   ]
 }
