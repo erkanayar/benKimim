@@ -2,17 +2,17 @@
   "slug": "ekipte-hangi-rolu-ustlenirsin",
   "category": "kariyer-ve-calisma",
   "title": "Ekipte hangi rolü üstlenirsin?",
-  "short_description": "Fikir mi üretirsin, işi mi toparlarsın, insanları mı bir araya getirirsin? 8 soruda ekipteki doğal rolünü keşfet.",
-  "description": "Bir ekip ya da arkadaş grubu bir işe giriştiğinde herkes farkında olmadan bir rol üstlenir. Biri ilk fikri ortaya atar, biri takvimi ve görev dağılımını çıkarır, biri herkesin sesinin duyulmasını sağlar, biri de en küçük ayrıntıyı bile gözden kaçırmaz. Bu test, okul, iş ve arkadaş ortamından tanıdık durumlara verdiğin cevaplara göre dört ekip rolünden hangisine en yakın olduğunu gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda en çok sana benzeyen seçeneği işaretle. Sonuçta sana en yakın rolü ve diğer iki role ne kadar yakın olduğunu yüzde olarak görürsün; çünkü çoğu insan birden fazla rolün özelliklerini taşır.\n\nBu test kendini tanıma amaçlıdır; liderlik, yetenek ya da işe uygunluk ölçmez ve kariyer kararları için tek başına kullanılmamalıdır. Ekipteki rolün ortama, konuya ve birlikte çalıştığın insanlara göre değişebilir. Sonucunu ekip arkadaşlarınla paylaşıp karşılaştırmak, birbirinizi daha iyi tamamlamanıza yardımcı olabilir.",
+  "short_description": "Fikir mi üretirsin, yön mü verirsin, ekibi mi motive edersin, işi mi bitirirsin? Sekiz ekip rolünden hangisi sana uyar? 10 soru.",
+  "description": "Bir ekip ya da arkadaş grubu bir işe giriştiğinde herkes farkında olmadan bir rol üstlenir. Biri ilk fikri ortaya atar, biri araştırır, biri yön verir, biri takvimi ve görev dağılımını çıkarır, biri herkesi motive eder, biri herkesin sesinin duyulmasını sağlar, biri kolları sıvar, biri de en küçük ayrıntıyı bile gözden kaçırmaz. Bu test, okul, iş ve arkadaş ortamından tanıdık durumlara verdiğin cevaplara göre sekiz ekip rolünden hangisine en yakın olduğunu gösterir.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda en çok sana benzeyen seçeneği işaretle. Sonuçta sana en yakın rolü görürsün; yine de çoğu insanın birden fazla rolün özelliklerini taşıdığını unutma.\n\nBu test kendini tanıma amaçlıdır; liderlik, yetenek ya da işe uygunluk ölçmez ve kariyer kararları için tek başına kullanılmamalıdır. Ekipteki rolün ortama, konuya ve birlikte çalıştığın insanlara göre değişebilir. Sonucunu ekip arkadaşlarınla paylaşıp karşılaştırmak, birbirinizi daha iyi tamamlamanıza yardımcı olabilir.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 3,
   "is_featured": false,
-  "seo_title": "Ekipte hangi rolü üstlenirsin? Ekip rolü testi",
-  "seo_description": "Fikir üreten mi, toparlayan mı, köprü kuran mı, detay ustası mı? 8 soruluk ücretsiz testle ekip rolünü bul.",
-  "cover_alt": "Birbirine geçen mor, pembe, yeşil ve turuncu yapboz parçaları ve çevresinde ampul, kutular, köprü ve büyüteç simgeleri",
+  "seo_title": "Ekipte hangi rolü üstlenirsin? 8 sonuçlu ekip rolü testi",
+  "seo_description": "Fikir kıvılcımı, araştırmacı, yön veren, toparlayıcı, motivasyon kaynağı ya da detay ustası mı? 10 soruluk testle ekip rolünü bul.",
+  "cover_alt": "Birbirine geçen renkli yapboz parçaları ve çevresinde ampul, bilgisayar, bayrak, kutular, madalya, köprü, çekiç ve büyüteç simgeleri",
   "outcomes": [
     {
       "key": "fikir-kivilcimi",
@@ -32,6 +32,46 @@
       "suggestions": [
         "En sevdiğin fikri seçip ilk adımını bugün planla.",
         "Fikirlerini bir detay ustasıyla birlikte olgunlaştır."
+      ]
+    },
+    {
+      "key": "arastirmaci",
+      "title": "Araştırmacı",
+      "image_alt": "Açık bir dizüstü bilgisayarın ekranında yükselen bir grafik ve yanında üst üste duran kitaplar çizimi",
+      "short_description": "Bir karar verilmeden önce 'Bunu bir araştıralım' diyen sensin. Ekibin fikirlerini bilgiyle ve verilerle besliyorsun.",
+      "long_description": "Ekibin bilgi kaynağı sensin. Yeni bir işe başlanırken başkalarının ne yaptığını, hangi yolların denendiğini ve hangi verilerin elde olduğunu merak ediyorsun. Sessizce okuyor, karşılaştırıyor ve ekibe sağlam bir zemin hazırlıyorsun. Fikirler havada kalmasın diye onları kaynaklarla, örneklerle ve rakamlarla destekliyorsun. Ekip arkadaşların, emin olmadıkları bir konuda önce sana soruyor. Yalnız araştırmanın sonu gelmediğinde karar anını geciktirebilirsin; bazen 'Bu kadarı yeterli' demek de işin bir parçası.",
+      "strengths": [
+        "Fikirleri bilgiyle sağlamlaştırırsın.",
+        "Sabırla araştırır, derinlemesine düşünürsün.",
+        "Ekibe güvenilir bir zemin hazırlarsın."
+      ],
+      "improvements": [
+        "Araştırmayı uzatıp kararı geciktirebilirsin.",
+        "Bulduklarını paylaşmakta çekingen kalabilirsin."
+      ],
+      "suggestions": [
+        "Bir araştırmaya başlamadan önce kendine bir süre sınırı koy.",
+        "Bulduğun en önemli üç bilgiyi ekiple kısa bir notla paylaş."
+      ]
+    },
+    {
+      "key": "lider",
+      "title": "Yön veren",
+      "image_alt": "Tepesinde dalgalanan sarı bir bayrak olan, mavi bir zirveye uzanan noktalı bir yol çizimi",
+      "short_description": "Ekip kararsız kaldığında öne çıkan, hedefi gösteren ve sorumluluğu üstlenen sensin. İnsanlar senin yönünü takip ediyor.",
+      "long_description": "Ekibin pusulası sensin. Bir iş belirsizleştiğinde ya da ekip kararsız kaldığında öne çıkıyor, hedefi netleştiriyor ve ilk adımı atıyorsun. Zor kararlardan kaçmıyor, sorumluluğu üstlenmekten çekinmiyorsun. Konuştuğunda insanlar dinliyor çünkü nereye gitmek istediğini biliyorsun. Ekibin moralini yüksek tutmak ve herkesi aynı amaca yöneltmek sana doğal geliyor. Yalnız hızlı karar verme isteğin, daha sessiz ekip arkadaşlarının fikirlerini duymadan ilerlemene yol açabilir.",
+      "strengths": [
+        "Zor anlarda sorumluluk alırsın.",
+        "Hedefi net görür, ekibe yön verirsin.",
+        "Kararlı ve cesursun."
+      ],
+      "improvements": [
+        "Sessiz fikirleri duymadan ilerleyebilirsin.",
+        "Her şeyi kendin üstlenip yorulabilirsin."
+      ],
+      "suggestions": [
+        "Bir karar vermeden önce en sessiz ekip arkadaşının fikrini sor.",
+        "Bu hafta bir sorumluluğu bilerek başkasına devret."
       ]
     },
     {
@@ -55,6 +95,26 @@
       ]
     },
     {
+      "key": "motivasyon-kaynagi",
+      "title": "Motivasyon kaynağı",
+      "image_alt": "Ortasında beyaz bir yıldız olan pembe bir madalya ve çevresinde uçuşan renkli konfetiler çizimi",
+      "short_description": "Ekibin enerjisi düştüğünde ilk sen fark eder, bir espriyle ya da bir alkışla herkesi yeniden canlandırırsın.",
+      "long_description": "Ekibin enerji kaynağı sensin. Yorucu bir haftanın sonunda herkesin moralini yükselten, küçük başarıları kutlayan ve 'Yapabiliriz!' diyen çoğu zaman sen oluyorsun. Ekip arkadaşlarının emeğini görüyor, onu yüksek sesle takdir ediyorsun. Toplantılara canlılık katıyor, zor işleri bile eğlenceli hâle getirmenin bir yolunu buluyorsun. Bu enerji ekibin birlikte kalmasını sağlıyor. Yalnız herkesi motive etmeye çalışırken kendi yorgunluğunu görmezden gelebilirsin.",
+      "strengths": [
+        "Ekibin moralini yükseltirsin.",
+        "Başkalarının emeğini görür ve takdir edersin.",
+        "Zor işleri eğlenceli kılarsın."
+      ],
+      "improvements": [
+        "Kendi yorgunluğunu gizleyebilirsin.",
+        "Sorunları hafife alıyor gibi görünebilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta bir ekip arkadaşına emeği için içten bir teşekkür mesajı yaz.",
+        "Kendin için de küçük bir kutlama ya da mola planla."
+      ]
+    },
+    {
       "key": "kopru-kurucu",
       "title": "Köprü kurucu",
       "image_alt": "Su üzerindeki kemerli köprünün iki ucunda duran iki figür ve ortada bir kalp çizimi",
@@ -72,6 +132,26 @@
       "suggestions": [
         "Bir sonraki toplantıda kendi fikrini ilk sen söyle.",
         "Anlaşmazlıkları ertelemek yerine kısa ve açık bir konuşmayla ele al."
+      ]
+    },
+    {
+      "key": "uygulayici",
+      "title": "Uygulayıcı",
+      "image_alt": "Mavi saplı bir çekiç, sarı bir anahtar ve yanında büyük yeşil bir onay işareti çizimi",
+      "short_description": "Konuşmalar uzarken kolları sıvayan sensin. Bir plan yapıldıysa onu hayata geçirmek, işi bitirip teslim etmek senin işin.",
+      "long_description": "Ekibin motoru sensin. Bir fikir konuşulduktan sonra herkes hâlâ tartışırken sen çoktan işe başlamış oluyorsun. Somut adımları seviyor, yapılacakları tek tek bitirip listeden çizmekten keyif alıyorsun. Söz verdiğin işi zamanında teslim ediyor, ekibin sana güvenmesini sağlıyorsun. Pratik çözümler bulmakta ve engelleri aşmakta hızlısın. Yalnız hız uğruna bazen ayrıntıları atlayabilir ya da işi tek başına sırtlanabilirsin; yardım istemek de ekip çalışmasının bir parçası.",
+      "strengths": [
+        "Fikirleri hızla hayata geçirirsin.",
+        "Söz verdiğin işi zamanında bitirirsin.",
+        "Pratik ve çözüm odaklısın."
+      ],
+      "improvements": [
+        "Hız uğruna ayrıntıları atlayabilirsin.",
+        "Her işi tek başına üstlenebilirsin."
+      ],
+      "suggestions": [
+        "Bir işi teslim etmeden önce beş dakikalık bir son kontrol yap.",
+        "Bu hafta bir işte yardım iste."
       ]
     },
     {
@@ -99,243 +179,97 @@
     {
       "text": "Ekip yeni bir işe başlıyor. İlk olarak ne yaparsın?",
       "options": [
-        [
-          "Aklıma gelen birkaç fikri hemen ortaya atarım",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "Kim neyi ne zamana yapacak, bir tablo açarım",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "Herkesin ne düşündüğünü sorarım",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "Önceki benzer işlerin kayıtlarını incelerim",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Önce işin ne olduğunu iyice anlamaya çalışırım", {"detay-ustasi": 1, "toparlayici": 1}]
+        ["Aklıma gelen fikirleri ortaya atar ya da benzer örnekleri araştırırım", {"fikir-kivilcimi": 3, "arastirmaci": 2}],
+        ["Hedefi ve kimin ne yapacağını netleştiririm", {"lider": 2, "toparlayici": 3}],
+        ["Herkesin ne düşündüğünü ve nasıl hissettiğini sorarım", {"motivasyon-kaynagi": 3, "kopru-kurucu": 2}],
+        ["Hemen ilk işi alıp başlarım", {"uygulayici": 2, "detay-ustasi": 3}],
+        ["Fikirleri toplayıp bir plana dönüştürürüm", {"fikir-kivilcimi": 1, "arastirmaci": 1, "lider": 1, "toparlayici": 1}]
       ]
     },
     {
       "text": "Toplantıda en çok hangi cümleyi kurarsın?",
       "options": [
-        [
-          "“Peki ya şöyle yapsak?”",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "“Sonraki adımları netleştirelim.”",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "“Bunu bir de diğer açıdan dinleyelim.”",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "“Bu rakamı bir kez daha kontrol edelim.”",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Pek konuşmam, dinler ve not alırım", {"detay-ustasi": 1, "kopru-kurucu": 1}]
+        ["\"Sonraki adımları netleştirelim.\"", {"lider": 3, "toparlayici": 2}],
+        ["\"Harika gidiyoruz, devam!\"", {"motivasyon-kaynagi": 2, "kopru-kurucu": 3}],
+        ["\"Bitirelim, sonra bir kez daha kontrol ederiz.\"", {"uygulayici": 3, "detay-ustasi": 2}],
+        ["\"Farklı bir yol var mı, bir bakalım.\"", {"fikir-kivilcimi": 2, "arastirmaci": 3}],
+        ["\"Herkes katılırsa bunu iyi bir şekilde bitiririz.\"", {"motivasyon-kaynagi": 1, "kopru-kurucu": 1, "uygulayici": 1, "detay-ustasi": 1}]
       ]
     },
     {
       "text": "Ekipte bir anlaşmazlık çıktı. Ne yaparsın?",
       "options": [
-        [
-          "Herkesi memnun edecek yepyeni bir seçenek öneririm",
-          {
-            "fikir-kivilcimi": 2,
-            "kopru-kurucu": 1
-          }
-        ],
-        [
-          "Bir karar verip işi yürütürüz, zaman daralıyor",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "Tarafları ayrı ayrı dinler, ortak noktayı bulurum",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "Verilere bakıp hangi seçeneğin daha sağlam olduğunu gösteririm",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Önce ortamı yumuşatır, sonra bir öneri getiririm", {"kopru-kurucu": 1, "fikir-kivilcimi": 1}]
+        ["Tarafları dinler, ortamı yumuşatırım", {"motivasyon-kaynagi": 3, "kopru-kurucu": 2}],
+        ["İşi aksatmadan sürdürür, sonucu sağlam tutarım", {"uygulayici": 2, "detay-ustasi": 3}],
+        ["Herkesi memnun edecek yepyeni bir seçenek ararım", {"fikir-kivilcimi": 3, "arastirmaci": 2}],
+        ["Bir karar verip işi yürütürüz, zaman daralıyor", {"lider": 2, "toparlayici": 3}],
+        ["Farklı fikirleri dinleyip ortak yeni bir yol öneririm", {"fikir-kivilcimi": 1, "arastirmaci": 1, "motivasyon-kaynagi": 1, "kopru-kurucu": 1}]
       ]
     },
     {
       "text": "Bir projede seni en çok ne sıkar?",
       "options": [
-        [
-          "Her şeyin hep aynı şekilde yapılması",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "Kimsenin sorumluluk almaması",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "Ekipte gerginlik olması",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "Özensiz, aceleye getirilmiş işler",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Belirsizlik ve kimin ne yaptığının bilinmemesi", {"toparlayici": 1, "detay-ustasi": 1}]
+        ["Özensiz, aceleye getirilmiş ya da yarım kalmış işler", {"uygulayici": 3, "detay-ustasi": 2}],
+        ["Her şeyin hep aynı şekilde yapılması", {"fikir-kivilcimi": 2, "arastirmaci": 3}],
+        ["Kimsenin sorumluluk almaması", {"lider": 3, "toparlayici": 2}],
+        ["Ekipte gerginlik ve moral bozukluğu", {"motivasyon-kaynagi": 2, "kopru-kurucu": 3}],
+        ["Konuşulup da hiç uygulanmayan fikirler", {"lider": 1, "toparlayici": 1, "uygulayici": 1, "detay-ustasi": 1}]
       ]
     },
     {
       "text": "Arkadaşların seni en çok hangi özelliğinle anlatır?",
       "options": [
-        [
-          "Hayal gücüm",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "Organizasyon yeteneğim",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "Herkesle iyi geçinmem",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "Titizliğim",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Güvenilir olmam, söz verdiğimi yapmam", {"toparlayici": 1, "kopru-kurucu": 1}]
+        ["Merakım ve hayal gücüm", {"fikir-kivilcimi": 3, "arastirmaci": 2}],
+        ["Kararlılığım ve düzenim", {"lider": 2, "toparlayici": 3}],
+        ["Enerjim ve herkesle iyi geçinmem", {"motivasyon-kaynagi": 3, "kopru-kurucu": 2}],
+        ["Çalışkanlığım ve titizliğim", {"uygulayici": 2, "detay-ustasi": 3}],
+        ["Hem yaratıcı hem çalışkan olmam", {"fikir-kivilcimi": 1, "arastirmaci": 1, "uygulayici": 1, "detay-ustasi": 1}]
       ]
     },
     {
       "text": "Proje bitti. Hangi geri bildirim seni en mutlu eder?",
       "options": [
-        [
-          "“Bu fikir olmasa hiçbir şey başlamazdı.”",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "“Sayende her şey zamanında bitti.”",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "“Bu ekipte çalışmak çok keyifliydi.”",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "“Tek bir hata bile yoktu.”",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["“İyi ki bu ekipteydin.”", {"kopru-kurucu": 1, "fikir-kivilcimi": 1}]
+        ["\"Sayende her şey yolunda gitti.\"", {"lider": 3, "toparlayici": 2}],
+        ["\"Bu ekipte çalışmak çok keyifliydi.\"", {"motivasyon-kaynagi": 2, "kopru-kurucu": 3}],
+        ["\"Kusursuz ve zamanında teslim edildi.\"", {"uygulayici": 3, "detay-ustasi": 2}],
+        ["\"Bu fikir olmasa hiçbir şey başlamazdı.\"", {"fikir-kivilcimi": 2, "arastirmaci": 3}],
+        ["\"Hem yolumuzu buldun hem herkesi bir arada tuttun.\"", {"lider": 1, "toparlayici": 1, "motivasyon-kaynagi": 1, "kopru-kurucu": 1}]
       ]
     },
     {
-      "text": "Arkadaş grubunla bir hafta sonu planı yapılıyor. Senin katkın ne olur?",
+      "text": "Bir sorunla karşılaştığında ilk tepkin ne olur?",
       "options": [
-        [
-          "Daha önce kimsenin denemediği bir etkinlik öneririm",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "Saatleri, ulaşımı ve rezervasyonu ayarlarım",
-          {
-            "toparlayici": 2,
-            "detay-ustasi": 1
-          }
-        ],
-        [
-          "Herkesin gelebileceği bir zamanı bulmaya çalışırım",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "Mekânların yorumlarını ve fiyatlarını karşılaştırırım",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Ne yapılacaksa katılırım, gerekirse bir ucundan tutarım", {"kopru-kurucu": 1, "toparlayici": 1}]
+        ["Hemen harekete geçerim", {"fikir-kivilcimi": 2, "lider": 2, "motivasyon-kaynagi": 3, "uygulayici": 2}],
+        ["Kısa bir düşünüp başlarım", {"fikir-kivilcimi": 1, "lider": 1, "motivasyon-kaynagi": 1, "uygulayici": 1}],
+        ["Önce durumu iyice anlamaya çalışırım", {"arastirmaci": 1, "toparlayici": 1, "kopru-kurucu": 1, "detay-ustasi": 1}],
+        ["Acele etmem, derinlemesine düşünürüm", {"arastirmaci": 2, "toparlayici": 3, "kopru-kurucu": 2, "detay-ustasi": 2}]
       ]
     },
     {
-      "text": "Ekip yeni bir uygulama kullanmaya başlıyor. Sen ne yaparsın?",
+      "text": "Ekip toplantısında genelde ne kadar konuşursun?",
       "options": [
-        [
-          "Bununla neler yapılabilir diye hemen kurcalarım",
-          {
-            "fikir-kivilcimi": 2
-          }
-        ],
-        [
-          "Ekip için kullanım kurallarını belirlerim",
-          {
-            "toparlayici": 2
-          }
-        ],
-        [
-          "Zorlanan arkadaşlara nasıl kullanıldığını gösteririm",
-          {
-            "kopru-kurucu": 2
-          }
-        ],
-        [
-          "Tüm ayarları tek tek incelerim",
-          {
-            "detay-ustasi": 2
-          }
-        ],
-        ["Önce temel özellikleri öğrenir, gerisini zamanla keşfederim", {"fikir-kivilcimi": 1, "detay-ustasi": 1}]
+        ["Az konuşurum, düşüncelerimi sonra yazarım", {"arastirmaci": 2, "toparlayici": 2, "kopru-kurucu": 3, "detay-ustasi": 2}],
+        ["Daha çok dinlerim, sonra kısa eklerim", {"arastirmaci": 1, "toparlayici": 1, "kopru-kurucu": 1, "detay-ustasi": 1}],
+        ["Gerektikçe söz alırım", {"fikir-kivilcimi": 1, "lider": 1, "motivasyon-kaynagi": 1, "uygulayici": 1}],
+        ["Epey; fikirlerimi hemen söylerim", {"fikir-kivilcimi": 2, "lider": 2, "motivasyon-kaynagi": 2, "uygulayici": 3}]
+      ]
+    },
+    {
+      "text": "Hangi çalışma ortamı sana daha çok uyar?",
+      "options": [
+        ["Hareketli, hızlı ve kalabalık", {"fikir-kivilcimi": 2, "lider": 2, "motivasyon-kaynagi": 2, "uygulayici": 3}],
+        ["Canlı ama düzenli", {"fikir-kivilcimi": 1, "lider": 1, "motivasyon-kaynagi": 1, "uygulayici": 1}],
+        ["Sakin ve odaklanabileceğim", {"arastirmaci": 1, "toparlayici": 1, "kopru-kurucu": 1, "detay-ustasi": 1}],
+        ["Sessiz, kimsenin bölmediği bir köşe", {"arastirmaci": 2, "toparlayici": 2, "kopru-kurucu": 2, "detay-ustasi": 3}]
+      ]
+    },
+    {
+      "text": "Bir işe ne zaman 'tamam' dersin?",
+      "options": [
+        ["En küçük ayrıntı bile yerindeyse", {"arastirmaci": 2, "toparlayici": 2, "kopru-kurucu": 2, "detay-ustasi": 3}],
+        ["Her şeyi bir kez gözden geçirince", {"arastirmaci": 1, "toparlayici": 1, "kopru-kurucu": 1, "detay-ustasi": 1}],
+        ["Ana kısımlar bitince", {"fikir-kivilcimi": 1, "lider": 1, "motivasyon-kaynagi": 1, "uygulayici": 1}],
+        ["Çalışıyorsa tamamdır, sonra iyileştiririz", {"fikir-kivilcimi": 2, "lider": 3, "motivasyon-kaynagi": 2, "uygulayici": 2}]
       ]
     }
   ]

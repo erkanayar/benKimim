@@ -2,17 +2,17 @@
   "slug": "hafta-sonu-ruhun-hangisi",
   "category": "yasam-tarzi",
   "title": "Hafta sonu ruhun hangisi?",
-  "short_description": "Doğaya mı kaçarsın, şehri mi keşfedersin, kanepeden mi kalkmazsın, yoksa herkesi bir araya mı toplarsın? 8 soruda öğren.",
-  "description": "Hafta sonu geldiğinde herkesin aklında farklı bir plan belirir. Kimi sırt çantasını alıp şehirden uzaklaşmak ister, kimi hiç görmediği bir semtin sokaklarında kaybolmak. Kimi için en güzel hafta sonu pijamayla geçen bir pazar, kimi içinse dostlarla uzayan bir sofra. Bu test, cumartesi sabahından pazar akşamına kadar küçük tercihlerine bakarak hafta sonu ruhunun dört tipten hangisine en yakın olduğunu gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda içinden gelen ilk seçeneği işaretle; bütçe ya da hava durumu gibi engelleri düşünmeden, gerçekten canının ne istediğine odaklan. Sonuçta sana en yakın hafta sonu tipini ve diğer iki tipe ne kadar yakın olduğunu yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez ve bir iddiası yoktur. Hafta sonu ruhun mevsime, yorgunluğuna ve kiminle olduğuna göre değişebilir; belki bu hafta sonu bambaşka bir sonuç çıkar. Sonucunu arkadaşlarınla paylaşıp bir sonraki hafta sonu planını birlikte yapmak için güzel bir bahane olarak kullanabilirsin.",
+  "short_description": "Doğaya mı kaçarsın, şehri mi keşfedersin, mutfağa mı girersin, yoksa herkesi sofrana mı toplarsın? Sekiz hafta sonu tipinden hangisisin? 10 soru.",
+  "description": "Hafta sonu geldiğinde herkesin aklında farklı bir plan belirir. Kimi sırt çantasını alıp şehirden uzaklaşmak ister, kimi bir sahilde dalga sesi dinlemek. Kimi hiç görmediği bir semtin sokaklarında kaybolur, kimi bir müzede saatlerce dolaşır. Kimi için en güzel hafta sonu pijamayla geçen bir pazar, kimi içinse mutfakta denenen yeni bir tarif ya da dostlarla uzayan bir sofra. Bu test, cumartesi sabahından pazar akşamına kadar küçük tercihlerine bakarak hafta sonu ruhunun sekiz tipten hangisine en yakın olduğunu gösterir.\n\nTest 10 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda içinden gelen ilk seçeneği işaretle; bütçe ya da hava durumu gibi engelleri düşünmeden, gerçekten canının ne istediğine odaklan. Sonuçta sana en yakın hafta sonu tipini görürsün.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez ve bir iddiası yoktur. Hafta sonu ruhun mevsime, yorgunluğuna ve kiminle olduğuna göre değişebilir; belki bu hafta sonu bambaşka bir sonuç çıkar. Sonucunu arkadaşlarınla paylaşıp bir sonraki hafta sonu planını birlikte yapmak için güzel bir bahane olarak kullanabilirsin.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": false,
-  "seo_title": "Hafta sonu ruhun hangisi? Eğlenceli hafta sonu testi",
-  "seo_description": "Doğa kaçkını, şehir kâşifi, ev keyfi uzmanı ya da sosyal kelebek misin? 8 soruluk eğlenceli testle öğren.",
-  "cover_alt": "Hafta sonu günleri kalp ve güneşle işaretlenmiş bir takvim ve çevresinde dağ, ev, şehir ve kelebek simgeleri",
+  "seo_title": "Hafta sonu ruhun hangisi? 8 sonuçlu eğlenceli test",
+  "seo_description": "Doğa kaçkını, sahil sakini, şehir kâşifi, mutfak ustası ya da sofra kurucusu musun? 10 soruluk eğlenceli testle öğren.",
+  "cover_alt": "Hafta sonu günleri kalp ve güneşle işaretlenmiş bir takvim ve çevresinde dağ, şemsiye, şehir, müze, tencere, ev, kelebek ve sofra simgeleri",
   "outcomes": [
     {
       "key": "doga-kackini",
@@ -35,11 +35,31 @@
       ]
     },
     {
+      "key": "sahil-sakini",
+      "title": "Sahil sakini",
+      "image_alt": "Dalgaların kıyıya vurduğu kumsalda çizgili bir şemsiye, bir havlu ve bir deniz kabuğu çizimi",
+      "short_description": "Deniz kenarı, bir kitap ve yavaş geçen saatler. Senin için en iyi hafta sonu, dalga sesinin eşlik ettiği sakin bir gün.",
+      "long_description": "Senin için doğa, koşturmak değil durmak demek. Bir sahil kasabası, bir göl kenarı ya da sadece denizi gören bir bank seni hemen dinlendiriyor. Dalga sesi eşliğinde kitap okumak, gün batımını izlemek ve telefonu bir kenara bırakmak sana iyi geliyor. Kalabalıktan uzak, kendi temponda geçen saatler seni yeniden dolduruyor. Arkadaşların seni sakin ve huzurlu biri olarak tanıyor. Yalnız aynı sakinliği hep aramak, bazen yeni deneyimleri kaçırmana yol açabilir.",
+      "strengths": [
+        "Kendini sakinlikte hızla toparlarsın.",
+        "Anın tadını çıkarmayı bilirsin.",
+        "Çevrene huzur yayarsın."
+      ],
+      "improvements": [
+        "Hareketli planlara uyum sağlamakta zorlanabilirsin.",
+        "Aynı yerlere dönüp yeni seçenekleri kaçırabilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki sahil gününe kısa bir yürüyüş ya da yüzme ekle.",
+        "Hiç gitmediğin bir kıyı kasabasını listene yaz."
+      ]
+    },
+    {
       "key": "sehir-kasifi",
       "title": "Şehir kâşifi",
       "image_alt": "Pencereleri ışıl ışıl renkli binalar ve üstlerinde bir konum işareti çizimi",
       "short_description": "Yeni bir semt, gizli bir kafe, ilginç bir sergi… Şehrin her köşesinde keşfedilecek bir şey buluyorsun.",
-      "long_description": "Senin için hafta sonu, yaşadığın şehri bir turist gibi gezmek için harika bir fırsat. Daha önce girmediğin bir sokak, yeni açılmış bir mekân ya da küçük bir sergi seni heyecanlandırıyor. Toplu taşıma kartın ve kulaklığın hep yanında. Arkadaşların, “Nereye gitsek?” sorusunun cevabını senden bekler; çünkü sen her hafta yeni bir yer bulursun.",
+      "long_description": "Senin için hafta sonu, yaşadığın şehri bir turist gibi gezmek için harika bir fırsat. Daha önce girmediğin bir sokak, yeni açılmış bir mekân ya da bir sokak pazarı seni heyecanlandırıyor. Toplu taşıma kartın ve kulaklığın hep yanında. Arkadaşların, “Nereye gitsek?” sorusunun cevabını senden bekler; çünkü sen her hafta yeni bir yer bulursun.",
       "strengths": [
         "Gündelik hayatta bile yenilik bulursun.",
         "Şehrin kültürel hayatını iyi takip edersin.",
@@ -52,6 +72,46 @@
       "suggestions": [
         "Ayda bir hafta sonunu tamamen plansız bırak.",
         "Keşfettiğin yerleri bir haritada topla ve paylaş."
+      ]
+    },
+    {
+      "key": "kultur-meraklisi",
+      "title": "Kültür meraklısı",
+      "image_alt": "Sütunlu, üçgen çatılı, kapısının üstünde küçük bir tablo asılı mavi bir müze binası çizimi",
+      "short_description": "Bir müze, bir sergi, bir tiyatro oyunu ya da sessiz bir kütüphane. Hafta sonun yeni bir şey öğrendiğinde tamamlanıyor.",
+      "long_description": "Senin için hafta sonu, zihnini besleme zamanı. Yeni bir sergiyi gezmek, bir tiyatro oyununun ardından uzun uzun düşünmek ya da bir müzede saatlerce kaybolmak seni mutlu ediyor. Etkinlik takvimlerini takip ediyor, ilginç bir söyleşiyi ya da konseri kaçırmamaya çalışıyorsun. Acele etmeden, her şeyin hikâyesini merak ederek geziyorsun. Arkadaşların, gidilecek güzel bir etkinlik arandığında senin önerini bekliyor. Yalnız hep bir şey öğrenmeye çalışırken boş durmanın da değerli olduğunu unutabilirsin.",
+      "strengths": [
+        "Merakını hep canlı tutarsın.",
+        "Çevrene ilham veren öneriler sunarsın.",
+        "Detayları ve hikâyeleri fark edersin."
+      ],
+      "improvements": [
+        "Plansız, boş bir gün sana huzursuz gelebilir.",
+        "Herkes senin kadar uzun süre gezmek istemeyebilir."
+      ],
+      "suggestions": [
+        "Bu ay hiç bilmediğin bir sanat dalına ait bir etkinliğe git.",
+        "Bir hafta sonunu bilerek boş bırak."
+      ]
+    },
+    {
+      "key": "mutfak-ustasi",
+      "title": "Mutfak ustası",
+      "image_alt": "Buharı tüten kırmızı bir tencere ve içinde duran uzun tahta bir kaşık çizimi",
+      "short_description": "Hafta sonu senin için yeni bir tarif, taze bir pazar alışverişi ve mis gibi kokan bir mutfak demek. Elin hiç boş durmuyor.",
+      "long_description": "Senin için hafta sonu, nihayet bir şeyler üretmeye vakit bulduğun zaman. Sabah pazara gidip taze malzemeler seçmek, yeni bir tarifi denemek ya da hamur açmak seni mutlu ediyor. Evde olsan da yerinde durmuyorsun; mutfak, bahçe ya da küçük bir el işi projesi hep seni bekliyor. Ortaya çıkan sonucu sevdiklerinle paylaşmak en sevdiğin an. Bu üretkenlik çevrene de iyi geliyor. Yalnız hafta sonunu da bir iş listesine çevirip dinlenmeyi unutabilirsin.",
+      "strengths": [
+        "Elinden her iş gelir.",
+        "Bir şey üretmekten büyük keyif alırsın.",
+        "Emeğini sevdiklerinle paylaşmayı seversin."
+      ],
+      "improvements": [
+        "Dinlenmeyi hep erteleyebilirsin.",
+        "Her şeyi kendin yapmaya çalışıp yorulabilirsin."
+      ],
+      "suggestions": [
+        "Bir hafta sonu yemeği dışarıdan söyle ve keyfini çıkar.",
+        "Mutfakta bir arkadaşınla birlikte yeni bir tarif dene."
       ]
     },
     {
@@ -78,8 +138,8 @@
       "key": "sosyal-kelebek",
       "title": "Sosyal kelebek",
       "image_alt": "Pembe ve mor kanatlı, benekli bir kelebek çizimi",
-      "short_description": "Hafta sonu demek, sevdiklerinle vakit demek. Uzun sofralar, kalabalık buluşmalar ve bol sohbet seni mutlu ediyor.",
-      "long_description": "Senin için mekân ya da etkinlikten çok, kiminle olduğun önemli. Grup sohbetini başlatan, kahvaltıyı organize eden, herkesi aynı masada toplayan çoğu zaman sensin. Kalabalık fotoğrafların ve uzun süren akşam yemeklerin hafta sonu galerini doldurur. Herkesi bir araya getirme enerjin çevrene neşe katıyor; arada bir kendine de küçük bir sessizlik payı ayırmayı unutma.",
+      "short_description": "Hafta sonu demek kalabalık demek. Konserler, festivaller, doğum günleri ve yeni insanlarla dolu bir takvim seni mutlu ediyor.",
+      "long_description": "Senin için hafta sonu, insanların arasında olmak demek. Bir konser, bir festival, bir doğum günü partisi ya da arkadaşının arkadaşının davetiyle gidilen bir buluşma… Grup sohbetini başlatan ve son dakika planlarına ilk evet diyen çoğu zaman sensin. Yeni insanlarla kolayca tanışıyor, her ortama neşe katıyorsun. Kalabalık fotoğraflar hafta sonu galerini dolduruyor. Bu enerji çevrene çok iyi geliyor; arada bir kendine de küçük bir sessizlik payı ayırmayı unutma.",
       "strengths": [
         "İnsanları bir araya getirmekte ustasın.",
         "Ortama neşe ve sıcaklık katarsın.",
@@ -93,248 +153,123 @@
         "Bir hafta sonu yalnızca iki kişilik bir buluşma planla.",
         "Pazar akşamını kendine ayır."
       ]
+    },
+    {
+      "key": "sofra-kurucusu",
+      "title": "Sofra kurucusu",
+      "image_alt": "Üzerinde çaydanlık, iki çay bardağı ve bir tabak börek olan, pembe örtülü yuvarlak bir masa çizimi",
+      "short_description": "Evinin kapısı hafta sonları hep açık. Uzun bir kahvaltı sofrası, çay ve bitmeyen sohbetler seni mutlu ediyor.",
+      "long_description": "Senin için en güzel hafta sonu, sevdiklerinle aynı sofrada geçen saatler. Kalabalık mekânlar yerine evinde ya da bahçende kurulan uzun bir kahvaltıyı, bitmeyen çayları ve sakin sohbetleri tercih ediyorsun. Misafir ağırlamayı, herkesin kendini evinde gibi hissetmesini sağlamayı seviyorsun. Ailen ve yakın dostların için hafta sonunun buluşma noktası çoğu zaman senin sofran. Bu sıcaklık çevrene güven veriyor. Yalnız herkesi ağırlarken kendine dinlenecek zaman bırakmayı unutabilirsin.",
+      "strengths": [
+        "İnsanları kendini evinde hissettirirsin.",
+        "Dostluklarını sıcak ve canlı tutarsın.",
+        "Paylaşmaktan büyük keyif alırsın."
+      ],
+      "improvements": [
+        "Misafir ağırlarken yorulabilirsin.",
+        "Plan dışarıda olunca isteksiz kalabilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki sofrada herkesin bir şey getirdiği bir buluşma dene.",
+        "Ayda bir hafta sonunu sadece kendine ayır."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Cumartesi sabahı alarmsız uyandın. Aklına gelen ilk şey ne?",
       "options": [
-        [
-          "Hava güzel, hemen dışarı!",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Bugün hangi semti keşfetsem?",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Pijamalar bugün çıkmıyor",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Kimlerle buluşsak?",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Önce kahve, sonra bakarız", {"ev-keyfi-uzmani": 1, "sehir-kasifi": 1}]
+        ["Hava güzel, hemen dışarı!", {"doga-kackini": 3, "sahil-sakini": 2}],
+        ["Bugün şehirde ne var, ne yapsam?", {"sehir-kasifi": 2, "kultur-meraklisi": 3}],
+        ["Ev bugün benim, acele yok", {"mutfak-ustasi": 3, "ev-keyfi-uzmani": 2}],
+        ["Kimlerle buluşsak?", {"sosyal-kelebek": 2, "sofra-kurucusu": 3}],
+        ["Dışarı çıkayım da gerisi kolay: park mı, sokaklar mı, bakarız", {"doga-kackini": 1, "sahil-sakini": 1, "sehir-kasifi": 1, "kultur-meraklisi": 1}]
       ]
     },
     {
       "text": "Hafta sonu kahvaltısı nerede?",
       "options": [
-        [
-          "Piknik örtüsüyle, bir orman kenarında",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Yeni açılan bir kahvaltı mekânında",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Kendi mutfağımda, yavaş yavaş",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Kalabalık bir masada, herkesle",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Hava güzelse balkonda ya da bahçede, sevdiklerimle", {"doga-kackini": 1, "sosyal-kelebek": 1}]
-      ]
-    },
-    {
-      "text": "Çantanda mutlaka ne olur?",
-      "options": [
-        [
-          "Matara ve rüzgârlık",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Ulaşım kartı ve kulaklık",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Çanta mı? Kanepeden kalkmıyorum",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Şarjı dolu telefon, grup sohbeti açık",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Telefon, cüzdan, anahtar; gerisi önemli değil", {"sehir-kasifi": 1, "sosyal-kelebek": 1}]
+        ["Yeni açılan bir kahvaltı mekânında", {"sehir-kasifi": 3, "kultur-meraklisi": 2}],
+        ["Kendi mutfağımda, kendi ellerimle", {"mutfak-ustasi": 2, "ev-keyfi-uzmani": 3}],
+        ["Kalabalık bir masada, herkesle", {"sosyal-kelebek": 3, "sofra-kurucusu": 2}],
+        ["Piknik örtüsüyle, bir orman ya da deniz kenarında", {"doga-kackini": 2, "sahil-sakini": 3}],
+        ["Bahçede ya da balkonda, sevdiklerimle", {"mutfak-ustasi": 1, "ev-keyfi-uzmani": 1, "sosyal-kelebek": 1, "sofra-kurucusu": 1}]
       ]
     },
     {
       "text": "Hava yağmurlu. Planın ne olur?",
       "options": [
-        [
-          "Yağmurda yürüyüş de güzel",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Bir müze ya da sergi tam zamanı",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Battaniye, film ve sıcak bir içecek",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Arkadaşları kutu oyunu için eve çağırırım",
-          {
-            "sosyal-kelebek": 2,
-            "ev-keyfi-uzmani": 1
-          }
-        ],
-        ["Kapalı bir kafede kitap okurum", {"ev-keyfi-uzmani": 1, "sehir-kasifi": 1}]
+        ["Battaniye ve sıcak bir çorba", {"mutfak-ustasi": 3, "ev-keyfi-uzmani": 2}],
+        ["Arkadaşları kutu oyunu için toplarım", {"sosyal-kelebek": 2, "sofra-kurucusu": 3}],
+        ["Yağmurda yürüyüş de güzel", {"doga-kackini": 3, "sahil-sakini": 2}],
+        ["Bir müze ya da sergi tam zamanı", {"sehir-kasifi": 2, "kultur-meraklisi": 3}],
+        ["Pencereden yağmuru izler, dinince kısa bir yürüyüşe çıkarım", {"doga-kackini": 1, "sahil-sakini": 1, "mutfak-ustasi": 1, "ev-keyfi-uzmani": 1}]
       ]
     },
     {
       "text": "Telefonunun galerisinde hafta sonundan ne kalır?",
       "options": [
-        [
-          "Manzaralar ve gün batımı",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Sokaklar, vitrinler ve binalar",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Kitabım, kahvem ve evdeki köşem",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Kalabalık grup fotoğrafları",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Pek fotoğraf çekmem, anı yaşarım", {"ev-keyfi-uzmani": 1, "doga-kackini": 1}]
-      ]
-    },
-    {
-      "text": "Pazar akşamı nasıl bitsin?",
-      "options": [
-        [
-          "Ateş başında, yıldızların altında",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Küçük bir konser ya da tiyatro oyunuyla",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Erkenden yatakta, bir dizi bölümüyle",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Dostlarla uzun bir akşam yemeğinde",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Yakın bir arkadaşla yürüyüş ve sohbetle", {"doga-kackini": 1, "sosyal-kelebek": 1}]
+        ["Kalabalık grup fotoğrafları", {"sosyal-kelebek": 3, "sofra-kurucusu": 2}],
+        ["Manzaralar ve gün batımı", {"doga-kackini": 2, "sahil-sakini": 3}],
+        ["Sokaklar, vitrinler ve sergiler", {"sehir-kasifi": 3, "kultur-meraklisi": 2}],
+        ["Evde yaptığım yemekler ve köşelerim", {"mutfak-ustasi": 2, "ev-keyfi-uzmani": 3}],
+        ["Şehirde arkadaşlarla çekilmiş komik kareler", {"sehir-kasifi": 1, "kultur-meraklisi": 1, "sosyal-kelebek": 1, "sofra-kurucusu": 1}]
       ]
     },
     {
       "text": "Sana bir hafta sonu tatili hediye edildi. Nereyi seçersin?",
       "options": [
-        [
-          "Bir dağ evi",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Hiç gitmediğim bir şehrin merkezi",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Seçmem, evde dinlenmek en güzeli",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Arkadaşlarla birlikte tutulmuş bir yazlık",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Doğanın içinde ama şehre yakın bir yer", {"doga-kackini": 1, "sehir-kasifi": 1}]
+        ["Doğanın içinde bir yer", {"doga-kackini": 3, "sahil-sakini": 2}],
+        ["Hiç gitmediğim bir şehrin merkezi", {"sehir-kasifi": 2, "kultur-meraklisi": 3}],
+        ["Seçmem, evde dinlenmek en güzeli", {"mutfak-ustasi": 3, "ev-keyfi-uzmani": 2}],
+        ["Arkadaşlarla birlikte tutulmuş bir yazlık", {"sosyal-kelebek": 2, "sofra-kurucusu": 3}],
+        ["Doğada ama arkadaşlarla birlikte bir kamp", {"doga-kackini": 1, "sahil-sakini": 1, "sosyal-kelebek": 1, "sofra-kurucusu": 1}]
       ]
     },
     {
       "text": "Hafta sonundan en çok ne beklersin?",
       "options": [
-        [
-          "Temiz hava",
-          {
-            "doga-kackini": 2
-          }
-        ],
-        [
-          "Yeni bir şey görmek",
-          {
-            "sehir-kasifi": 2
-          }
-        ],
-        [
-          "Gerçekten dinlenmek",
-          {
-            "ev-keyfi-uzmani": 2
-          }
-        ],
-        [
-          "Sevdiklerimle vakit geçirmek",
-          {
-            "sosyal-kelebek": 2
-          }
-        ],
-        ["Hepsinden biraz: dinlenmek de, gezmek de", {"sosyal-kelebek": 1, "ev-keyfi-uzmani": 1}]
+        ["Yeni bir şey görmek ya da öğrenmek", {"sehir-kasifi": 3, "kultur-meraklisi": 2}],
+        ["Evde, kendi düzenimde vakit geçirmek", {"mutfak-ustasi": 2, "ev-keyfi-uzmani": 3}],
+        ["Sevdiklerimle vakit geçirmek", {"sosyal-kelebek": 3, "sofra-kurucusu": 2}],
+        ["Temiz hava", {"doga-kackini": 2, "sahil-sakini": 3}],
+        ["Biraz gezmek, biraz da evde dinlenmek", {"sehir-kasifi": 1, "kultur-meraklisi": 1, "mutfak-ustasi": 1, "ev-keyfi-uzmani": 1}]
+      ]
+    },
+    {
+      "text": "Pazar öğleden sonrası nasıl geçsin?",
+      "options": [
+        ["Hareketli: bir yürüyüş, bir etkinlik, bir proje", {"doga-kackini": 2, "sehir-kasifi": 2, "mutfak-ustasi": 3, "sosyal-kelebek": 2}],
+        ["Biraz hareket, biraz mola", {"doga-kackini": 1, "sehir-kasifi": 1, "mutfak-ustasi": 1, "sosyal-kelebek": 1}],
+        ["Biraz mola, biraz sohbet", {"sahil-sakini": 1, "kultur-meraklisi": 1, "ev-keyfi-uzmani": 1, "sofra-kurucusu": 1}],
+        ["Kımıldamadan, yavaş yavaş", {"sahil-sakini": 2, "kultur-meraklisi": 3, "ev-keyfi-uzmani": 2, "sofra-kurucusu": 2}]
+      ]
+    },
+    {
+      "text": "Hafta sonu bir saat boş vaktin kaldı. Ne yaparsın?",
+      "options": [
+        ["Uzanır, gözlerimi kapatırım", {"sahil-sakini": 2, "kultur-meraklisi": 2, "ev-keyfi-uzmani": 3, "sofra-kurucusu": 2}],
+        ["Bir kahve alıp oturur, etrafı izlerim", {"sahil-sakini": 1, "kultur-meraklisi": 1, "ev-keyfi-uzmani": 1, "sofra-kurucusu": 1}],
+        ["Kısa bir yürüyüşe çıkarım", {"doga-kackini": 1, "sehir-kasifi": 1, "mutfak-ustasi": 1, "sosyal-kelebek": 1}],
+        ["Hemen bir şeye başlarım: spor, tarif, yeni bir yer", {"doga-kackini": 2, "sehir-kasifi": 2, "mutfak-ustasi": 2, "sosyal-kelebek": 3}]
+      ]
+    },
+    {
+      "text": "Hafta sonu sonunda kendini nasıl hissetmek istersin?",
+      "options": [
+        ["Yorgun ama dolu dolu", {"doga-kackini": 2, "sehir-kasifi": 2, "mutfak-ustasi": 2, "sosyal-kelebek": 3}],
+        ["Bir şeyler yapmış ve keyifli", {"doga-kackini": 1, "sehir-kasifi": 1, "mutfak-ustasi": 1, "sosyal-kelebek": 1}],
+        ["Dinlenmiş ama sıkılmamış", {"sahil-sakini": 1, "kultur-meraklisi": 1, "ev-keyfi-uzmani": 1, "sofra-kurucusu": 1}],
+        ["Tamamen dinlenmiş, pil yüzde yüz", {"sahil-sakini": 2, "kultur-meraklisi": 2, "ev-keyfi-uzmani": 2, "sofra-kurucusu": 3}]
+      ]
+    },
+    {
+      "text": "Bir arkadaşın 'Bu hafta sonu ne yaptın?' diye sordu. Cevabın nasıl olur?",
+      "options": [
+        ["Hiçbir şey ve harikaydı", {"sahil-sakini": 2, "kultur-meraklisi": 2, "ev-keyfi-uzmani": 2, "sofra-kurucusu": 3}],
+        ["Pek bir şey yapmadım ama çok iyi geldi", {"sahil-sakini": 1, "kultur-meraklisi": 1, "ev-keyfi-uzmani": 1, "sofra-kurucusu": 1}],
+        ["Birkaç güzel şey yaptım", {"doga-kackini": 1, "sehir-kasifi": 1, "mutfak-ustasi": 1, "sosyal-kelebek": 1}],
+        ["Uzun bir liste: şuraya gittim, şunu yaptım…", {"doga-kackini": 2, "sehir-kasifi": 3, "mutfak-ustasi": 2, "sosyal-kelebek": 2}]
       ]
     }
   ]

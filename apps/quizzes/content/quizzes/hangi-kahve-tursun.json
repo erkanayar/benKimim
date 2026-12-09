@@ -2,17 +2,17 @@
   "slug": "hangi-kahve-tursun",
   "category": "eglence",
   "title": "Hangi kahve türüsün?",
-  "short_description": "Hızlı ve net bir espresso mu, sohbetin eşlikçisi Türk kahvesi mi, yumuşak bir latte mi, sakin bir soğuk demleme mi?",
-  "description": "Kahve sadece bir içecek değil, biraz da bir tavır. Kimi güne hızlı ve kararlı başlar, kimi acele etmeden, sohbetle. Kimi yumuşak ve uyumludur, kimi kendi temposunda, sakin ve özgün. Bu test, sabah alışkanlıklarından müzik zevkine, tatil tercihinden hediye seçimine kadar küçük sorulara verdiğin cevaplara bakarak hangi kahve türüne en çok benzediğini söyler.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Kahve içmiyor olman hiç sorun değil; sorular kahveyle değil, senin tarzınla ilgili. Sonuçta sana en yakın kahve türünü ve diğer iki türe ne kadar benzediğini yüzde olarak görürsün.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez, beslenme ya da sağlıkla ilgili bir öneri içermez. Sonuçlardaki kahve türleri yalnızca birer benzetmedir ve herhangi bir marka ya da ürünle ilgisi yoktur. Sonucunu arkadaşlarınla paylaş, kimin hangi kahve olduğunu karşılaştırın; belki bir sonraki kahve buluşmasının siparişleri de böylece belli olur.",
+  "short_description": "Hızlı bir espresso mu, sohbetin eşlikçisi Türk kahvesi mi, yumuşak bir latte mi, eğlenceli bir frappe mi? Sekiz kahveden hangisisin? 10 soru.",
+  "description": "Kahve sadece bir içecek değil, biraz da bir tavır. Kimi güne hızlı ve kararlı başlar, kimi acele etmeden, sohbetle. Kimi yumuşak ve uyumludur, kimi her gün yeni bir şey denemek ister. Kimi her şeyi sade ve net sever, kimi hayatına biraz köpük ve şeker katmadan duramaz. Bu test, sabah alışkanlıklarından tatil tercihine, beklemeye bakışından tatlı zevkine kadar küçük sorulara verdiğin cevaplara bakarak hangi kahve türüne en çok benzediğini söyler.\n\nTest 10 sorudan oluşur ve yaklaşık 2 dakika sürer. Kahve içmiyor olman hiç sorun değil; sorular kahveyle değil, senin tarzınla ilgili. Sonuçta sekiz kahve türünden sana en yakın olanı görürsün: espresso, cappuccino, Türk kahvesi, menengiç kahvesi, filtre kahve, latte, soğuk demleme ya da frappe.\n\nBu test tamamen eğlence amaçlıdır; kişiliğini ölçmez, beslenme ya da sağlıkla ilgili bir öneri içermez. Sonuçlardaki kahve türleri yalnızca birer benzetmedir ve herhangi bir marka ya da ürünle ilgisi yoktur. Sonucunu arkadaşlarınla paylaş, kimin hangi kahve olduğunu karşılaştırın; belki bir sonraki kahve buluşmasının siparişleri de böylece belli olur.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 2,
   "is_featured": true,
-  "seo_title": "Hangi kahve türüsün? Eğlenceli kahve testi",
-  "seo_description": "Espresso, Türk kahvesi, latte ya da soğuk demleme? 8 soruluk eğlenceli testle hangi kahve türü olduğunu öğren.",
-  "cover_alt": "Buharı tüten mor bir cezve ve çevresinde espresso, Türk kahvesi, latte ve soğuk kahve simgeleri",
+  "seo_title": "Hangi kahve türüsün? 8 sonuçlu eğlenceli kahve testi",
+  "seo_description": "Espresso, Türk kahvesi, latte, frappe ya da menengiç? 10 soruluk eğlenceli testle sekiz kahve türünden hangisi olduğunu öğren.",
+  "cover_alt": "Buharı tüten mavi bir cezve ve çevresinde sekiz farklı kahve fincanı ve bardağı simgesi",
   "outcomes": [
     {
       "key": "espresso",
@@ -35,6 +35,26 @@
       ]
     },
     {
+      "key": "cappuccino",
+      "title": "Cappuccino",
+      "image_alt": "Köpüğünün üzerine kakao serpilmiş, tabağında buharı tüten beyaz bir cappuccino fincanı çizimi",
+      "short_description": "Enerjik ama sevimli. Hızlı tempoyu seviyorsun, yine de işin içine biraz köpük ve neşe katmadan duramıyorsun.",
+      "long_description": "Tıpkı bir cappuccino gibi hem güçlü hem yumuşaksın. Güne hızlı başlıyor, işlerini tempolu bir şekilde hallediyorsun ama bunu yaparken çevrene güler yüz ve sıcaklık da katıyorsun. Bir toplantıyı hem toparlayan hem de havasını yumuşatan kişi çoğu zaman sensin. Hedeflerin net, yine de yolda keyif almayı unutmuyorsun. Bu denge seni hem güvenilir hem sevilen biri yapıyor. Yalnız herkese yetişmeye çalışırken kendi molalarını atlayabilirsin.",
+      "strengths": [
+        "Hızlı çalışırken ortamın havasını da yumuşatırsın.",
+        "Hedef odaklısın ama keyfini kaçırmazsın.",
+        "İnsanları kolayca harekete geçirirsin."
+      ],
+      "improvements": [
+        "Çok iş üstlenip yorulabilirsin.",
+        "Herkesi memnun etmeye çalışırken kendini unutabilirsin."
+      ],
+      "suggestions": [
+        "Günün yoğun saatlerinde on dakikalık bir kahve molasını takvimine yaz.",
+        "Bu hafta bir işe 'Hayır' demeyi dene."
+      ]
+    },
+    {
       "key": "turk-kahvesi",
       "title": "Türk kahvesi",
       "image_alt": "Tabağında lokumuyla süslü bir Türk kahvesi fincanı çizimi",
@@ -52,6 +72,46 @@
       "suggestions": [
         "Bu hafta hiç denemediğin bir tarifi ya da mekânı dene.",
         "Bir sohbeti başlatmak için eski bir arkadaşına ulaş."
+      ]
+    },
+    {
+      "key": "menengic",
+      "title": "Menengiç kahvesi",
+      "image_alt": "Turuncu bir fincanda köpüklü, yeşil benekli menengiç kahvesi ve tabağında iki fıstık tanesi çizimi",
+      "short_description": "Sıcak, yumuşak ve köklü. Geleneklere bağlısın ama onları kendi tatlı yorumunla yaşıyorsun; seninle sohbet hep keyifli.",
+      "long_description": "Tıpkı menengiç kahvesi gibi hem köklü hem de yumuşak bir tadın var. Eski alışkanlıkları, aile sofralarını ve uzun sohbetleri seviyorsun ama hepsine kendi sıcaklığını ve tatlılığını katıyorsun. İnsanlar yanında rahat ediyor, en zor konuları bile seninle konuşabiliyor. Az bilinen güzellikleri keşfetmek ve onları sevdiklerinle paylaşmak seni mutlu ediyor. Yalnız herkesi kırmamaya çalışırken kendi isteklerini geri plana atabilirsin.",
+      "strengths": [
+        "Sıcaklığınla insanları rahatlatırsın.",
+        "Geleneklere değer verir, onları yaşatırsın.",
+        "Sohbetin hep tatlı ve samimidir."
+      ],
+      "improvements": [
+        "Kırmamak için isteklerini söylemekte zorlanabilirsin.",
+        "Değişikliklere alışman zaman alabilir."
+      ],
+      "suggestions": [
+        "Bu hafta bir isteğini açıkça ve nazikçe dile getir.",
+        "Sevdiğin eski bir tarifi bir arkadaşınla birlikte yap."
+      ]
+    },
+    {
+      "key": "filtre-kahve",
+      "title": "Filtre kahve",
+      "image_alt": "Mavi bir demleme hunisinin altında koyu kahveyle dolu, saplı cam bir sürahi çizimi",
+      "short_description": "Sade, güvenilir ve gün boyu yanında olan. Gösterişi sevmiyorsun; işini sakin sakin, sağlam bir şekilde yapıyorsun.",
+      "long_description": "Tıpkı bir kupa filtre kahve gibi sade, sakin ve güvenilirsin. Abartıyı, gösterişi ve gereksiz telaşı sevmiyorsun. Kendi ritminde çalışıyor, işlerini düzenli bir şekilde hallediyorsun. Arkadaşların sana her zaman güvenebileceklerini biliyor; söz verdiysen yerine getiriyorsun. Rahat bir köşe, sevdiğin bir kupa ve sakin bir gün sana yetiyor. Yalnız rutinin dışına çıkmak sana zor gelebilir; arada bir yeni bir şey denemek ritmine taze bir tat katar.",
+      "strengths": [
+        "Sakin ve istikrarlı çalışırsın.",
+        "Sözünü tutarsın, insanlar sana güvenir.",
+        "Gösterişsiz ama etkilisin."
+      ],
+      "improvements": [
+        "Rutinin dışına çıkmakta zorlanabilirsin.",
+        "Duygularını fazla içinde tutabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay hiç denemediğin bir şeyi rutinine ekle.",
+        "Bir arkadaşına ona ne kadar değer verdiğini söyle."
       ]
     },
     {
@@ -93,247 +153,123 @@
         "Üzerinde düşündüğün bir fikri bu hafta biriyle paylaş.",
         "Keşfettiğin özgün bir şeyi arkadaşlarına öner."
       ]
+    },
+    {
+      "key": "frappe",
+      "title": "Frappe",
+      "image_alt": "Uzun bir bardakta krem şanti tepesi, karamel sosu ve yeşil pipetiyle buzlu bir frappe çizimi",
+      "short_description": "Eğlenceli, renkli ve sürprizli. Yeni şeyleri denemeye bayılıyor, her ortama biraz şeker ve neşe katıyorsun.",
+      "long_description": "Tıpkı bir frappe gibi eğlenceli, serin ve biraz da şaşırtıcısın. Yeni açılan bir mekânı ilk deneyen, menüdeki en ilginç şeyi sipariş eden kişi çoğu zaman sensin. Hayatı fazla ciddiye almıyor, sıradan bir günü bile küçük bir kutlamaya çevirebiliyorsun. Enerjin ve neşen çevrendekilere de bulaşıyor. Yaratıcı fikirlerin ve oyunbaz hâlin seni unutulmaz kılıyor. Yalnız bir heyecandan diğerine atlarken başladığın işleri yarım bırakabilirsin.",
+      "strengths": [
+        "Yeni şeyleri denemekten çekinmezsin.",
+        "Sıradan anları eğlenceye çevirirsin.",
+        "Neşen çevrene kolayca bulaşır."
+      ],
+      "improvements": [
+        "Heyecanın geçince işleri yarım bırakabilirsin.",
+        "Sakin ve rutin günler sana sıkıcı gelebilir."
+      ],
+      "suggestions": [
+        "Başladığın bir işi bitirmek için kendine küçük bir ödül koy.",
+        "Haftada bir akşamı sakin bir rutine ayır."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Sabahın ilk saati nasıl geçer?",
       "options": [
-        [
-          "Hızlı ve hedef odaklı",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Sohbetle, acele etmeden",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Yumuşak bir başlangıçla",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Önceden hazırladığım planla, sakin sakin",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Güne göre değişir, bazen telaşlı bazen yavaş", {"espresso": 1, "latte": 1}]
+        ["Hızlı ve hedef odaklı: liste hazır, ben de hazırım", {"espresso": 3, "cappuccino": 2}],
+        ["Sohbetle, acele etmeden", {"turk-kahvesi": 2, "menengic": 3}],
+        ["Aynı kupa, aynı köşe, yumuşak bir başlangıç", {"filtre-kahve": 3, "latte": 2}],
+        ["Her sabah farklı: bugün ne denesem?", {"soguk-demleme": 2, "frappe": 3}],
+        ["Güne göre değişir: bazen koşturmaca, bazen uzun bir kahvaltı", {"espresso": 1, "cappuccino": 1, "turk-kahvesi": 1, "menengic": 1}]
       ]
     },
     {
       "text": "Arkadaşların seni nasıl tarif eder?",
       "options": [
-        [
-          "Kısa ve net",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Muhabbeti bol, sıcak",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Tatlı ve uyumlu",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Sakin ve özgün",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Güvenilir ve samimi", {"turk-kahvesi": 1, "soguk-demleme": 1}]
+        ["Muhabbeti bol, sıcak", {"turk-kahvesi": 3, "menengic": 2}],
+        ["Uyumlu ve rahat", {"filtre-kahve": 2, "latte": 3}],
+        ["Özgün ve sürprizli", {"soguk-demleme": 3, "frappe": 2}],
+        ["Hızlı ve enerjik", {"espresso": 2, "cappuccino": 3}],
+        ["Sakin ama hep ilginç bir fikri olan", {"filtre-kahve": 1, "latte": 1, "soguk-demleme": 1, "frappe": 1}]
       ]
     },
     {
       "text": "Tatil tercihin hangisi?",
       "options": [
-        [
-          "Kısa ama yoğun bir şehir turu",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Köklü bir kasaba, uzun kahvaltılar",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Rahat bir otel, havuz başı",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Az bilinen bir koy, kendi temponda",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Doğada, dinlendirici bir yerde", {"soguk-demleme": 1, "latte": 1}]
+        ["Rahat bir otel, havuz başı", {"filtre-kahve": 3, "latte": 2}],
+        ["Az bilinen bir koy ya da hiç gitmediğim bir ülke", {"soguk-demleme": 2, "frappe": 3}],
+        ["Kısa ama yoğun bir şehir turu", {"espresso": 3, "cappuccino": 2}],
+        ["Köklü bir kasaba, uzun kahvaltılar", {"turk-kahvesi": 2, "menengic": 3}],
+        ["Yarısı gezi, yarısı dinlenme", {"espresso": 1, "cappuccino": 1, "filtre-kahve": 1, "latte": 1}]
       ]
     },
     {
       "text": "Bir işe nasıl yaklaşırsın?",
       "options": [
-        [
-          "Hemen başlar, hızla bitiririm",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Önce herkesle konuşur, sonra başlarım",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Ekibin ritmine uyarım",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Uzun uzun düşünür, sonra tek seferde çıkarırım",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Önce kısa bir plan yapar, sonra hızlanırım", {"espresso": 1, "soguk-demleme": 1}]
+        ["Daha önce kimsenin denemediği bir yol ararım", {"soguk-demleme": 3, "frappe": 2}],
+        ["Hemen başlar, hızla bitiririm", {"espresso": 2, "cappuccino": 3}],
+        ["Önce herkesle konuşur, sonra başlarım", {"turk-kahvesi": 3, "menengic": 2}],
+        ["Kendi ritmimde, sakin sakin", {"filtre-kahve": 2, "latte": 3}],
+        ["Ekiple fikir alışverişi yapıp farklı bir şey denerim", {"turk-kahvesi": 1, "menengic": 1, "soguk-demleme": 1, "frappe": 1}]
       ]
     },
     {
-      "text": "Kulaklığında hangi müzik çalıyor?",
+      "text": "Hangi ortamda kendini en iyi hissedersin?",
       "options": [
-        [
-          "Tempolu ve enerjik",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Eski, hikâyesi olan şarkılar",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Yumuşak pop",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Sakin, elektronik ve sözsüz",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Ruh hâlime göre her şey", {"latte": 1, "turk-kahvesi": 1}]
+        ["Hareketli bir şehir merkezinde", {"espresso": 3, "cappuccino": 2}],
+        ["Eski bir kahvehanede, tavla sesleri arasında", {"turk-kahvesi": 2, "menengic": 3}],
+        ["Evimde, en sevdiğim koltukta", {"filtre-kahve": 3, "latte": 2}],
+        ["Yeni açılmış, ilginç bir mekânda", {"soguk-demleme": 2, "frappe": 3}],
+        ["Kalabalık bir festivalde", {"espresso": 1, "cappuccino": 1, "soguk-demleme": 1, "frappe": 1}]
       ]
     },
     {
       "text": "Beklemek senin için…",
       "options": [
-        [
-          "Zor, her şey hemen olsun",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Sohbet varsa sorun değil",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Bir şey okurum, geçer",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Güzel şeyler zaman alır",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Sevmem ama sabırla beklerim", {"soguk-demleme": 1, "turk-kahvesi": 1}]
+        ["Sohbet varsa sorun değil", {"turk-kahvesi": 3, "menengic": 2}],
+        ["Bir şey okurum, geçer", {"filtre-kahve": 2, "latte": 3}],
+        ["Güzel şeyler zaman alır, merakla beklerim", {"soguk-demleme": 3, "frappe": 2}],
+        ["Zor, her şey hemen olsun", {"espresso": 2, "cappuccino": 3}],
+        ["Sevdiklerimle birlikteysem hiç dert değil", {"turk-kahvesi": 1, "menengic": 1, "filtre-kahve": 1, "latte": 1}]
       ]
     },
     {
-      "text": "Hangi hava seni mutlu eder?",
+      "text": "Kahveni nasıl içersin?",
       "options": [
-        [
-          "Serin ve berrak bir sabah",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "Yağmurlu bir öğleden sonra",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Güneşli bir sonbahar günü",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Sıcak bir yaz günü",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Ilık bir bahar günü", {"latte": 1, "espresso": 1}]
+        ["Sade, şekersiz, olduğu gibi", {"espresso": 2, "turk-kahvesi": 2, "filtre-kahve": 3, "soguk-demleme": 2}],
+        ["Biraz şekerli ama sütsüz", {"espresso": 1, "turk-kahvesi": 1, "filtre-kahve": 1, "soguk-demleme": 1}],
+        ["Bir tutam süt yeter", {"cappuccino": 1, "menengic": 1, "latte": 1, "frappe": 1}],
+        ["Bol sütlü, köpüklü, hatta şuruplu", {"cappuccino": 2, "menengic": 3, "latte": 2, "frappe": 2}]
       ]
     },
     {
-      "text": "Bir arkadaşına sürpriz hediye seçecek olsan?",
+      "text": "Bir arkadaşına kötü bir haber vereceksin. Ne yaparsın?",
       "options": [
-        [
-          "İşe yarayan, şık bir alet",
-          {
-            "espresso": 2
-          }
-        ],
-        [
-          "El yapımı, anlamlı bir şey",
-          {
-            "turk-kahvesi": 2
-          }
-        ],
-        [
-          "Yumuşacık bir battaniye",
-          {
-            "latte": 2
-          }
-        ],
-        [
-          "Küçük bir atölyeden özgün bir ürün",
-          {
-            "soguk-demleme": 2
-          }
-        ],
-        ["Birlikte yapacağımız bir etkinlik", {"turk-kahvesi": 1, "espresso": 1}]
+        ["Çok yumuşatırım, yanında bir de tatlı götürürüm", {"cappuccino": 2, "menengic": 2, "latte": 3, "frappe": 2}],
+        ["Önce moralini yükseltir, sonra anlatırım", {"cappuccino": 1, "menengic": 1, "latte": 1, "frappe": 1}],
+        ["Kısa bir girişten sonra net söylerim", {"espresso": 1, "turk-kahvesi": 1, "filtre-kahve": 1, "soguk-demleme": 1}],
+        ["Dolandırmadan, açıkça söylerim", {"espresso": 2, "turk-kahvesi": 2, "filtre-kahve": 2, "soguk-demleme": 3}]
+      ]
+    },
+    {
+      "text": "Hangi tatlı daha çok sana göre?",
+      "options": [
+        ["Tatlı mı? Bitter çikolatanın bir köşesi yeter", {"espresso": 2, "turk-kahvesi": 2, "filtre-kahve": 2, "soguk-demleme": 3}],
+        ["Az şekerli bir kurabiye", {"espresso": 1, "turk-kahvesi": 1, "filtre-kahve": 1, "soguk-demleme": 1}],
+        ["Bir kâse sütlü tatlı", {"cappuccino": 1, "menengic": 1, "latte": 1, "frappe": 1}],
+        ["Bol kremalı, bol soslu ne varsa", {"cappuccino": 2, "menengic": 2, "latte": 2, "frappe": 3}]
+      ]
+    },
+    {
+      "text": "Bir filmin sonu nasıl olmalı?",
+      "options": [
+        ["Kocaman bir mutlu son, herkes kucaklaşsın", {"cappuccino": 2, "menengic": 2, "latte": 2, "frappe": 3}],
+        ["Umut veren, içimi ısıtan", {"cappuccino": 1, "menengic": 1, "latte": 1, "frappe": 1}],
+        ["Biraz buruk ama anlamlı", {"espresso": 1, "turk-kahvesi": 1, "filtre-kahve": 1, "soguk-demleme": 1}],
+        ["Gerçekçi ve net, süslemeye gerek yok", {"espresso": 2, "turk-kahvesi": 3, "filtre-kahve": 2, "soguk-demleme": 2}]
       ]
     }
   ]

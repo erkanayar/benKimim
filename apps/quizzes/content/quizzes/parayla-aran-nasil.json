@@ -2,17 +2,17 @@
   "slug": "parayla-aran-nasil",
   "category": "yasam-tarzi",
   "title": "Parayla aran nasıl?",
-  "short_description": "Biriktiriyor musun, anı mı yaşıyorsun, her kuruşu planlıyor musun, yoksa paylaşmayı mı seviyorsun? Para karakterini keşfet. 8 soru.",
-  "description": "Para konusu çoğumuz için biraz hassas ama bir o kadar da merak uyandırıcıdır. Kimimiz maaş yattığı gün bir kısmını hemen kenara ayırır, kimimiz kendini şımartmadan duramaz. Kimimiz her harcamayı bir tabloya yazar, kimimiz hesabı ödemek için ilk elini cebine atan kişidir. Paraya yaklaşımımız; alışkanlıklarımızı, önceliklerimizi ve neye değer verdiğimizi de anlatır. Bu test, gündelik durumlara verdiğin cevaplardan para karakterini eğlenceli bir şekilde ortaya çıkarır.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta dört para karakterinden sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test kendini tanıma ve eğlence amaçlıdır; finansal tavsiye değildir ve gelirini, birikimini ya da harcamalarını değerlendirmez. Para kararlarını verirken kendi koşullarını göz önünde bulundur, gerekirse bu alanda uzman birine danış.",
+  "short_description": "Biriktiriyor musun, bir hayal için mi saklıyorsun, fırsat mı kovalıyorsun, yoksa paylaşmayı mı seviyorsun? Sekiz para karakterinden hangisisin? 10 soru.",
+  "description": "Para konusu çoğumuz için biraz hassas ama bir o kadar da merak uyandırıcıdır. Kimimiz maaş yattığı gün bir kısmını hemen kenara ayırır, kimimiz kendini şımartmadan duramaz. Kimimiz her harcamayı bir tabloya yazar, kimimiz indirim kovalar; kimimiz büyük bir hayal için biriktirir, kimimiz hesabı ödemek için ilk elini cebine atan kişidir. Paraya yaklaşımımız; alışkanlıklarımızı, önceliklerimizi ve neye değer verdiğimizi de anlatır. Bu test, gündelik durumlara verdiğin cevaplardan para karakterini eğlenceli bir şekilde ortaya çıkarır.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta sekiz para karakterinden sana en yakın olanı görürsün: tutumlu, sade yaşayan, hayal biriktiricisi, anı yaşayan, planlı, fırsat avcısı, hediye ustası ya da cömert gönül. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test kendini tanıma ve eğlence amaçlıdır; finansal tavsiye değildir ve gelirini, birikimini ya da harcamalarını değerlendirmez. Para kararlarını verirken kendi koşullarını göz önünde bulundur, gerekirse bu alanda uzman birine danış.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "entertainment",
   "estimated_minutes": 3,
   "is_featured": false,
-  "seo_title": "Parayla aran nasıl? Para karakteri testi",
-  "seo_description": "Tutumlu mu, anı yaşayan mı, planlı mı, cömert mi? 8 soruluk eğlenceli testle para karakterini keşfet, arkadaşlarınla karşılaştır.",
-  "cover_alt": "Yeşil banknotlar ve sarı bir bozuk para taşan kahverengi bir cüzdan ve çevresinde kumbara, alışveriş çantası, hesap makinesi ve para simgeleri",
+  "seo_title": "Parayla aran nasıl? 8 sonuçlu para karakteri testi",
+  "seo_description": "Tutumlu mu, fırsat avcısı mı, hayal biriktiricisi mi, cömert mi? 10 soruluk eğlenceli testle para karakterini keşfet.",
+  "cover_alt": "Para taşan bir cüzdan ve çevresinde kumbara, sırt çantası, kavanoz, alışveriş çantası, hesap makinesi, etiket, defter ve para simgeleri",
   "outcomes": [
     {
       "key": "tutumlu",
@@ -32,6 +32,46 @@
       "suggestions": [
         "Bütçende sadece keyif için küçük bir pay ayır.",
         "Biriktirdiğin parayla ulaşmak istediğin somut bir hedef belirle."
+      ]
+    },
+    {
+      "key": "sade-yasayan",
+      "title": "Sade yaşayan",
+      "image_alt": "Yanında küçük bir saksı bitkisi duran, az eşyayla doldurulmuş mavi bir sırt çantası çizimi",
+      "short_description": "Mutlu olmak için çok şeye ihtiyacın yok. Az eşya, az dert; paranın seni değil, senin paranın yönettiğini biliyorsun.",
+      "long_description": "Sen sade bir hayatın tadını çıkaran birisin. Dolabın kalabalık değil, alışveriş listen kısa; ihtiyacın olmayan bir şeyi almak sana keyif vermiyor. Bu yüzden çoğu zaman fark etmeden biriktiriyorsun ama bunu bir hedef için değil, rahat olmak için yapıyorsun. Para konusunda telaşlanmıyor, başkalarının ne aldığıyla da pek ilgilenmiyorsun. Bu hafiflik sana özgürlük veriyor. Yalnız kendine iyi gelecek bir şeyi bile gereksiz bulup erteleyebilirsin.",
+      "strengths": [
+        "Az şeyle mutlu olmayı bilirsin.",
+        "Başkalarının harcamalarından etkilenmezsin.",
+        "Para konusunda içi rahat birisin."
+      ],
+      "improvements": [
+        "Kendine iyi gelecek şeyleri bile erteleyebilirsin.",
+        "Geleceği hiç planlamamak seni hazırlıksız bırakabilir."
+      ],
+      "suggestions": [
+        "Bu ay kendine gerçekten keyif verecek küçük bir şey al.",
+        "Basit bir hedef belirle ve ona ne kadar ayırdığını not et."
+      ]
+    },
+    {
+      "key": "hayal-biriktiricisi",
+      "title": "Hayal biriktiricisi",
+      "image_alt": "Bozuk paralarla dolu, üzerinde küçük bir uçak resmi olan etiketli cam bir kavanoz çizimi",
+      "short_description": "Bugün kendini biraz tutuyorsun çünkü aklında büyük bir hayal var. Bir yolculuk, bir deneyim ya da hep istediğin bir şey.",
+      "long_description": "Sen paranı bir hayal için biriktiren birisin. Gündelik harcamalarda dikkatlisin ama bunu kıtlıktan değil, aklındaki büyük hedef için yapıyorsun: uzak bir ülkeye yolculuk, bir kurs, bir konser turu ya da yıllardır istediğin bir şey. Her ay kenara koyduğun para, o hayale bir adım daha yaklaşman demek. Hedefine ulaştığında ise gönül rahatlığıyla harcıyor ve anın tadını doyasıya çıkarıyorsun. Yalnız hep büyük hayale odaklanırken bugünün küçük keyiflerini kaçırabilirsin.",
+      "strengths": [
+        "Hedefine odaklanmayı bilirsin.",
+        "Sabırlısın ve vazgeçmezsin.",
+        "Biriktirdiğin parayı gönül rahatlığıyla harcarsın."
+      ],
+      "improvements": [
+        "Bugünün küçük keyiflerini erteleyebilirsin.",
+        "Hedefe ulaşana kadar kendini fazla kısıtlayabilirsin."
+      ],
+      "suggestions": [
+        "Hayalinin resmini görebileceğin bir yere koy ve ilerlemeni işaretle.",
+        "Her ay kendine küçük bir keyif payı ayır."
       ]
     },
     {
@@ -75,6 +115,46 @@
       ]
     },
     {
+      "key": "firsat-avcisi",
+      "title": "Fırsat avcısı",
+      "image_alt": "Üzerinde yüzde işareti olan, ipliği kıvrılmış pembe bir indirim etiketi ve yanında küçük yıldızlar çizimi",
+      "short_description": "İndirimi, kampanyayı ve iyi bir pazarlığı herkesten önce sen bulursun. Aynı şeyi daha uygun almak senin için bir oyun.",
+      "long_description": "Sen fırsatları kokusundan tanıyan birisin. Bir ürünü almadan önce birkaç yere bakıyor, kampanyaları takip ediyor, pazarda en tatlı pazarlığı sen yapıyorsun. Aynı şeyi daha uygun almak sana küçük bir zafer gibi geliyor ve bu bilgileri arkadaşlarınla paylaşmayı da seviyorsun. Hızlı karar veriyor, iyi bir fırsatı kaçırmamak için anında harekete geçiyorsun. Yalnız 'Nasılsa indirimde' diyerek aslında ihtiyacın olmayan şeyleri de sepetine atabilirsin.",
+      "strengths": [
+        "İyi bir fırsatı hemen fark edersin.",
+        "Pazarlıkta ve karşılaştırmada ustasın.",
+        "Bildiklerini çevrenle cömertçe paylaşırsın."
+      ],
+      "improvements": [
+        "İndirim diye gereksiz şeyler alabilirsin.",
+        "Fırsat kovalamak zamanını fazla alabilir."
+      ],
+      "suggestions": [
+        "Sepetine bir şey eklemeden önce 'İndirim olmasa alır mıydım?' diye sor.",
+        "İhtiyaç listeni önceden yaz, fırsatları sadece ona göre takip et."
+      ]
+    },
+    {
+      "key": "hediye-ustasi",
+      "title": "Hediye ustası",
+      "image_alt": "Üzerinde işaretli maddeler olan bir not defteri ve köşesine bağlanmış kırmızı bir fiyonk çizimi",
+      "short_description": "Sevdiklerin için harcarken bile özenlisin. Kimin neyi sevdiğini not alır, en doğru hediyeyi en doğru zamanda bulursun.",
+      "long_description": "Sen paylaşmayı seven ama bunu özenle ve planlayarak yapan birisin. Arkadaşının bir sohbette geçen küçük bir isteğini aklına yazıyor, aylar sonra doğum gününde onu şaşırtıyorsun. Hediyeler için önceden bütçe ayırıyor, kimseyi unutmamak için listeler tutuyorsun. Senin için önemli olan pahalı bir şey değil, doğru ve anlamlı bir şey vermek. Bu düşüncelilik sevdiklerine kendilerini çok özel hissettiriyor. Yalnız herkes için kusursuz olanı bulmaya çalışırken kendini fazla yorabilirsin.",
+      "strengths": [
+        "Sevdiklerini gerçekten dinler, hatırlarsın.",
+        "Paylaşırken bile planlı ve dengelisin.",
+        "İnsanlara kendilerini özel hissettirirsin."
+      ],
+      "improvements": [
+        "Kusursuz hediyeyi ararken kendini yorabilirsin.",
+        "Kendine aynı özeni göstermeyi unutabilirsin."
+      ],
+      "suggestions": [
+        "Bu ay kendine de özenle seçtiğin küçük bir hediye al.",
+        "Hediye listene 'el yapımı' ya da 'birlikte zaman' gibi masrafsız fikirler de ekle."
+      ]
+    },
+    {
       "key": "comert",
       "title": "Cömert gönül",
       "image_alt": "Ortasında pembe bir kalp olan, üst üste dizilmiş sarı bozuk paralar çizimi",
@@ -99,81 +179,97 @@
     {
       "text": "Maaşın ya da harçlığın yattığı gün ne yaparsın?",
       "options": [
-        ["Hemen bir kısmını kenara ayırırım", {"tutumlu": 2}],
-        ["Kendime güzel bir şey alırım", {"ani-yasayan": 3}],
-        ["Bütçe tablomu açar, faturaları öderim", {"planli": 2}],
-        ["Sevdiklerime küçük bir jest yaparım", {"comert": 2}],
-        ["Önce ödemeleri yapar, kalanla keyfime bakarım", {"planli": 1, "ani-yasayan": 1}]
+        ["Hemen bir kısmını kenara ayırırım", {"tutumlu": 3, "sade-yasayan": 2}],
+        ["Aklımdaki plana ya da deneyime bir pay ayırırım", {"hayal-biriktiricisi": 2, "ani-yasayan": 3}],
+        ["Bütçe tablomu açar, faturaları öderim", {"planli": 3, "firsat-avcisi": 2}],
+        ["Sevdiklerime küçük bir jest düşünürüm", {"hediye-ustasi": 2, "comert": 3}],
+        ["Önce birikime, sonra keyfime bakarım", {"tutumlu": 1, "sade-yasayan": 1, "hayal-biriktiricisi": 1, "ani-yasayan": 1}]
       ]
     },
     {
       "text": "İndirim sezonu başladı. Ne yaparsın?",
       "options": [
-        ["Gerçekten ihtiyacım yoksa bakmam bile", {"tutumlu": 2}],
-        ["Sepetim dolar, sonra düşünürüm", {"ani-yasayan": 2}],
-        ["Aylardır beklediğim ürünü listemden alırım", {"planli": 3}],
-        ["Sevdiklerime hediye almak için fırsat bilirim", {"comert": 2}],
-        ["Biraz gezinir, kendime ve sevdiklerime küçük şeyler alırım", {"comert": 1, "ani-yasayan": 1}]
+        ["Bir konser ya da yolculuk biletine bakarım", {"hayal-biriktiricisi": 3, "ani-yasayan": 2}],
+        ["Listemdeki ürünlerin fiyatlarını karşılaştırırım", {"planli": 2, "firsat-avcisi": 3}],
+        ["Sevdiklerime hediye almak için fırsat bilirim", {"hediye-ustasi": 3, "comert": 2}],
+        ["Gerçekten ihtiyacım yoksa bakmam bile", {"tutumlu": 2, "sade-yasayan": 3}],
+        ["Hediye listemdeki ürünlerin fiyatlarını karşılaştırırım", {"planli": 1, "firsat-avcisi": 1, "hediye-ustasi": 1, "comert": 1}]
       ]
     },
     {
       "text": "Arkadaşlarla yemekteyiz, hesap geldi. Ne olur?",
       "options": [
-        ["Zaten uygun fiyatlı bir şey seçmeye dikkat etmiştim", {"tutumlu": 2}],
-        ["\"Aman ne olacak, eşit bölelim\" derim", {"ani-yasayan": 2}],
-        ["Telefondan hemen hesaplar, herkesin payını yazarım", {"planli": 2}],
-        ["\"Bu sefer benden\" deyip hesabı öderim", {"comert": 3}],
-        ["Payımı hesaplarım ama tatlılar benden", {"comert": 1, "planli": 1}]
+        ["Telefondan hemen hesaplar, herkesin payını yazarım", {"planli": 3, "firsat-avcisi": 2}],
+        ["\"Bu sefer benden\" derim", {"hediye-ustasi": 2, "comert": 3}],
+        ["Zaten uygun fiyatlı bir şey seçmeye dikkat etmiştim", {"tutumlu": 3, "sade-yasayan": 2}],
+        ["Güzel bir akşamdı, hesabı dert etmem", {"hayal-biriktiricisi": 2, "ani-yasayan": 3}],
+        ["Payımı kuruşu kuruşuna hesaplar, öderim", {"tutumlu": 1, "sade-yasayan": 1, "planli": 1, "firsat-avcisi": 1}]
       ]
     },
     {
       "text": "Hiç beklemediğin bir anda eline bir miktar para geçti. Ne yaparsın?",
       "options": [
-        ["Hepsini birikime koyarım", {"tutumlu": 3}],
-        ["Hayalimdeki tatili planlarım", {"ani-yasayan": 2}],
-        ["Yarısı birikime, yarısı ihtiyaçlara; plan belli", {"planli": 2}],
-        ["Ailemle ve sevdiklerimle paylaşırım", {"comert": 2}],
-        ["Birazını kenara koyar, birazıyla kendimi şımartırım", {"tutumlu": 1, "ani-yasayan": 1}]
+        ["Ailemle ve sevdiklerimle paylaşırım", {"hediye-ustasi": 3, "comert": 2}],
+        ["Hepsini kenara koyarım", {"tutumlu": 2, "sade-yasayan": 3}],
+        ["Hayalimdeki yolculuğa ya da deneyime eklerim", {"hayal-biriktiricisi": 3, "ani-yasayan": 2}],
+        ["Yarısı birikime, yarısı ihtiyaçlara; plan belli", {"planli": 2, "firsat-avcisi": 3}],
+        ["Bir kısmıyla kendime güzel bir anı yaşatırım, kalanını sevdiklerime ayırırım", {"hayal-biriktiricisi": 1, "ani-yasayan": 1, "hediye-ustasi": 1, "comert": 1}]
       ]
     },
     {
       "text": "Para hakkında hangi söz sana daha yakın?",
       "options": [
-        ["Damlaya damlaya göl olur.", {"tutumlu": 2}],
-        ["Parayı mezara götürmeyeceğiz.", {"ani-yasayan": 2}],
-        ["Ölçemediğini yönetemezsin.", {"planli": 2}],
-        ["Paylaştıkça çoğalır.", {"comert": 3}],
-        ["Az da olsa her ay biriktirmek lazım.", {"tutumlu": 1, "planli": 1}]
-      ]
-    },
-    {
-      "text": "Bir şey satın almadan önce ne yaparsın?",
-      "options": [
-        ["Gerçekten gerekli mi diye kendime üç kez sorarım", {"tutumlu": 3}],
-        ["Beğendiysem düşünmeden alırım", {"ani-yasayan": 2}],
-        ["Fiyatları karşılaştırır, bütçeme bakarım", {"planli": 2}],
-        ["Kime yarayacağını düşünürüm; çoğu zaman başkası için alırım", {"comert": 2}],
-        ["Bir gece beklerim, hâlâ istiyorsam alırım", {"tutumlu": 1, "planli": 1}]
+        ["Damlaya damlaya göl olur.", {"tutumlu": 3, "sade-yasayan": 2}],
+        ["Parayı biriktir, anıyı biriktir.", {"hayal-biriktiricisi": 2, "ani-yasayan": 3}],
+        ["Ölçemediğini yönetemezsin.", {"planli": 3, "firsat-avcisi": 2}],
+        ["Paylaştıkça çoğalır.", {"hediye-ustasi": 2, "comert": 3}],
+        ["Biriktir ki paylaşabilesin.", {"tutumlu": 1, "sade-yasayan": 1, "hediye-ustasi": 1, "comert": 1}]
       ]
     },
     {
       "text": "Hayalindeki gelecek nasıl bir şey?",
       "options": [
-        ["Sağlam bir birikim ve içi rahat bir hayat", {"tutumlu": 2}],
-        ["Bol yolculuk ve deneyimle dolu bir hayat", {"ani-yasayan": 2}],
-        ["Hedeflerine adım adım ulaşmış, planlı bir hayat", {"planli": 3}],
-        ["Sevdiklerime destek olabildiğim bir hayat", {"comert": 2}],
-        ["İçim rahat olsun, sevdiklerime de yetsin", {"comert": 1, "tutumlu": 1}]
+        ["Bol yolculuk ve deneyimle dolu", {"hayal-biriktiricisi": 3, "ani-yasayan": 2}],
+        ["Hedeflerime adım adım ulaşmış", {"planli": 2, "firsat-avcisi": 3}],
+        ["Sevdiklerime destek olabildiğim", {"hediye-ustasi": 3, "comert": 2}],
+        ["İçim rahat, düzenim yerinde", {"tutumlu": 2, "sade-yasayan": 3}],
+        ["Planlı bir bütçeyle bol bol gezdiğim", {"hayal-biriktiricisi": 1, "ani-yasayan": 1, "planli": 1, "firsat-avcisi": 1}]
+      ]
+    },
+    {
+      "text": "Bir şey satın almadan önce ne yaparsın?",
+      "options": [
+        ["Bir süre düşünür, araştırır, sonra alırım", {"tutumlu": 2, "hayal-biriktiricisi": 2, "planli": 3, "hediye-ustasi": 2}],
+        ["Bir gece beklerim, hâlâ istiyorsam alırım", {"tutumlu": 1, "hayal-biriktiricisi": 1, "planli": 1, "hediye-ustasi": 1}],
+        ["Beğendiysem çok uzatmam", {"sade-yasayan": 1, "ani-yasayan": 1, "firsat-avcisi": 1, "comert": 1}],
+        ["Gönlüm çektiyse hemen alırım", {"sade-yasayan": 2, "ani-yasayan": 3, "firsat-avcisi": 2, "comert": 2}]
       ]
     },
     {
       "text": "Hesabındaki parayı ne sıklıkla kontrol edersin?",
       "options": [
-        ["Sık sık; neredeyse her kuruşu bilirim", {"tutumlu": 2}],
-        ["Kartım geçmeyince fark ederim", {"ani-yasayan": 3}],
-        ["Haftada bir, belirlediğim bütçe gününde", {"planli": 2}],
-        ["Ara sıra; daha çok birine yardım edebilir miyim diye bakarım", {"comert": 2}],
-        ["Ayda bir kez, kabaca bakarım", {"ani-yasayan": 1, "comert": 1}]
+        ["Kartım geçmeyince fark ederim", {"sade-yasayan": 2, "ani-yasayan": 2, "firsat-avcisi": 3, "comert": 2}],
+        ["Ayda bir, kabaca bakarım", {"sade-yasayan": 1, "ani-yasayan": 1, "firsat-avcisi": 1, "comert": 1}],
+        ["Haftada bir kez bakarım", {"tutumlu": 1, "hayal-biriktiricisi": 1, "planli": 1, "hediye-ustasi": 1}],
+        ["Sık sık, neredeyse her kuruşu bilirim", {"tutumlu": 2, "hayal-biriktiricisi": 2, "planli": 2, "hediye-ustasi": 3}]
+      ]
+    },
+    {
+      "text": "Bir ay sonra doğum günün var. Ne düşünürsün?",
+      "options": [
+        ["Planı ve bütçesi şimdiden hazır", {"tutumlu": 2, "hayal-biriktiricisi": 2, "planli": 2, "hediye-ustasi": 3}],
+        ["Ne yapacağımı kabaca biliyorum", {"tutumlu": 1, "hayal-biriktiricisi": 1, "planli": 1, "hediye-ustasi": 1}],
+        ["Yaklaşınca bakarız", {"sade-yasayan": 1, "ani-yasayan": 1, "firsat-avcisi": 1, "comert": 1}],
+        ["O gün nasıl hissedersem öyle", {"sade-yasayan": 2, "ani-yasayan": 2, "firsat-avcisi": 2, "comert": 3}]
+      ]
+    },
+    {
+      "text": "Bir alışverişte fiyatın beklediğinden yüksek olduğunu gördün. Ne yaparsın?",
+      "options": [
+        ["Fiyata pek bakmam zaten", {"sade-yasayan": 2, "ani-yasayan": 2, "firsat-avcisi": 2, "comert": 3}],
+        ["Çok istiyorsam yine de alırım", {"sade-yasayan": 1, "ani-yasayan": 1, "firsat-avcisi": 1, "comert": 1}],
+        ["Biraz düşünür, gerekirse vazgeçerim", {"tutumlu": 1, "hayal-biriktiricisi": 1, "planli": 1, "hediye-ustasi": 1}],
+        ["Almam, başka seçeneklere bakarım", {"tutumlu": 2, "hayal-biriktiricisi": 3, "planli": 2, "hediye-ustasi": 2}]
       ]
     }
   ]

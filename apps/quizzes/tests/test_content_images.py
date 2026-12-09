@@ -24,7 +24,7 @@ from apps.quizzes.content_loader import (
 from apps.quizzes.models import Outcome
 
 IMAGE_DIR = CONTENT_DIR / IMAGE_DIR_NAME
-IMAGE_COUNT = 152  # 25 covers + 127 outcomes
+IMAGE_COUNT = 191  # 25 covers + 166 outcomes
 
 
 class ContentImageFilesTests(TestCase):
@@ -301,7 +301,7 @@ class BrokenImageTests(TestCase):
 
         self.edit(drop_alts)
         result = load_content(self.dir)
-        self.assertEqual(len(result.images_added), IMAGE_COUNT - 5)
+        self.assertEqual(len(result.images_added), IMAGE_COUNT - 9)  # coffee: cover + 8
         coffee = Quiz.objects.get(slug="hangi-kahve-tursun")
         self.assertFalse(coffee.cover_image)
         self.assertEqual(coffee.status, Quiz.Status.PUBLISHED)

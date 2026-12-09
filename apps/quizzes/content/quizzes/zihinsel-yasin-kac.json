@@ -2,46 +2,64 @@
   "slug": "zihinsel-yasin-kac",
   "category": "eglence",
   "title": "Zihinsel yaşın kaç?",
-  "short_description": "Kimliğindeki yaş bir şey söylüyor ama ruhun ne diyor? Gündelik tercihlerinden zihinsel yaşını tahmin edelim. 8 soru.",
-  "description": "Bazı insanlar yirmili yaşlarında olgun bir bilge gibi konuşur, bazıları altmışında bile ilk partiye gidiyormuş gibi heyecanlanır. Kimliğimizdeki yaş takvimden gelir ama nasıl eğlendiğimiz, neye güldüğümüz, uykumuzu ne kadar ciddiye aldığımız ve sorunlara nasıl baktığımız bambaşka bir yaşı anlatabilir. Bu test, gündelik tercihlerinden yola çıkarak ruhunun hangi yaşlarda dolaştığını eğlenceli bir şekilde tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Her soruda sana en yakın seçeneği işaretlemen yeterli; doğru ya da yanlış cevap yoktur. Sonuçta üç zihinsel yaş grubundan birini görürsün: genç ruh, tam kıvamında ya da bilge ruh. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; olgunluğu, zekâyı ya da kişiliği ölçmez. Hiçbir sonuç diğerinden daha iyi değildir: genç ruhun neşesi de bilge ruhun sakinliği de kendi içinde güzeldir. Sonucunu arkadaşlarınla paylaş ve aranızdaki zihinsel yaş farkına birlikte gülün.",
-  "strategy": "range",
+  "short_description": "Kimliğindeki yaş bir şey söylüyor ama ruhun ne diyor? Gündelik tercihlerinden zihinsel yaşını 10'lardan 60'lara kadar tahmin edelim. 12 soru.",
+  "description": "Bazı insanlar yirmili yaşlarında olgun bir bilge gibi konuşur, bazıları altmışında bile ilk partiye gidiyormuş gibi heyecanlanır. Kimliğimizdeki yaş takvimden gelir ama nasıl eğlendiğimiz, neye güldüğümüz, uykumuzu ne kadar ciddiye aldığımız ve sorunlara nasıl baktığımız bambaşka bir yaşı anlatabilir. Bu test, gündelik tercihlerinden yola çıkarak ruhunun hangi yaşlarda dolaştığını eğlenceli bir şekilde tahmin eder.\n\nTest 12 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretlemen yeterli; doğru ya da yanlış cevap yoktur. Sonuçta altı zihinsel yaş grubundan birini görürsün: 10'lar, 20'ler, 30'lar, 40'lar, 50'ler ya da 60'lar ve ötesi. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test tamamen eğlence amaçlıdır; olgunluğu, zekâyı ya da kişiliği ölçmez. Hiçbir sonuç diğerinden daha iyi değildir: 10'ların enerjisi de 60'ların huzuru da kendi içinde güzeldir. Sonucunu arkadaşlarınla paylaş ve aranızdaki zihinsel yaş farkına birlikte gülün.",
+  "strategy": "outcome_match",
   "result_layout": "card",
   "ai_mode": "enrich",
   "content_type": "entertainment",
-  "estimated_minutes": 2,
+  "estimated_minutes": 3,
   "is_featured": false,
-  "seo_title": "Zihinsel yaşın kaç? Eğlenceli ruh yaşı testi",
-  "seo_description": "Genç ruh mu, tam kıvamında mı, bilge ruh mu? 8 soruluk eğlenceli testle zihinsel yaşını öğren, arkadaşlarınla karşılaştır.",
-  "cover_alt": "Üzerinde üç mum yanan, kremalı katlı bir doğum günü pastası ve çevresinde balon, denge sembolü ve gözlük simgeleri",
+  "seo_title": "Zihinsel yaşın kaç? 10'lardan 60'lara ruh yaşı testi",
+  "seo_description": "Ruhun 10'larda mı, 30'larda mı, yoksa 60'larda mı? 12 soruluk eğlenceli testle zihinsel yaşını öğren, arkadaşlarınla karşılaştır.",
+  "cover_alt": "Üç mumlu, kremalı katlı bir doğum günü pastası ve çevresinde kaykay, balon, denge sembolü, sulama kabı, gözlük ve sallanan sandalye simgeleri",
   "outcomes": [
     {
-      "key": "genc-ruh",
-      "title": "Genç ruh",
-      "image_alt": "İplerinin ucu birbirine bağlı pembe, mavi ve sarı üç balon çizimi",
-      "short_description": "Ruhun yirmilerin başında! Merakın, heyecanın ve \"Neden olmasın?\" deme hızın, kimlikteki yaşın ne olursa olsun seni hep genç tutuyor.",
-      "long_description": "Zihinsel yaşın yirmilerin başında dolaşıyor. Yeni şeyler denemekten çekinmiyor, son dakika planlarına hemen \"Evet!\" diyor, gece uzadıkça daha da açılıyorsun. Akımları takip ediyor, yeni kelimeleri ilk kullananlardan oluyor ve hayatı fazla ciddiye almadan yaşıyorsun. Bu enerji çevrendekilere de bulaşıyor; seninle vakit geçirmek hiç sıkıcı olmuyor. Yalnız arada bir yavaşlayıp dinlenmek, bu enerjiyi uzun süre korumanın sırrı.",
+      "key": "on-yaslar",
+      "title": "Ruhun 10'larda",
+      "image_alt": "Pembe tahtası ve mavi tekerlekleri olan, çevresinde sarı yıldızlar parlayan bir kaykay çizimi",
+      "short_description": "Ruhun ergenlik çağının o tükenmez enerjisinde! Kuralları sorguluyor, akımları herkesten önce yakalıyor ve her şeye \"Neden olmasın?\" diyorsun.",
+      "long_description": "Zihinsel yaşın 10'larda dolaşıyor. Yeni bir akımı herkesten önce duyuyor, sevdiğin şarkıları kimse bilmeden keşfediyor ve gece uzadıkça daha da canlanıyorsun. Kurallar sana biraz sıkıcı geliyor; bir şeyin neden öyle olması gerektiğini sormadan rahat etmiyorsun. Arkadaşların senin için çok önemli ve onlarla geçen her an bir maceraya dönüşebiliyor. Bu enerji ve merak çevrene renk katıyor. Yalnız uykunu ve sorumluluklarını hep yarına bırakmak, en sevdiğin planların tadını kaçırabilir.",
       "strengths": [
-        "Yeniliklere hızla uyum sağlarsın.",
-        "Merakın ve heyecanın hiç tükenmez.",
-        "Hayatın küçük anlarından keyif almayı bilirsin."
+        "Yeniliklere herkesten hızlı uyum sağlarsın.",
+        "Merakın ve enerjin çevreni canlandırır.",
+        "Kalıpların dışında düşünmekten çekinmezsin."
       ],
       "improvements": [
-        "Dinlenmeyi ve uykuyu ihmal edebilirsin.",
-        "Uzun vadeli planlar sana sıkıcı gelebilir."
+        "Uyku ve düzen sana sıkıcı gelebilir.",
+        "Sorumlulukları son dakikaya bırakabilirsin."
       ],
       "suggestions": [
-        "Haftada bir akşamı tamamen dinlenmeye ayır.",
-        "Heyecanla başladığın bir işi bitirmek için kendine küçük bir hedef koy."
-      ],
-      "min_score": 0,
-      "max_score": 6
+        "Haftada iki akşam ekranı erken kapatmayı dene.",
+        "Heyecanla başladığın bir şeyi bitirmek için kendine küçük bir hedef koy."
+      ]
     },
     {
-      "key": "tam-kivaminda",
-      "title": "Tam kıvamında",
+      "key": "yirmili-yaslar",
+      "title": "Ruhun 20'lerde",
+      "image_alt": "İplerinin ucu birbirine bağlı pembe, mavi ve sarı üç balon çizimi",
+      "short_description": "Ruhun yirmilerde! Son dakika planlarına hemen \"Evet!\" diyor, yeni yerler, yeni insanlar ve yeni deneyimlerle besleniyorsun.",
+      "long_description": "Zihinsel yaşın 20'lerde, özgür ve meraklı. Hafta sonu ne yapacağını cuma akşamı öğrenmek seni rahatsız etmiyor, aksine heyecanlandırıyor. Bir konsere, bir kaçamağa ya da yeni bir hobiye atlamak için çok fazla düşünmüyorsun. Hayatı fazla ciddiye almadan yaşıyor, hata yapmaktan korkmuyor ve her deneyimden bir hikâye çıkarıyorsun. Bu hafiflik çevrendekilere de iyi geliyor. Yalnız her şeye evet derken kendi enerjini ve bütçeni korumayı unutmamalısın.",
+      "strengths": [
+        "Fırsatları kaçırmaz, hızla harekete geçersin.",
+        "Yeni insanlarla kolayca kaynaşırsın.",
+        "Hatalardan korkmadan dener, öğrenirsin."
+      ],
+      "improvements": [
+        "Plansızlık bazen işleri zorlaştırabilir.",
+        "Dinlenmeyi ve bütçeni ihmal edebilirsin."
+      ],
+      "suggestions": [
+        "Ayda bir küçük bir birikim hedefi koy.",
+        "Bir hafta sonunu tamamen dinlenmeye ayır."
+      ]
+    },
+    {
+      "key": "otuzlu-yaslar",
+      "title": "Ruhun 30'larda",
       "image_alt": "Yarısı mavi yarısı sarı, içinde zıt renkte iki nokta olan bir denge sembolü çizimi",
-      "short_description": "Ruhun otuzlu yaşlarda: eğlenmeyi de dinlenmeyi de biliyorsun. Hem çılgın bir plana katılırsın hem de ertesi günü düşünürsün.",
-      "long_description": "Zihinsel yaşın otuzlarda, tam dengede. Bir akşam arkadaşlarla uzun bir sohbete dalarken ertesi sabahki işini de aklında tutuyorsun. Yeni akımlara açıksın ama hepsinin peşinden koşmuyorsun; neyin sana iyi geldiğini biliyorsun. Bu denge, hem genç hem olgun arkadaşlarınla kolayca anlaşmanı sağlıyor. Yalnız bazen bu kadar dengeli olmak, kendini bir şeye tamamen bırakmanı zorlaştırabilir; arada bir kontrolü bırakmak da iyi gelir.",
+      "short_description": "Ruhun otuzlarda, tam dengede: eğlenmeyi de dinlenmeyi de biliyorsun. Hem çılgın bir plana katılırsın hem de ertesi günü düşünürsün.",
+      "long_description": "Zihinsel yaşın 30'larda, tam kıvamında. Bir akşam arkadaşlarla uzun bir sohbete dalarken ertesi sabahki işini de aklında tutuyorsun. Yeni akımlara açıksın ama hepsinin peşinden koşmuyorsun; neyin sana iyi geldiğini biliyorsun. Takvimini düzenli tutuyor, yine de içinde sürprizlere yer bırakıyorsun. Bu denge, hem genç hem olgun arkadaşlarınla kolayca anlaşmanı sağlıyor. Yalnız bazen bu kadar dengeli olmak, kendini bir şeye tamamen bırakmanı zorlaştırabilir.",
       "strengths": [
         "Eğlence ile sorumluluk arasında dengeyi kurarsın.",
         "Farklı yaşlardan insanlarla kolayca anlaşırsın.",
@@ -54,16 +72,34 @@
       "suggestions": [
         "Ayda bir gün tamamen plansız bir şey yap.",
         "Hep ertelediğin küçük bir maceraya bu hafta evet de."
-      ],
-      "min_score": 7,
-      "max_score": 9
+      ]
     },
     {
-      "key": "bilge-ruh",
-      "title": "Bilge ruh",
+      "key": "kirkli-yaslar",
+      "title": "Ruhun 40'larda",
+      "image_alt": "Nane yeşili bir sulama kabının ağzından mavi su damlaları dökülürken önünde küçük pembe bir çiçek çizimi",
+      "short_description": "Ruhun kırklarda: düzenini kurmuş, sorumluluk almaktan çekinmeyen ve sevdiklerini bir arada tutan birisin. Sofrayı da planı da sen kurarsın.",
+      "long_description": "Zihinsel yaşın 40'larda, köklü ve güven veren bir yerde. Bir sorunla karşılaştığında liste yapıyor, adım adım ilerliyor ve işi bitirmeden rahat etmiyorsun. Evin, sofran ve sevdiklerinle geçen zaman senin için çok değerli; çoğu zaman herkesi bir araya getiren sensin. Yeni şeylere kapalı değilsin ama neyin işe yaradığını görmek istiyorsun. Bu sağlamlık çevrene huzur veriyor. Yalnız herkesin işini üstlenirken kendi keyfine vakit ayırmayı unutabilirsin.",
+      "strengths": [
+        "Sorumluluk alır, işi sonuna kadar götürürsün.",
+        "Sevdiklerini bir araya getirmeyi bilirsin.",
+        "Pratik ve çözüm odaklısın."
+      ],
+      "improvements": [
+        "Herkesin yükünü üstlenip yorulabilirsin.",
+        "Kendi keyfini hep sona bırakabilirsin."
+      ],
+      "suggestions": [
+        "Haftada bir saati sadece kendine ayır.",
+        "Bir işi bu hafta bilerek başkasına devret."
+      ]
+    },
+    {
+      "key": "ellili-yaslar",
+      "title": "Ruhun 50'lerde",
       "image_alt": "Açık bir kitabın üzerinde duran yuvarlak camlı okuma gözlüğü çizimi",
       "short_description": "Ruhun ellilerde dolaşıyor: sakinsin, düzenini seviyorsun ve telaşın kimseye bir şey kazandırmadığını çoktan öğrendin.",
-      "long_description": "Zihinsel yaşın ellilerde, bilge ve huzurlu. Kalabalık partiler yerine güzel bir sohbeti, sabaha kadar uyanık kalmak yerine düzenli bir uykuyu tercih ediyorsun. Sorunlar karşısında telaşlanmıyor, daha önce yaşadıklarından ders çıkarıyorsun. Bu sakinlik çevrendekilere güven veriyor; arkadaşların zor anlarında senin fikrini almak istiyor. Yalnız arada bir yeni bir akımı denemek ya da plansız bir akşama katılmak, ruhuna taze bir rüzgâr katabilir.",
+      "long_description": "Zihinsel yaşın 50'lerde, bilge ve huzurlu. Kalabalık partiler yerine güzel bir sohbeti, sabaha kadar uyanık kalmak yerine düzenli bir uykuyu tercih ediyorsun. Sorunlar karşısında telaşlanmıyor, daha önce yaşadıklarından ders çıkarıyorsun. Kullanım kılavuzunu okuyan, haberleri takip eden ve kenara bir şeyler ayıran birisin. Bu sakinlik çevrendekilere güven veriyor; arkadaşların zor anlarında senin fikrini almak istiyor. Yalnız arada bir yeni bir akımı denemek, ruhuna taze bir rüzgâr katabilir.",
       "strengths": [
         "Zor anlarda sakin kalırsın.",
         "Deneyimlerinden ders çıkarmayı bilirsin.",
@@ -76,90 +112,148 @@
       "suggestions": [
         "Ayda bir hiç denemediğin bir şeyi dene: bir yemek, bir şarkı, bir yer.",
         "Daha genç bir arkadaşından ona ilginç gelen bir şeyi öğrenmeye çalış."
+      ]
+    },
+    {
+      "key": "altmis-arti",
+      "title": "Ruhun 60'larda ve ötesinde",
+      "image_alt": "Ahşap bir sallanan sandalyenin üzerinde pembe bir minder ve yanında turuncu bir yün yumağı çizimi",
+      "short_description": "Ruhun altmışların bilge ve keyifli huzurunda! Güneşle kalkıyor, çayını demliyor ve hayatın tadını acele etmeden çıkarıyorsun.",
+      "long_description": "Zihinsel yaşın 60'larda ve ötesinde. Sabahları herkesten önce kalkıyor, günün ilk saatlerini sessizce ve keyifle geçiriyorsun. Aile sofraları, eski şarkılar ve uzun sohbetler senin için hayatın en güzel yanı. Çözülmeyecek dert olmadığını biliyor, telaşlananlara bir bardak çay ve tatlı bir söz uzatıyorsun. Sevdiklerine bir şeyler vermek seni mutlu ediyor. Bu sıcaklık çevrendeki herkese iyi geliyor. Yalnız teknolojiyi tamamen başkalarına bırakmak, bazı güzel şeyleri kaçırmana yol açabilir.",
+      "strengths": [
+        "Zor anlarda bile sakin ve güven verirsin.",
+        "Sevdiklerini bir arada tutarsın.",
+        "Küçük anlardan keyif almayı bilirsin."
       ],
-      "min_score": 10,
-      "max_score": 16
+      "improvements": [
+        "Yeniliklere uzak durabilirsin.",
+        "Alışkanlıklarının dışına çıkmak seni zorlayabilir."
+      ],
+      "suggestions": [
+        "Bu ay telefonunda yeni bir özelliği öğrenmeyi dene.",
+        "Genç bir tanıdığına sevdiğin eski bir şarkıyı dinlet, karşılığında onun sevdiğini dinle."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Cuma akşamı için ideal plan hangisi?",
       "options": [
-        ["Sabaha kadar dans, sonra kahvaltıya geçmek", 0],
-        ["Arkadaşlarla bir kafede uzun bir sohbet", 1],
-        ["Evde battaniye, film ve erken yatmak", 2],
-        ["Son dakika ne çıkarsa ona katılmak", 0],
-        ["Güzel bir akşam yemeği, gece yarısından önce evde olmak", 1]
+        ["Son dakika bir plana atlayıp gecenin nereye gideceğini görmek", {"yirmili-yaslar": 2, "on-yaslar": 1}],
+        ["Evde birkaç yakın dostla sofra kurmak", {"kirkli-yaslar": 2, "otuzlu-yaslar": 1}],
+        ["Arkadaşlarla sabaha kadar oyun ya da dizi maratonu", {"on-yaslar": 3, "yirmili-yaslar": 1}],
+        ["Erkenden evde, sevdiğim bir film ve bir fincan bitki çayı", {"ellili-yaslar": 2, "kirkli-yaslar": 1}],
+        ["Güzel bir restoranda arkadaşlarla uzun bir akşam yemeği", {"otuzlu-yaslar": 2, "kirkli-yaslar": 1}]
       ]
     },
     {
       "text": "Telefonunda en çok vaktini ne alıyor?",
       "options": [
-        ["Bitmeyen kısa videolar ve komik paylaşımlar", 0],
-        ["Mesajlaşma ve fotoğraflar", 1],
-        ["Haberler, hava durumu ve takvim", 2],
-        ["Oyunlar ve yeni çıkan uygulamalar", 0],
-        ["Notlar, listeler ve hatırlatıcılar", 2]
+        ["Mesajlar, takvim ve iş e-postaları", {"otuzlu-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Aile grubu ve sabah gelen günaydın mesajları", {"altmis-arti": 2, "ellili-yaslar": 1}],
+        ["Kısa videolar ve yeni akımlar", {"yirmili-yaslar": 2, "otuzlu-yaslar": 1}],
+        ["Haberler ve hava durumu", {"ellili-yaslar": 2, "altmis-arti": 1}],
+        ["Alışveriş listeleri, faturalar ve okul grupları", {"kirkli-yaslar": 3, "otuzlu-yaslar": 1}]
       ]
     },
     {
       "text": "Yeni çıkan bir akım ya da deyim duyunca ne yaparsın?",
       "options": [
-        ["Hemen kullanmaya başlarım", 0],
-        ["Ne demek olduğunu araştırırım", 1],
-        ["\"Bizim zamanımızda böyle şeyler yoktu\" derim", 2],
-        ["Gençlerden öğrenip arada denerim", 1],
-        ["Akımları takip etmem, pek ilgimi çekmez", 2]
+        ["Hemen kullanmaya başlarım", {"yirmili-yaslar": 2, "on-yaslar": 1}],
+        ["\"Bizim zamanımızda böyle şeyler yoktu\" derim", {"ellili-yaslar": 3, "altmis-arti": 1}],
+        ["Çoktan biliyorum, hatta ben başlatmış olabilirim", {"on-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Ne demek olduğunu araştırır, arada kullanırım", {"otuzlu-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Gençlerden duyar, pek anlamasam da gülümserim", {"altmis-arti": 3, "ellili-yaslar": 1}]
       ]
     },
     {
       "text": "Bir düğünde seni nerede buluruz?",
       "options": [
-        ["Pistin tam ortasında", 0],
-        ["Masalar arasında, sohbet ederken", 1],
-        ["Masamda, yemeğin ve müziğin tadını çıkarırken", 2],
-        ["Halayın başında, mendil elimde", 0],
-        ["Bir köşede, eski tanıdıklarla anı tazelerken", 2]
+        ["Masaları dolaşıp herkesin hâlini hatırını sorarken", {"kirkli-yaslar": 3, "otuzlu-yaslar": 1}],
+        ["Telefonla her anı çekip paylaşırken", {"on-yaslar": 3, "yirmili-yaslar": 1}],
+        ["Masamda, yemeğin ve müziğin tadını çıkarırken", {"ellili-yaslar": 3, "altmis-arti": 1}],
+        ["Pistte, ayakkabılarımı çoktan çıkarmış hâlde", {"otuzlu-yaslar": 2, "kirkli-yaslar": 1}],
+        ["Gelinle damada evlilik üzerine öğütler verirken", {"altmis-arti": 3, "ellili-yaslar": 1}]
       ]
     },
     {
       "text": "Uyku düzenin nasıl?",
       "options": [
-        ["Gece geç yatar, öğlene doğru kalkarım", 0],
-        ["Hafta içi düzenli, hafta sonu dağınık", 1],
-        ["Erken yatar, erken kalkarım; düzen şart", 2],
-        ["Ne zaman uykum gelirse o zaman", 0],
-        ["Öğleden sonra kısa bir şekerleme olmazsa olmaz", 2]
+        ["Hafta içi düzenli, hafta sonu biraz dağınık", {"otuzlu-yaslar": 2, "kirkli-yaslar": 1}],
+        ["Gece yarısından sonra uyur, öğleni bulurum", {"on-yaslar": 3, "yirmili-yaslar": 1}],
+        ["Erken yatar, güneşle kalkarım; öğle şekerlemesi de şart", {"altmis-arti": 2, "ellili-yaslar": 1}],
+        ["Erken yatmaya çalışırım ama hep bir iş çıkar", {"kirkli-yaslar": 2, "otuzlu-yaslar": 1}],
+        ["Ne zaman uykum gelirse; bazen hiç gelmez", {"yirmili-yaslar": 2, "on-yaslar": 1}]
       ]
     },
     {
       "text": "Bir sorunla karşılaştığında aklından ilk ne geçer?",
       "options": [
-        ["Boş ver, bir şekilde hallolur", 0],
-        ["Biraz düşünüp bir yol bulurum", 1],
-        ["Daha önce yaşadıklarımdan ne öğrendiğimi hatırlarım", 2],
-        ["Hemen arkadaş grubuna yazarım", 0],
-        ["Sakin olmalıyım, telaş işe yaramaz", 2]
+        ["Boş ver, bir şekilde hallolur", {"yirmili-yaslar": 2, "otuzlu-yaslar": 1}],
+        ["Daha önce yaşadıklarımdan bir ders hatırlarım", {"ellili-yaslar": 2, "altmis-arti": 1}],
+        ["Önce arkadaşlarıma uzun bir sesli mesaj atarım", {"on-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Telaşa gerek yok; çözülmeyecek dert yok, bir çay koyarım", {"altmis-arti": 3, "ellili-yaslar": 1}],
+        ["Bir liste yapar, adım adım çözerim", {"kirkli-yaslar": 3, "ellili-yaslar": 1}]
       ]
     },
     {
       "text": "Hangi söz sana daha yakın?",
       "options": [
-        ["Hayat kısa, şimdi yaşa!", 0],
-        ["Her şeyin bir zamanı var.", 2],
-        ["Denemeden bilemezsin.", 0],
-        ["Az olsun, öz olsun.", 2],
-        ["Dengeyi bulan kazanır.", 1]
+        ["Önce iş, sonra keyif.", {"kirkli-yaslar": 2, "ellili-yaslar": 1}],
+        ["Kuralları kim koydu ki?", {"on-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Dengeyi bulan kazanır.", {"otuzlu-yaslar": 3, "kirkli-yaslar": 1}],
+        ["Az olsun, öz olsun.", {"ellili-yaslar": 2, "kirkli-yaslar": 1}],
+        ["Hayat kısa, şimdi yaşa!", {"yirmili-yaslar": 2, "on-yaslar": 1}]
       ]
     },
     {
       "text": "Doğum gününde en çok ne istersin?",
       "options": [
-        ["Sürpriz bir parti ve kalabalık", 0],
-        ["Yakın arkadaşlarla güzel bir yemek", 1],
-        ["Sessiz bir gün ve güzel bir kitap", 2],
-        ["Daha önce hiç yapmadığım çılgın bir deneyim", 0],
-        ["Ailemle sakin bir kutlama", 1]
+        ["Daha önce hiç yapmadığım bir deneyim", {"otuzlu-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Sessiz bir gün ve güzel bir kitap", {"ellili-yaslar": 2, "altmis-arti": 1}],
+        ["Kalabalık bir sürpriz parti", {"yirmili-yaslar": 2, "on-yaslar": 1}],
+        ["Bütün ailenin aynı sofrada toplanması", {"altmis-arti": 3, "ellili-yaslar": 1}],
+        ["Yakın dostlarla güzel bir akşam yemeği", {"kirkli-yaslar": 2, "otuzlu-yaslar": 1}]
+      ]
+    },
+    {
+      "text": "Beklenmedik bir para eline geçti. Ne yaparsın?",
+      "options": [
+        ["Yeni bir oyun ya da kulaklık alırım", {"on-yaslar": 3, "yirmili-yaslar": 1}],
+        ["Kenara koyarım, ne olur ne olmaz", {"ellili-yaslar": 2, "altmis-arti": 1}],
+        ["Bir konsere ya da hafta sonu kaçamağına harcarım", {"yirmili-yaslar": 2, "on-yaslar": 1}],
+        ["Sevdiklerime harçlık ya da hediye veririm", {"altmis-arti": 3, "ellili-yaslar": 1}],
+        ["Ev için işe yarar bir şey alırım", {"kirkli-yaslar": 3, "otuzlu-yaslar": 1}]
+      ]
+    },
+    {
+      "text": "Müzik listende neler var?",
+      "options": [
+        ["O hafta en çok ne dinleniyorsa", {"yirmili-yaslar": 2, "on-yaslar": 1}],
+        ["Kimsenin bilmediği şarkılar; bilinince değiştiririm", {"on-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Plaklar ve eski ustaların şarkıları", {"altmis-arti": 2, "ellili-yaslar": 1}],
+        ["Gençliğimin şarkıları, arada birkaç yenisi", {"otuzlu-yaslar": 3, "yirmili-yaslar": 1}],
+        ["Yolculukta hep birlikte söylenen şarkılar", {"kirkli-yaslar": 2, "ellili-yaslar": 1}]
+      ]
+    },
+    {
+      "text": "Sabah uyanınca ilk ne yaparsın?",
+      "options": [
+        ["Herkesi uyandırıp kahvaltıyı hazırlarım", {"kirkli-yaslar": 3, "otuzlu-yaslar": 1}],
+        ["Alarmı birkaç kez ertelerim", {"on-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Çoktan kalkmış, pazara gidip gelmişimdir", {"altmis-arti": 2, "ellili-yaslar": 1}],
+        ["Kahvemi alıp günün planına bakarım", {"otuzlu-yaslar": 2, "kirkli-yaslar": 1}],
+        ["Pencereyi açar, haberleri dinlerim", {"ellili-yaslar": 2, "altmis-arti": 1}]
+      ]
+    },
+    {
+      "text": "Evde bir cihaz bozuldu. Ne yaparsın?",
+      "options": [
+        ["Kapatıp açarım, olmazsa yenisine bakarım", {"yirmili-yaslar": 2, "otuzlu-yaslar": 1}],
+        ["Evdeki gençlerden birini çağırırım", {"altmis-arti": 3, "ellili-yaslar": 1}],
+        ["Videosunu bulup beş dakikada hallederim", {"on-yaslar": 2, "yirmili-yaslar": 1}],
+        ["Kullanım kılavuzunu baştan sona okurum", {"ellili-yaslar": 2, "altmis-arti": 1}],
+        ["Kutusunu ve faturasını bulup servise götürürüm", {"otuzlu-yaslar": 3, "yirmili-yaslar": 1}]
       ]
     }
   ]

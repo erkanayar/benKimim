@@ -41,8 +41,12 @@ ART = {
         m.puzzle,
         {
             "fikir-kivilcimi": m.bulb,
+            "arastirmaci": m.laptop_chart,
+            "lider": m.summit_flag,
             "toparlayici": m.stacked_boxes,
+            "motivasyon-kaynagi": m.medal,
             "kopru-kurucu": m.bridge,
+            "uygulayici": m.tools_check,
             "detay-ustasi": m.magnifier,
         },
     ),
@@ -50,26 +54,38 @@ ART = {
         m.calendar,
         {
             "doga-kackini": m.mountains,
+            "sahil-sakini": m.beach_umbrella,
             "sehir-kasifi": m.skyline,
+            "kultur-meraklisi": m.museum,
+            "mutfak-ustasi": m.cooking_pot,
             "ev-keyfi-uzmani": m.house,
             "sosyal-kelebek": m.butterfly,
+            "sofra-kurucusu": m.tea_table,
         },
     ),
     "hangi-kahve-tursun": (
         m.cezve,
         {
             "espresso": m.espresso,
+            "cappuccino": m.cappuccino,
             "turk-kahvesi": m.turkish_cup,
+            "menengic": m.menengic,
+            "filtre-kahve": m.filter_coffee,
             "latte": m.latte,
             "soguk-demleme": m.cold_brew,
+            "frappe": m.frappe,
         },
     ),
     "iletisim-tarzin-ne": (
         m.bubbles,
         {
             "acik-sozlu": m.megaphone,
+            "mantikci": m.brain_gears,
+            "cesaretlendirici": m.thumbs_up,
             "arabulucu": m.balance,
+            "soru-soran": m.question_bubble,
             "iyi-dinleyici": m.headphones,
+            "esprili": m.laughing_face,
             "hikaye-anlaticisi": m.storybook,
         },
     ),
@@ -94,18 +110,26 @@ ART = {
         m.umbrella,
         {
             "sakin-kaptan": m.ship_wheel,
+            "icine-donen": m.night_notebook,
             "hizli-cozumcu": m.target,
+            "hareketle-atan": m.sneaker,
             "paylasan": m.tea_glasses,
+            "mizahla-hafifleten": m.wink_face,
             "liste-ustasi": m.clipboard,
+            "mola-ustasi": m.mug_hourglass,
         },
     ),
     "arkadas-grubunda-hangi-rolsun": (
         m.team,
         {
             "organizator": m.calendar,
+            "arabulucu": m.dove,
             "nese-kaynagi": m.smiley,
+            "ani-biriktirici": m.camera,
+            "koruyucu": m.shield,
             "sirdas": m.key_lock,
             "maceraci": m.compass,
+            "bilgi-kutusu": m.books_glasses,
         },
     ),
     "sabah-insani-misin-gece-kusu-mu": (
@@ -137,10 +161,14 @@ ART = {
     "nasil-ogreniyorsun": (
         m.bulb,
         {
-            "deneyerek": m.gears,
             "okuyarak": m.storybook,
+            "yazarak": m.notebook_pencil,
             "izleyerek": m.play_screen,
+            "cizerek": m.mind_map,
+            "dinleyerek": m.speaker,
             "konusarak": m.bubbles,
+            "adim-adim": m.stairs_star,
+            "deneyerek": m.gears,
         },
     ),
     "karakterine-gore-hangi-elementsin": (
@@ -174,17 +202,24 @@ ART = {
         m.hand_mirror,
         {
             "sicak-ve-samimi": m.mug_heart,
+            "guven-veren": m.oak_tree,
+            "sira-disi": m.swirl_star,
             "gizemli": m.eye_mask,
             "kendinden-emin": m.crown,
+            "zarif": m.bouquet_letter,
             "enerjik-ve-eglenceli": m.firework,
+            "zeki-ve-merakli": m.telescope,
         },
     ),
     "zihinsel-yasin-kac": (
         m.birthday_cake,
         {
-            "genc-ruh": m.balloons,
-            "tam-kivaminda": m.yin_yang,
-            "bilge-ruh": m.reading_glasses,
+            "on-yaslar": m.skateboard,
+            "yirmili-yaslar": m.balloons,
+            "otuzlu-yaslar": m.yin_yang,
+            "kirkli-yaslar": m.watering_can,
+            "ellili-yaslar": m.reading_glasses,
+            "altmis-arti": m.rocking_chair,
         },
     ),
     "sevgini-nasil-gosteriyorsun": (
@@ -223,8 +258,12 @@ ART = {
         m.wallet,
         {
             "tutumlu": m.piggy_bank,
+            "sade-yasayan": m.backpack,
+            "hayal-biriktiricisi": m.dream_jar,
             "ani-yasayan": m.shopping_bag,
             "planli": m.calculator,
+            "firsat-avcisi": m.price_tag,
+            "hediye-ustasi": m.gift_notebook,
             "comert": m.coin_heart,
         },
     ),
@@ -290,12 +329,14 @@ ORB_LAYOUTS = {
     4: ((-560, -170), (-470, 230), (560, -170), (470, 230)),
     # Three on the left, two on the right (2026-12-09).
     5: ((-540, -250), (-780, 20), (-540, 290), (560, -170), (470, 230)),
-    # Rings around the hero (smaller orbs, see ORB_RADIUS); 8 and 10 from 2026-12-09.
+    # Rings around the hero (smaller orbs, see ORB_RADIUS); 6, 8 and 10 from 2026-12-09.
+    # Three on each side, clear of the hero (2026-12-09).
+    6: ((-520, -260), (-620, 20), (-500, 290), (520, -260), (620, 20), (500, 290)),
     8: _ring(8),
     10: _ring(10),
     12: _ring(12),
 }
-ORB_RADIUS = {5: 112, 8: 100, 10: 92, 12: 84}  # pixels at 1920 wide; default 125
+ORB_RADIUS = {5: 112, 6: 108, 8: 100, 10: 92, 12: 84}  # pixels at 1920 wide; default 125
 
 
 def _random(*parts: str) -> random.Random:

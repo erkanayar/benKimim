@@ -113,7 +113,7 @@ class LoadContentTests(TestCase):
         self.assertEqual(Category.objects.get(slug="eglence").name, "Eğlence")
         quiz.refresh_from_db()
         self.assertEqual(quiz.title, "Admin'de düzenlendi")
-        self.assertEqual(quiz.questions.count(), 8)
+        self.assertEqual(quiz.questions.count(), 10)
 
     def test_dry_run_writes_nothing(self):
         result = load_content(dry_run=True)
@@ -301,6 +301,7 @@ class RebuildTests(TestCase):
         snapshot, answers = attempt.outcome_snapshot, attempt.answers
         version, questions = self.quiz.version, self.quiz.question_count
 
+        self.edit(lambda spec: setattr(self, "spec_outcomes", list(spec["outcomes"])))
         self.edit(self.widen)
         result = load_content(self.dir, rebuild=[self.slug])
 
@@ -314,7 +315,7 @@ class RebuildTests(TestCase):
         self.assertTrue(validate_quiz(self.quiz).is_valid)
         self.assertEqual(
             list(self.quiz.outcomes.order_by("tie_break_order").values_list("slug", flat=True)),
-            ["espresso", "turk-kahvesi", "latte", "mocha"],
+            [o["key"] for o in self.spec_outcomes if o["key"] != "soguk-demleme"] + ["mocha"],
         )
         kept = self.quiz.outcomes.get(slug="latte")
         self.assertEqual((kept.pk, kept.fit_yes), (latte.pk, 3))

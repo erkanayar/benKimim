@@ -2,17 +2,17 @@
   "slug": "insanlar-seni-ilk-bakista-nasil-goruyor",
   "category": "kisilik",
   "title": "İnsanlar seni ilk bakışta nasıl görüyor?",
-  "short_description": "Sıcak ve samimi mi, gizemli mi, kendinden emin mi, enerjik mi? Tanışma anlarındaki hâllerinden ilk izlenimini keşfet. 8 soru.",
-  "description": "Birisiyle tanıştığımız ilk birkaç dakikada, farkında olmadan pek çok işaret veririz: nasıl selam verdiğimiz, nasıl durduğumuz, nasıl konuştuğumuz ve ne kadar gülümsediğimiz. Karşımızdaki kişi de bu işaretlerden hızlıca bir izlenim oluşturur. Kendimizi içeriden tanırız ama dışarıdan nasıl göründüğümüzü merak etmeden duramayız. Bu test, tanışma anlarındaki tavırlarından yola çıkarak insanların sende ilk olarak neyi fark ettiğini tahmin eder.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta dört ilk izlenim tipinden sana en yakın olanı ve diğerlerine ne kadar yakın olduğunu görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test eğlence ve kendini gözlemleme amaçlıdır; kimseyi ölçmez ya da etiketlemez. İlk izlenim ortama, ruh hâline ve karşındaki kişiye göre değişebilir. Sonucunu arkadaşlarınla paylaşıp onların seni ilk gördüklerinde ne düşündüklerini sormak, en eğlenceli sağlama yöntemi olabilir.",
+  "short_description": "Sıcak mı, güven veren mi, gizemli mi, sıra dışı mı, kendinden emin mi, enerjik mi? Tanışma anlarından ilk izlenimini keşfet. 10 soru.",
+  "description": "Birisiyle tanıştığımız ilk birkaç dakikada, farkında olmadan pek çok işaret veririz: nasıl selam verdiğimiz, nasıl durduğumuz, nasıl konuştuğumuz ve ne kadar gülümsediğimiz. Karşımızdaki kişi de bu işaretlerden hızlıca bir izlenim oluşturur. Kendimizi içeriden tanırız ama dışarıdan nasıl göründüğümüzü merak etmeden duramayız. Bu test, tanışma anlarındaki tavırlarından yola çıkarak insanların sende ilk olarak neyi fark ettiğini tahmin eder.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda sana en yakın seçeneği işaretle; doğru ya da yanlış cevap yoktur. Sonuçta sekiz ilk izlenim tipinden sana en yakın olanı görürsün: sıcak ve samimi, güven veren, sıra dışı, gizemli ve sakin, kendinden emin, zarif ve özenli, enerjik ve eğlenceli ya da zeki ve meraklı. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test eğlence ve kendini gözlemleme amaçlıdır; kimseyi ölçmez ya da etiketlemez. İlk izlenim ortama, ruh hâline ve karşındaki kişiye göre değişebilir. Sonucunu arkadaşlarınla paylaşıp onların seni ilk gördüklerinde ne düşündüklerini sormak, en eğlenceli sağlama yöntemi olabilir.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 3,
   "is_featured": false,
-  "seo_title": "İnsanlar seni ilk bakışta nasıl görüyor? İlk izlenim testi",
-  "seo_description": "Sıcak mı, gizemli mi, kendinden emin mi, enerjik mi? 8 soruluk ücretsiz testle bıraktığın ilk izlenimi keşfet, sonucunu paylaş.",
-  "cover_alt": "Pembe çerçeveli bir el aynası ve çevresinde kalpli fincan, maske, taç ve havai fişek simgeleri",
+  "seo_title": "İnsanlar seni ilk bakışta nasıl görüyor? 8 sonuçlu test",
+  "seo_description": "Sıcak, güven veren, gizemli, sıra dışı, kendinden emin, zarif ya da enerjik mi? 10 soruluk ücretsiz testle ilk izlenimini keşfet.",
+  "cover_alt": "Pembe çerçeveli bir el aynası ve çevresinde fincan, ağaç, yıldız, maske, taç, çiçek, havai fişek ve teleskop simgeleri",
   "outcomes": [
     {
       "key": "sicak-ve-samimi",
@@ -32,6 +32,46 @@
       "suggestions": [
         "Yeni tanıştığın biriyle sohbette kendine de alan bırak.",
         "Enerjini toplamak için kalabalık günlerin arasına sakin bir akşam koy."
+      ]
+    },
+    {
+      "key": "guven-veren",
+      "title": "Güven veren",
+      "image_alt": "Kökleri toprağa uzanan, geniş yeşil yapraklı sağlam bir ağaç ve gövdesinde küçük bir kalp çizimi",
+      "short_description": "İnsanlar seninle tanışınca 'Buna güvenebilirim' diye düşünüyor. Sakin duruşun ve tutarlı hâlin hemen fark ediliyor.",
+      "long_description": "İlk bakışta insanlar sende sağlam ve güvenilir birini görüyor. Abartılı tavırlar yerine sakin, tutarlı ve dengeli bir duruşun var; söylediğini yapacağın ilk dakikadan anlaşılıyor. Bu yüzden yeni bir ekipte ya da arkadaş grubunda kısa sürede 'Bu işi ona emanet edelim' denen kişi oluyorsun. İnsanlar yanında rahat ve güvende hissediyor. Yalnız bu ciddiyet bazen ilk anda biraz mesafeli algılanabilir; küçük bir espri ya da kişisel bir hikâye, sıcaklığını daha erken göstermene yardım eder.",
+      "strengths": [
+        "İlk dakikadan güven verirsin.",
+        "Sakin ve tutarlı bir duruşun var.",
+        "Sorumluluk almaktan çekinmezsin."
+      ],
+      "improvements": [
+        "İlk anda biraz ciddi görünebilirsin.",
+        "Kendinden bahsetmeyi geciktirebilirsin."
+      ],
+      "suggestions": [
+        "Yeni tanıştığın biriyle küçük bir kişisel hikâye paylaş.",
+        "Bir sonraki tanışmada ilk soruyu sen sor."
+      ]
+    },
+    {
+      "key": "sira-disi",
+      "title": "Sıra dışı",
+      "image_alt": "Gökkuşağı renklerinde sarmal halkaların ortasında sarı bir yıldız ve çevresinde renkli noktalar çizimi",
+      "short_description": "Kimseye benzemiyorsun ve bu hemen fark ediliyor. Tarzın, fikirlerin ve bakış açın insanların aklında kalıyor.",
+      "long_description": "İlk bakışta insanlar sende farklı ve özgün birini görüyor. Giyiminde, konuşmanda ya da fikirlerinde mutlaka beklenmedik bir şey var. Kalıplara uymaman insanları hem şaşırtıyor hem de meraklandırıyor; seninle tanışan biri o buluşmayı kolay kolay unutmuyor. Yaratıcılığın ve cesaretin ilham veriyor. Yalnız bazı insanlar ilk anda bu farklılığa alışmakta zorlanabilir; sabırla kendini anlattığında seni gerçekten tanıyan herkes bu özgünlüğe hayran kalıyor.",
+      "strengths": [
+        "Özgün ve akılda kalıcısın.",
+        "Farklı bakış açıların ilham verir.",
+        "Kalıplara takılmazsın."
+      ],
+      "improvements": [
+        "İlk anda anlaşılmakta zorlanabilirsin.",
+        "Uyum beklenen ortamlarda sıkılabilirsin."
+      ],
+      "suggestions": [
+        "Bir fikrini anlatırken kısa bir örnekle destekle.",
+        "Bu hafta farklı bir ortamda kendini olduğun gibi tanıt."
       ]
     },
     {
@@ -75,6 +115,26 @@
       ]
     },
     {
+      "key": "zarif",
+      "title": "Zarif ve özenli",
+      "image_alt": "Pembe bir kurdeleyle bağlanmış, beyaz bir zarfın üzerinde duran küçük bir çiçek demeti çizimi",
+      "short_description": "Hareketlerinde, sözlerinde ve görünüşünde bir incelik var. İnsanlar seninle tanışınca özenini hemen fark ediyor.",
+      "long_description": "İlk bakışta insanlar sende zarif, özenli ve nazik birini görüyor. Konuşurken kelimelerini seçiyor, karşındakini kırmamaya dikkat ediyor ve küçük ayrıntılara önem veriyorsun. Görünüşün de davranışların da derli toplu; bu da insanlara saygı duyduğunu hissettiriyor. Yeni tanıştığın biri seninle konuşurken kendini değerli hissediyor. Yalnız bu özen bazen fazla resmî ya da ulaşılmaz görünmene yol açabilir; biraz rahat bırakmak, sıcaklığını daha hızlı göstermeni sağlar.",
+      "strengths": [
+        "Nazik ve saygılısın.",
+        "Ayrıntılara gösterdiğin özen fark edilir.",
+        "İnsanlara değerli olduklarını hissettirirsin."
+      ],
+      "improvements": [
+        "İlk anda resmî görünebilirsin.",
+        "Kusursuz görünmeye çalışırken yorulabilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki tanışmada rahat bir espriyle başla.",
+        "Kendine 'Mükemmel olmak zorunda değilim' hatırlatması yap."
+      ]
+    },
+    {
       "key": "enerjik-ve-eglenceli",
       "title": "Enerjik ve eğlenceli",
       "image_alt": "Gökyüzünde patlayan, uçlarında renkli yıldızlar olan bir havai fişek çizimi",
@@ -93,87 +153,123 @@
         "Yeni tanıştığın birinin hikâyesini dinlemek için kendine bir an ver.",
         "Ortam sakinken sevdiğin bir konuda düşüncelerini paylaş."
       ]
+    },
+    {
+      "key": "zeki-ve-merakli",
+      "title": "Zeki ve meraklı",
+      "image_alt": "Gökyüzüne çevrilmiş mavi bir teleskop ve çevresinde parlayan sarı yıldızlar çizimi",
+      "short_description": "Sorduğun sorular ve dikkatli bakışların insanların ilk fark ettiği şey. Seninle beş dakika konuşan, yeni bir şey öğreniyor.",
+      "long_description": "İlk bakışta insanlar sende meraklı ve keskin zekâlı birini görüyor. Yeni tanıştığın birine ilginç sorular soruyor, anlattıklarını dikkatle dinliyor ve sohbeti beklenmedik konulara taşıyorsun. Bilgin ve merakın insanları etkiliyor; seninle konuşmak bir keşif gibi geliyor. Sakin ama canlı bir ilgin var. Yalnız bazen çok soru sormak ya da konuyu derinleştirmek, karşındakini hazırlıksız yakalayabilir; arada sohbeti hafif tutmak da insanları rahatlatır.",
+      "strengths": [
+        "Merakınla sohbeti zenginleştirirsin.",
+        "Dikkatli dinler, doğru soruları sorarsın.",
+        "İnsanlara yeni bir şey öğretirsin."
+      ],
+      "improvements": [
+        "Bazen fazla ciddi konulara dalabilirsin.",
+        "Çok soru sorup karşındakini yorabilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki sohbette hafif bir konuyla başla.",
+        "Merak ettiğin bir şeyi bir arkadaşınla birlikte araştır."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Yeni bir ortama girdin ve kimseyi tanımıyorsun. İlk ne yaparsın?",
       "options": [
-        ["Göz göze geldiğim ilk kişiye gülümseyip selam veririm", {"sicak-ve-samimi": 3}],
-        ["Bir köşeden ortamı sessizce izlerim", {"gizemli": 2}],
-        ["Dik durur, konuşacağım kişiyi seçip yanına giderim", {"kendinden-emin": 2}],
-        ["Hemen bir espriyle buzları kırarım", {"enerjik-ve-eglenceli": 2}],
-        ["Önce biraz izler, sonra yanımdakiyle sohbete başlarım", {"gizemli": 1, "sicak-ve-samimi": 1}]
+        ["Göz göze geldiğim ilk kişiye gülümseyip selam veririm", {"sicak-ve-samimi": 3, "guven-veren": 2}],
+        ["Kendi tarzımla bir köşeden ortamı izlerim", {"sira-disi": 2, "gizemli": 3}],
+        ["Dik durur, konuşacağım kişiyi seçip yanına giderim", {"kendinden-emin": 3, "zarif": 2}],
+        ["Bir espri ya da ilginç bir soruyla buzları kırarım", {"enerjik-ve-eglenceli": 2, "zeki-ve-merakli": 3}],
+        ["Gülümser ama önce biraz ortamı izlerim", {"sicak-ve-samimi": 1, "guven-veren": 1, "sira-disi": 1, "gizemli": 1}]
       ]
     },
     {
       "text": "Arkadaşların seni tek kelimeyle nasıl anlatır?",
       "options": [
-        ["Tatlı", {"sicak-ve-samimi": 2}],
-        ["Derin", {"gizemli": 3}],
-        ["Güçlü", {"kendinden-emin": 2}],
-        ["Deli dolu", {"enerjik-ve-eglenceli": 2}],
-        ["Güvenilir", {"sicak-ve-samimi": 1, "kendinden-emin": 1}]
+        ["Farklı", {"sira-disi": 3, "gizemli": 2}],
+        ["Güçlü", {"kendinden-emin": 2, "zarif": 3}],
+        ["Canlı", {"enerjik-ve-eglenceli": 3, "zeki-ve-merakli": 2}],
+        ["Tatlı", {"sicak-ve-samimi": 2, "guven-veren": 3}],
+        ["Güçlü ve neşeli", {"kendinden-emin": 1, "zarif": 1, "enerjik-ve-eglenceli": 1, "zeki-ve-merakli": 1}]
       ]
     },
     {
       "text": "Fotoğraflarda genelde nasıl çıkarsın?",
       "options": [
-        ["Kocaman, içten bir gülümsemeyle", {"sicak-ve-samimi": 2}],
-        ["Hafif bir bakışla, gülümsemeden", {"gizemli": 2}],
-        ["Dik duruşla, kameraya net bakarak", {"kendinden-emin": 3}],
-        ["Komik bir surat ya da hareketle", {"enerjik-ve-eglenceli": 2}],
-        ["Bazen ciddi bazen gülerken, ama hep karenin önünde", {"kendinden-emin": 1, "enerjik-ve-eglenceli": 1}]
+        ["Dik duruşla, özenle hazırlanmış hâlde", {"kendinden-emin": 3, "zarif": 2}],
+        ["Komik bir surat ya da meraklı bir bakışla", {"enerjik-ve-eglenceli": 2, "zeki-ve-merakli": 3}],
+        ["İçten, sıcak bir gülümsemeyle", {"sicak-ve-samimi": 3, "guven-veren": 2}],
+        ["Farklı bir açıdan ya da düşünceli bir bakışla", {"sira-disi": 2, "gizemli": 3}],
+        ["Sıcak bir gülümseme ve özenli bir görünümle", {"sicak-ve-samimi": 1, "guven-veren": 1, "kendinden-emin": 1, "zarif": 1}]
       ]
     },
     {
       "text": "Bir toplantıda ya da derste söz aldığında insanlar ne fark eder?",
       "options": [
-        ["Herkesi kapsayan, nazik bir dil", {"sicak-ve-samimi": 2}],
-        ["Az ama dikkat çeken sözler", {"gizemli": 2}],
-        ["Net ve kararlı bir ses tonu", {"kendinden-emin": 2}],
-        ["Coşkulu bir anlatım ve el kol hareketleri", {"enerjik-ve-eglenceli": 3}],
-        ["Söz almaktan çok dinlediğim belli olur", {"gizemli": 1, "sicak-ve-samimi": 1}]
+        ["Coşkulu bir anlatım ya da zekice sorular", {"enerjik-ve-eglenceli": 3, "zeki-ve-merakli": 2}],
+        ["Herkesi kapsayan, nazik ve güven veren bir dil", {"sicak-ve-samimi": 2, "guven-veren": 3}],
+        ["Az ama dikkat çeken, farklı sözler", {"sira-disi": 3, "gizemli": 2}],
+        ["Net, kararlı ve özenli bir anlatım", {"kendinden-emin": 2, "zarif": 3}],
+        ["Az ama coşkulu ve farklı sözler", {"sira-disi": 1, "gizemli": 1, "enerjik-ve-eglenceli": 1, "zeki-ve-merakli": 1}]
       ]
     },
     {
       "text": "Giyim tarzını en iyi ne anlatır?",
       "options": [
-        ["Rahat, sıcak renkler ve yumuşak kumaşlar", {"sicak-ve-samimi": 3}],
-        ["Koyu tonlar ve sade parçalar", {"gizemli": 2}],
-        ["Özenli, temiz ve iddialı bir görünüm", {"kendinden-emin": 2}],
-        ["Renkli, dikkat çeken bir parça mutlaka olur", {"enerjik-ve-eglenceli": 2}],
-        ["Rahat ama mutlaka iddialı bir parçayla", {"kendinden-emin": 1, "enerjik-ve-eglenceli": 1}]
-      ]
-    },
-    {
-      "text": "Sokakta biri sana yol sordu. Ne olur?",
-      "options": [
-        ["Tarif etmekle kalmaz, gerekirse biraz yürüyüp gösteririm", {"sicak-ve-samimi": 2}],
-        ["Kısaca tarif eder, yoluma devam ederim", {"gizemli": 3}],
-        ["Hiç tereddüt etmeden en kısa yolu söylerim", {"kendinden-emin": 2}],
-        ["Yol tarifine bir de sohbet eklerim", {"enerjik-ve-eglenceli": 2}],
-        ["Telefonumdan haritayı açar, birlikte bakarız", {"sicak-ve-samimi": 1, "kendinden-emin": 1}]
-      ]
-    },
-    {
-      "text": "Sosyal medyada paylaşımların nasıldır?",
-      "options": [
-        ["Sevdiklerimle fotoğraflar ve içten notlar", {"sicak-ve-samimi": 2}],
-        ["Az paylaşırım, profilim pek bir şey anlatmaz", {"gizemli": 2}],
-        ["Başarılarım, projelerim ve hedeflerim", {"kendinden-emin": 3}],
-        ["Eğlenceli anlar, videolar ve bol bol hikâye", {"enerjik-ve-eglenceli": 2}],
-        ["Arada bir, açıklamasız güzel bir manzara", {"gizemli": 1, "enerjik-ve-eglenceli": 1}]
+        ["Rahat, sıcak renkler ve sade parçalar", {"sicak-ve-samimi": 3, "guven-veren": 2}],
+        ["Koyu tonlar ya da kimsede olmayan parçalar", {"sira-disi": 2, "gizemli": 3}],
+        ["Özenli, temiz ve şık bir görünüm", {"kendinden-emin": 3, "zarif": 2}],
+        ["Renkli ya da ilginç ayrıntılı parçalar", {"enerjik-ve-eglenceli": 2, "zeki-ve-merakli": 3}],
+        ["Sıcak renkler ama mutlaka renkli, eğlenceli bir parça", {"sicak-ve-samimi": 1, "guven-veren": 1, "enerjik-ve-eglenceli": 1, "zeki-ve-merakli": 1}]
       ]
     },
     {
       "text": "Seni ilk kez gören biri en çok neyi merak eder?",
       "options": [
-        ["Bu kadar içten olmanın sırrını", {"sicak-ve-samimi": 2}],
-        ["Kafandan neler geçtiğini", {"gizemli": 2}],
-        ["Bu özgüvenin nereden geldiğini", {"kendinden-emin": 2}],
-        ["Bu enerjinin nereden geldiğini", {"enerjik-ve-eglenceli": 3}],
-        ["Ne iş yaptığını ve aslında nasıl biri olduğunu", {"enerjik-ve-eglenceli": 1, "gizemli": 1}]
+        ["Kafandan neler geçtiğini", {"sira-disi": 3, "gizemli": 2}],
+        ["Bu özgüvenin ve özenin nereden geldiğini", {"kendinden-emin": 2, "zarif": 3}],
+        ["Bu enerjinin ve merakın nereden geldiğini", {"enerjik-ve-eglenceli": 3, "zeki-ve-merakli": 2}],
+        ["Bu kadar içten ve güvenilir olmanın sırrını", {"sicak-ve-samimi": 2, "guven-veren": 3}],
+        ["Bu kadar farklı ve özgüvenli olmanın sırrını", {"sira-disi": 1, "gizemli": 1, "kendinden-emin": 1, "zarif": 1}]
+      ]
+    },
+    {
+      "text": "Yeni tanıştığın biriyle sohbette ne kadar konuşursun?",
+      "options": [
+        ["Çok; sohbeti hemen ben başlatırım", {"sicak-ve-samimi": 2, "sira-disi": 2, "kendinden-emin": 3, "enerjik-ve-eglenceli": 2}],
+        ["Rahatça konuşurum", {"sicak-ve-samimi": 1, "sira-disi": 1, "kendinden-emin": 1, "enerjik-ve-eglenceli": 1}],
+        ["Daha çok dinler, arada konuşurum", {"guven-veren": 1, "gizemli": 1, "zarif": 1, "zeki-ve-merakli": 1}],
+        ["Az konuşur, çok gözlemlerim", {"guven-veren": 2, "gizemli": 3, "zarif": 2, "zeki-ve-merakli": 2}]
+      ]
+    },
+    {
+      "text": "Bir ortama girdiğinde nasıl fark edilirsin?",
+      "options": [
+        ["Belki hiç, ama tanıyan unutmaz", {"guven-veren": 2, "gizemli": 2, "zarif": 3, "zeki-ve-merakli": 2}],
+        ["Bir süre sonra, sakinliğimle", {"guven-veren": 1, "gizemli": 1, "zarif": 1, "zeki-ve-merakli": 1}],
+        ["Kısa sürede, rahatlığımla", {"sicak-ve-samimi": 1, "sira-disi": 1, "kendinden-emin": 1, "enerjik-ve-eglenceli": 1}],
+        ["Hemen; sesim ve enerjimle", {"sicak-ve-samimi": 2, "sira-disi": 2, "kendinden-emin": 2, "enerjik-ve-eglenceli": 3}]
+      ]
+    },
+    {
+      "text": "Tanışma anında hangi cümle sana daha yakın?",
+      "options": [
+        ["\"Merhaba! Ben…\" diye ilk adımı atarım", {"sicak-ve-samimi": 2, "sira-disi": 2, "kendinden-emin": 2, "enerjik-ve-eglenceli": 3}],
+        ["Selamı alır, hemen sohbete katılırım", {"sicak-ve-samimi": 1, "sira-disi": 1, "kendinden-emin": 1, "enerjik-ve-eglenceli": 1}],
+        ["Gülümser, karşımdakinin başlamasını beklerim", {"guven-veren": 1, "gizemli": 1, "zarif": 1, "zeki-ve-merakli": 1}],
+        ["Önce izler, sonra uygun bir anda konuşurum", {"guven-veren": 2, "gizemli": 2, "zarif": 2, "zeki-ve-merakli": 3}]
+      ]
+    },
+    {
+      "text": "Bir partide en çok nerede durursun?",
+      "options": [
+        ["Kenarda, ortamı izlerken", {"guven-veren": 2, "gizemli": 2, "zarif": 2, "zeki-ve-merakli": 3}],
+        ["Birkaç kişilik sakin bir köşede", {"guven-veren": 1, "gizemli": 1, "zarif": 1, "zeki-ve-merakli": 1}],
+        ["Bir grubun içinde, sohbet ederken", {"sicak-ve-samimi": 1, "sira-disi": 1, "kendinden-emin": 1, "enerjik-ve-eglenceli": 1}],
+        ["Ortada, herkesle tanışırken", {"sicak-ve-samimi": 2, "sira-disi": 3, "kendinden-emin": 2, "enerjik-ve-eglenceli": 2}]
       ]
     }
   ]

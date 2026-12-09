@@ -2,38 +2,18 @@
   "slug": "nasil-ogreniyorsun",
   "category": "kariyer-ve-calisma",
   "title": "Nasıl öğreniyorsun?",
-  "short_description": "Deneyerek mi, okuyarak mı, izleyerek mi, konuşarak mı? Yeni bir şey öğrenirken en çok hangi yolu sevdiğini 8 soruda keşfet.",
-  "description": "Yeni bir program, bir dil, bir tarif ya da yeni bir işin incelikleri... Öğrenme hayatımız boyunca hiç bitmiyor. Kimimiz kılavuzu bir kenara atıp hemen denemeye başlar, kimimiz önce baştan sona okur. Kimimiz birinin nasıl yaptığını izlemeden adım atmaz, kimimiz de konuyu biriyle konuşarak kafasında oturtur. Bu test, gündelik öğrenme anlarına verdiğin cevaplara bakarak hangi yolu daha çok sevdiğini gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; kendine en yakın seçeneği işaretlemen yeterli. Sonuçta sana en yakın öğrenme tarzını ve diğer tarzlara ne kadar benzediğini yüzde olarak görürsün.\n\nBu test bir öğrenme stili ölçeği değildir ve öğrenme başarını ya da yeteneğini değerlendirmez. Araştırmalar çoğu insanın konuya göre farklı yollardan öğrendiğini ve birden fazla yolu birleştirmenin genellikle iyi sonuç verdiğini gösteriyor. Sonucunu, hangi yöntemleri daha keyifli bulduğunu fark etmek için bir başlangıç noktası olarak kullan.",
+  "short_description": "Deneyerek mi, okuyarak mı, izleyerek mi, yazarak mı, konuşarak mı? Yeni bir şey öğrenirken en çok hangi yolu sevdiğini keşfet. 10 soru.",
+  "description": "Yeni bir program, bir dil, bir tarif ya da yeni bir işin incelikleri... Öğrenme hayatımız boyunca hiç bitmiyor. Kimimiz kılavuzu bir kenara atıp hemen denemeye başlar, kimimiz adım adım ilerler. Kimimiz önce baştan sona okur, kimimiz her şeyi not alır. Kimimiz birinin nasıl yaptığını izlemeden adım atmaz, kimimiz şemalar çizer. Kimimiz iyi bir anlatıcıyı dinleyerek, kimimiz de konuyu biriyle konuşarak kafasında oturtur. Bu test, gündelik öğrenme anlarına verdiğin cevaplara bakarak hangi yolu daha çok sevdiğini gösterir.\n\nTest 10 sorudan oluşur ve yaklaşık 2 dakika sürer. Doğru ya da yanlış cevap yoktur; kendine en yakın seçeneği işaretlemen yeterli. Sonuçta sekiz öğrenme yolundan sana en yakın olanı görürsün.\n\nBu test bir öğrenme stili ölçeği değildir ve öğrenme başarını ya da yeteneğini değerlendirmez. Araştırmalar çoğu insanın konuya göre farklı yollardan öğrendiğini ve birden fazla yolu birleştirmenin genellikle iyi sonuç verdiğini gösteriyor. Sonucunu, hangi yöntemleri daha keyifli bulduğunu fark etmek için bir başlangıç noktası olarak kullan.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 2,
   "is_featured": false,
-  "seo_title": "Nasıl öğreniyorsun? Öğrenme tarzı testi",
-  "seo_description": "Deneyerek, okuyarak, izleyerek ya da konuşarak mı? 8 soruluk ücretsiz testle en sevdiğin öğrenme yolunu keşfet.",
-  "cover_alt": "Parlayan turuncu bir ampul ve çevresinde dişli çark, açık kitap, oynat düğmeli ekran ve konuşma balonları simgeleri",
+  "seo_title": "Nasıl öğreniyorsun? 8 sonuçlu öğrenme tarzı testi",
+  "seo_description": "Okuyarak, yazarak, izleyerek, çizerek, dinleyerek ya da deneyerek mi? 10 soruluk ücretsiz testle en sevdiğin öğrenme yolunu keşfet.",
+  "cover_alt": "Parlayan turuncu bir ampul ve çevresinde kitap, defter, ekran, zihin haritası, hoparlör, konuşma balonu, merdiven ve dişli simgeleri",
   "outcomes": [
-    {
-      "key": "deneyerek",
-      "title": "Deneyerek öğrenen",
-      "image_alt": "İç içe geçmiş mor ve pembe iki dişli çark çizimi",
-      "short_description": "Kılavuzu sonra okursun, önce elini işe sokarsın. Denemek, yanılmak ve yeniden denemek senin en iyi öğretmenin.",
-      "long_description": "Senin için bir şeyi anlamanın en iyi yolu onu yapmak. Yeni bir uygulamayı açıp düğmelere basarak, bir tarifi göz kararıyla deneyerek ya da bir aleti söküp takarak öğreniyorsun. Hatalardan korkmuyorsun; her deneme sana bir şey öğretiyor. Bu cesaret seni hızlı ilerletiyor. Yalnız bazı konularda temel bilgiyi önce edinmek, aynı hatayı tekrar tekrar yapmanı önler.",
-      "strengths": [
-        "Hatalardan korkmazsın.",
-        "Pratikte hızla ilerlersin.",
-        "Somut sonuç almayı seversin."
-      ],
-      "improvements": [
-        "Temel bilgileri atlayabilirsin.",
-        "Aynı hatayı birkaç kez tekrarlayabilirsin."
-      ],
-      "suggestions": [
-        "Yeni bir şeye başlamadan önce beş dakikalık kısa bir özet oku.",
-        "Denemelerinden öğrendiklerini kısaca not al."
-      ]
-    },
     {
       "key": "okuyarak",
       "title": "Okuyarak öğrenen",
@@ -52,6 +32,26 @@
       "suggestions": [
         "Okuduğun her bölümden sonra küçük bir uygulama yap.",
         "Bir konuyu birine anlatarak bilgini test et."
+      ]
+    },
+    {
+      "key": "yazarak",
+      "title": "Yazarak öğrenen",
+      "image_alt": "Açık bir defterin renkli satırları üzerinde duran sarı bir kalem ve yanında küçük yapışkan notlar çizimi",
+      "short_description": "Öğrendiğin bir şeyi kendi cümlelerinle yazdığında gerçekten senin oluyor. Notlar, özetler ve listeler en iyi arkadaşların.",
+      "long_description": "Senin için öğrenmek, kalemle başlıyor. Bir derste, bir videoda ya da bir toplantıda duyduklarını kendi cümlelerinle not alıyor, sonra bu notları özetlere ve listelere dönüştürüyorsun. Yazarken düşüncelerin düzene giriyor, eksik kalan yerleri fark ediyorsun. Bu yüzden notların çoğu zaman başkalarının da işine yarıyor. Defterler, yapışkan notlar ve renkli kalemler masanın vazgeçilmezleri. Yalnız her şeyi kusursuz bir şekilde yazmaya çalışmak bazen asıl konuyu anlamaktan daha uzun sürebilir.",
+      "strengths": [
+        "Düşüncelerini yazarak düzene sokarsın.",
+        "Notların derli toplu ve işe yarar.",
+        "Öğrendiklerini uzun süre hatırlarsın."
+      ],
+      "improvements": [
+        "Not almaya dalıp anlatılanı kaçırabilirsin.",
+        "Kusursuz not için fazla zaman harcayabilirsin."
+      ],
+      "suggestions": [
+        "Bir konuyu öğrendikten sonra onu beş cümlelik bir özetle yaz.",
+        "Notlarına bir de kendi sorularını ekle."
       ]
     },
     {
@@ -75,10 +75,50 @@
       ]
     },
     {
+      "key": "cizerek",
+      "title": "Çizerek öğrenen",
+      "image_alt": "Ortasında bir daire ve ondan çıkan renkli dallar olan, kenarında bir kurşun kalem duran bir zihin haritası çizimi",
+      "short_description": "Bir konuyu şemaya, oklara ve küçük çizimlere döktüğünde her şey yerine oturuyor. Kâğıdın kenarları senin karalamalarınla dolu.",
+      "long_description": "Senin için öğrenmek, görmek ve görünür kılmak demek. Yeni bir konuyu dinlerken kâğıdın kenarına oklar, kutular ve küçük çizimler yapıyor, sonra hepsini bir zihin haritasında birleştiriyorsun. Bilgiler arasındaki bağlantıları gözünle görmek, onları akılda tutmanı kolaylaştırıyor. Renkler, simgeler ve şemalar senin dilin. Karmaşık bir konuyu bir sayfalık bir çizime dönüştürebilmek de çevrendekilerin çok işine yarıyor. Yalnız çizime dalınca bazen ayrıntıları atlayabilirsin.",
+      "strengths": [
+        "Bilgiler arasındaki bağlantıları görürsün.",
+        "Karmaşık konuları sadeleştirirsin.",
+        "Görsel hafızan güçlüdür."
+      ],
+      "improvements": [
+        "Çizerken ayrıntıları atlayabilirsin.",
+        "Sadece yazılı kaynaklarla çalışmak sana sıkıcı gelebilir."
+      ],
+      "suggestions": [
+        "Bir sonraki konuyu tek sayfalık bir zihin haritasına dök.",
+        "Çizimlerine birkaç anahtar kelime de ekle."
+      ]
+    },
+    {
+      "key": "dinleyerek",
+      "title": "Dinleyerek öğrenen",
+      "image_alt": "Ses dalgaları çıkan pembe bir hoparlör ve yanında mavi müzik notaları çizimi",
+      "short_description": "İyi bir anlatıcının sesi, bir sesli kitap ya da bir söyleşi senin için en iyi ders. Kulağına gelen şeyi kolay kolay unutmuyorsun.",
+      "long_description": "Senin için öğrenmenin en kolay yolu dinlemek. Bir dersi iyi bir anlatıcıdan dinlemek, yolda bir söyleşi ya da sesli kitap açmak ya da bir ustanın anlattıklarını dikkatle takip etmek sana çok şey katıyor. Seslerin tonu, vurgular ve hikâyeler bilgiyi aklında tutmanı kolaylaştırıyor. Yürürken, yemek yaparken ya da yolculukta bile öğrenmeye devam edebiliyorsun. Yalnız sadece dinlemekle kalırsan bazı ayrıntılar zamanla silinebilir; duyduklarını kısa notlarla desteklemek işini kolaylaştırır.",
+      "strengths": [
+        "Anlatılanı dikkatle takip edersin.",
+        "Gündelik işlerin arasında bile öğrenebilirsin.",
+        "Ses ve vurguları kolay hatırlarsın."
+      ],
+      "improvements": [
+        "Dikkatini dağıtan gürültülü ortamlarda zorlanabilirsin.",
+        "Dinlediklerini uygulamaya geçirmeyi erteleyebilirsin."
+      ],
+      "suggestions": [
+        "Dinlediğin bir söyleşiden üç ana fikri not et.",
+        "Öğrendiğin bir şeyi sesli olarak kendine anlat."
+      ]
+    },
+    {
       "key": "konusarak",
       "title": "Konuşarak öğrenen",
       "image_alt": "Üç noktalı mor bir konuşma balonu ve kalpli pembe bir konuşma balonu çizimi",
-      "short_description": "Bir konuyu birine anlatınca ya da tartışınca kafanda netleşiyor. Sorular sormak ve fikir alışverişi senin öğrenme yolun.",
+      "short_description": "Bir konuyu birine anlatınca ya da tartışınca kafanda netleşiyor. Soru sormak, tartışmak ve anlatmak senin öğrenme yolun.",
       "long_description": "Senin için öğrenmek sosyal bir şey. Bir konuyu arkadaşlarınla tartışırken, uzman birine sorular sorarken ya da öğrendiğini birine anlatırken en iyi anlıyorsun. Çalışma grupları, atölyeler ve sohbetler sana çok şey katıyor. Farklı bakış açılarını duymak düşünceni zenginleştiriyor. Yalnız bazen tek başına düşünmek ve konuyu kendi kafanda oturtmak da öğrenmenin önemli bir parçası.",
       "strengths": [
         "Soru sormaktan çekinmezsin.",
@@ -93,87 +133,143 @@
         "Öğrendiğin bir şeyi bu hafta bir arkadaşına anlat.",
         "Konuşmadan önce kendi düşüncelerini kısaca yaz."
       ]
+    },
+    {
+      "key": "adim-adim",
+      "title": "Adım adım öğrenen",
+      "image_alt": "Renkli şeritlerle ayrılmış mavi basamaklardan oluşan bir merdiven ve en üst basamakta sarı bir yıldız çizimi",
+      "short_description": "Sıralı, düzenli ve rehberli bir yol seni rahatlatıyor. Bir kılavuz ya da bir öğretmenle adım adım ilerlediğinde en iyi öğreniyorsun.",
+      "long_description": "Senin için öğrenmek, sağlam bir sırayla ilerlemek demek. Bir konuya başlarken önce temelden başlamayı, her adımı anlayıp sonra bir sonrakine geçmeyi seviyorsun. İyi hazırlanmış bir kurs, adım adım bir kılavuz ya da sabırlı bir öğretmen seni çok hızlı ilerletiyor. Atlanan bir basamak seni rahatsız ediyor; bu yüzden öğrendiğin şeyleri sağlam ve eksiksiz öğreniyorsun. Yalnız her şeyin bir sırası olmasını beklemek, plansız durumlarda seni zorlayabilir; bazen bir adımı atlayıp denemek de öğrenmenin bir yolu.",
+      "strengths": [
+        "Konuları sağlam ve eksiksiz öğrenirsin.",
+        "Sabırlı ve düzenlisin.",
+        "Rehberli öğrenmeden en iyi şekilde yararlanırsın."
+      ],
+      "improvements": [
+        "Plansız durumlarda zorlanabilirsin.",
+        "Sıradaki adımı beklerken başlamayı geciktirebilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta öğrendiğin bir şeyde bir adımı bilerek atla ve ne olduğunu gör.",
+        "Büyük bir konuyu küçük basamaklara bölüp bir liste yap."
+      ]
+    },
+    {
+      "key": "deneyerek",
+      "title": "Deneyerek öğrenen",
+      "image_alt": "İç içe geçmiş mor ve pembe iki dişli çark çizimi",
+      "short_description": "Kılavuzu sonra okursun, önce elini işe sokarsın. Denemek, yanılmak ve yeniden denemek senin en iyi öğretmenin.",
+      "long_description": "Senin için bir şeyi anlamanın en iyi yolu onu yapmak. Yeni bir uygulamayı açıp düğmelere basarak, bir tarifi göz kararıyla deneyerek ya da bir aleti söküp takarak öğreniyorsun. Hatalardan korkmuyorsun; her deneme sana bir şey öğretiyor. Bu cesaret seni hızlı ilerletiyor. Yalnız bazı konularda temel bilgiyi önce edinmek, aynı hatayı tekrar tekrar yapmanı önler.",
+      "strengths": [
+        "Hatalardan korkmazsın.",
+        "Pratikte hızla ilerlersin.",
+        "Somut sonuç almayı seversin."
+      ],
+      "improvements": [
+        "Temel bilgileri atlayabilirsin.",
+        "Aynı hatayı birkaç kez tekrarlayabilirsin."
+      ],
+      "suggestions": [
+        "Yeni bir şeye başlamadan önce beş dakikalık kısa bir özet oku.",
+        "Denemelerinden öğrendiklerini kısaca not al."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Yeni bir uygulama indirdin. İlk ne yaparsın?",
       "options": [
-        ["Hemen kurcalamaya başlarım", {"deneyerek": 2}],
-        ["Yardım sayfasına göz atarım", {"okuyarak": 2}],
-        ["Kısa bir tanıtım videosu izlerim", {"izleyerek": 2}],
-        ["Kullanan birine nasıl olduğunu sorarım", {"konusarak": 2}],
-        ["Önce birkaç ekran görüntüsüne bakar, sonra kurcalarım", {"izleyerek": 1, "deneyerek": 1}]
+        ["Yardım sayfasını okur, önemli yerleri not alırım", {"okuyarak": 3, "yazarak": 2}],
+        ["Kısa bir tanıtım videosu izlerim", {"izleyerek": 2, "cizerek": 3}],
+        ["Kullanan birine nasıl olduğunu sorarım", {"dinleyerek": 3, "konusarak": 2}],
+        ["Hemen kurcalamaya ya da adım adım ilerlemeye başlarım", {"adim-adim": 2, "deneyerek": 3}],
+        ["Önce yardım sayfasına göz atar, sonra bir video açarım", {"okuyarak": 1, "yazarak": 1, "izleyerek": 1, "cizerek": 1}]
       ]
     },
     {
       "text": "Daha önce hiç yapmadığın bir yemeği yapacaksın. Nasıl başlarsın?",
       "options": [
-        ["Göz kararı, tadına bakarak ilerlerim", {"deneyerek": 2}],
-        ["Tarifi baştan sona okur, malzemeleri hazırlarım", {"okuyarak": 2}],
-        ["Yapılışını gösteren bir video açarım", {"izleyerek": 2}],
-        ["Annemi ya da bilen birini ararım", {"konusarak": 2}],
-        ["Tarife bakarım ama göz kararıyla değiştiririm", {"okuyarak": 1, "deneyerek": 1}]
+        ["Yapılışını gösteren bir video açarım", {"izleyerek": 3, "cizerek": 2}],
+        ["Bilen birini arayıp telefonda birlikte yaparız", {"dinleyerek": 2, "konusarak": 3}],
+        ["Tarifin adımlarını sırayla izler ya da göz kararı denerim", {"adim-adim": 3, "deneyerek": 2}],
+        ["Tarifi okur, kendi listemi çıkarırım", {"okuyarak": 2, "yazarak": 3}],
+        ["Bilen birini ararım, sonra kendi bildiğim gibi denerim", {"dinleyerek": 1, "konusarak": 1, "adim-adim": 1, "deneyerek": 1}]
       ]
     },
     {
       "text": "Okulda ya da kursta en çok hangi derslerden keyif aldın?",
       "options": [
-        ["Laboratuvar ve atölye dersleri", {"deneyerek": 2}],
-        ["Bol okumalı, kaynakçalı dersler", {"okuyarak": 2}],
-        ["Görsellerle ve gösterimlerle anlatılan dersler", {"izleyerek": 2}],
-        ["Tartışmalı, grup çalışmalı dersler", {"konusarak": 2}],
-        ["Konusunu sevdiğim her ders", {"konusarak": 1, "izleyerek": 1}]
+        ["Anlatımı güzel olan, tartışmalı dersler", {"dinleyerek": 3, "konusarak": 2}],
+        ["Laboratuvar, atölye ve uygulama dersleri", {"adim-adim": 2, "deneyerek": 3}],
+        ["Bol okumalı, bol yazmalı dersler", {"okuyarak": 3, "yazarak": 2}],
+        ["Görsellerle, şemalarla anlatılan dersler", {"izleyerek": 2, "cizerek": 3}],
+        ["Okumalı ama tartışmalı dersler", {"okuyarak": 1, "yazarak": 1, "dinleyerek": 1, "konusarak": 1}]
       ]
     },
     {
       "text": "Bir sınava ya da sunuma nasıl hazırlanırsın?",
       "options": [
-        ["Örnek sorular çözerek ya da prova yaparak", {"deneyerek": 2}],
-        ["Notlarımı ve kaynakları tekrar okuyarak", {"okuyarak": 2}],
-        ["Konu anlatım videoları izleyerek", {"izleyerek": 2}],
-        ["Bir arkadaşla birbirimize anlatarak", {"konusarak": 2}],
-        ["Kendime kısa notlar çıkarıp tekrar ederim", {"okuyarak": 1, "deneyerek": 1}]
-      ]
-    },
-    {
-      "text": "Yeni bir işe başladın. İlk haftayı nasıl geçirmek istersin?",
-      "options": [
-        ["Hemen küçük bir işi üstlenerek", {"deneyerek": 2}],
-        ["Şirketin belgelerini ve süreçlerini okuyarak", {"okuyarak": 2}],
-        ["Deneyimli birinin yanında onu izleyerek", {"izleyerek": 2}],
-        ["Ekipteki herkesle tanışıp sorular sorarak", {"konusarak": 2}],
-        ["Hem okuyup hem sorarak", {"okuyarak": 1, "konusarak": 1}]
+        ["Örnek sorular çözerek ya da prova yaparak", {"adim-adim": 3, "deneyerek": 2}],
+        ["Notlarımı okuyup özet çıkararak", {"okuyarak": 2, "yazarak": 3}],
+        ["Videolar izleyip şemalar çizerek", {"izleyerek": 3, "cizerek": 2}],
+        ["Bir arkadaşla birbirimize anlatarak", {"dinleyerek": 2, "konusarak": 3}],
+        ["Şemalar çizip prova yaparak", {"izleyerek": 1, "cizerek": 1, "adim-adim": 1, "deneyerek": 1}]
       ]
     },
     {
       "text": "Yeni bir dil öğrenmek istiyorsun. Hangi yöntem sana daha çekici gelir?",
       "options": [
-        ["O dilin konuşulduğu bir yere gidip yaşayarak", {"deneyerek": 1, "konusarak": 1}],
-        ["Dilbilgisi kitabıyla düzenli çalışarak", {"okuyarak": 2}],
-        ["O dilde dizi ve film izleyerek", {"izleyerek": 2}],
-        ["Bir konuşma partneriyle haftalık sohbet ederek", {"konusarak": 2}],
-        ["Telefona bir uygulama indirip her gün biraz çalışarak", {"deneyerek": 1, "izleyerek": 1}]
-      ]
-    },
-    {
-      "text": "Mobilya kurman gerekiyor. Ne yaparsın?",
-      "options": [
-        ["Parçalara bakıp sezgiyle kurarım", {"deneyerek": 2}],
-        ["Kılavuzu adım adım takip ederim", {"okuyarak": 2}],
-        ["Kurulum videosu ararım", {"izleyerek": 2}],
-        ["Bir arkadaşı çağırır, birlikte kurarız", {"konusarak": 2}],
-        ["Kılavuza göz atar, takıldığım yerde video açarım", {"okuyarak": 1, "izleyerek": 1}]
+        ["Dilbilgisi kitabıyla çalışıp kelime defteri tutmak", {"okuyarak": 3, "yazarak": 2}],
+        ["O dilde dizi izleyip resimli kartlarla çalışmak", {"izleyerek": 2, "cizerek": 3}],
+        ["Bir konuşma partneriyle sohbet etmek ya da sesli dersler dinlemek", {"dinleyerek": 3, "konusarak": 2}],
+        ["Adım adım bir kursa ya da uygulamaya başlamak", {"adim-adim": 2, "deneyerek": 3}],
+        ["Hem okuyup hem her gün biraz uygulamak", {"okuyarak": 1, "yazarak": 1, "adim-adim": 1, "deneyerek": 1}]
       ]
     },
     {
       "text": "Öğrendiğin bir şeyi en iyi ne zaman anladığını hissedersin?",
       "options": [
-        ["Kendi başıma yapabildiğimde", {"deneyerek": 2}],
-        ["Mantığını tam olarak kavradığımda", {"okuyarak": 2}],
-        ["Gözümde canlandırabildiğimde", {"izleyerek": 2}],
-        ["Başkasına anlatabildiğimde", {"konusarak": 2}],
-        ["Gerçek hayatta işime yaradığında", {"deneyerek": 1, "konusarak": 1}]
+        ["Gözümde canlandırıp çizebildiğimde", {"izleyerek": 3, "cizerek": 2}],
+        ["Başkasına anlatabildiğimde", {"dinleyerek": 2, "konusarak": 3}],
+        ["Kendi başıma yapabildiğimde", {"adim-adim": 3, "deneyerek": 2}],
+        ["Kendi cümlelerimle yazabildiğimde", {"okuyarak": 2, "yazarak": 3}],
+        ["Bir şemayla gösterip anlatabildiğimde", {"izleyerek": 1, "cizerek": 1, "dinleyerek": 1, "konusarak": 1}]
+      ]
+    },
+    {
+      "text": "Yeni bir konuyla karşılaştığında önce ne yaparsın?",
+      "options": [
+        ["Önce kaynaklardan dikkatle öğrenirim", {"okuyarak": 2, "izleyerek": 2, "dinleyerek": 3, "adim-adim": 2}],
+        ["Biraz öğrenip sonra kendim denerim", {"okuyarak": 1, "izleyerek": 1, "dinleyerek": 1, "adim-adim": 1}],
+        ["Kısa bakıp hemen kendi yorumumu katarım", {"yazarak": 1, "cizerek": 1, "konusarak": 1, "deneyerek": 1}],
+        ["Hemen bir şey üretirim: not, çizim, deneme", {"yazarak": 2, "cizerek": 3, "konusarak": 2, "deneyerek": 2}]
+      ]
+    },
+    {
+      "text": "Bir derste ya da toplantıda en çok ne yaparsın?",
+      "options": [
+        ["Sürekli not alır, çizer ya da tartışırım", {"yazarak": 2, "cizerek": 2, "konusarak": 3, "deneyerek": 2}],
+        ["Sorular sorar, yorum yaparım", {"yazarak": 1, "cizerek": 1, "konusarak": 1, "deneyerek": 1}],
+        ["Dinler, arada kısa notlar alırım", {"okuyarak": 1, "izleyerek": 1, "dinleyerek": 1, "adim-adim": 1}],
+        ["Sessizce dinler, takip ederim", {"okuyarak": 2, "izleyerek": 2, "dinleyerek": 2, "adim-adim": 3}]
+      ]
+    },
+    {
+      "text": "Hangi cümle sana daha yakın?",
+      "options": [
+        ["\"Önce bir göreyim, sonra yaparım.\"", {"okuyarak": 2, "izleyerek": 2, "dinleyerek": 2, "adim-adim": 3}],
+        ["\"Biraz bakayım, sonra başlarım.\"", {"okuyarak": 1, "izleyerek": 1, "dinleyerek": 1, "adim-adim": 1}],
+        ["\"Başlayalım, yolda öğreniriz.\"", {"yazarak": 1, "cizerek": 1, "konusarak": 1, "deneyerek": 1}],
+        ["\"Yaparak öğrenirim, başka yolu yok.\"", {"yazarak": 2, "cizerek": 2, "konusarak": 2, "deneyerek": 3}]
+      ]
+    },
+    {
+      "text": "Öğrendiğin bir şeyi nasıl pekiştirirsin?",
+      "options": [
+        ["Kendi notumu, çizimimi ya da projemi yaparak", {"yazarak": 2, "cizerek": 2, "konusarak": 2, "deneyerek": 3}],
+        ["Bir iki kez uygulayarak", {"yazarak": 1, "cizerek": 1, "konusarak": 1, "deneyerek": 1}],
+        ["Kısa bir tekrar yaparak", {"okuyarak": 1, "izleyerek": 1, "dinleyerek": 1, "adim-adim": 1}],
+        ["Tekrar okuyarak, izleyerek ya da dinleyerek", {"okuyarak": 2, "izleyerek": 3, "dinleyerek": 2, "adim-adim": 2}]
       ]
     }
   ]

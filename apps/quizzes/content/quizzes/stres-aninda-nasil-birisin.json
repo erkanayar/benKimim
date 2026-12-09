@@ -2,17 +2,17 @@
   "slug": "stres-aninda-nasil-birisin",
   "category": "kisilik",
   "title": "Stres anında nasıl birisin?",
-  "short_description": "İşler sarpa sardığında sakinleşip dümene mi geçiyorsun, hemen harekete mi, birine mi açılıyorsun, liste mi yapıyorsun? 8 soruda keşfet.",
-  "description": "Herkes zaman zaman zor anlar yaşar: son dakikaya kalan bir iş, planların bozulduğu bir gün ya da üst üste gelen küçük aksilikler. Bu anlarda kimimiz derin bir nefes alıp sakinleşir, kimimiz hemen çözüm aramaya koyulur, kimimiz bir arkadaşını arar, kimimiz de oturup her şeyi bir listeye döker. Bu test, gündelik durumlara verdiğin cevaplara bakarak baskı altındayken en çok hangi yolu seçtiğini gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; kendini en çok hangi seçenekte görüyorsan onu işaretlemen yeterli. Sonuçta sana en yakın tavrı ve diğer tavırlara ne kadar benzediğini görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir stres ölçeği ya da psikolojik bir değerlendirme değildir; kaygı veya stres düzeyini ölçtüğünü iddia etmez. Sonucunu, kendini gözlemlemen için eğlenceli bir başlangıç noktası olarak gör. Uzun süredir kendini çok bunalmış hissediyorsan bir uzmana danışmak her zaman iyi bir fikirdir.",
+  "short_description": "Sakinleşip dümene mi geçiyorsun, yürüyüşe mi çıkıyorsun, espriyle mi hafifletiyorsun, liste mi yapıyorsun? Sekiz tavırdan hangisisin? 10 soru.",
+  "description": "Herkes zaman zaman zor anlar yaşar: son dakikaya kalan bir iş, planların bozulduğu bir gün ya da üst üste gelen küçük aksilikler. Bu anlarda kimimiz derin bir nefes alıp sakinleşir, kimimiz kendi köşesine çekilir. Kimimiz hemen çözüm aramaya koyulur, kimimiz bir yürüyüşle kafasını açar. Kimimiz bir arkadaşını arar, kimimiz bir espriyle ortamı yumuşatır. Kimimiz de oturup her şeyi bir listeye döker ya da önce kısa bir mola verir. Bu test, gündelik durumlara verdiğin cevaplara bakarak baskı altındayken en çok hangi yolu seçtiğini gösterir.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Doğru ya da yanlış cevap yoktur; kendini en çok hangi seçenekte görüyorsan onu işaretlemen yeterli. Sonuçta sekiz tavırdan sana en yakın olanı görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test bir stres ölçeği ya da psikolojik bir değerlendirme değildir; kaygı veya stres düzeyini ölçtüğünü iddia etmez. Sonucunu, kendini gözlemlemen için eğlenceli bir başlangıç noktası olarak gör. Uzun süredir kendini çok bunalmış hissediyorsan bir uzmana danışmak her zaman iyi bir fikirdir.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 3,
   "is_featured": false,
-  "seo_title": "Stres anında nasıl birisin? Kendini tanıma testi",
-  "seo_description": "Zor anlarda sakin mi kalıyorsun, harekete mi geçiyorsun? 8 soruluk ücretsiz testle stres anındaki tavrını keşfet.",
-  "cover_alt": "Yağmur damlaları altında açılmış mor bir şemsiye ve çevresinde dümen, hedef, çay bardakları ve not panosu simgeleri",
+  "seo_title": "Stres anında nasıl birisin? 8 sonuçlu kendini tanıma testi",
+  "seo_description": "Zor anlarda sakin mi kalıyorsun, harekete mi geçiyorsun, mola mı veriyorsun? 10 soruluk ücretsiz testle stres anındaki tavrını keşfet.",
+  "cover_alt": "Yağmur damlaları altında açılmış bir şemsiye ve çevresinde dümen, defter, hedef, ayakkabı, çay bardakları, gülen yüz, not panosu ve kupa simgeleri",
   "outcomes": [
     {
       "key": "sakin-kaptan",
@@ -32,6 +32,26 @@
       "suggestions": [
         "Sakin kalırken ne düşündüğünü çevrendekilerle kısaca paylaş.",
         "Gerçekten acil olan işler için kendine küçük bir süre sınırı koy."
+      ]
+    },
+    {
+      "key": "icine-donen",
+      "title": "İçine dönen",
+      "image_alt": "Yarım ay ve yıldızların altında, mavi bir yastığın üzerinde açık duran küçük bir defter çizimi",
+      "short_description": "Zor anlarda biraz geri çekilip kendinle baş başa kalıyorsun. Sessizlik, düşüncelerini toparlamana yardım ediyor.",
+      "long_description": "Stresli bir durumda kalabalıktan ve gürültüden uzaklaşmak sana iyi geliyor. Kendi köşene çekiliyor, olanları kafanda tartıyor ve duygularını anlamaya çalışıyorsun. Bazen bir deftere yazıyor, bazen sadece sessizce oturuyorsun. Bu iç gözlem sayesinde fırtına geçtiğinde neler hissettiğini ve ne istediğini daha iyi biliyorsun. Çevrendekiler seni bu anlarda sakin ama biraz uzak görebilir. Yalnız uzun süre içine kapanmak yükü yalnız taşımana yol açabilir; hazır hissettiğinde güvendiğin biriyle paylaşmak da iyi gelir.",
+      "strengths": [
+        "Duygularını anlamak için zaman ayırırsın.",
+        "Aceleyle tepki vermezsin.",
+        "Kendi iç sesini iyi dinlersin."
+      ],
+      "improvements": [
+        "Yükü uzun süre yalnız taşıyabilirsin.",
+        "Çevrendekiler seni ulaşılmaz sanabilir."
+      ],
+      "suggestions": [
+        "Zor bir günde yaşadıklarını birkaç cümleyle bir deftere yaz.",
+        "Geri çekildiğinde yakınlarına kısa bir 'Biraz yalnız kalmam lazım' mesajı at."
       ]
     },
     {
@@ -55,6 +75,26 @@
       ]
     },
     {
+      "key": "hareketle-atan",
+      "title": "Hareketle atan",
+      "image_alt": "Pembe tabanlı, mavi bağcıklı bir koşu ayakkabısı ve arkasında hareket çizgileri çizimi",
+      "short_description": "Stres birikince yerinde duramıyorsun. Bir yürüyüş, bir koşu ya da biraz dans; hareket ettikçe kafan da açılıyor.",
+      "long_description": "Senin için stresi atmanın en iyi yolu hareket etmek. Gergin bir günün ardından uzun bir yürüyüşe çıkıyor, spor ayakkabılarını giyiyor ya da sevdiğin bir şarkıyla odada dans ediyorsun. Bedenin hareket ettikçe düşüncelerin de yerine oturuyor ve döndüğünde soruna daha sakin bakabiliyorsun. Enerjin yüksek; durgunluk seni daha çok geriyor. Bu alışkanlık hem sana hem çevrene iyi geliyor. Yalnız bazen sorunla yüzleşmek yerine hep hareket etmek, onu sadece ertelemene yol açabilir.",
+      "strengths": [
+        "Gerginliği bedeninle atmayı bilirsin.",
+        "Enerjini olumlu bir yöne çevirirsin.",
+        "Kafanı açmanın yolunu hızla bulursun."
+      ],
+      "improvements": [
+        "Sorunla yüzleşmeyi erteleyebilirsin.",
+        "Dinlenmek yerine hep hareket etmek seni yorabilir."
+      ],
+      "suggestions": [
+        "Yürüyüş dönüşünde sorunla ilgili atabileceğin tek bir adımı yaz.",
+        "Haftada bir gün tamamen dinlenmeye ayır."
+      ]
+    },
+    {
       "key": "paylasan",
       "title": "Paylaşarak rahatlayan",
       "image_alt": "Buharı tüten, tabaklarında duran iki çay bardağı ve aralarında küçük bir kalp çizimi",
@@ -72,6 +112,26 @@
       "suggestions": [
         "Birine açılmadan önce ne hissettiğini kendine bir cümleyle anlat.",
         "Zor bir günün sonunda kısa, yalnız bir yürüyüşü de dene."
+      ]
+    },
+    {
+      "key": "mizahla-hafifleten",
+      "title": "Mizahla hafifleten",
+      "image_alt": "Bir gözünü kırpıp dilini çıkaran sarı bir yüz ve yanında küçük sarı yıldızlar çizimi",
+      "short_description": "En zor anda bile gülecek bir şey buluyorsun. Bir espri, hem senin hem çevrendekilerin yükünü hafifletiyor.",
+      "long_description": "Stresli bir durumda senin en güçlü silahın mizah. İşler kötüye gittiğinde bile olayın komik tarafını görüyor, bir espriyle hem kendini hem çevreni rahatlatıyorsun. Gergin bir toplantıyı ya da kötü giden bir günü güldürerek yumuşatabiliyorsun. Bu hafiflik sorunları daha yönetilebilir gösteriyor ve insanlar zor anlarda senin yanında olmak istiyor. Yalnız her şeyi şakaya vurmak, bazen gerçekten üzüldüğünü göstermene engel olabilir ya da başkalarının ciddi duygularını küçümsüyor gibi görünebilir.",
+      "strengths": [
+        "Zor anları hafifletmeyi bilirsin.",
+        "Çevrendekilerin moralini yükseltirsin.",
+        "Olaylara farklı bir açıdan bakarsın."
+      ],
+      "improvements": [
+        "Gerçek duygularını şakaların arkasına saklayabilirsin.",
+        "Ciddi anlarda yanlış anlaşılabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta seni üzen bir şeyi esprisiz, doğrudan birine anlat.",
+        "Bir arkadaşın dertliyken önce dinle, espriyi sona sakla."
       ]
     },
     {
@@ -93,87 +153,123 @@
         "Listene bir madde olarak 'beklenmedik şeyler' payı ekle.",
         "Planın yarısı hazır olduğunda ilk adımı atmayı dene."
       ]
+    },
+    {
+      "key": "mola-ustasi",
+      "title": "Mola ustası",
+      "image_alt": "Buharı tüten bir kupa, yanında kısa kumlu bir kum saati ve küçük bir yaprak çizimi",
+      "short_description": "Bunaldığında biraz durmayı biliyorsun. Bir çay molası, kısa bir şekerleme ya da sevdiğin bir dizi; sonra kaldığın yerden devam.",
+      "long_description": "Senin stresle başa çıkma yolun, doğru zamanda durmayı bilmek. İşler üst üste geldiğinde kendine kısa bir mola veriyor, bir çay demliyor, biraz uzanıyor ya da sevdiğin bir şeyi izliyorsun. Bu kısa aralar sayesinde yeniden başladığında hem daha sakin hem daha verimli oluyorsun. Kendine iyi bakmanın da işin bir parçası olduğunu biliyorsun. Çevrendekiler bazen bu sakinliğe imreniyor. Yalnız molalar uzadığında işler birikebilir; molanın başlangıcı kadar bitişini de belirlemek işini kolaylaştırır.",
+      "strengths": [
+        "Kendine iyi bakmayı bilirsin.",
+        "Yorulmadan önce durmayı başarırsın.",
+        "Moladan sonra daha verimli olursun."
+      ],
+      "improvements": [
+        "Molalar uzayıp işler birikebilir.",
+        "Acil durumlarda yavaş görünebilirsin."
+      ],
+      "suggestions": [
+        "Bir sonraki molana bir bitiş saati koy.",
+        "Moladan dönünce yapacağın ilk küçük işi önceden belirle."
+      ]
     }
   ],
   "questions": [
     {
       "text": "Teslim tarihine bir gün kala işin yarısının bittiğini fark ettin. İlk tepkin ne olur?",
       "options": [
-        ["Derin bir nefes alır, neyin yetişeceğine sakince bakarım", {"sakin-kaptan": 2}],
-        ["Hemen oturur, en kritik kısımdan başlarım", {"hizli-cozumcu": 2}],
-        ["Birine durumu anlatır, fikrini sorarım", {"paylasan": 2}],
-        ["Kalan işleri listeler, saat saat plan yaparım", {"liste-ustasi": 2}],
-        ["Biraz kendime gelir, sonra en önemli işi seçip başlarım", {"sakin-kaptan": 1, "hizli-cozumcu": 1}]
+        ["Derin bir nefes alır, durumu sakince tartarım", {"sakin-kaptan": 3, "icine-donen": 2}],
+        ["Hemen ayağa kalkar, bir şeyler yapmaya başlarım", {"hizli-cozumcu": 2, "hareketle-atan": 3}],
+        ["Birine durumu anlatırım, belki biraz da güleriz", {"paylasan": 3, "mizahla-hafifleten": 2}],
+        ["Kalan işleri listeler ya da önce kısa bir mola veririm", {"liste-ustasi": 2, "mola-ustasi": 3}],
+        ["Biraz sakinleşir, sonra hemen en önemli işe başlarım", {"sakin-kaptan": 1, "icine-donen": 1, "hizli-cozumcu": 1, "hareketle-atan": 1}]
       ]
     },
     {
       "text": "Yolculuğa çıkacağın gün uçuşun iptal oldu. Ne yaparsın?",
       "options": [
-        ["Önce bir kahve alır, seçenekleri düşünürüm", {"sakin-kaptan": 2}],
-        ["Hemen başka bir uçuş ya da otobüs ararım", {"hizli-cozumcu": 2}],
-        ["Yakın birini arayıp dertleşirim", {"paylasan": 2}],
-        ["Tüm alternatifleri yazıp karşılaştırırım", {"liste-ustasi": 2}],
-        ["Önce sinirlenirim, sonra çözüm ararım", {"hizli-cozumcu": 1, "paylasan": 1}]
-      ]
-    },
-    {
-      "text": "Kalabalık ve gergin bir toplantıdasın. Sen hangisisin?",
-      "options": [
-        ["Ortamı yumuşatan sakin ses", {"sakin-kaptan": 2}],
-        ["\"Ne yapıyoruz?\" diye somut adım isteyen kişi", {"hizli-cozumcu": 2}],
-        ["Herkesin ne hissettiğini anlamaya çalışan kişi", {"paylasan": 2}],
-        ["Konuşulanları not alıp toparlayan kişi", {"liste-ustasi": 2}],
-        ["Genelde sessiz kalır, sonra yakın biriyle değerlendiririm", {"sakin-kaptan": 1, "paylasan": 1}]
+        ["Hemen başka bir yol arar ya da biraz yürüyüp kafamı toplarım", {"hizli-cozumcu": 3, "hareketle-atan": 2}],
+        ["Yakın birini arayıp dertleşir, olayın komik tarafını buluruz", {"paylasan": 2, "mizahla-hafifleten": 3}],
+        ["Alternatifleri yazar ya da önce bir çay içerim", {"liste-ustasi": 3, "mola-ustasi": 2}],
+        ["Önce sakinleşir, seçenekleri kafamda tartarım", {"sakin-kaptan": 2, "icine-donen": 3}],
+        ["Arkadaşımı arar, birlikte alternatifleri yazarız", {"paylasan": 1, "mizahla-hafifleten": 1, "liste-ustasi": 1, "mola-ustasi": 1}]
       ]
     },
     {
       "text": "Zor bir günün akşamında seni en çok ne rahatlatır?",
       "options": [
-        ["Sessiz bir ortamda biraz kendi başıma kalmak", {"sakin-kaptan": 2}],
-        ["Ertelediğim bir işi bitirmek", {"hizli-cozumcu": 2}],
-        ["Bir arkadaşla uzun bir telefon konuşması", {"paylasan": 2}],
-        ["Yarının planını yapıp kafamı boşaltmak", {"liste-ustasi": 2}],
-        ["Bir şey izleyip ya da dinleyip kafamı dağıtmak", {"sakin-kaptan": 1, "liste-ustasi": 1}]
+        ["Bir arkadaşla uzun ve kahkahalı bir telefon konuşması", {"paylasan": 3, "mizahla-hafifleten": 2}],
+        ["Yarının planını yapmak ya da sevdiğim bir diziyi açmak", {"liste-ustasi": 2, "mola-ustasi": 3}],
+        ["Sessiz bir ortamda kendi başıma kalmak", {"sakin-kaptan": 3, "icine-donen": 2}],
+        ["Uzun bir yürüyüş ya da biraz spor", {"hizli-cozumcu": 2, "hareketle-atan": 3}],
+        ["Önce biraz yalnız kalıp sonra bir arkadaşı aramak", {"sakin-kaptan": 1, "icine-donen": 1, "paylasan": 1, "mizahla-hafifleten": 1}]
       ]
     },
     {
       "text": "Bilgisayarın tam önemli bir anda çöktü. Aklından ne geçer?",
       "options": [
-        ["\"Panik yok, bir çözümü vardır\"", {"sakin-kaptan": 2}],
-        ["\"Hemen yeniden başlatayım, olmazsa başka bilgisayar bulurum\"", {"hizli-cozumcu": 2}],
-        ["\"Bunu anlamayan birini arayıp söylenmem lazım\"", {"paylasan": 1, "hizli-cozumcu": 1}],
-        ["\"Neyi kaybettim, neyi kurtarabilirim, sırayla bakayım\"", {"liste-ustasi": 2}],
-        ["\"Yedek almıştım, değil mi?\"", {"liste-ustasi": 1, "hizli-cozumcu": 1}]
+        ["\"Neyi kurtarabilirim, sırayla bakayım; olmazsa biraz ara\"", {"liste-ustasi": 3, "mola-ustasi": 2}],
+        ["\"Panik yok, bir çözümü vardır\"", {"sakin-kaptan": 2, "icine-donen": 3}],
+        ["\"Hemen yeniden başlatayım, olmazsa başka yol bulurum\"", {"hizli-cozumcu": 3, "hareketle-atan": 2}],
+        ["\"Bunu birine anlatmam lazım, inanmayacaklar\"", {"paylasan": 2, "mizahla-hafifleten": 3}],
+        ["\"Hemen yeniden başlatayım, sonra neyi kaybettiğime sırayla bakarım\"", {"hizli-cozumcu": 1, "hareketle-atan": 1, "liste-ustasi": 1, "mola-ustasi": 1}]
       ]
     },
     {
       "text": "Arkadaşların seni stresli bir anda nasıl tarif eder?",
       "options": [
-        ["\"Hiç belli etmez, sakin görünür\"", {"sakin-kaptan": 2}],
-        ["\"Hemen kolları sıvar\"", {"hizli-cozumcu": 2}],
-        ["\"Bizi arar, konuşunca rahatlar\"", {"paylasan": 2}],
-        ["\"Defterini çıkarır\"", {"liste-ustasi": 2}],
-        ["\"Biraz gergin olur ama yine de işini yapar\"", {"hizli-cozumcu": 1, "liste-ustasi": 1}]
-      ]
-    },
-    {
-      "text": "Aynı hafta üç farklı işin teslimi çakıştı. Nasıl ilerlersin?",
-      "options": [
-        ["Birini erteleyebilir miyim diye sakince bakarım", {"sakin-kaptan": 1, "liste-ustasi": 1}],
-        ["En kolayından başlayıp hızla bitiririm", {"hizli-cozumcu": 2}],
-        ["Yardım isteyebileceğim birini bulurum", {"paylasan": 2}],
-        ["Takvime yerleştirip her güne bir parça veririm", {"liste-ustasi": 2}],
-        ["Yardım isterken bir yandan da plan yaparım", {"paylasan": 1, "liste-ustasi": 1}]
+        ["\"Hiç belli etmez, sakin görünür\"", {"sakin-kaptan": 3, "icine-donen": 2}],
+        ["\"Yerinde duramaz, hemen harekete geçer\"", {"hizli-cozumcu": 2, "hareketle-atan": 3}],
+        ["\"Bizi arar, konuşunca ya da gülünce rahatlar\"", {"paylasan": 3, "mizahla-hafifleten": 2}],
+        ["\"Ya defterini çıkarır ya da çay demler\"", {"liste-ustasi": 2, "mola-ustasi": 3}],
+        ["\"Sakin görünür ama hemen bir liste yapar\"", {"sakin-kaptan": 1, "icine-donen": 1, "liste-ustasi": 1, "mola-ustasi": 1}]
       ]
     },
     {
       "text": "Stresli bir dönem bittiğinde ilk ne yaparsın?",
       "options": [
-        ["Kendime sessiz ve sakin bir gün ayırırım", {"sakin-kaptan": 2}],
-        ["Hemen yeni bir işe girişirim", {"hizli-cozumcu": 2}],
-        ["Sevdiklerimle buluşup kutlarım", {"paylasan": 2}],
-        ["Neler iyi gitti, neler gitmedi, not alırım", {"liste-ustasi": 2}],
-        ["Uzun bir uyku ve sevdiğim bir yemek", {"sakin-kaptan": 1, "paylasan": 1}]
+        ["Spora ya da uzun bir yürüyüşe giderim", {"hizli-cozumcu": 3, "hareketle-atan": 2}],
+        ["Sevdiklerimle buluşup bol bol güleriz", {"paylasan": 2, "mizahla-hafifleten": 3}],
+        ["Neler iyi gitti, not alırım; sonra uzun bir mola", {"liste-ustasi": 3, "mola-ustasi": 2}],
+        ["Kendime sessiz ve sakin bir gün ayırırım", {"sakin-kaptan": 2, "icine-donen": 3}],
+        ["Sevdiklerimle buluşup birlikte yürüyüşe çıkarız", {"hizli-cozumcu": 1, "hareketle-atan": 1, "paylasan": 1, "mizahla-hafifleten": 1}]
+      ]
+    },
+    {
+      "text": "Bir sorun çıktığında ilk adımın ne olur?",
+      "options": [
+        ["Doğrudan soruna odaklanırım", {"sakin-kaptan": 2, "hizli-cozumcu": 2, "paylasan": 3, "liste-ustasi": 2}],
+        ["Kısa bir düşünüp soruna dönerim", {"sakin-kaptan": 1, "hizli-cozumcu": 1, "paylasan": 1, "liste-ustasi": 1}],
+        ["Önce kendime gelmek için biraz uzaklaşırım", {"icine-donen": 1, "hareketle-atan": 1, "mizahla-hafifleten": 1, "mola-ustasi": 1}],
+        ["Önce kendime iyi gelecek bir şey yaparım", {"icine-donen": 2, "hareketle-atan": 3, "mizahla-hafifleten": 2, "mola-ustasi": 2}]
+      ]
+    },
+    {
+      "text": "Aynı hafta üç farklı işin teslimi çakıştı. Nasıl ilerlersin?",
+      "options": [
+        ["Önce biraz kafamı boşaltır, sonra başlarım", {"icine-donen": 2, "hareketle-atan": 2, "mizahla-hafifleten": 3, "mola-ustasi": 2}],
+        ["Arada kendime küçük nefes alanları açarım", {"icine-donen": 1, "hareketle-atan": 1, "mizahla-hafifleten": 1, "mola-ustasi": 1}],
+        ["Önce en acil olanı hallederim", {"sakin-kaptan": 1, "hizli-cozumcu": 1, "paylasan": 1, "liste-ustasi": 1}],
+        ["Hepsini masaya yatırıp tek tek çözerim", {"sakin-kaptan": 2, "hizli-cozumcu": 2, "paylasan": 2, "liste-ustasi": 3}]
+      ]
+    },
+    {
+      "text": "Stres anında hangi cümle sana daha yakın?",
+      "options": [
+        ["\"Bunu şimdi çözelim.\"", {"sakin-kaptan": 2, "hizli-cozumcu": 2, "paylasan": 2, "liste-ustasi": 3}],
+        ["\"Önce şu kısmı halledelim.\"", {"sakin-kaptan": 1, "hizli-cozumcu": 1, "paylasan": 1, "liste-ustasi": 1}],
+        ["\"Bir nefes alalım, sonra bakarız.\"", {"icine-donen": 1, "hareketle-atan": 1, "mizahla-hafifleten": 1, "mola-ustasi": 1}],
+        ["\"Biraz uzaklaşmam lazım.\"", {"icine-donen": 2, "hareketle-atan": 2, "mizahla-hafifleten": 2, "mola-ustasi": 3}]
+      ]
+    },
+    {
+      "text": "Gergin bir toplantıdan çıktın. Ne yaparsın?",
+      "options": [
+        ["Bir süre kimseyle konuşmadan dinlenirim", {"icine-donen": 2, "hareketle-atan": 2, "mizahla-hafifleten": 2, "mola-ustasi": 3}],
+        ["Kısa bir yürüyüş ya da sohbetle rahatlarım", {"icine-donen": 1, "hareketle-atan": 1, "mizahla-hafifleten": 1, "mola-ustasi": 1}],
+        ["Notlarımı gözden geçiririm", {"sakin-kaptan": 1, "hizli-cozumcu": 1, "paylasan": 1, "liste-ustasi": 1}],
+        ["Hemen konuşulanları uygulamaya başlarım", {"sakin-kaptan": 2, "hizli-cozumcu": 3, "paylasan": 2, "liste-ustasi": 2}]
       ]
     }
   ]

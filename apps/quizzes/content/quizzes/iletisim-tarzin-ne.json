@@ -2,17 +2,17 @@
   "slug": "iletisim-tarzin-ne",
   "category": "iliskiler-ve-iletisim",
   "title": "İletişim tarzın ne?",
-  "short_description": "Açık sözlü mü, arabulucu mu, iyi bir dinleyici mi, hikâye anlatıcısı mı? 8 soruda iletişim tarzını keşfet.",
-  "description": "Aynı cümleyi herkes farklı söyler. Kimi düşündüğünü dolandırmadan söyler, kimi iki taraf arasında köprü kurar, kimi sessizce dinleyip karşısındakinin anlaşıldığını hissetmesini sağlar, kimi de her şeyi bir hikâyeyle anlatır. Bu test, arkadaşlar, aile ve iş ortamından tanıdık durumlara verdiğin cevaplara göre dört iletişim tarzından hangisine en yakın olduğunu gösterir.\n\nTest 8 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda gerçekte en sık yaptığın şeyi seç; ideal davranışı değil. Sonuçta sana en yakın tarzı ve diğer iki tarza ne kadar yakın olduğunu yüzde olarak görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test kendini tanıma amaçlıdır; ilişki danışmanlığı yerine geçmez ve iletişim becerini puanlamaz. Hiçbir tarz diğerinden daha iyi değildir; her birinin güçlü yanları ve zorlandığı anlar vardır. İletişim tarzın konuştuğun kişiye, konuya ve o günkü ruh haline göre değişebilir. Sonucunu yakınlarınla paylaşıp onların seni nasıl gördüğünü sormak, testin en keyifli kısmı olabilir.",
+  "short_description": "Açık sözlü mü, mantıkçı mı, cesaretlendirici mi, iyi bir dinleyici mi, esprili mi? Sekiz iletişim tarzından hangisi sensin? 10 soru.",
+  "description": "Aynı cümleyi herkes farklı söyler. Kimi düşündüğünü dolandırmadan söyler, kimi her şeyi mantığıyla tartar; kimi cesaret verir, kimi iki taraf arasında köprü kurar; kimi bol bol soru sorar, kimi sessizce dinleyip karşısındakinin anlaşıldığını hissetmesini sağlar; kimi esprileriyle ortamı yumuşatır, kimi de her şeyi bir hikâyeyle anlatır. Bu test, arkadaşlar, aile ve iş ortamından tanıdık durumlara verdiğin cevaplara göre sekiz iletişim tarzından hangisine en yakın olduğunu gösterir.\n\nTest 10 sorudan oluşur ve yaklaşık 3 dakika sürer. Her soruda gerçekte en sık yaptığın şeyi seç; ideal davranışı değil. Sonuçta sana en yakın tarzı görürsün. İstersen cevaplarına göre hazırlanan kısa, kişisel bir yorum da alabilirsin.\n\nBu test kendini tanıma amaçlıdır; ilişki danışmanlığı yerine geçmez ve iletişim becerini puanlamaz. Hiçbir tarz diğerinden daha iyi değildir; her birinin güçlü yanları ve zorlandığı anlar vardır. İletişim tarzın konuştuğun kişiye, konuya ve o günkü ruh haline göre değişebilir. Sonucunu yakınlarınla paylaşıp onların seni nasıl gördüğünü sormak, testin en keyifli kısmı olabilir.",
   "strategy": "outcome_match",
   "result_layout": "match_list",
   "ai_mode": "enrich",
   "content_type": "self_reflection",
   "estimated_minutes": 3,
   "is_featured": true,
-  "seo_title": "İletişim tarzın ne? Ücretsiz iletişim tarzı testi",
-  "seo_description": "Açık sözlü, arabulucu, iyi dinleyici ya da hikâye anlatıcısı mısın? 8 soruluk ücretsiz testle keşfet.",
-  "cover_alt": "İçinde üç nokta ve kalp olan iki konuşma balonu ve çevresinde megafon, terazi, kulaklık ve kitap simgeleri",
+  "seo_title": "İletişim tarzın ne? 8 sonuçlu ücretsiz iletişim testi",
+  "seo_description": "Açık sözlü, mantıkçı, arabulucu, iyi dinleyici, esprili ya da hikâye anlatıcısı mısın? 10 soruluk ücretsiz testle keşfet.",
+  "cover_alt": "İçinde üç nokta ve kalp olan iki konuşma balonu ve çevresinde megafon, beyin, el, terazi, soru balonu, kulaklık, gülen yüz ve kitap simgeleri",
   "outcomes": [
     {
       "key": "acik-sozlu",
@@ -32,6 +32,46 @@
       "suggestions": [
         "Eleştiriden önce gerçekten beğendiğin bir şeyi söyle.",
         "Konuşmanın sonunda “Sen ne düşünüyorsun?” diye sor."
+      ]
+    },
+    {
+      "key": "mantikci",
+      "title": "Mantıkçı",
+      "image_alt": "Mavi bir beyin çizimi ve yanında birbirine bağlı dişli çarklar ile küçük bir onay işareti",
+      "short_description": "Konuşmadan önce düşünür, söylediğin her şeyi bir gerekçeye dayandırırsın. Seninle tartışmak zor ama çok öğretici.",
+      "long_description": "Senin iletişiminde mantık ve tutarlılık ön planda. Bir konuyu konuşurken duygulara kapılmak yerine nedenlere, örneklere ve sonuçlara bakıyorsun. Fikrini söylemeden önce düşünüyor, söylediğinde de arkasında duruyorsun. Karmaşık bir durumu adım adım açıklamakta ve herkesin göremediği bağlantıları fark etmekte ustasın. İnsanlar zor bir karar vermeden önce senin görüşünü almak istiyor. Yalnız her şeyi mantıkla açıklamaya çalışmak, karşındakinin duygularını gözden kaçırmana yol açabilir.",
+      "strengths": [
+        "Düşüncelerini açık ve tutarlı anlatırsın.",
+        "Zor kararlarda sakin bir bakış sunarsın.",
+        "Gerekçesiz bir şey söylemezsin."
+      ],
+      "improvements": [
+        "Duyguları göz ardı ediyor gibi görünebilirsin.",
+        "Fazla açıklama yapıp sohbeti uzatabilirsin."
+      ],
+      "suggestions": [
+        "Bir dahaki konuşmada önce karşındakinin nasıl hissettiğini sor.",
+        "Fikrini üç kısa cümleyle anlatmayı dene."
+      ]
+    },
+    {
+      "key": "cesaretlendirici",
+      "title": "Cesaretlendirici",
+      "image_alt": "Havaya kalkmış, başparmağı yukarıda sarı bir el ve çevresinde parlayan küçük yıldızlar çizimi",
+      "short_description": "\"Sen yaparsın!\" demek senin işin. Sözlerinle insanlara güç veriyor, en çekingen kişiyi bile harekete geçiriyorsun.",
+      "long_description": "Senin iletişimin insanlara güç veriyor. Bir arkadaşın yeni bir işe başlamaktan çekindiğinde ona inanıyor ve bunu ona açıkça söylüyorsun. Başkalarının güçlü yanlarını kolayca fark ediyor, onları takdir etmekten çekinmiyorsun. Mesajların sıcak, enerjik ve umut dolu; seninle konuştuktan sonra insanlar kendilerini daha iyi hissediyor. Zor günlerde arkadaşların senin sesini duymak istiyor. Yalnız her durumu olumlu göstermeye çalışırken bazen gerçek sorunları konuşmayı erteleyebilirsin.",
+      "strengths": [
+        "İnsanlara güç ve cesaret verirsin.",
+        "Başkalarının güçlü yanlarını görürsün.",
+        "Sözlerin sıcak ve umut dolu."
+      ],
+      "improvements": [
+        "Zor konuları konuşmayı erteleyebilirsin.",
+        "Kendi endişelerini paylaşmakta zorlanabilirsin."
+      ],
+      "suggestions": [
+        "Bu hafta seni zorlayan bir şeyi bir arkadaşınla paylaş.",
+        "Bir övgünün yanına somut bir öneri de ekle."
       ]
     },
     {
@@ -55,6 +95,26 @@
       ]
     },
     {
+      "key": "soru-soran",
+      "title": "Meraklı soru soran",
+      "image_alt": "Pembe bir konuşma balonunun içinde büyük beyaz bir soru işareti ve yanında küçük bir büyüteç çizimi",
+      "short_description": "Bir sohbette en çok sen soru sorarsın. Merakın sayesinde insanlar kendilerini anlatırken bile yeni şeyler keşfediyor.",
+      "long_description": "Senin iletişimin merakla dolu. Biriyle konuşurken 'Peki sonra ne oldu?', 'Bunu neden seçtin?' gibi sorularla sohbeti derinleştiriyorsun. İnsanlara gerçekten ilgi duyduğun için onlar da sana kolayca açılıyor. Sorduğun sorular bazen karşındakinin bile fark etmediği şeyleri görmesini sağlıyor. Yeni tanıştığın biriyle bile kısa sürede samimi bir sohbet kurabiliyorsun. Yalnız merakın bazen fazla kişisel sorulara kayabilir; karşındakinin ne kadar anlatmak istediğine dikkat etmek iyi olur.",
+      "strengths": [
+        "Sohbeti doğru sorularla derinleştirirsin.",
+        "İnsanlara gerçek ilgi gösterirsin.",
+        "Yeni tanıştığın biriyle kolayca bağ kurarsın."
+      ],
+      "improvements": [
+        "Fazla kişisel sorulara kayabilirsin.",
+        "Kendinden bahsetmeyi unutabilirsin."
+      ],
+      "suggestions": [
+        "Bir sohbette bir soru yerine kendinle ilgili küçük bir şey paylaş.",
+        "Karşındakinin cevaplamak istemediği soruları nazikçe bırak."
+      ]
+    },
+    {
       "key": "iyi-dinleyici",
       "title": "İyi dinleyici",
       "image_alt": "Ortasında küçük bir kalp olan pembe bir kulaklık çizimi",
@@ -75,11 +135,31 @@
       ]
     },
     {
+      "key": "esprili",
+      "title": "Esprili",
+      "image_alt": "Kahkahayla gülen sarı bir yüz ve çevresinde uçuşan küçük pembe ve mavi konuşma balonları çizimi",
+      "short_description": "En gergin anda bile doğru espriyi bulursun. Mizahınla ortamı yumuşatıyor, zor konuları bile konuşulabilir kılıyorsun.",
+      "long_description": "Senin iletişiminde mizah ön planda. Bir toplantının gerginliğini tek bir espriyle dağıtabiliyor, zor bir konuyu güldürerek konuşulabilir hâle getirebiliyorsun. Hazırcevapsın; sözlerin hızlı, kısa ve akılda kalıcı. İnsanlar seninle konuşurken rahatlıyor, kendilerini daha az ciddi ve daha özgür hissediyor. Arkadaşların seni moral ve kahkaha kaynağı olarak görüyor. Yalnız her anı espriyle karşılamak, ciddi bir şey anlatmak isteyen birine dinlenmediği hissini verebilir.",
+      "strengths": [
+        "Gergin ortamları yumuşatırsın.",
+        "Hazırcevap ve akılda kalıcısın.",
+        "İnsanları rahatlatırsın."
+      ],
+      "improvements": [
+        "Ciddi anlarda espri yapıp yanlış anlaşılabilirsin.",
+        "Kendi duygularını mizahın arkasına saklayabilirsin."
+      ],
+      "suggestions": [
+        "Bir arkadaşın ciddi bir şey anlatırken espriyi sona sakla.",
+        "Bu hafta bir duygunu esprisiz, doğrudan paylaş."
+      ]
+    },
+    {
       "key": "hikaye-anlaticisi",
       "title": "Hikâye anlatıcısı",
       "image_alt": "Sayfalarından yıldızlar yükselen açık bir kitap çizimi",
       "short_description": "Her şeyi bir hikâyeyle, bir benzetmeyle ya da bir anıyla anlatıyorsun. Konuştuğunda ortam canlanıyor.",
-      "long_description": "Bir fikri anlatmanın en iyi yolu senin için bir hikâye. Anılar, örnekler ve esprilerle konuşmayı canlandırıyor, insanları kolayca etkiliyorsun. Arkadaşların seni moral ve kahkaha kaynağı olarak görür. Anlatma isteğin bazen karşındakinin sözünü almana ya da konunun dağılmasına yol açabilir; hikâyeni kısaltıp sözü paslamak, sohbeti herkes için daha keyifli kılar.",
+      "long_description": "Bir fikri anlatmanın en iyi yolu senin için bir hikâye. Anılar, örnekler ve benzetmelerle konuşmayı canlandırıyor, insanları kolayca etkiliyorsun. Anlattıkların akıllarda kalıyor; arkadaşların seni dinlemeye doyamıyor. Anlatma isteğin bazen karşındakinin sözünü almana ya da konunun dağılmasına yol açabilir; hikâyeni kısaltıp sözü paslamak, sohbeti herkes için daha keyifli kılar.",
       "strengths": [
         "Karmaşık şeyleri anlaşılır hale getirirsin.",
         "Ortama enerji ve neşe katarsın.",
@@ -99,243 +179,97 @@
     {
       "text": "Bir arkadaşın yeni saç kesimi hakkında fikrini soruyor ama pek beğenmedin. Ne yaparsın?",
       "options": [
-        [
-          "Nazikçe ama dürüstçe söylerim",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Olumlu bir yanını bulup onu öne çıkarırım",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Önce kendisinin nasıl bulduğunu sorarım",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Kendi saç faciamı anlatıp ortamı yumuşatırım",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Pek yorum yapmam, “sana yakışmış” der geçerim", {"arabulucu": 1, "iyi-dinleyici": 1}]
+        ["Nazikçe ama dürüstçe, nedenini de söyleyerek anlatırım", {"acik-sozlu": 3, "mantikci": 2}],
+        ["Olumlu bir yanını bulup onu öne çıkarırım", {"cesaretlendirici": 2, "arabulucu": 3}],
+        ["Önce kendisinin nasıl bulduğunu sorarım", {"soru-soran": 3, "iyi-dinleyici": 2}],
+        ["Kendi saç faciamı anlatıp ortamı yumuşatırım", {"esprili": 2, "hikaye-anlaticisi": 3}],
+        ["Dürüstçe söyler, yanına cesaret verici bir şey eklerim", {"acik-sozlu": 1, "mantikci": 1, "cesaretlendirici": 1, "arabulucu": 1}]
       ]
     },
     {
       "text": "Grup sohbetlerinde genelde ne yaparsın?",
       "options": [
-        [
-          "Konuyu toparlayan net mesajı ben yazarım",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Yanlış anlaşılmaları düzeltirim",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Okurum, gerektiğinde kısa cevap veririm",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Komik bir anı ya da görselle katılırım",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Konuya göre değişir; bazen çok yazarım, bazen hiç", {"hikaye-anlaticisi": 1, "acik-sozlu": 1}]
+        ["Herkesi destekler, yanlış anlaşılmaları düzeltirim", {"cesaretlendirici": 3, "arabulucu": 2}],
+        ["Okurum, merak ettiğim şeyleri sorarım", {"soru-soran": 2, "iyi-dinleyici": 3}],
+        ["Komik bir anı ya da görselle katılırım", {"esprili": 3, "hikaye-anlaticisi": 2}],
+        ["Konuyu toparlayan net mesajı ben yazarım", {"acik-sozlu": 2, "mantikci": 3}],
+        ["Herkesi okur, arada bir anı paylaşırım", {"soru-soran": 1, "iyi-dinleyici": 1, "esprili": 1, "hikaye-anlaticisi": 1}]
       ]
     },
     {
       "text": "Biri sana derdini anlatıyor. Ne yaparsın?",
       "options": [
-        [
-          "Çözüm önerilerimi sıralarım",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Karşı tarafın bakış açısını da düşünmesine yardım ederim",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Sözünü kesmeden sonuna kadar dinlerim",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Benzer bir deneyimimi anlatırım",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Önce dinler, sonra ne istediğini sorarım: çözüm mü, destek mi?", {"iyi-dinleyici": 1, "acik-sozlu": 1}]
+        ["Sorular sorar, sonuna kadar dinlerim", {"soru-soran": 3, "iyi-dinleyici": 2}],
+        ["Benzer bir deneyimimi anlatırım", {"esprili": 2, "hikaye-anlaticisi": 3}],
+        ["Durumu birlikte tartıp çözüm öneririm", {"acik-sozlu": 3, "mantikci": 2}],
+        ["\"Bunun üstesinden gelirsin\" diye moral veririm", {"cesaretlendirici": 2, "arabulucu": 3}],
+        ["Dinler, sonra adım adım bir çözüm bulmaya çalışırız", {"acik-sozlu": 1, "mantikci": 1, "soru-soran": 1, "iyi-dinleyici": 1}]
       ]
     },
     {
       "text": "Bir toplantıda katılmadığın bir fikir konuşuluyor.",
       "options": [
-        [
-          "Neden katılmadığımı açıkça söylerim",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "İki görüşü birleştiren bir orta yol öneririm",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Önce sorular sorup fikri anlamaya çalışırım",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Bir örnekle neden işe yaramayabileceğini anlatırım",
-          {
-            "hikaye-anlaticisi": 2,
-            "acik-sozlu": 1
-          }
-        ],
-        ["Toplantıda bir şey demem, sonra ilgili kişiyle konuşurum", {"iyi-dinleyici": 1, "arabulucu": 1}]
+        ["Bir örnekle neden işe yaramayabileceğini anlatırım", {"esprili": 3, "hikaye-anlaticisi": 2}],
+        ["Neden katılmadığımı açıkça ve gerekçesiyle söylerim", {"acik-sozlu": 2, "mantikci": 3}],
+        ["İki görüşü birleştiren bir orta yol öneririm", {"cesaretlendirici": 3, "arabulucu": 2}],
+        ["Önce sorular sorup fikri anlamaya çalışırım", {"soru-soran": 2, "iyi-dinleyici": 3}],
+        ["İki görüşü buluşturan bir örnek anlatırım", {"cesaretlendirici": 1, "arabulucu": 1, "esprili": 1, "hikaye-anlaticisi": 1}]
       ]
     },
     {
       "text": "Mesajlaşırken senin tarzın hangisine benzer?",
       "options": [
-        [
-          "Kısa ve öz",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Yumuşak, bol emojili",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Karşımdakinin tarzına uyarım",
-          {
-            "iyi-dinleyici": 2,
-            "arabulucu": 1
-          }
-        ],
-        [
-          "Uzun, ayrıntılı, hatta sesli mesaj",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Kime yazdığıma göre değişir", {"arabulucu": 1, "hikaye-anlaticisi": 1}]
-      ]
-    },
-    {
-      "text": "Arkadaş grubunda iki kişi birbirine küs. Ne yaparsın?",
-      "options": [
-        [
-          "İkisine de durumu açıkça söyler, konuşmalarını isterim",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Aralarında köprü olup barıştırmaya çalışırım",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "İkisini de ayrı ayrı dinlerim",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Birlikte yaşadığımız güzel anıları hatırlatırım",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Araya girmem, zamanla düzelmesini beklerim", {"iyi-dinleyici": 1, "hikaye-anlaticisi": 1}]
+        ["Kısa, öz ve net", {"acik-sozlu": 3, "mantikci": 2}],
+        ["Sıcak, bol emojili ve destekleyici", {"cesaretlendirici": 2, "arabulucu": 3}],
+        ["Bol sorulu, karşımdakini merak eden", {"soru-soran": 3, "iyi-dinleyici": 2}],
+        ["Uzun, ayrıntılı, hatta sesli mesaj", {"esprili": 2, "hikaye-anlaticisi": 3}],
+        ["Net ama arada komik bir çıkartma", {"acik-sozlu": 1, "mantikci": 1, "esprili": 1, "hikaye-anlaticisi": 1}]
       ]
     },
     {
       "text": "İnsanlar sana en çok ne için gelir?",
       "options": [
-        [
-          "Dürüst bir görüş almak için",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Bir sorunu tatlıya bağlamak için",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Rahatlamak ve anlaşıldığını hissetmek için",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Moral ve kahkaha için",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Pratik bir yardım ya da fikir için", {"acik-sozlu": 1, "arabulucu": 1}]
+        ["Cesaret ve destek bulmak için", {"cesaretlendirici": 3, "arabulucu": 2}],
+        ["Anlaşıldığını hissetmek için", {"soru-soran": 2, "iyi-dinleyici": 3}],
+        ["Moral ve kahkaha için", {"esprili": 3, "hikaye-anlaticisi": 2}],
+        ["Dürüst ve mantıklı bir görüş almak için", {"acik-sozlu": 2, "mantikci": 3}],
+        ["Hem destek hem anlaşılmak için", {"cesaretlendirici": 1, "arabulucu": 1, "soru-soran": 1, "iyi-dinleyici": 1}]
+      ]
+    },
+    {
+      "text": "Konuşurken temponu nasıl tarif edersin?",
+      "options": [
+        ["Hızlı ve enerjik", {"acik-sozlu": 2, "cesaretlendirici": 2, "soru-soran": 3, "esprili": 2}],
+        ["Canlı ama ölçülü", {"acik-sozlu": 1, "cesaretlendirici": 1, "soru-soran": 1, "esprili": 1}],
+        ["Sakin ve düşünerek", {"mantikci": 1, "arabulucu": 1, "iyi-dinleyici": 1, "hikaye-anlaticisi": 1}],
+        ["Yavaş, kelimelerimi tartarak", {"mantikci": 2, "arabulucu": 3, "iyi-dinleyici": 2, "hikaye-anlaticisi": 2}]
       ]
     },
     {
       "text": "Yanlış anlaşıldığını fark ettin. Ne yaparsın?",
       "options": [
-        [
-          "Hemen netleştiririm: “Şunu demek istedim.”",
-          {
-            "acik-sozlu": 2
-          }
-        ],
-        [
-          "Neden öyle anlaşıldığını düşünüp ortak noktayı ararım",
-          {
-            "arabulucu": 2
-          }
-        ],
-        [
-          "Karşımdakine nasıl anladığını sorarım",
-          {
-            "iyi-dinleyici": 2
-          }
-        ],
-        [
-          "Bir benzetmeyle yeniden anlatırım",
-          {
-            "hikaye-anlaticisi": 2
-          }
-        ],
-        ["Bir süre bekler, uygun bir anda açıklarım", {"arabulucu": 1, "hikaye-anlaticisi": 1}]
+        ["Bir süre bekler, uygun bir anda uzun uzun konuşurum", {"mantikci": 2, "arabulucu": 2, "iyi-dinleyici": 3, "hikaye-anlaticisi": 2}],
+        ["Karşımdakine nasıl anladığını sorarım", {"mantikci": 1, "arabulucu": 1, "iyi-dinleyici": 1, "hikaye-anlaticisi": 1}],
+        ["Kısa bir açıklama eklerim", {"acik-sozlu": 1, "cesaretlendirici": 1, "soru-soran": 1, "esprili": 1}],
+        ["Hemen netleştiririm: \"Şunu demek istedim.\"", {"acik-sozlu": 2, "cesaretlendirici": 2, "soru-soran": 2, "esprili": 3}]
+      ]
+    },
+    {
+      "text": "Kalabalık bir sohbette sen…",
+      "options": [
+        ["Sohbetin ortasında, sözü hiç bırakmam", {"acik-sozlu": 2, "cesaretlendirici": 2, "soru-soran": 2, "esprili": 3}],
+        ["Ara ara katılır, canlandırırım", {"acik-sozlu": 1, "cesaretlendirici": 1, "soru-soran": 1, "esprili": 1}],
+        ["Çoğunlukla dinler, yerinde bir şey eklerim", {"mantikci": 1, "arabulucu": 1, "iyi-dinleyici": 1, "hikaye-anlaticisi": 1}],
+        ["Sessizce izler, sonra birebir konuşurum", {"mantikci": 2, "arabulucu": 2, "iyi-dinleyici": 2, "hikaye-anlaticisi": 3}]
+      ]
+    },
+    {
+      "text": "Önemli bir haberi nasıl paylaşırsın?",
+      "options": [
+        ["Uzun bir sohbetin içinde, tüm ayrıntılarıyla", {"mantikci": 2, "arabulucu": 2, "iyi-dinleyici": 2, "hikaye-anlaticisi": 3}],
+        ["Uygun bir zamanda yüz yüze", {"mantikci": 1, "arabulucu": 1, "iyi-dinleyici": 1, "hikaye-anlaticisi": 1}],
+        ["Kısa bir telefonla", {"acik-sozlu": 1, "cesaretlendirici": 1, "soru-soran": 1, "esprili": 1}],
+        ["Hemen, kısa bir mesajla", {"acik-sozlu": 2, "cesaretlendirici": 3, "soru-soran": 2, "esprili": 2}]
       ]
     }
   ]
